@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const { webcrypto } = require("node:crypto");
 const folder = path.resolve(__dirname, "..");
 
-async function createModel(sourceFiles = {}) {
+async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {}) {
   const elements = new Map();
   const context2d = new Proxy(
     {},
@@ -28,8 +28,8 @@ async function createModel(sourceFiles = {}) {
         addEventListener() {},
         getContext: () => context2d,
         getBoundingClientRect: () => ({
-          width: 390,
-          height: 844,
+          width,
+          height,
           left: 0,
           top: 0,
         }),
@@ -54,6 +54,7 @@ async function createModel(sourceFiles = {}) {
     location: { search: "?qa=1" },
     requestAnimationFrame: () => 1,
     addEventListener() {},
+    matchMedia: (query) => ({ matches: query.includes("min-width") && width >= 800 && width / height >= 1.25 }),
     document: {
       getElementById: element,
       querySelector: element,
@@ -83,11 +84,12 @@ async function createModel(sourceFiles = {}) {
   scope.window = scope;
   vm.createContext(scope);
   vm.runInContext(
-    fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"),
+    sourceFiles["art-catalog.js"] || fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"),
     scope,
   );
   for (const [id, entry] of Object.entries(scope.SurvivorArtCatalog))
     if (
+      sourceFiles["art-catalog.js"] ||
       entry.src.includes("/v065/") ||
       entry.src.includes("/v067/") ||
       entry.src.includes("/v068/")

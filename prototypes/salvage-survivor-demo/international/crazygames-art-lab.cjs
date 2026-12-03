@@ -169,7 +169,7 @@ body.cg-quality #upgradeList .skill .ico {
 }
 `;
 
-function build(lab, out, fullArt) {
+function build(lab, out, fullArt, progressionTest) {
   const manifest = JSON.parse(fs.readFileSync(path.join(lab, "layout-lab-manifest.json")));
   const control = manifest.variants.find(({ id }) => id === "CQ2");
   assert(control && manifest.qualityLayer === "Q1+Q2", "Build the quality lab first");
@@ -178,11 +178,13 @@ function build(lab, out, fullArt) {
   }
   const { entries } = JSON.parse(fs.readFileSync(path.join(production, "manifest.json")));
   const additional = fullArt ? require("./crazygames-full-art.cjs") : null;
+  const progression = progressionTest ? require("./crazygames-progression-layer.cjs") : null;
   const additionalRoot = path.join(production, "additional");
   const extra = fullArt ? JSON.parse(fs.readFileSync(path.join(additionalRoot, "manifest.json"))).entries : {};
   const source = path.join(lab, control.id);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: __dirname, encoding: "utf8" }).trim();
-  const report = { version: fullArt ? "0.7.0-full-art-review.2" : "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
+  const version = progression ? "0.7.0-progression-review.1" : fullArt ? "0.7.0-full-art-review.2" : "0.7.0-a01-review-home.1";
+  const report = { version, commit, control: manifest.source, variants: [] };
   fs.mkdirSync(out);
   for (const variant of variants) {
     const id = variant.toLowerCase();
@@ -226,14 +228,17 @@ function build(lab, out, fullArt) {
     install("hangar");
     for (const [id, spec] of Object.entries(extra)) install(id, id, spec.kind, true);
     const file = "src/game.js";
-    const game = rewriteGame(read(file));
-    write(file, additional ? additional.reviseGame(game) : game);
+    let game = rewriteGame(read(file));
+    if (additional) game = additional.reviseGame(game);
+    if (progression) game = progression.reviseGame(game);
+    write(file, game);
     write("src/art-catalog.js", "window.SurvivorArtCatalog = " + JSON.stringify(catalog, null, 2) + ";\n");
     write("src/art.js", replaceOnce(read("src/art.js"), "const scale = options.scale ?? 2;",
       "const scale = options.scale ?? entry.drawScale ?? 2;"));
-    write("src/locale.css", read("src/locale.css") + heroCss + (additional?.css || ""));
+    write("src/locale.css", read("src/locale.css") + heroCss + (additional?.css || "") + (progression?.css || ""));
     if (additional) {
-      write("src/international-i18n.js", additional.reviseLocale(read("src/international-i18n.js")));
+      const locale = additional.reviseLocale(read("src/international-i18n.js"));
+      write("src/international-i18n.js", progression ? progression.reviseLocale(locale) : locale);
       write("src/audio-engine.js", additional.reviseAudio(read("src/audio-engine.js")));
     }
     const identity = { ...manifest.source, version: report.version + "." + id, commit,
@@ -266,9 +271,9 @@ function build(lab, out, fullArt) {
 
 if (require.main === module) {
   const [lab, out, flag] = process.argv.slice(2);
-  if (!lab || !out || (flag && flag !== "--full-art")) {
-    throw Error("Usage: <quality-lab> <new-art-lab-output> [--full-art]");
+  if (!lab || !out || (flag && !["--full-art", "--progression"].includes(flag))) {
+    throw Error("Usage: <quality-lab> <new-art-lab-output> [--full-art|--progression]");
   }
-  build(path.resolve(lab), path.resolve(out), flag === "--full-art");
+  build(path.resolve(lab), path.resolve(out), Boolean(flag), flag === "--progression");
 }
 module.exports = { rewriteGame };

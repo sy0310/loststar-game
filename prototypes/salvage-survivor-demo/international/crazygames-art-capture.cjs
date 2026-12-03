@@ -102,11 +102,13 @@ async function natural(context, page) {
   const marks = [10, 30, 60, 120, 180, 300];
   const max = Number(process.env.A01_NATURAL_SECONDS || 300);
   const exitLoop = process.env.A01_EXIT_LOOP === "1";
+  const progression = process.env.A01_CAPTURE_PROGRESSION === "1";
   const start = Date.now();
   const cards = page.locator("#upgradeList [data-pick]");
   const route = ["arc","drone","lock","capacitor","hunterswarm","chainstorm","thunderhive"];
   report.samples = [];
   report.picks = [];
+  const recordedUpgradeKinds = new Set();
   while (Date.now() - start < (max + 110) * 1000) {
     const g = await page.evaluate(() => SurvivorDemo.state());
     if (g.mode === "upgrade") {
@@ -119,9 +121,20 @@ async function natural(context, page) {
         await sleep(canRecord === "--record" ? 1500 : 120);
       }
       let index = g.presented.findIndex((entry) => entry.id === "repair" && g.p.hp < g.p.maxhp * .55);
+      if (progression && index < 0) index = g.presented.findIndex((entry) => entry.kind === "evo" || entry.kind === "fusion");
+      if (progression && index < 0) index = g.presented.findIndex((entry) => entry.recipeRecommended && route.includes(entry.id));
       if (index < 0) index = g.presented.findIndex((entry) => route.includes(entry.id));
       index = Math.max(index, 0);
-      report.picks.push({ time: g.time, chosen: g.presented[index]?.id, options: g.presented.map((item) => item.id) });
+      const chosen = g.presented[index];
+      if (progression) {
+        const stage = chosen?.recipeRecommended ? "recommended-card" : chosen?.kind === "evo" ? "evolution-card" : chosen?.kind === "fusion" ? "fusion-card" : "";
+        if (stage && !recordedUpgradeKinds.has(stage)) {
+          await snap(page, stage);
+          recordedUpgradeKinds.add(stage);
+        }
+      }
+      report.picks.push({ time: g.time, chosen: chosen?.id, options: g.presented.map((item) => item.id),
+        ...(progression ? {recommended: g.presented.find((item) => item.recipeRecommended)?.id ?? null} : {}) });
       await cards.nth(index).click();
     } else if (g.mode === "play") {
       const state = summarize(g);
@@ -140,7 +153,7 @@ async function natural(context, page) {
         await page.mouse.down();
         held = true;
       }
-      direction = steer(g, direction, true);
+      direction = steer(g, direction, true, progression ? {width:907,height:510,hudTop:105} : undefined);
       if (direction < 0) direction = Math.floor(g.time / 1.3) % 8;
       const angle = direction * Math.PI / 4;
       await page.mouse.move(1340 + Math.cos(angle) * 95, 800 + Math.sin(angle) * 95);
@@ -393,6 +406,20 @@ async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    if (process.env.A01_SEED) {
+      report.seed = Number(process.env.A01_SEED);
+      assert(Number.isInteger(report.seed) && report.seed >= 0 && report.seed <= 0xffffffff);
+      await context.addInitScript((seed) => {
+        const native = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buffer) => {
+          if (buffer instanceof Uint32Array && buffer.length === 1) {
+            buffer[0]=seed;
+            return buffer;
+          }
+          return native(buffer);
+        };
+      }, report.seed);
+    }
     const page = await context.newPage();
     page.on("pageerror", (error) => report.errors.push(String(error)));
     page.on("requestfailed", (request) => {
