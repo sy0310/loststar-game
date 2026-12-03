@@ -17,7 +17,7 @@ if(manifest.status!=="EXPERIMENT_ONLY_NOT_FOR_SUBMISSION") throw Error("Invalid 
 fs.mkdirSync(evidence,{recursive:true});
 const sizes=full ? [[821,462],[907,510],[1077,606],[1216,684],[1280,720],[1366,768],[1536,864],[1920,1080]] : [[907,510],[1920,1080]];
 const engines=full?{chromium,webkit}:{chromium};
-const variants=quality?["A","B","C","BQ","CQ"]:["A","B","C"];
+const variants=quality?["A","B","C","BQ","CQ","BQ2","CQ2"]:["A","B","C"];
 if(!variants.every(id=>manifest.variants.some(v=>v.id===id)))throw Error("Missing selected variants in manifest");
 const rows=[];
 const server=spawn(process.execPath,[path.resolve(__dirname,"../serve.cjs"),"--root",lab,"--port","0"],{stdio:["ignore","pipe","pipe"]});
@@ -77,7 +77,7 @@ async function run(){
               assert(closeTo(appWidth,expected),"Unexpected app width: "+appWidth+" expected "+expected);
               assert(!scrollOverflow&&dpr===1,"Viewport overflow or wrong DPR");
               if(id!=="A")assert(closeTo(logicalHeight,510)&&closeTo(logicalWidth,510*appWidth/appHeight),"Wrong logical canvas aspect");
-              if(id.endsWith("Q")){
+              if(id.includes("Q")){
                 const tiles=page.locator(".cg-fusion-tile");
                 assert(await tiles.count()===4,"Fusion showcase missing");
                 for(let i=0;i<4;i++)assert(await tiles.nth(i).isVisible(),"Fusion tile hidden");
@@ -96,7 +96,7 @@ async function run(){
               assert(row.cards>0,"No visible cards");
               for(let i=0;i<row.cards;i++)assert(await cards.nth(i).isVisible(),"Upgrade card hidden "+i);
               await shot("upgrade");
-              if(id.endsWith("Q")){
+              if(id.includes("Q")){
                 assert(await cards.first().getAttribute("aria-keyshortcuts")==="1","Keyboard hint absent");
                 await page.keyboard.press("Control+1");
                 assert(await page.locator("#upgrade").isVisible(),"Modifier must not select");
