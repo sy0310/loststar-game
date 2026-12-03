@@ -217,7 +217,9 @@ async function worker() {
     if (!contexts.has(job.arm)) {
       const root=job.arm==="P1"?p1:p0;
       const files=Object.fromEntries(["game.js","balance.js","art-catalog.js"].map(name=>[name,read(root,name)]));
-      if (!["P0","P1"].includes(job.arm)) files["game.js"]=require("./crazygames-round2-growth.cjs").reviseGame(files["game.js"],{arm:job.arm});
+      if (job.arm === "P7") files["game.js"]=require("./crazygames-round2-growth-pilot.cjs").reviseGame(files["game.js"]);
+      else if (!["P0","P1"].includes(job.arm))
+        files["game.js"]=require("./crazygames-round2-growth.cjs").reviseGame(files["game.js"],{arm:job.arm});
       assert(files["game.js"].includes("const QA = false;"));
       files["game.js"]=files["game.js"].replace("const QA = false;","const QA = true;");
       contexts.set(job.arm,(await createModel(files,viewport)).SurvivorQA);

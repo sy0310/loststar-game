@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createModel } = require("../tests/model-harness.cjs");
 const { reviseGame, reviseLocale } = require("./crazygames-round2-growth.cjs");
+const pilot = require("./crazygames-round2-growth-pilot.cjs");
 
 const [basePath, p1Path, output] = process.argv.slice(2);
 assert(basePath && p1Path && output, "Usage: <P0 V03 directory> <P1 V03 directory> <output.json>");
@@ -14,8 +15,12 @@ const base = files(basePath);
 const p1 = files(p1Path);
 const checks = {};
 const plain = value => JSON.parse(JSON.stringify(value));
-const source = (arm, reusedP1 = false) => arm === "P0" ? base : arm === "P1" ? p1 :
-  { ...base, "game.js": reviseGame((reusedP1 ? p1 : base)["game.js"], { arm }) };
+function source(arm, reusedP1 = false) {
+  if (arm === "P0") return base;
+  if (arm === "P1") return p1;
+  if (arm === "P7") return { ...base, "game.js": pilot.reviseGame(base["game.js"]) };
+  return { ...base, "game.js": reviseGame((reusedP1 ? p1 : base)["game.js"], { arm }) };
+}
 
 async function boot(arm, diagnostics = false) {
   const input = source(arm);
@@ -234,6 +239,37 @@ async function main() {
   invalid.game.rules.recipeOffersVersion = 1;
   assert.throws(()=>p6.validate(invalid));
   checks.malformedOrMixedRuleMarkersRejected = true;
+
+  const p7 = await boot("P7");
+  const lowFirepower = { active:{ cannon:2,shield:2 }, passive:{ armor:1 }, focus:"shield" };
+  const controlPilot = configure(q,lowFirepower);
+  const example = configure(p7,structuredClone(lowFirepower));
+  assert.equal(example.rules.round2Growth,"P7");
+  let defensiveControlCard = false;
+  let legalUnflaggedUtility = false;
+  for (let i=0; i<12; i++) {
+    defensiveControlCard ||= controlPilot.presented.some(o=>o.recipeRecommended && o.id==="shield");
+    legalUnflaggedUtility ||= example.presented.some(o=>o.id==="shield" && !o.recipeRecommended);
+    assert(example.presented.every(o=>!o.recipeRecommended || o.kind==="active" && o.id==="cannon"));
+    assertLegal(p7,example);
+    q.refreshUpgrades();
+    p7.refreshUpgrades();
+  }
+  assert(defensiveControlCard && legalUnflaggedUtility);
+  const established={active:{cannon:2,drone:3,shield:1},passive:{lock:1},focus:"drone"};
+  assert.deepEqual(plain(configure(p7,structuredClone(established)).presented),plain(configure(q,established).presented));
+  const repair=configure(p7,{...structuredClone(lowFirepower),hp:32});
+  assert.equal(repair.presented[0].id,"repair");
+  const resumed=configure(p7,structuredClone(lowFirepower));
+  resumed.rules.round2Growth="P3";
+  configure(q,structuredClone(lowFirepower));
+  p7.refreshUpgrades();q.refreshUpgrades();
+  // The first option generation already used the P7 rule; use a loaded P3 rule
+  // before any selections to compare subsequent deterministic offers.
+  const persistedP3=plain(q.snapshot());
+  assert.equal(p7.validate(persistedP3).game.rules.round2Growth,"P3");
+  assert.deepEqual(plain(resumed.presented),plain(q.state().presented));
+  checks.pilotP7LowFirepowerFilter = { defensiveControlCard,legalUnflaggedUtility,stableNormalFirepower:true,preservedRepair:true,preservedP3Rule:true };
 
   const rng = await boot("P0",true);
   rng.startModel(413);
