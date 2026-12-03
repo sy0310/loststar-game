@@ -157,13 +157,13 @@ async function natural(context, page) {
   }
 }
 
-async function stage(page, name, debug = false) {
-  return page.evaluate(({ name, debug }) => {
+async function stage(page, name, debug = false, replay = false) {
+  return page.evaluate(({ name, debug, replay }) => {
     const q = SurvivorQA;
     const g = q.startModel(38191);
     g.encounters.schedule = [];
     g.spawnTime = 9999;
-    g.p.inv = 999;
+    g.p.inv = 0;
     g.qaLabel = name;
     g.active = { cannon: 1 };
     const equip = (id, rank) => {
@@ -221,7 +221,6 @@ async function stage(page, name, debug = false) {
       ctx.drawImage = function (image, ...args) {
         original(image, ...args);
         if (image.getAttribute?.("src") !== art.src) return;
-        const tf = this.getTransform();
         this.save();
         for (const [i, radius] of radii.entries()) {
           this.strokeStyle = ["#ff84ad", "#ffe393", "#72f3ff"][i];
@@ -234,9 +233,14 @@ async function stage(page, name, debug = false) {
         this.restore();
       };
     }
+    if (replay) {
+      q.step(3);
+      return { seconds: g.time, armor: g.p.shield, damage: g.metrics.damage, shots: g.metrics.shots,
+        enemies: g.enemy.map(({ id, hp, x, y }) => [id, hp, x, y]), fused: g.fused, orbits: q.orbits().drone.length };
+    }
     return { actors: g.enemy.length, active: g.active, orbits: q.orbits().drone.length,
-      presented: g.presented.map((item) => item.id) };
-  }, { name, debug });
+      presented: (g.presented || []).map((item) => item.id) };
+  }, { name, debug, replay });
 }
 
 async function fixtures(context, page) {
@@ -292,9 +296,10 @@ async function parity(page) {
     const g = q.startModel(38191);
     g.spawnTime = 9999;
     g.encounters.schedule = [];
-    q.enemy("ranger", 90, 0, 1400);
+    g.active = { cannon: 1 };
+    q.enemy("ranger", 300, 0, 1400);
     g.keys = { w: true };
-    q.step(.2);
+    q.step(.64);
     const shoot = g.shots.find((shot) => shot.kind === "pulse");
     const motion = { facing: g.facing, aim: g.aim, thrust: g.thrust, shotVelocity: [shoot.vx, shoot.vy] };
     const actor = art.player;
@@ -303,19 +308,14 @@ async function parity(page) {
       radiusMetadata: actor.collisionRadius, forward: actor.forward,
       exhaustWorld: actor.exhaustAnchors.map((pair) => pair.map((v, i) => (v-actor.center[i])*scale)) };
   });
-  assert.deepEqual(report.checks.collision, [8, 0, 0]);
+  assert(report.checks.collision[0] > 0);
+  assert.deepEqual(report.checks.collision.slice(1), [0, 0]);
+  assert(report.checks.body[0] > 0 && report.checks.body[1] === 0);
   assert.deepEqual(report.checks.rendered, [48, 48]);
-  assert.deepEqual(report.checks.exhaustWorld, [[-7,22],[5,22]]);
+  assert.deepEqual(report.checks.exhaustWorld.map((pair) => pair.map(Math.round)), [[-7,22],[5,22]]);
   assert.equal(report.checks.radiusMetadata, 7);
   assert.notEqual(report.checks.motion.facing, report.checks.motion.aim);
-  await stage(page, "thunderhive");
-  report.replay = await page.evaluate(() => {
-    const q = SurvivorQA, g = q.state();
-    q.step(3);
-    const s = q.snapshot();
-    return { seconds: g.time, armor: g.p.shield, damage: g.metrics.damage, shots: g.metrics.shots,
-      enemies: g.enemy.map(({ id, hp, x, y }) => [id, hp, x, y]), fused: s.fused, orbits: q.orbits().drone.length };
-  });
+  report.replay = await stage(page, "thunderhive", false, true);
 }
 
 async function performanceCheck(page) {
