@@ -11,6 +11,7 @@ const {aware,defense,select}=require("./crazygames-round4-strategies.cjs");
 const [url,out,id="blastwheel",seedText="413"]=process.argv.slice(2);
 const route=routes.find(item=>item.id===id);
 assert(url && out && route);
+const archiveOnly=process.env.R4_VERIFY_ARCHIVE==="1";
 const seed=Number(seedText);
 const viewport={width:1280,height:720};
 const weapons=["cannon","drone","arc","missile","blade","prism","gravity"];
@@ -61,7 +62,7 @@ async function main(){
   fs.mkdirSync(out);
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
     args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"]});
-  const report={seed,route:id,viewport,scope:"No QA, saved profile, pre-equipped gear or accelerated clock. Buttons and key events control normal gameplay.",
+  const report={seed,route:id,viewport,archiveOnly,scope:"No QA, saved profile, pre-equipped gear or accelerated clock. Buttons and key events control normal gameplay.",
     browser:browser.version(),rows:[],errors:[]};
   const save=()=>fs.writeFileSync(path.join(out,"ordinary.json"),JSON.stringify(report,null,2)+"\n");
   try {
@@ -96,16 +97,23 @@ async function main(){
     const start=Date.now();
     await page.evaluate(attach,{pilotSource,weapons,affinity,route,viewport,inputDirections});
     for(const t of [10,60,180,300,450,600,750,900]){
-      await page.waitForFunction(second=>{
+      await page.waitForFunction(({second,discovery})=>{
         const g=SurvivorDemo.state();
-        return g.time>=second || g.mode==="results";
-      },t,{polling:1000,timeout:300000});
+        return g.time>=second || g.mode==="results" || discovery && g.fused[discovery];
+      },{second:t,discovery:archiveOnly?id:null},{polling:1000,timeout:300000});
       const row=await page.evaluate(observation);
       report.rows.push({...row,wall:(Date.now()-start)/1000});
       save();
       console.log(id,row.time,row.hp,row.mode,Object.keys(row.build.fused));
       if([300,600,900].includes(t)||row.mode==="results"){
         await page.screenshot({path:path.join(out,"ordinary-"+Math.floor(row.time)+".png"),timeout:12000});
+      }
+      if(archiveOnly && row.build.fused[id] && row.mode!=="results"){
+        await page.evaluate(()=>clearInterval(window.r4Pilot));
+        if(row.mode==="upgrade") await page.locator("#upgradeList [data-pick]").first().click();
+        if(!await page.locator("#leaveBtn").isVisible()) await page.keyboard.press("p");
+        await page.locator("#leaveBtn").evaluate(button=>{button.click();button.click();});
+        break;
       }
       if(row.mode==="results") break;
     }
@@ -115,7 +123,16 @@ async function main(){
       discoveries:SurvivorDemo.profile().discoveries,decisions:r4Decisions,
       milestones:SurvivorDemo.state().metrics.events.filter(e=>["evo","fusion","bossDefeated"].includes(e.kind))}));
     const last=await page.evaluate(observation);
-    report.status=last.time===900 && last.hp>0 && last.mode==="results" && last.audio.context==="running"
+    if(archiveOnly) {
+      assert(report.finish.discoveries?.items?.[id],"Normal fusion did not reach the discovery archive");
+      await page.reload({waitUntil:"domcontentloaded"});
+      await page.waitForFunction(()=>window.SurvivorDemo?.ready());
+      report.reload=await page.evaluate(()=>({discoveries:SurvivorDemo.profile().discoveries,
+        result:SurvivorDemo.store().lastResult?.id}));
+      assert.deepEqual(report.reload.discoveries,report.finish.discoveries);
+      assert.equal(report.reload.result,report.finish.receipt.id);
+    }
+    report.status=(archiveOnly?!!report.reload:last.time===900) && last.hp>0 && last.mode==="results" && last.audio.context==="running"
       && last.audio.unlocked && !last.audio.muted && !report.errors.length?"PASS":"FAIL";
     save();
     assert.equal(report.status,"PASS");

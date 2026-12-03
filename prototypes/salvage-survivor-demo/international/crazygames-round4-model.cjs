@@ -7,7 +7,8 @@ const { Worker, workerData, parentPort, isMainThread } = require("node:worker_th
 const { createModel } = require("../tests/model-harness.cjs");
 const { run, routes } = require("./crazygames-round2-growth-probe.cjs");
 const { reviseSupport } = require("./crazygames-round3-support.cjs");
-const { reviseGame } = require("./crazygames-round3-rules.cjs");
+const { reviseGame, swap } = require("./crazygames-round3-rules.cjs");
+const { tune } = require("./crazygames-round4-rules.cjs");
 const { instrument } = require("./crazygames-round4-telemetry.cjs");
 
 const names = ["game.js","balance.js","art-catalog.js"];
@@ -15,9 +16,16 @@ const sha = data => createHash("sha256").update(data).digest("hex");
 const readBase = base => Object.fromEntries(names.map(name=>[name,fs.readFileSync(path.join(base,"src",name),"utf8")]));
 
 function transform(source, arm) {
-  if (arm === "support") return reviseSupport(source);
   if (arm === "routebalance") return reviseGame(source,{arm});
-  return require("./crazygames-round4-rules.cjs").tune(reviseSupport(source),arm);
+  const support=reviseSupport(source);
+  if (arm === "support") return support;
+  // Measure attack cadence as its own variable on the problem seeds.
+  if (arm === "firepace" || arm === "L5-firepace") {
+    const base=arm==="L5-firepace"?tune(support,"L5"):support;
+    return swap(base,"          enemy.fire -= dt;",
+      "          enemy.fire -= dt * (enemy.t === \"boss\" ? 1 : 1 - .16 * clamp((g.time-540)/210,0,1));");
+  }
+  return tune(support,arm);
 }
 
 function sample(g) {
@@ -79,15 +87,24 @@ async function main() {
   let history=[];
   if(prior) {
     const earlier=JSON.parse(fs.readFileSync(prior+".manifest.json","utf8"));
-    for (const field of ["jobs","base","game","telemetry"]) assert.deepEqual(earlier[field],manifest[field],field);
-    if (manifest.strategy) assert.equal(earlier.strategy,manifest.strategy);
-    history=fs.readFileSync(prior+".ndjson","utf8").split("\n").slice(0,-1);
+    const previousJobs=new Map(earlier.jobs.map(job=>[keyOf(job),job]));
+    for(const job of jobs) assert.deepEqual(previousJobs.get(keyOf(job)),job,"Resume changed a planned job");
+    for(const field of ["base","telemetry"]) assert.deepEqual(earlier[field],manifest[field],field);
+    for(const arm of arms) assert.equal(earlier.game[arm],manifest.game[arm]);
+    if (manifest.strategy && earlier.strategy!==manifest.strategy) {
+      const oldStrategy=fs.readFileSync(process.env.R4_PREVIOUS_STRATEGY,"utf8");
+      assert.equal(sha(oldStrategy),earlier.strategy);
+      const body=source=>source.replace(/^module\.exports=.*$/m,"");
+      assert.equal(body(oldStrategy), body(fs.readFileSync(require.resolve("./crazygames-round4-strategies.cjs"),"utf8")));
+    }
+    const previousLog=fs.readFileSync(prior+".ndjson","utf8");
+    history=previousLog.split("\n").slice(0,-1).filter(line=>keys.has(keyOf(JSON.parse(line))));
     for(const line of history) {
       const key=keyOf(JSON.parse(line));
       assert(keys.has(key)&&!completed.has(key),"Unexpected replay key "+key);
       completed.add(key);
     }
-    manifest.resume={from:path.basename(prior),rows:history.length,native:earlier.native||false};
+    manifest.resume={from:path.basename(prior),logSha256:sha(previousLog),rows:history.length,native:earlier.native||false};
   }
   fs.writeFileSync(prefix+".manifest.json",JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
   const log=fs.createWriteStream(prefix+".ndjson",{flags:"wx"});

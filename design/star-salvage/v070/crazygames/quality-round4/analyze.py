@@ -10,7 +10,7 @@ DATA=Path(sys.argv[1])
 DEST=Path(__file__).resolve().parent / "evidence"
 ROUTES={"thunderhive":"雷暴蜂群","blastwheel":"爆裂刃环","eventhorizon":"星环奇点","ionbastion":"星舰壁垒"}
 WINDOWS=[(300,450),(450,600),(600,750),(750,900)]
-DEFENSE={"armor","shield","repairpod","reserveShield","reactiveaegis"}
+DEFENSE={"armor","shield","repairpod","reserveShield","reactiveaegis","ionbastion"}
 SOURCES={"collision":"接触碰撞","ordinaryProjectile":"普通敌弹","elite":"精英攻击","boss":"Boss 攻击","mine":"地雷","otherHazard":"其他危险区"}
 
 def read(name):
@@ -35,6 +35,8 @@ def data(row):
         if d["pick"] in DEFENSE:
             rank=d["active"].get(d["pick"]) or d["passive"].get(d["pick"]) or 0
             defense.append({"time":d["time"],"id":d["pick"],"level":rank+1 if d["kind"] in ("active","passive") else None})
+    defense_loadout={key:{category:{name:level for name,level in items.items() if name in DEFENSE or level in DEFENSE}
+                          for category,items in build.items()} for key,build in row["builds"].items()}
     minute=[]
     for number in range(int(row["end"]//60)+1):
         a,b=number*60,(number+1)*60
@@ -55,8 +57,11 @@ def data(row):
         active=max(0,min(row["end"],b)-a)
         if active==0: continue
         hits=[e for e in group if e["kind"]=="hit"]
+        attributed=defaultdict(float)
+        for hit in hits: attributed[hit["source"]]+=hit["lost"]
         windows.append({"start":a,"end":b,"exposure":active,
            "injuries":len(hits),"sources":dict(Counter(e["source"] for e in hits)),
+           "hullLostBySource":dict(attributed),
            "lost":sum(e["lost"] for e in hits),"blocks":sum(e["kind"]=="block" for e in group)})
     around={}
     if fusion is not None:
@@ -72,7 +77,7 @@ def data(row):
     fatal=next((e for e in reversed(last) if e.get("fatal")),None)
     return dict(seed=row["seed"],route=row.get("route"),arm=row["arm"],end=row["end"],victory=row["victory"],
         fused=fusion,finalHull=round(row["hp"]/audit["hullMax"]*100,2),killed=row["kills"],
-        minute=minute,windows=windows,fusionWindow=around,defense=defense,death=fatal,last30=last,
+        minute=minute,windows=windows,fusionWindow=around,defense=defense,defenseLoadout=defense_loadout,death=fatal,last30=last,
         damagePerMinute=round(sum(e["lost"] for e in events if e["kind"]=="hit")/(row["end"]/60),2),
         healed=round(sum(m["healed"] for m in minute),2),blocks=sum(m["blocked"] for m in minute))
 
@@ -93,6 +98,7 @@ def outcomes(rows):
        "hullMedian":med([100*x["hp"]/x["late"]["hullMax"] for x in group]),
        "killsMedian":med([x["kills"] for x in group]),
        "levelMedian":med([x["level"] for x in group]),
+       "hostilePerMinuteMedian":med([sum(n for k,n in x["shots"].items() if k.startswith("hostile-"))/(x["end"]/60) for x in group]),
        "damageTakenPerMinuteMedian":med([x["late"]["timeline"][-1][10]/(x["end"]/60) for x in group if x["late"]["timeline"]]),
        "effects":{k:round(sum((x["late"].get("effects") or {}).get(k,0) for x in group),2) for k in ("hiveIntercepts","bladePushes","gravityShotSeconds")}}
       for (arm,strat,move,route),group in sorted(d.items())]
@@ -122,6 +128,14 @@ def table(head,rows):
 
 def write_json(path, rows):
     path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
+
+def validate_matrix(name,rows,expected):
+    manifest=json.loads((DATA/(name+".manifest.json")).read_text())
+    fields=("seed","route","arm","policy","strategy","pilot","cap")
+    key=lambda item: tuple(item.get(f) for f in fields)
+    assert len(rows)==len(manifest["jobs"])==expected,name
+    assert len({key(r) for r in rows})==expected,name
+    assert {key(r) for r in rows}=={key(job) for job in manifest["jobs"]},name
 
 if __name__=="__main__":
     baseline=read("baseline-complete")
@@ -158,6 +172,18 @@ if __name__=="__main__":
         footer.append([name,med([r["healed"] for r in g]),med([r["blocks"] for r in g]),
              med([r["finalHull"] for r in g if r["victory"]]),", ".join(SOURCES.get(k,k)+" "+str(v) for k,v in fatal.most_common())])
     markdown+=["","## 终局与实际修复",""]+table(["路线","实修中位数","护盾挡次中位数","通关剩余船体 % 中位数","末击归因"],footer)
+    defenses=[]
+    for key,name in ROUTES.items():
+        g=[row for row in analysis if row["route"]==key]
+        for checkpoint in ("300","600"):
+            entering=[row for row in g if checkpoint in row["defenseLoadout"]]
+            defense_at=[r["defenseLoadout"][checkpoint] for r in entering]
+            has=lambda build,item: int(any(item in slots or item in slots.values() for slots in build.values()))
+            defenses.append([name,checkpoint,len(entering),*(sum(has(b,item) for b in defense_at)
+                for item in ("armor","shield","repairpod","reactiveaegis","ionbastion"))])
+    markdown+=["","## 防御构筑","",
+      "计数为到达检查点、且当时具有该装备的局数。档位及取得时间详见逐局资料。",""]
+    markdown+=table(["路线","游戏秒","到达","装甲","护盾","修复单元","反应壁垒","星舰壁垒"],defenses)
     periods=[]
     for key,name in ROUTES.items():
         each=[(r["fusionWindow"]["before"],r["fusionWindow"]["after"]) for r in analysis
@@ -170,14 +196,33 @@ if __name__=="__main__":
     markdown+=table(["路线","配对数","输出 / 秒","近敌","受控近敌","受伤 / 秒","窗末船体 %"],periods)
     fatal=Counter(row["death"]["source"] for row in analysis if row["death"])
     markdown+=["",f"共 {sum(fatal.values())} 次死亡。接触碰撞造成 {fatal['collision']} 次，占 {pct(fatal['collision'],sum(fatal.values()))}%。",
+      f"首五分钟提前死亡 {sum(r['end']<300 and not r['victory'] for r in analysis)} 局，逐局文件同时保留。",
       "星舰壁垒每局挡次中位数显著高于其余三条路线。爆裂刃环 600–750 秒的高失血与敌群贴身重叠，优先验证近身脱困。星环奇点的减速控制单独测量，按实际接近和命中情况评估。"]
     markdown+=["","逐局数据包含每分钟修复、挡次、船体，防御装备取得时间，目标融合前后各 45 秒，以及最后 30 秒实际受伤事件。"]
     (DEST/"deaths.md").write_text("\n".join(markdown)+"\n")
     with (DEST/"death-replays.json.gz").open("wb") as stream:
         with gzip.GzipFile(fileobj=stream,mode="wb",mtime=0) as compressed:
             compressed.write((json.dumps(analysis,ensure_ascii=False)+"\n").encode())
-    independent=read("independent")
-    experiments={n:outcomes(read(n)) for n in ("baseline-complete","strategies","pilot","opening")}
+    independent=read("holdout")
+    opening=read("opening")
+    cadence=read("cadence")
+    if "--final" in sys.argv:
+        assert len(support)==120
+        validate_matrix("holdout",independent,480)
+        validate_matrix("opening",opening,600)
+        validate_matrix("cadence",cadence,40)
+        history={r["seed"] for n in ("baseline-complete","strategies","pilot") for r in read(n)}
+        history_dir=DEST.parents[1]/"quality-round3/evidence"
+        for raw in history_dir.glob("*.ndjson.gz"):
+            with gzip.open(raw,"rt") as stream:
+                history.update(r.get("seed") for r in map(json.loads,stream))
+        a={r["seed"] for r in independent}
+        b={r["seed"] for r in opening}
+        assert len(a)==len(b)==60 and a.isdisjoint(b)
+        assert a.isdisjoint(history) and b.isdisjoint(history)
+    experiments={n:outcomes(read(n)) for n in ("baseline-complete","strategies","pilot")}
+    experiments["opening"]=outcomes(opening)
+    experiments["cadence"]=outcomes(cadence)
     experiments["independent"]=outcomes(independent)
     experiments["priorPairs"]=paired(baseline,lambda r:r["arm"],("routebalance","support"),
         ("end","victory","kills","hp","finalBuild","decisions"))

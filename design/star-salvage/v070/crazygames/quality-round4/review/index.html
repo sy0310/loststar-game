@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 v0.7.0｜第四阶段审核</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="review-data.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">失物号 · CrazyGames 横屏版</p>
+  <h1>第四阶段审核</h1>
+  <p id="status" class="hold">发行审核待定</p>
+  <p>后期生存、四条融合路线和最终候选验收。运行基线 <code>5365079</code>，证据基线 <code>9096008</code>。</p>
+  <div class="actions">
+    <a class="primary" href="http://127.0.0.1:45864/">试玩电影版</a>
+    <a href="http://127.0.0.1:45865/">试玩机库版</a>
+    <a href="../packages/lostship-v070-round4-l6-cinematic.zip">电影版 ZIP</a>
+    <a href="../packages/lostship-v070-round4-l6-hangar.zip">机库版 ZIP</a>
+  </div>
+</header>
+<nav aria-label="审核目录">
+  <a href="#balance">四路线</a><a href="#causes">死亡归因</a><a href="#apps">实机与长帧</a>
+  <a href="#footage">游戏实录</a><a href="#home">首页候选</a><a href="#files">原始证据</a>
+</nav>
+<section id="balance">
+  <h2>普通新档与后期平衡</h2>
+  <p id="opening"></p>
+  <div id="balances"></div>
+  <details><summary>四种选卡策略与走位对照</summary><div id="strategies"></div></details>
+  <details><summary>L1–L6 单项与组合实验</summary><div id="pilot"></div></details>
+  <p><a href="../evidence/balance.md">完整平衡报告</a></p>
+</section>
+<section id="causes">
+  <h2>后期死亡归因</h2>
+  <p id="fingerprint"></p>
+  <div id="paired"></div>
+  <p><a href="../evidence/deaths.md">四个时间段、受伤来源与融合前后</a> ·
+    <a href="../evidence/death-replays.json.gz">逐局每分钟与死亡前 30 秒</a></p>
+</section>
+<section id="apps">
+  <h2>实机与长帧</h2>
+  <div id="technical"></div>
+  <div id="frames"></div>
+  <p><a href="../evidence/regression.md">浏览器、运行条件、时间轴和待人工检查</a></p>
+</section>
+<section id="footage">
+  <h2>实际游戏画面</h2>
+  <div id="longrun"></div>
+  <div id="clips" class="gallery"></div>
+</section>
+<section id="home">
+  <h2>首页候选</h2>
+  <div class="gallery">
+    <figure><a href="http://127.0.0.1:45864/"><img src="../evidence/cinematic.jpg" alt="电影版首页实机"></a><figcaption>电影版 · 优先候选</figcaption></figure>
+    <figure><a href="http://127.0.0.1:45865/"><img src="../evidence/hangar.jpg" alt="机库版首页实机"></a><figcaption>机库版 · 待主创签收</figcaption></figure>
+  </div>
+</section>
+<section id="files">
+  <h2>原始证据与校验</h2>
+  <ul>
+    <li><a href="../packages/SHA256SUMS">两个固定 ZIP 的 SHA-256</a> · <a href="../packages/index.json">构建与资源清单</a></li>
+    <li><a href="../evidence/baseline-complete.ndjson.gz">历史 120 局 × 两规则配对</a> · <a href="../evidence/baseline-complete.manifest.json">配置</a></li>
+    <li><a href="../evidence/strategies.ndjson.gz">选卡与走位原始数据</a> · <a href="../evidence/strategies.manifest.json">配置</a></li>
+    <li><a href="../evidence/pilot.ndjson.gz">L1–L6 原始数据</a> · <a href="../evidence/pilot.manifest.json">配置</a></li>
+    <li><a href="../evidence/independent.ndjson.gz">900 秒独立数据</a> · <a href="../evidence/independent.manifest.json">配置</a></li>
+    <li><a href="../evidence/opening.ndjson.gz">300 秒独立开局数据</a> · <a href="../evidence/opening.manifest.json">配置</a></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

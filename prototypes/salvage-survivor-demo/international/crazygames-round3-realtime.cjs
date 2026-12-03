@@ -14,9 +14,20 @@ const size = {width:1920,height:1080};
 const seconds = Number(secondsText);
 const seed = Number(seedText);
 const startAt = Number(process.env.R3_TRACE_START_AT || 0);
+const captureRate = Number(process.env.R3_CAPTURE_RATE || 30);
+const videoRate = Number(process.env.R3_VIDEO_RATE || 1000000);
 assert(startAt >= 0 && startAt < seconds && seconds <= 900,"Invalid trace time window");
 const pathModule = file => path.join(out,file);
 const sha = body => createHash("sha256").update(body).digest("hex");
+
+async function mediaDeadline(operation, label) {
+  let timer;
+  try {
+    return await Promise.race([operation,new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error(label+" did not finish within 45 seconds")),45000);
+    })]);
+  } finally { clearTimeout(timer); }
+}
 
 function instrument(source) {
   let js = swap(source, "const QA = false;", "const QA = true;");
@@ -81,7 +92,7 @@ async function main() {
     await page.locator("#startBtn").click();
     await page.waitForFunction(() => SurvivorAudio.inspect().contextState === "running" && SurvivorAudio.inspect().unlocked);
     report.audioUnlockedByStart = true;
-    await page.evaluate(({ steerSource, directions, recipes, seed, video, composite, startAt }) => {
+    await page.evaluate(({ steerSource, directions, recipes, seed, video, composite, startAt, captureRate, videoRate }) => {
       const q = SurvivorQA;
       const pilot = (0,eval)("(" + steerSource + ")");
       const g = q.startModel(seed,{hull:3,gun:3,engineering:{version:1,thrusters:6,salvage:6,plating:6}});
@@ -168,12 +179,12 @@ async function main() {
       };
       if (video) {
         const canvas = document.querySelector("canvas");
-        const gameVideo = composite ? null : canvas.captureStream(30).getVideoTracks()[0];
+        const gameVideo = composite ? null : canvas.captureStream(captureRate).getVideoTracks()[0];
         const gameAudio = SurvivorAudio.recordingStream()?.getAudioTracks()[0];
         if ((!composite && !gameVideo) || !gameAudio) throw Error("Missing capture track");
         const recorder = new MediaRecorder(new MediaStream([gameVideo,gameAudio].filter(Boolean)),{
           mimeType:composite ? "audio/webm;codecs=opus" : "video/webm;codecs=vp8,opus",
-          videoBitsPerSecond:1000000,audioBitsPerSecond:92000,
+          videoBitsPerSecond:videoRate,audioBitsPerSecond:92000,
         });
         let write = Promise.resolve();
         recorder.ondataavailable = ({data}) => {
@@ -195,7 +206,8 @@ async function main() {
         recorder.start(1200);
         window.r3VideoBegan = performance.now();
       }
-    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture!=="no",composite,startAt});
+    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,
+        video:capture!=="no",composite,startAt,captureRate,videoRate});
     const milestones = [...new Set([10,30,60,120,180,300,450,600,750,seconds].filter(n=>n>startAt&&n<=seconds))];
     for (const target of milestones) {
       await page.waitForFunction(t => {
@@ -213,15 +225,18 @@ async function main() {
         });
     }
     report.end = await page.evaluate(() => r3Read(true));
+    // Preserve the completed timeline even if a native video finalizer stalls.
+    if (composite) report.compositor = {initialAudioOffset:await page.evaluate(()=>r3VideoBegan/1000)};
+    save();
     if (recording) {
-      await page.evaluate(() => r3StopVideo());
-      await new Promise((resolve,reject) => recording.end(error => error ? reject(error) : resolve()));
+      await mediaDeadline(page.evaluate(() => r3StopVideo()),"Audio recorder");
+      await mediaDeadline(new Promise((resolve,reject) =>
+        recording.end(error => error ? reject(error) : resolve())),"Audio file");
     }
     if (composite) {
-      report.compositor = {initialAudioOffset:await page.evaluate(()=>r3VideoBegan/1000)};
       const video = page.video();
-      await context.close();
-      await video.saveAs(pathModule("compositor.webm"));
+      await mediaDeadline(context.close(),"Browser context");
+      await mediaDeadline(video.saveAs(pathModule("compositor.webm")),"Compositor file");
       await video.delete();
     }
     report.status = report.end.time >= seconds && report.end.audio.context === "running" &&
