@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>失物号 · 第二阶段审核</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="审核导航">
+        <a class="wordmark" href="#home">失物号 <span>v0.7.0</span></a>
+        <a href="#builds">试玩</a>
+        <a href="#frames">实机</a>
+        <a href="#sources">原稿与素材</a>
+        <a href="#results">测试</a>
+        <a href="#gates">审核清单</a>
+      </nav>
+      <h1 id="home">《星海突进》<br>第二阶段品质审核</h1>
+      <p>用相同的分辨率、编队和装备对照当前版本与第二阶段构建。预装靶场用于检验命中与画面表现，成长门槛以普通新档为准。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="builds">
+      <h2>独立试玩</h2>
+      <p>每个本地端口有独立浏览器存档。C1A / C1B 用于美术审核，C2 与 C3 使用相同的成长实验配置。</p>
+      <div id="build-list" class="build-list"></div>
+    </section>
+    <section id="frames">
+      <h2>真实游戏画面</h2>
+      <p>点击截图查看原尺寸。夹具截图保留游戏中的 QA 标识。</p>
+      <div id="capture-controls" class="controls" aria-label="切换截图分组"></div>
+      <div id="capture-list" class="gallery"></div>
+      <h3>1080p 原声对照</h3>
+      <p>声音来自游戏混音输出。自然运行与预装构筑分别标注。</p>
+      <div id="video-list" class="gallery"></div>
+    </section>
+    <section id="sources">
+      <h2>设计原稿与制作素材</h2>
+      <p>原稿描述目标画风。透明 PNG 图层、逐格动画及运行时图集可单独检查。</p>
+      <div id="concept-list" class="gallery"></div>
+      <details>
+        <summary>查看主舰、敌机与武器透明图层</summary>
+        <div id="asset-list" class="gallery assets"></div>
+        <p><a href="../combat/manifest.json">战斗素材尺寸、帧锚点与 SHA-256</a></p>
+      </details>
+      <details>
+        <summary>查看星域与 Boss 的生成素材</summary>
+        <div id="world-list" class="gallery"></div>
+      </details>
+    </section>
+    <section id="results">
+      <h2>回归、性能与成长实验</h2>
+      <div id="metric-list" class="metric-list"></div>
+      <div id="report-list"></div>
+      <h3>固定构建</h3>
+      <div id="package-list"></div>
+    </section>
+    <section id="gates">
+      <h2>逐项审核</h2>
+      <p>美术人工分级采用 A（可发布）、B（轻微返修）、C（需要重做）、D（不可用）。代码、实机与模型的执行结果另以 PASS、FAIL、BLOCKED 或待人工审核标记。</p>
+      <div id="gate-list"></div>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <footer class="wrap"><a href="../README.md">实施与证据索引</a><a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a></footer>
+</body>
+</html>

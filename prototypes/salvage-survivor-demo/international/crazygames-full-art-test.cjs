@@ -7,7 +7,7 @@ const { chromium } = require("@playwright/test");
 const { steer, inputDirections } = require("../tests/capture-v065.cjs");
 
 const [previous, candidate, out, flag] = process.argv.slice(2);
-assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance]");
+assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance|--weapons]");
 fs.mkdirSync(out);
 
 const routes = [
@@ -41,6 +41,8 @@ async function loadout(page, spec, rank, replay = false) {
     };
     if (rank === "basic") {
       learn(a, 1); learn(b, 1);
+    } else if (rank === "maxed") {
+      learn(a, 5); learn(b, 5);
     } else {
       evolve(a, pa, ea); evolve(b, pb, eb);
     }
@@ -207,7 +209,8 @@ async function run(browser, url, label) {
       const id=spec[6];
       result.replays.push(await loadout(page,spec,"fused",true));
       assert(result.replays.at(-1).damage[id] > 0, "No real fusion damage: "+id);
-      for (const rank of ["basic","evolved"]) {
+      const ranks = flag === "--weapons" ? ["basic", "maxed", "evolved"] : ["basic", "evolved"];
+      for (const rank of ranks) {
         await loadout(page,spec,rank);
         await page.waitForTimeout(1250);
         await shot(id+"-"+rank);
@@ -237,7 +240,7 @@ async function run(browser, url, label) {
       await shot(kind+(half?"-phase-2":""));
       result.roster.push(data);
     }
-    if(label==="full") for(const [index,id] of stages.entries()){
+    if(label==="full" && flag !== "--weapons") for(const [index,id] of stages.entries()){
       const { drawn, anchor }=await biome(page,id,index);
       assert.equal(anchor.x,anchor.w/2,id+" has an off-center horizontal anchor");
       assert.equal(anchor.y,anchor.h/2,id+" has an off-center vertical anchor");
@@ -264,6 +267,7 @@ async function run(browser, url, label) {
     const control=await run(browser,previous,"previous");
     const full=await run(browser,candidate,"full");
     assert.deepEqual(full.replays,control.replays);
+    if (flag === "--weapons") assert.deepEqual(full.roster, control.roster);
     fs.writeFileSync(path.join(out,"four-board-checks.json"),JSON.stringify({
       status:"PASS", scope:"Browser rendering and legal QA fixtures, plus fixed-step damage and enemy state parity",control,full
     },null,2)+"\n");
