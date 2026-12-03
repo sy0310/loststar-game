@@ -35,11 +35,23 @@
   <h1>四张设计板实机审阅</h1>
   <p>同一套候选覆盖四融合、18 个敌方单位、五段深空背景，以及首页、战斗 HUD、选卡、结算和战斗反馈。</p>
   <div class="actions"><a href="http://127.0.0.1:45731/">试玩 V01</a><a href="http://127.0.0.1:45732/">试玩 V02</a><a href="http://127.0.0.1:45733/">试玩 V03</a><a href="../../FULL_ART_DELIVERY.md">逐项交付与待验</a><a href="../index.html">首批对照</a></div>
-  <nav aria-label="审核目录"><a href="#a01">A01 四融合</a><a href="#a02">A02 敌方</a><a href="#a03">A03 场景</a><a href="#a04">A04 界面与原声</a><a href="#assets">素材与包</a></nav>
+  <nav aria-label="审核目录"><a href="#progression">构筑优化</a><a href="#a01">A01 四融合</a><a href="#a02">A02 敌方</a><a href="#a03">A03 场景</a><a href="#a04">A04 界面与原声</a><a href="#assets">素材与包</a></nav>
 </header>
 <section>
   <h2>设计来源</h2>
   <div id="boards" class="grid four"></div>
+</section>
+<section id="progression">
+  <h2>构筑优化候选</h2>
+  <p>先通过选卡确定培养方向。后续普通升级至多提供一个补齐当前配方的推荐，首张卡仍使用原随机池。旧在途对局按照原规则续玩。</p>
+  <div class="actions">
+    <a href="http://127.0.0.1:45743/">试玩配方候选 V03</a>
+    <a href="../progression/lostship-v070-progression-v03.zip">下载固定 ZIP</a>
+    <a href="../../PROGRESSION_REVIEW.md">数值对照与存档验证</a>
+    <a href="../progression/candidate-evolution-card.png">3:51 普通档猎手蜂群进化选卡</a>
+    <a href="../progression/opening.mp4">候选 1080p 开局原声</a>
+  </div>
+  <div class="grid" id="progression-scenes"></div>
 </section>
 <section id="a01">
   <h2>A01 主舰与四条融合</h2>
@@ -87,6 +99,9 @@ dispatch("boards",[
  ["A01-player-and-fusions","A01 主舰与融合"],["A02-enemy-roster","A02 敌方阵容"],
  ["A03-space-biomes-and-props","A03 星域与道具"],["A04-ui-vfx-collectibles","A04 界面与特效"],
 ].map(([id,title])=>artwork("../../concepts/"+id+".png",title)).join(""));
+dispatch("progression-scenes",[
+ ["recipe-zh","配方推荐 · 中文"],["recipe-en","配方推荐 · English"]
+].map(([id,title])=>artwork("../progression/"+id+".png",title)).join(""));
 const updateFusion=()=>dispatch("fusion-compare",pair(document.getElementById("route").value+"-"+document.getElementById("rank").value));
 const updateRoster=()=>dispatch("enemy-compare",pair(document.getElementById("roster").value));
 for(const id of ["route","rank"]) document.getElementById(id).addEventListener("change",updateFusion);
