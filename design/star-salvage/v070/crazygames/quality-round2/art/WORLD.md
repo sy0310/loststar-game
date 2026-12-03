@@ -37,6 +37,7 @@ diff -qr design/star-salvage/v070/crazygames/quality-round2/art/world /tmp/losts
 
 - [五大星域同状态对照](evidence/world-scene-comparison.jpg) 汇总旧版、美术候选版的普通与密集战斗。普通状态每次 30 敌同屏。高密度状态使用实际雷暴蜂群和星环奇点攻击，共 34–35 个敌方单位，18–24 枚敌弹和 8–16 道电弧。两套构建的角色位置、血量、攻击、特效计数和危险状态逐项一致。
 - [四个 Boss 及星海守卫者 A/B](evidence/world-boss-animation.jpg) 展示登场、蓄力、释放、二阶段、死亡的实机截帧。`C0` / `C1A` / `C1B` 同状态核对旋转、所有碰撞圈、六索引炮口与发射器、实际敌弹和危险区、伤害和掉落。守卫者 A 与 B 的火光分别通过真实光束坐标及方向核验，舰身朝向和射击方向分离时依然对齐。
+- [四个 Boss 的实机动画](evidence/world-boss-motion.mp4) 为 C1A 测试场的 1080p、25 fps 无声录屏。先播放四种登场与战斗事件，再经实际伤害进入第二阶段并击破。结尾的奖励卡由游戏实机弹出。
 - [破损空间站 C0 原图](evidence/old-station-30-enemy.png) [破损空间站 C1A 原图](evidence/new-a-station-30-enemy.png) [引力异常区高密度](evidence/new-a-gravity-dense.png) [能量风暴区高密度](evidence/new-a-storm-dense.png)。
 - [守卫者 A 攻击原图](evidence/new-a-core-fire.png) [守卫者 B 攻击原图](evidence/new-b-core-fire.png) [程序化资产检查](evidence/source-verification.json) [完整浏览器报告](evidence/world-report.json)。
 - 检查站点到引力区的 2.5 秒过渡、视差移动与减少动态效果。减少动态效果模式下完整显示新星域，新星域远景的相机偏移归零。
