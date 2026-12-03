@@ -7,7 +7,7 @@ const { chromium } = require("@playwright/test");
 const { steer, inputDirections } = require("../tests/capture-v065.cjs");
 
 const [previous, candidate, out, flag] = process.argv.slice(2);
-assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance|--weapons]");
+assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance|--realtime|--weapons]");
 fs.mkdirSync(out);
 
 const routes = [
@@ -133,19 +133,19 @@ async function enableQa(page) {
   });
 }
 
-async function endurance(browser, url) {
+async function endurance(browser, url, realtime = false) {
   const context = await browser.newContext({viewport:{width:1216,height:684}});
   try {
     const page = await context.newPage();
     await enableQa(page);
     await page.goto(url);
     await page.waitForFunction(()=>SurvivorDemo?.ready());
-    await page.evaluate(({ steerSource, directions, recipes }) => {
+    await page.evaluate(({ steerSource, directions, recipes, realtime }) => {
       const steer = (0,eval)("("+steerSource+")");
       const q=SurvivorQA;
       const g=q.startModel(92,{ hull:3, gun:3, engineering:{version:1,thrusters:6,salvage:6,plating:6} });
       g.active={};
-      g.qaLabel="900 s fixed-step · legal prebuilt equipment";
+      g.qaLabel = realtime ? "900 s live · legal prebuilt equipment" : "900 s fixed-step · legal prebuilt equipment";
       for (const [a, pa, ea, b, pb, eb, id] of recipes) {
         for (const [weapon, passive, evolved] of [[a,pa,ea],[b,pb,eb]]) {
           for (let i=0;i<5;i++) if (!q.pick(weapon)||!q.pick(passive)) throw Error("Invalid equipment");
@@ -154,6 +154,40 @@ async function endurance(browser, url) {
         if (!q.reward(true)||!q.pick(id)) throw Error("Invalid fusion");
       }
       let direction=-1;
+      if (realtime) {
+        const intervals = [];
+        let previous;
+        const observe = (now) => {
+          if (previous !== undefined) intervals.push(now - previous);
+          previous = now;
+          if (g.mode !== "results") requestAnimationFrame(observe);
+        };
+        requestAnimationFrame(observe);
+        const timer = setInterval(() => {
+          if (g.mode === "results") {
+            clearInterval(timer);
+            return;
+          }
+          if (g.mode === "upgrade") {
+            const index = Math.max(0, g.presented.findIndex(item => item.id === "repair"));
+            if (!q.select(index)) throw Error("Stale automated QA choice");
+          }
+          direction = steer(g, direction, true);
+          g.keys = Object.fromEntries(directions[direction].map(key => [key, true]));
+        }, 100);
+        window.artReviewRealtime = (summarizeFrames) => {
+          const ordered = summarizeFrames ? [...intervals].sort((a, b) => a - b) : [];
+          const quantile = (p) => ordered[Math.floor((ordered.length - 1) * p)];
+          return {
+            time: g.time, mode: g.mode, elapsedMs: performance.now(), hp: g.p.hp, kills: g.kills, level: g.level,
+            bossKilled: g.bossKilled, credits: g.credits, ships: g.enemy.length,
+            heapBytes: performance.memory?.usedJSHeapSize ?? null, audio: SurvivorAudio.inspect(),
+            frames: intervals.length,
+            ...(summarizeFrames && { p50: quantile(.5), p95: quantile(.95), p99: quantile(.99), max: ordered.at(-1) }),
+          };
+        };
+        return;
+      }
       window.artReviewAdvance=()=>{
         const until=g.time+18;
         const selected=[];
@@ -170,7 +204,29 @@ async function endurance(browser, url) {
         return {time:g.time,mode:g.mode,hp:g.p.hp,kills:g.kills,bossKilled:g.bossKilled,
           credits:g.credits,level:g.level,selected};
       };
-    }, {steerSource:steer.toString(), directions:inputDirections, recipes:[routes[3],routes[0],routes[2]]});
+    }, {steerSource:steer.toString(), directions:inputDirections, recipes:[routes[3],routes[0],routes[2]], realtime });
+    if (realtime) {
+      const build = await page.evaluate(() => SurvivorBuild);
+      const result = { build, scope: "Real RAF for 900 game seconds, legal prebuilt fusions and refits, actual AI waves, no damage bypass", rows: [] };
+      const save = () => fs.writeFileSync(path.join(out, "realtime.json"), JSON.stringify(result, null, 2) + "\n");
+      for (const mark of [10, 30, 60, 180, 300, 600, 900]) {
+        await page.waitForFunction((seconds) => {
+          const g = SurvivorDemo.state();
+          return g.time >= seconds || g.mode === "results";
+        }, mark, {timeout: 420000, polling: 500});
+        const row = await page.evaluate(() => artReviewRealtime(false));
+        result.rows.push(row);
+        await page.screenshot({ path: path.join(out, "live-" + mark + ".png") });
+        save();
+        if (row.mode === "results") break;
+      }
+      result.end = await page.evaluate(() => artReviewRealtime(true));
+      result.status = result.end.time === 900 && result.end.mode === "results" && result.end.hp > 0 && result.end.bossKilled
+        ? "PASS" : "FAIL";
+      save();
+      assert.equal(result.status, "PASS");
+      return;
+    }
     const rows=[];
     for (let index=0;index<55;index++) {
       const row=await page.evaluate(()=>artReviewAdvance());
@@ -260,8 +316,8 @@ async function run(browser, url, label) {
 (async()=>{
   const browser=await chromium.launch({ channel:"chrome" });
   try{
-    if (flag==="--endurance") {
-      await endurance(browser,candidate);
+    if (flag === "--endurance" || flag === "--realtime") {
+      await endurance(browser, candidate, flag === "--realtime");
       return;
     }
     const control=await run(browser,previous,"previous");
