@@ -194,7 +194,7 @@ async function measure(page) {
     const summarize = (times) => {
       times.sort((a,b) => a-b);
       return { samples: times.length, p50: times[Math.floor(times.length*.5)],
-        p95: times[Math.floor(times.length*.95)], max: times.at(-1) };
+        p95: times[Math.floor(times.length*.95)], p99: times[Math.floor(times.length*.99)], max: times.at(-1) };
     };
     for (let i = 0; i < 30; i++) await new Promise(requestAnimationFrame);
     let prev = await new Promise(requestAnimationFrame);
@@ -232,11 +232,15 @@ async function captureSet(browser, entry, label, { terrain = false, motion = "no
     }
     for (const profile of (terrain ? bosses : ["core"])) {
       result.boss[profile] = {};
-      for (const pose of ["geometry", "charge", "fire", "phase", "death"]) {
+      for (const pose of ["geometry", "arrival", "charge", "fire", "phase", "death"]) {
         const value = await page.evaluate(bossFixture, { profile,pose });
         if (pose !== "geometry") value.file = await screenshot(`${profile}-${pose}`);
         result.boss[profile][pose] = value;
       }
+    }
+    if (label !== "reduced") {
+      await page.evaluate(bossFixture, { profile: "core", pose: "charge" });
+      result.guardianPerformance = await measure(page);
     }
     if (label !== "old") result.transition = await page.evaluate(transitionFixture, { index: 3, reduced: motion === "reduce" });
     assert.deepEqual(errors, [], label);
@@ -290,6 +294,7 @@ function assertActorParity(old, next) {
     const report = { status: "PASS", renderer: browser.version(), viewport, old, a, b, reduced };
     fs.writeFileSync(path.join(output,"world-report.json"), JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify({ status:"PASS", visualParityScenes:environments.length,
-      bossVisuals:5, performance:{ old:old.performance, new:a.performance } },null,2));
+      bossVisuals:5, performance:{ old:old.performance, new:a.performance },
+      guardianPerformance:{ old:old.guardianPerformance, a:a.guardianPerformance, b:b.guardianPerformance } },null,2));
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exitCode = 1; });
