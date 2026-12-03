@@ -28,6 +28,8 @@ async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {})
         textContent: "",
         innerHTML: "",
         addEventListener() {},
+        append() {},
+        replaceChildren() {},
         getContext: () => context2d,
         getBoundingClientRect: () => ({
           width,

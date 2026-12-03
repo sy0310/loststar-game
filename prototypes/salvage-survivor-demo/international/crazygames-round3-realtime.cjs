@@ -1,0 +1,220 @@
+/* 1080p real-browser endurance and RAF diagnostics. No fast-forward. */
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { chromium } = require("@playwright/test");
+const { routes } = require("./crazygames-full-art-test.cjs");
+const { steer, inputDirections } = require("../tests/capture-v065.cjs");
+const { swap } = require("./crazygames-round3-rules.cjs");
+
+const [url, out, seedText = "28177", setting = "chrome", capture = "no", secondsText = "900"] = process.argv.slice(2);
+assert(url && out, "Usage: <URL> <new report directory> <seed> [chrome|cpu4|edge] [video|no] [seconds]");
+const size = {width:1920,height:1080};
+const seconds = Number(secondsText);
+const seed = Number(seedText);
+const pathModule = file => path.join(out,file);
+const sha = body => createHash("sha256").update(body).digest("hex");
+
+function instrument(source) {
+  let js = swap(source, "const QA = false;", "const QA = true;");
+  js = swap(js, "    if (g && g.mode === \"play\") update(dt);",
+    `    const beforeUpdate = performance.now();
+    if (g && g.mode === "play") update(dt);
+    const beforeRender = performance.now();`);
+  js = swap(js, "    render();\n    raf = requestAnimationFrame(loop);",
+    `    render();
+    const afterRender = performance.now();
+    window.r3Trace?.frame(timestamp, g, beforeUpdate, beforeRender, afterRender);
+    raf = requestAnimationFrame(loop);`);
+  if (js.includes('    return { schema: 1, seed, game };')) {
+    js = swap(js, '  function captureSnapshot() {', '  function captureSnapshot() {\n    const before = performance.now();');
+    js = swap(js, '    return { schema: 1, seed, game };',
+      '    window.r3Trace?.span("checkpoint-clone", before, performance.now());\n    return { schema: 1, seed, game };');
+  }
+  return js;
+}
+
+async function main() {
+  fs.mkdirSync(out);
+  const report = {seed, setting, size, requested:seconds, rows:[], errors:[],
+    scope:"Physical RAF and WebAudio, legal prebuilt three fusions and refits in a QA browser overlay, standard damage and enemy schedule."};
+  const save = () => fs.writeFileSync(pathModule("realtime.json"),JSON.stringify(report,null,2) + "\n");
+  const edge = setting === "edge" && process.env.R3_EDGE;
+  assert(setting !== "edge" || edge, "Set R3_EDGE to the official Edge executable");
+  const browser = await chromium.launch({
+    ...(edge ? {executablePath:edge} : {channel:"chrome"}),
+    args:[
+      "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
+      "--disable-background-timer-throttling", "--disable-features=CalculateNativeWinOcclusion",
+    ],
+  });
+  try {
+    report.browser = browser.version();
+    const context = await browser.newContext({viewport:size,deviceScaleFactor:1});
+    const page = await context.newPage();
+    page.on("pageerror", error => report.errors.push(error.message));
+    await page.route("**/src/game.js", async route => {
+      const response = await route.fetch();
+      const body = await response.text();
+      report.unchangedGameSha256 = sha(body);
+      await route.fulfill({response,body:instrument(body)});
+    });
+    if (setting === "cpu4") {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
+    }
+    let recording;
+    if (capture === "video") {
+      recording = fs.createWriteStream(pathModule("gameplay.webm"),{flags:"wx"});
+      await page.exposeFunction("r3WriteVideo", encoded =>
+        new Promise((resolve,reject) => recording.write(Buffer.from(encoded,"base64"), error => error ? reject(error) : resolve())));
+    }
+    await page.goto(url);
+    await page.waitForFunction(() => SurvivorDemo?.ready());
+    report.build = await page.evaluate(() => SurvivorBuild);
+    await page.locator("#startBtn").click();
+    await page.waitForFunction(() => SurvivorAudio.inspect().contextState === "running" && SurvivorAudio.inspect().unlocked);
+    report.audioUnlockedByStart = true;
+    await page.evaluate(({ steerSource, directions, recipes, seed, video }) => {
+      const q = SurvivorQA;
+      const pilot = (0,eval)("(" + steerSource + ")");
+      const g = q.startModel(seed,{hull:3,gun:3,engineering:{version:1,thrusters:6,salvage:6,plating:6}});
+      g.active = {};
+      g.qaLabel = "Realtime performance fixture";
+      for (const [a, pa, ea, b, pb, eb, fusion] of recipes) {
+        for (const [arm, support, evolution] of [[a,pa,ea],[b,pb,eb]]) {
+          for (let i = 0; i < 5; i++) {
+            if (!q.pick(arm) || !q.pick(support)) throw Error("Missing equipment");
+          }
+          if (!q.reward(true) || !q.pick(evolution)) throw Error("Missing evolution");
+        }
+        if (!q.reward(true) || !q.pick(fusion)) throw Error("Missing fusion");
+      }
+      const frames = [], spikes = [], events = [], cpuTasks = [];
+      let frameBefore, modeBefore, metricsCursor = g.metrics.events.length, direction = -1;
+      const began = performance.now();
+      let observer;
+      if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
+        observer = new PerformanceObserver(list => cpuTasks.push(...list.getEntries().map(task => ({
+          start: task.startTime, elapsed: task.duration, attribution: task.attribution.map(a => a.containerType),
+        }))));
+        observer.observe({type:"longtask",buffered:false});
+      }
+      window.r3Trace = {
+        span(event,start,end) { if (end - start >= 1) events.push({event,start,end,time:g.time}); },
+        frame(stamp, current, updateStart, renderStart, end) {
+          if (current !== g || modeBefore === "results") return;
+          if (frameBefore !== undefined) {
+            const elapsed = stamp - frameBefore;
+            frames.push(elapsed);
+            if (elapsed > 50) spikes.push({stamp,elapsed,time:g.time, mode:g.mode,
+              update:renderStart-updateStart,render:end-renderStart, enemies:g.enemy.length,
+              bullets:g.bullets.length, particles:g.particles.length, bosses:g.enemy.filter(enemy => enemy.t === "boss").length});
+          }
+          frameBefore = stamp;
+          if (modeBefore !== g.mode) events.push({event:"mode:" + g.mode,start:stamp,time:g.time});
+          modeBefore = g.mode;
+          while (metricsCursor < g.metrics.events.length) {
+            const actual = g.metrics.events[metricsCursor++];
+            if (["upgrade","boss","elite","bossDefeated","evo","fusion"].includes(actual.kind))
+              events.push({event:actual.kind,id:actual.id,start:stamp,time:actual.time});
+          }
+        },
+      };
+      const timer = setInterval(() => {
+        if (g.mode === "results") {
+          clearInterval(timer);
+          return;
+        }
+        if (g.mode === "upgrade") {
+          const repair = g.presented.findIndex(item => item.id === "repair");
+          if (!q.select(Math.max(0, repair))) throw Error("Could not pick a legal offer");
+        }
+        direction = pilot(g,direction,true,{width:1920,height:1080,hudTop:105});
+        g.keys = Object.fromEntries(directions[direction].map(key => [key,true]));
+      },90);
+      window.r3Read = full => {
+        const sound = SurvivorAudio.inspect();
+        const now = performance.now();
+        const result = {time:g.time, mode:g.mode, wall:(now-began)/1000,hp:g.p.hp,kills:g.kills,level:g.level,
+          bossKilled:g.bossKilled, fusions:Object.keys(g.fused),
+          enemies:g.enemy.length, memory:performance.memory?.usedJSHeapSize ?? null,
+          audio:{unlocked:sound.unlocked,context:sound.contextState,muted:sound.state?.muted,
+            starts:sound.musicStarts,mediaStarts:sound.media?.mediaStarts,played:sound.played},
+          frameCount:frames.length, above50:spikes.length, above100:spikes.filter(v=>v.elapsed>100).length,
+          above250:spikes.filter(v=>v.elapsed>250).length};
+        if (!full) return result;
+        observer?.disconnect();
+        const sorted = [...frames].sort((a,b)=>a-b);
+        const p = ratio => sorted[Math.floor((sorted.length-1)*ratio)] ?? null;
+        return {...result,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),cpuTasks,events,
+          spikes:spikes.map(spike => ({...spike,
+            nearby:events.filter(event=>Math.abs(event.start-spike.stamp)<180),
+            tasks:cpuTasks.filter(task=>task.start<spike.stamp+20&&task.start+task.elapsed>spike.stamp-spike.elapsed),
+          })),
+          audioFull:sound};
+      };
+      if (video) {
+        const canvas = document.querySelector("canvas");
+        const gameVideo = canvas.captureStream(30).getVideoTracks()[0];
+        const gameAudio = SurvivorAudio.recordingStream()?.getAudioTracks()[0];
+        if (!gameVideo || !gameAudio) throw Error("Both actual tracks are required");
+        const recorder = new MediaRecorder(new MediaStream([gameVideo,gameAudio]),{
+          mimeType:"video/webm;codecs=vp8,opus",videoBitsPerSecond:1000000,audioBitsPerSecond:92000,
+        });
+        let write = Promise.resolve();
+        recorder.ondataavailable = ({data}) => {
+          if (!data.size) return;
+          write = write.then(async () => {
+            const dataUrl = await new Promise((resolve,reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = reject;
+              reader.readAsDataURL(data);
+            });
+            await window.r3WriteVideo(dataUrl.split(",")[1]);
+          });
+        };
+        window.r3StopVideo = () => new Promise((resolve,reject) => {
+          recorder.onstop = () => write.then(resolve,reject);
+          recorder.stop();
+        });
+        recorder.start(1200);
+      }
+    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture==="video"});
+    const milestones = [...new Set([10,30,60,120,180,300,450,600,750,seconds].filter(n=>n<=seconds))];
+    for (const target of milestones) {
+      await page.waitForFunction(t => {
+        const g = SurvivorDemo.state();
+        return g.time >= t || g.mode === "results";
+      },target,{polling:1000,timeout:600000});
+      const row = await page.evaluate(() => r3Read(false));
+      report.rows.push(row);
+      save();
+      console.log(setting,seed,target,row.mode,row.time.toFixed(1),row.kills);
+      if ([30,300,600,seconds].includes(target)) await page.screenshot({path:pathModule("live-" + target + ".png")});
+      if (row.mode === "results") break;
+    }
+    report.end = await page.evaluate(() => r3Read(true));
+    if (recording) {
+      await page.evaluate(() => r3StopVideo());
+      await new Promise((resolve,reject) => recording.end(error => error ? reject(error) : resolve()));
+    }
+    report.status = report.end.time >= seconds && report.end.audio.context === "running" &&
+      report.end.audio.unlocked && !report.end.audio.muted &&
+      (seconds < 900 || report.end.mode === "results" && report.end.hp > 0 && report.end.bossKilled) &&
+      !report.errors.length ? "PASS" : "FAIL";
+    save();
+    assert.equal(report.status,"PASS");
+  } catch (error) {
+    report.status ??= "FAIL";
+    report.error = String(error);
+    save();
+    throw error;
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -101,7 +101,7 @@ function measure(g) {
 }
 
 async function run(q, job, cap) {
-  const g = q.startModel(job.seed);
+  const g = q.startModel(job.seed, job.starter ? { launchPlan:{weapon:job.starter} } : {});
   const random = pickerRng(job.seed);
   const route = routes.find(({id})=>id===job.route);
   const decisions = [];
@@ -127,7 +127,7 @@ async function run(q, job, cap) {
     }
     if (g.mode==="upgrade") {
       const options=g.presented;
-      if (job.arm === "P4" && !g.round2Focus && (route || ["recipe", "mixed"].includes(job.policy))) {
+      if ((job.arm === "P4" || job.allowTarget) && !g.round2Focus && (route || ["recipe", "mixed"].includes(job.policy))) {
         const target = route || routes.filter(({ id }) => !g.fused[id]).sort((a, b) =>
           b.actives.reduce((sum,id)=>sum+(g.active[id]||0),0) - a.actives.reduce((sum,id)=>sum+(g.active[id]||0),0)
         )[0];
@@ -310,8 +310,7 @@ async function main() {
   fs.writeFileSync(output,JSON.stringify({ scope:"Ordinary new game model, production logic, zero refits, fixed-step, no preset equipment",
     set,cap,seeds,arms,inputs,policies:set==="endurance"?["mixed"]:selected,metrics:summarize(rows,cap),rows },null,2)+"\n",{flag:"wx"});
 }
-if(isMainThread) {
-  if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});
-  module.exports = { summarize, seedSet, policies, routes, dist, weapons };
+if (require.main === module) {
+  (isMainThread ? main() : worker()).catch(error => { console.error(error); process.exitCode = 1; });
 }
-else worker().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports = { run, summarize, seedSet, policies, routes, dist, weapons };
