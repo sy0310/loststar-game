@@ -12,8 +12,10 @@ const direction = path.join(repository, "design/star-salvage/v070/crazygames/art
 const output = process.argv[2] && path.resolve(process.argv[2]);
 const arm = process.argv[3] || "P3";
 const combatOnly = process.argv.includes("--combat-only");
+const formations = process.argv.includes("--formations");
 assert(output && /^P[2-7]$/.test(arm),
-  "Usage: node crazygames-round2-lab.cjs <new-output-dir> [P2|P3|P4|P5|P6|P7] [--combat-only]");
+  "Usage: node crazygames-round2-lab.cjs <new-output-dir> [P2|P3|P4|P5|P6|P7] [--combat-only|--formations]");
+assert(!(combatOnly && formations), "Choose one isolated review mode.");
 assert(!fs.existsSync(output), "Use a new output directory to preserve existing candidates and servers.");
 
 function json(relative) {
@@ -43,7 +45,8 @@ function candidate(id, base, changes = {}) {
   return { id, base, ...changes };
 }
 
-const candidates = combatOnly ? [candidate("combat", "P1", { art: true })] : arm === "P7"
+const formationCandidate = candidate("F1", "P0", { art: true, growth: arm, home: "cinematic", guardian: "A", formations: 1 });
+const candidates = formations ? [formationCandidate] : combatOnly ? [candidate("combat", "P1", { art: true })] : arm === "P7"
   ? [candidate("P7A", "P0", { art: true, growth: arm, home: "cinematic", guardian: "A" })] : [
   candidate("C0", "P1"),
   candidate("C1A", "P1", { art: true, home: "cinematic", guardian: "A" }),
@@ -89,6 +92,7 @@ function build(options) {
     locale = modules.growth.reviseLocale(locale);
     bundle.css += "\n" + modules.growth.css;
   }
+  if (options.formations) bundle.game = require("./crazygames-round2-formations.cjs").reviseGame(bundle.game);
   if (options.art) {
     if (!combatOnly) {
       modules.world.installWorldAssets(catalog, directory);
@@ -110,6 +114,7 @@ function build(options) {
       growth: options.growth || options.base,
       guardian: options.guardian,
       home: options.home,
+      waveFormations: options.formations,
     };
     const stamp = /window\.SurvivorBuild\s*=\s*\{[^;]+\};/g;
     assert.equal([...bundle.html.matchAll(stamp)].length, 1);

@@ -21,6 +21,8 @@ async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {})
     if (!elements.has(id))
       elements.set(id, {
         style: {},
+        dataset: {},
+        querySelectorAll: () => [],
         classList: { add() {}, remove() {}, toggle() {} },
         hidden: true,
         textContent: "",
