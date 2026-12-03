@@ -9,7 +9,7 @@
 - 原 [v0.7.0 执行与模型记录](../README.md) 与 [Draft PR #6](https://github.com/sy0310/loststar-game/pull/6)
 
 ## 原图状态
-当前连接能提交文本，但容器无法解析 api.github.com，且图片工具返回不含可传入 GitHub blob API 的原始字节（仅图像句柄）。本次四张原 PNG 已完整校验并另提供 `lostship-v070-art-originals.zip`；仓库中先提交清单、任务书、映射和导入程序，**实际 PNG 尚待本地导入/提交**。不要将原图清单当作图已上传。导入之后下面四个路径才存在。不要重新生成代替原件。
+原图已从 `lostship-v070-art-originals.zip` 导入并推送至 Draft PR #6 的 `cc965bf`。四张 PNG 均为 1448×1086，本地按原始字节通过 SHA-256 与 Git blob 校验。GitHub Contents API 返回相同 blob SHA，四张远端图片均返回 HTTP 200 / image/png，重算 SHA-256 与清单一致。
 
 | ID | 原文件（导入后） | 用途 |
 |---|---|---|
