@@ -14,7 +14,7 @@ function unique(source,before,after){
   if(source.split(before).length!==2)throw Error("Unexpected anchor: "+before);
   return source.replace(before,()=>after);
 }
-async function runProbe(raw,layout,quality){
+async function runProbe(raw,layout,quality,rhythm){
   const input={
     html:unique(raw.html,"<body>",'<body class="crazygames">'),
     game:unique(unique(raw.game,'const QA = new URLSearchParams(location.search).has("qa");','const QA = false;'),'if (["escape", "p"].includes(key))','if (key === "p")'),
@@ -22,6 +22,7 @@ async function runProbe(raw,layout,quality){
   };
   const variants={A:layout(input,"A"),B:layout(input,"B"),C:layout(input,"C")};
   variants.BQ=quality(variants.B);variants.CQ=quality(variants.C);
+  variants.BQ2=rhythm(variants.BQ);variants.CQ2=rhythm(variants.CQ);
   // Spawn-radius hypotheses (model only, not a release change). Cap only ordinary
   // spawn x reach. If later used in wide presentation, in-view arrivals need a
   // readable warp warning; this probe does not prove that visual quality.
@@ -32,7 +33,7 @@ async function runProbe(raw,layout,quality){
     }
   }
   async function model(id,width,height){
-    const elements=new Map(),listeners=new Map();
+    const elements=new Map(),listeners=new Map(),audioEvents={};
     const ctx=new Proxy({}, {get:(t,k)=>t[k]||(()=>{}),set:(t,k,v)=>(t[k]=v,true)});
     function element(key){
       if(!elements.has(key))elements.set(key,{style:{},classList:{add(){},remove(){},toggle(){}},
@@ -48,6 +49,7 @@ async function runProbe(raw,layout,quality){
       matchMedia:q=>({matches:q.includes("min-width")}),
       document:{getElementById:element,querySelector:element,addEventListener(){},hidden:false},
       SurvivorBuild:{version:"unit",commit:"MODEL_ONLY",dirty:true},
+      SurvivorAudio:{play:id=>{audioEvents[id]=(audioEvents[id]||0)+1},setState(){},inspect:()=>({settings:{music:.5,sfx:.7,muted:false}}),configure(){},unlock:async()=>{}},
       SurvivorArt:{icon:()=>"",draw(){},frameAt:()=>0,load:async()=>{},loaded:()=>74,catalog:{}},
       SurvivorPersistence:{create:async()=>({read:async()=>({record:{
         schema:1,revision:0,profile:{credits:0,best:0,runs:0,hull:0,gun:0},active:null,receipts:[],lastResult:null
@@ -60,7 +62,7 @@ async function runProbe(raw,layout,quality){
     evaluate(unique(variants[id].game,"const QA = false;","const QA = true;"));
     for(let i=0;i<10;i++)await Promise.resolve();
     if(!scope.SurvivorDemo.ready())throw Error("Model init: "+element("saveStatus").textContent);
-    return {q:scope.SurvivorQA,scope,listeners};
+    return {q:scope.SurvivorQA,scope,listeners,audioEvents};
   }
   function press(m,key,extra={}){
     let prevented=false;
@@ -80,7 +82,7 @@ async function runProbe(raw,layout,quality){
   const after=JSON.stringify(m.q.snapshot());
   press(m,"1",{repeat:true});
   if(JSON.stringify(m.q.snapshot())!==after)throw Error("Repeat changed snapshot");
-  async function replay(id,seed,cap=60){
+  async function replay(id,seed,cap=60,strategy="first") {
     const width=id.startsWith("B")?680:id.startsWith("C")?907:480,height=510;
     const ms=await model(id,width,height),q=ms.q,g=q.startModel(seed);
     const marks=[10,20,30,60,120,180,300],observed={},dirs=["a","s","d","w"];
@@ -90,9 +92,18 @@ async function runProbe(raw,layout,quality){
       if(g.mode==="upgrade"){
         if(first===null)first=g.time;
         picks++;
+        let index=0;
+        if(strategy==="thunder"){
+          const targets=["arc","drone","capacitor","lock","chainstorm","hunterswarm","thunderhive"];
+          const options=g.presented;
+          const repair=options.findIndex(o=>o.id==="repair");
+          const special=options.findIndex(o=>o.id==="thunderhive"||(["evo","fusion"].includes(o.kind)&&targets.includes(o.id)));
+          const upgrade=options.findIndex(o=>targets.includes(o.id)||o.grants?.some(grant=>targets.includes(grant.id)));
+          if(g.p.hp/g.p.maxhp<.4&&repair>=0)index=repair;else if(special>=0)index=special;else if(upgrade>=0)index=upgrade;
+        }
         if(id.includes("Q")){
-          if(!press(ms,"1"))throw Error("Key not accepted");
-        } else if(!q.select(0))throw Error("Pick failed");
+          if(!press(ms,String(index+1)))throw Error("Key not accepted");
+        } else if(!q.select(index))throw Error("Pick failed");
         continue;
       }
       g.keys={[dirs[Math.floor(g.time/1.3)%4]]:true};
@@ -103,16 +114,26 @@ async function runProbe(raw,layout,quality){
           hp:Math.round(g.p.hp)};
       }
     }
-    return {id,seed,firstUpgrade:first===null?null:+first.toFixed(2),picks,
-      survival:+g.time.toFixed(2),level:g.level,kills:g.kills,credits:g.credits,observed,snapshot:JSON.stringify(q.snapshot())};
+    return {id,seed,strategy,cap,firstUpgrade:first===null?null:+first.toFixed(2),picks,
+      survival:+g.time.toFixed(2),level:g.level,kills:g.kills,credits:g.credits,observed,
+      firstEvolution:g.metrics.events.find(e=>e.kind==="evo")?.time??null,
+      firstFusion:g.metrics.events.find(e=>e.kind==="fusion")?.time??null,
+      firstElite:g.metrics.events.find(e=>e.kind==="elite")?.time??null,
+      audioEvents:ms.audioEvents,snapshot:JSON.stringify(q.snapshot())};
   }
-  const seeds=[413,92,38191],ids=["A","B","C","BQ","CQ","BQ-280","BQ-330","CQ-280","CQ-330"],results=[];
+  const seeds=[413,92,38191],ids=["A","B","C","BQ","CQ","BQ-280","BQ-330","CQ-280","CQ-330","BQ2","CQ2"],results=[];
   for(const seed of seeds)for(const id of ids)results.push(await replay(id,seed));
   const equality=[];
   for(const seed of seeds)for(const id of ["B","C"]){
     const a=results.find(r=>r.seed===seed&&r.id===id),b=results.find(r=>r.seed===seed&&r.id===id+"Q");
     equality.push({seed,layout:id,equal:a.snapshot===b.snapshot});
-    if(a.snapshot!==b.snapshot)throw Error("Q1 model changed "+id+" "+seed);
+    if(a.snapshot!==b.snapshot||JSON.stringify(a.audioEvents)!==JSON.stringify(b.audioEvents))throw Error("Q1 model or audio dispatch changed "+id+" "+seed);
+  }
+  const rhythmEquality=[];
+  for(const seed of seeds)for(const id of ["BQ","CQ"]){
+    const a=results.find(r=>r.seed===seed&&r.id===id+"-280"),b=results.find(r=>r.seed===seed&&r.id===id+"2");
+    rhythmEquality.push({seed,layout:id,equal:a.snapshot===b.snapshot});
+    if(a.snapshot!==b.snapshot)throw Error("Q2 early runtime differs from 280 probe");
   }
   const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
   const summary=ids.map(id=>{
@@ -121,16 +142,27 @@ async function runProbe(raw,layout,quality){
       level:median(rows.map(r=>r.level)),kills:median(rows.map(r=>r.kills)),credits:median(rows.map(r=>r.credits)),
       onScreen30:median(rows.map(r=>r.observed[30]?.onScreen??0)),hp60:median(rows.map(r=>r.observed[60]?.hp??0))};
   });
-  return {scope:"MODEL_ONLY_60S_FIXED_SEEDS_NOT_PLAYER_OR_RENDER_TEST",seeds,
-    keyboard:{blocked:denied.length,accepted:1,postPickRepeatIgnored:true},equality,summary,
-    rows:results.map(({snapshot,...rest})=>rest)};
+  const extended=[];
+  for(const seed of seeds)for(const id of ["A","BQ","CQ","BQ2","CQ2"])extended.push(await replay(id,seed,300));
+  for(const seed of seeds)for(const id of ["A","BQ2","CQ2"])extended.push(await replay(id,seed,300,"thunder"));
+  const extendedSummary=[];
+  for(const strategy of ["first","thunder"])for(const id of ["A","BQ","CQ","BQ2","CQ2"]){
+    const rows=extended.filter(r=>r.id===id&&r.strategy===strategy);if(!rows.length)continue;
+    extendedSummary.push({id,strategy,complete:rows.filter(r=>r.survival>=300).length,runs:rows.length,
+      survival:median(rows.map(r=>r.survival)),level:median(rows.map(r=>r.level)),kills:median(rows.map(r=>r.kills)),
+      evolved:rows.filter(r=>r.firstEvolution!==null).length,fused:rows.filter(r=>r.firstFusion!==null).length,
+      firstEvolutionTimes:rows.map(r=>r.firstEvolution),firstFusionTimes:rows.map(r=>r.firstFusion)});
+  }
+  return {scope:"MODEL_ONLY_60S_AND_300S_FIXED_SEEDS_NOT_PLAYER_OR_RENDER_TEST",seeds,
+    keyboard:{blocked:denied.length,accepted:1,postPickRepeatIgnored:true},equality,rhythmEquality,summary,extendedSummary,
+    rows:results.map(({snapshot,...rest})=>rest),extended:extended.map(({snapshot,...rest})=>rest)};
 }
 module.exports={runProbe};
 if(require.main===module){
   const fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,"..");
   const read=p=>fs.readFileSync(path.join(root,p),"utf8");
   const raw={html:read("index.html"),game:read("src/game.js"),balance:read("src/balance.js"),art:read("src/art-catalog.js"),css:read("international/locale.css")};
-  runProbe(raw,require("./crazygames-layout-lab.cjs").rewriteLayout,require("./crazygames-quality-layer.cjs").rewriteQuality)
-    .then(report=>{const output=process.argv[2];if(output)fs.writeFileSync(output,JSON.stringify(report,null,2)+"\n",{flag:"wx"});console.log(JSON.stringify(report.summary,null,2));})
+  runProbe(raw,require("./crazygames-layout-lab.cjs").rewriteLayout,require("./crazygames-quality-layer.cjs").rewriteQuality,require("./crazygames-quality-layer.cjs").rewriteRhythm)
+    .then(report=>{const output=process.argv[2];if(output)fs.writeFileSync(output,JSON.stringify(report,null,2)+"\n",{flag:"wx"});console.log(JSON.stringify({summary:report.summary,extendedSummary:report.extendedSummary},null,2));})
     .catch(e=>{console.error(e);process.exitCode=1;});
 }
