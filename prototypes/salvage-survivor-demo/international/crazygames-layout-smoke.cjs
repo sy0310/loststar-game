@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 // Real-package smoke test. No QA hooks or injected game state.
-// Usage: node crazygames-layout-smoke.cjs <layout-lab-dir> <new-evidence-dir> [--full]
+// Usage: node crazygames-layout-smoke.cjs <layout-lab-dir> <new-evidence-dir> [--full] [--quality]
 const { chromium, webkit } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 
-const [labArg,evidenceArg,flag] = process.argv.slice(2);
-if(!labArg || !evidenceArg || (flag && flag !== "--full")) throw Error("Usage: <lab> <new-evidence> [--full]");
+const [labArg,evidenceArg,...flags] = process.argv.slice(2);
+if(!labArg || !evidenceArg || flags.some(f=>!["--full","--quality"].includes(f)) || new Set(flags).size!==flags.length) throw Error("Usage: <lab> <new-evidence> [--full] [--quality]");
+const full=flags.includes("--full"), quality=flags.includes("--quality");
 const lab = fs.realpathSync(labArg);
 const evidence=path.resolve(evidenceArg);
 if(fs.existsSync(evidence)||evidence===lab||evidence.startsWith(lab+path.sep)) throw Error("New evidence directory outside lab required");
 const manifest=JSON.parse(fs.readFileSync(path.join(lab,"layout-lab-manifest.json"),"utf8"));
 if(manifest.status!=="EXPERIMENT_ONLY_NOT_FOR_SUBMISSION") throw Error("Invalid manifest");
 fs.mkdirSync(evidence,{recursive:true});
-const sizes=flag==="--full" ? [[821,462],[907,510],[1077,606],[1216,684],[1280,720],[1366,768],[1536,864],[1920,1080]] : [[907,510],[1920,1080]];
-const engines=flag==="--full"?{chromium,webkit}:{chromium};
+const sizes=full ? [[821,462],[907,510],[1077,606],[1216,684],[1280,720],[1366,768],[1536,864],[1920,1080]] : [[907,510],[1920,1080]];
+const engines=full?{chromium,webkit}:{chromium};
+const variants=quality?["A","B","C","BQ","CQ"]:["A","B","C"];
+if(!variants.every(id=>manifest.variants.some(v=>v.id===id)))throw Error("Missing selected variants in manifest");
 const rows=[];
 const server=spawn(process.execPath,[path.resolve(__dirname,"../serve.cjs"),"--root",lab,"--port","0"],{stdio:["ignore","pipe","pipe"]});
 function serverURL(){
@@ -42,7 +45,7 @@ async function run(){
       catch(error){rows.push({engine,status:"BLOCKED",error:String(error)});continue;}
       try{
         for(const [width,height] of sizes){
-          for(const id of ["A","B","C"]){
+          for(const id of variants){
             const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
             const page=await context.newPage();
             const tag=engine+"-"+width+"x"+height+"-"+id;
@@ -70,10 +73,17 @@ async function run(){
                   scrollOverflow:document.documentElement.scrollWidth>innerWidth,dpr:devicePixelRatio};
               });
               const {appWidth,appHeight,logicalWidth,logicalHeight,scrollOverflow,dpr}=row.geometry;
-              const expected=id==="A"?Math.min(width,480):Math.min(width,height*(id==="B"?4/3:16/9));
+              const expected=id==="A"?Math.min(width,480):Math.min(width,height*(id.startsWith("B")?4/3:16/9));
               assert(closeTo(appWidth,expected),"Unexpected app width: "+appWidth+" expected "+expected);
               assert(!scrollOverflow&&dpr===1,"Viewport overflow or wrong DPR");
               if(id!=="A")assert(closeTo(logicalHeight,510)&&closeTo(logicalWidth,510*appWidth/appHeight),"Wrong logical canvas aspect");
+              if(id.endsWith("Q")){
+                const tiles=page.locator(".cg-fusion-tile");
+                assert(await tiles.count()===4,"Fusion showcase missing");
+                for(let i=0;i<4;i++)assert(await tiles.nth(i).isVisible(),"Fusion tile hidden");
+                const broken=await page.locator(".cg-fusion-tile img").evaluateAll(nodes=>nodes.filter(n=>!n.complete||n.naturalWidth===0).length);
+                assert(broken===0,"Fusion icon did not load");
+              }
               await shot("home");
               await page.locator("#startBtn").click();
               await page.waitForFunction(()=>window.SurvivorDemo?.state()?.mode==="play",{},{timeout:15000});
@@ -86,7 +96,12 @@ async function run(){
               assert(row.cards>0,"No visible cards");
               for(let i=0;i<row.cards;i++)assert(await cards.nth(i).isVisible(),"Upgrade card hidden "+i);
               await shot("upgrade");
-              await cards.first().click();
+              if(id.endsWith("Q")){
+                assert(await cards.first().getAttribute("aria-keyshortcuts")==="1","Keyboard hint absent");
+                await page.keyboard.press("Control+1");
+                assert(await page.locator("#upgrade").isVisible(),"Modifier must not select");
+                await page.keyboard.press("1");
+              }else await cards.first().click();
               await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="play",{},{timeout:10000});
               // Demonstrate genuine keyboard motion; no mutation of game state.
               const before=await page.evaluate(()=>SurvivorDemo.state().p);
