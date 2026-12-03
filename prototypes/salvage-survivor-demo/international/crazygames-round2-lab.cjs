@@ -12,8 +12,8 @@ const direction = path.join(repository, "design/star-salvage/v070/crazygames/art
 const output = process.argv[2] && path.resolve(process.argv[2]);
 const arm = process.argv[3] || "P3";
 const combatOnly = process.argv.includes("--combat-only");
-assert(output && /^P[2-6]$/.test(arm),
-  "Usage: node crazygames-round2-lab.cjs <new-output-dir> [P2|P3|P4|P5|P6] [--combat-only]");
+assert(output && /^P[2-7]$/.test(arm),
+  "Usage: node crazygames-round2-lab.cjs <new-output-dir> [P2|P3|P4|P5|P6|P7] [--combat-only]");
 assert(!fs.existsSync(output), "Use a new output directory to preserve existing candidates and servers.");
 
 function json(relative) {
@@ -43,7 +43,8 @@ function candidate(id, base, changes = {}) {
   return { id, base, ...changes };
 }
 
-const candidates = combatOnly ? [candidate("combat", "P1", { art: true })] : [
+const candidates = combatOnly ? [candidate("combat", "P1", { art: true })] : arm === "P7"
+  ? [candidate("P7A", "P0", { art: true, growth: arm, home: "cinematic", guardian: "A" })] : [
   candidate("C0", "P1"),
   candidate("C1A", "P1", { art: true, home: "cinematic", guardian: "A" }),
   candidate("C1B", "P1", { art: true, home: "hangar", guardian: "B" }),
@@ -52,7 +53,7 @@ const candidates = combatOnly ? [candidate("combat", "P1", { art: true })] : [
   candidate("C3B", "P0", { art: true, growth: arm, home: "hangar", guardian: "B" }),
 ];
 const modules = combatOnly ? {} : {
-  growth: require("./crazygames-round2-growth.cjs"),
+  growth: arm === "P7" ? require("./crazygames-round2-growth-pilot.cjs") : require("./crazygames-round2-growth.cjs"),
   ui: require("./crazygames-round2-ui.cjs"),
   world: require("./crazygames-round2-world.cjs"),
 };
