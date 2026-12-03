@@ -11,6 +11,7 @@ const groups = {
   exploration: { files:["explore-controls", "explore-core", "explore-extra"], arms:["P0","P1","P2","P3","P4","P5","P6"], cap:300, count:30 },
   validation: { files:["validation-control", "validation-candidates"], arms:["P0","P3","P4"], cap:300, count:60 },
   endurance: { files:["endurance-p3"], arms:["P3"], cap:900, count:10 },
+  enduranceDiagnostic: { files:["endurance-p4"], arms:["P4"], cap:900, count:10 },
 };
 function rowsIn(file) {
   if (!fs.existsSync(file)) return [];
@@ -51,9 +52,9 @@ function routeSummary(rows,arm,route) {
 
 const review = { scope:"Normal zero-refit model, production game logic, fixed 1/60s steps, no preset equipment or rerolls" };
 for (const [set, run] of Object.entries(groups)) {
-  const seeds=seedSet(set,run.count);
+  const endurance = run.cap===900;
+  const seeds=seedSet(endurance ? "endurance" : set,run.count);
   const rows=run.files.flatMap(name => rowsIn(path.join(root,name+".json.ndjson")));
-  const endurance = set === "endurance";
   const keys = new Set();
   rows.forEach(r=>{
     assert(run.arms.includes(r.arm) && seeds.includes(r.seed));
