@@ -9,7 +9,36 @@ const [out, ...urls] = process.argv.slice(2);
 assert(out && urls.length === 3, "Usage: <new-output> <V01 URL> <V02 URL> <V03 URL>");
 fs.mkdirSync(out, { recursive: false });
 const rows = [];
-const sizes = [[907,510], [1216,684], [1920,1080]];
+const sizes = [[821,462], [907,510], [1216,684], [1920,1080]];
+
+async function checkHome(page) {
+  const geometry = await page.evaluate(() => {
+    const view = (selector) => document.querySelector(selector);
+    const rect = (node) => node.getBoundingClientRect().toJSON();
+    const stage = view(".a01-ship-visual");
+    const ship = stage.querySelector("img");
+    const visible = (node) => node.getClientRects().length > 0;
+    const info = ["#start h1", "#start .intro-copy", "#start .run-promise", "#start .cg-fusion-preview",
+      "#start .language-toggle", "#startBtn", "#continueBtn", "#dockBtn", "#recordText", "#buildStamp"]
+      .map((selector) => [selector, view(selector)]).filter(([, node]) => visible(node))
+      .map(([selector, node]) => ({ selector, ...rect(node) }));
+    const blocked = ["#startBtn", "#continueBtn", "#dockBtn"].map(view).filter(visible).filter((button) => {
+      const { x, y, width, height } = rect(button);
+      return !button.contains(document.elementFromPoint(x + width/2, y + height/2));
+    }).map((button) => button.id);
+    return { stage: rect(stage), ship: rect(ship), decoded: ship.naturalWidth > 0,
+      viewport: { width: innerWidth, height: innerHeight }, info, blocked };
+  });
+  const { stage, ship, info, blocked } = geometry;
+  const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  assert(geometry.decoded && ship.width > 0 && ship.height > 0, "Start ship image missing");
+  assert(ship.left >= stage.left - .5 && ship.right <= stage.right + .5 &&
+    ship.top >= stage.top - .5 && ship.bottom <= stage.bottom + .5, "Ship image escapes its reserved area");
+  assert.deepEqual(info.filter((item) => overlaps(stage, item)).map((item) => item.selector), [],
+    "Ship area overlaps start information");
+  assert.deepEqual(blocked, [], "Start-screen action is covered");
+  return geometry;
+}
 
 async function trial(browser, engine, url, viewport, extra = "") {
   const portrait = viewport.height > viewport.width;
@@ -20,7 +49,9 @@ async function trial(browser, engine, url, viewport, extra = "") {
   const page = await context.newPage();
   const row = { engine, browser: browser.version(), url, viewport, extra, status: "FAIL", errors: [], mediaCancellations: [] };
   rows.push(row);
-  const shot = (name) => page.screenshot({ path: path.join(out, [engine, new URL(url).port, viewport.width, extra, name].filter(Boolean).join("-") + ".png") });
+  const dimensions = viewport.width + "x" + viewport.height;
+  const shot = (name) => page.screenshot({ path: path.join(out,
+    [engine, new URL(url).port, dimensions, extra, name].filter(Boolean).join("-") + ".png") });
   const failImage = extra === "asset-recovery";
   let missing = failImage;
   page.on("pageerror", (error) => row.errors.push(String(error)));
@@ -50,7 +81,12 @@ async function trial(browser, engine, url, viewport, extra = "") {
     assert.equal(await page.evaluate(() => SurvivorDemo.artCount()), 78);
     assert.equal(await page.evaluate(() => Boolean(window.SurvivorQA)), false);
     assert(await page.locator("#startBtn").isVisible());
+    row.homeEnglish = await checkHome(page);
     await shot("home");
+    await page.locator("#start .language-toggle").click();
+    row.homeChinese = await checkHome(page);
+    await shot("home-zh");
+    await page.locator("#start .language-toggle").click();
     await page.locator("#startBtn")[portrait ? "tap" : "click"]();
     await page.waitForFunction(() => SurvivorDemo.state()?.mode === "play");
     row.playMs = await page.evaluate(() => performance.now());
@@ -95,7 +131,7 @@ async function engine(type, label, options) {
     for (const url of urls) {
       for (const [width, height] of sizes) await trial(browser, label, url, { width, height });
     }
-    for (const [width, height] of [[360,800], [390,844]]) {
+    for (const [width, height] of [[360,640], [360,800], [390,844]]) {
       await trial(browser, label, urls[2], { width, height }, "portrait");
     }
     if (label === "chrome") {

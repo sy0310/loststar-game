@@ -39,9 +39,10 @@
 <main>
 <header>
   <h1>失物号 · 星海突进</h1>
-  <p>v0.7.0 · A01 主舰与雷暴蜂群审核 · 运行源码 <code>3c8d34f</code></p>
+  <p>v0.7.0 · A01 主舰与雷暴蜂群审核 · 首页修订 <code>e28b143</code></p>
   <p>三档战斗精灵占同样的 48×48 逻辑像素。审阅时先选舰体，再看同一构筑的闪电、蜂机与命中。点击截图可打开原始 PNG。</p>
   <nav aria-label="审核目录">
+    <a href="#home-fix">开始界面修订</a>
     <a href="#ships">三档主舰</a>
     <a href="#comparison">原版与新版</a>
     <a href="#fusion">融合路线</a>
@@ -50,6 +51,12 @@
     <a href="../DELIVERY.md">验收与未完成项</a>
   </nav>
 </header>
+<section id="home-fix">
+  <h2>开始界面 · 飞船图遮挡修复</h2>
+  <p>飞船图和阴影收进独立展示区。窄屏的操作说明、开局按钮和整备入口位于图片下方，横屏的融合介绍与图片各占自己的空间。</p>
+  <div class="grid" id="home-fix-pair"></div>
+  <p class="stack"><a href="images/home-fix-360x640.png">360×640 修复后</a> · <a href="images/home-fix-390x844-zh.png">390×844 中文版</a> · <a href="images/home-fix-907x510.png">907×510 横屏</a> · <a href="../evidence/home-fix-browser.json">浏览器验证</a></p>
+</section>
 <section id="ships">
   <h2>主舰精度与碰撞位置</h2>
   <p>战斗图来自 30 架敌机同屏的隔离 QA 档。三圈分别表示敌弹基础半径 10、敌舰接触基础半径 12 和旧素材表 7 原生像素对应的 14 逻辑像素。碰撞计算还会加上对方半径。</p>
@@ -60,7 +67,7 @@
   <p>首页、首张升级和前 10 秒来自普通新档。原包保留原来居中的画幅，V03 使用 CQ2 的 16:9 横屏和原版敌机、深空场景。</p>
   <div class="grid" id="pair-grid"></div>
   <p class="stack"><a href="images/v03-battle-60.png">V03 · 60 秒</a> · <a href="images/v03-battle-120.png">120 秒</a> · <a href="images/v03-battle-180.png">180 秒</a> · <a href="images/v03-battle-300.png">300 秒首个 Boss</a></p>
-  <p><a href="images/v03-907-home.png">V03 907×510 首页</a> · <a href="images/v03-907-card.png">907×510 选卡</a> · <a href="images/v03-1216-battle.png">1216×684 战斗</a></p>
+  <p><a href="images/home-fix-907x510.png">V03 907×510 首页</a> · <a href="images/v03-907-card.png">907×510 选卡</a> · <a href="images/v03-1216-battle.png">1216×684 战斗</a></p>
 </section>
 <section id="fusion">
   <h2>雷暴蜂群</h2>
@@ -92,6 +99,8 @@
 <script>
   const figure = (name, label) => `<figure><a href="images/${name}.png" target="_blank" rel="noopener"><img loading="lazy" src="images/${name}.png" alt="${label}"></a><figcaption>${label}</figcaption></figure>`;
   const pair = (id, text) => figure("original-" + id, "原送审包 · " + text) + figure("v03-" + id, "V03 · " + text);
+  document.querySelector("#home-fix-pair").innerHTML =
+    figure("home-before-390x844", "390×844 · 修复前") + figure("home-fix-390x844", "390×844 · 修复后");
   document.querySelector("#ship-grid").innerHTML = [
     ["v01",24,45701], ["v02",32,45702], ["v03",48,45703],
   ].map(([id, size, port]) => `<article class="panel">
@@ -103,7 +112,7 @@
       <a href="../production/layers/${id}-assembled-plating.png">舰身层</a> ·
       <a href="../production/layers/${id}-assembled-reactor.png">反应堆层</a></div>
     </div>
-    <nav><a href="http://127.0.0.1:${port}/">本机试玩</a><a href="packages/lostship-v070-a01-${id}.zip">下载 ZIP</a></nav>
+    <nav><a href="http://127.0.0.1:${port}/">本机试玩</a><a href="packages/lostship-v070-a01-${id}-home-fix.zip">下载 ZIP</a></nav>
     ${figure(id+"-dense", "30 敌同屏 · QA")}
     ${figure(id+"-collision", "三套碰撞口径 · QA")}
   </article>`).join("");

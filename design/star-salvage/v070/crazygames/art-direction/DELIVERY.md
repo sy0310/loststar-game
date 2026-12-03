@@ -7,11 +7,19 @@
 | 版本 | 舰体原生尺寸 | 本机入口 | 固定包 |
 | --- | ---: | --- | --- |
 | 原送审 0.6.11 | 24×24 | [原包](http://127.0.0.1:45700/) | `add034cd587cc5f12a27631684219c88a666149b8ad6129bf9c37e7a250a2fd5` |
-| V01 | 24×24 | [试玩 V01](http://127.0.0.1:45701/) | [V01 ZIP](review/packages/lostship-v070-a01-v01.zip) |
-| V02 | 32×32 | [试玩 V02](http://127.0.0.1:45702/) | [V02 ZIP](review/packages/lostship-v070-a01-v02.zip) |
-| V03 | 48×48 | [试玩 V03](http://127.0.0.1:45703/) | [V03 ZIP](review/packages/lostship-v070-a01-v03.zip) |
+| V01 | 24×24 | [试玩 V01](http://127.0.0.1:45701/) | [V01 ZIP](review/packages/lostship-v070-a01-v01-home-fix.zip) |
+| V02 | 32×32 | [试玩 V02](http://127.0.0.1:45702/) | [V02 ZIP](review/packages/lostship-v070-a01-v02-home-fix.zip) |
+| V03 | 48×48 | [试玩 V03](http://127.0.0.1:45703/) | [V03 ZIP](review/packages/lostship-v070-a01-v03-home-fix.zip) |
 
-每档使用独立本机端口。下载的 ZIP 解压后可用任意本地 HTTP 静态服务器启动，入口为根目录 `index.html`。三档各 104 文件，约 5.11 MB。[完整 SHA-256 及构建清单](evidence/asset-and-package-checks.json)
+每档使用独立本机端口。下载的 ZIP 解压后可用任意本地 HTTP 静态服务器启动，入口为根目录 `index.html`。三档各 104 文件，约 5.11 MB。[当前固定包 SHA-256](evidence/home-fix-packages.json) · [首批包构建清单](evidence/asset-and-package-checks.json)
+
+## 开始界面遮挡修订
+
+新运行提交 `e28b143`，三档本机试玩入口已更新。390×844 中旧飞船元素约 272 CSS 像素高，容器只有 160 像素。360×640 中图片约 256 像素高，容器只有 92 像素。新版本给飞船图、背景轨道及其阴影独立的限高展示区。包体逐文件对照仅有 `index.html` 和 `src/locale.css` 变化。Chrome 与 WebKit 共通过 32 组回归，每组检查中英文首页的图片边界、信息区与按钮命中，并复测开局和续玩。
+
+[修复前后实机截图](review/index.html#home-fix) · [三档新版固定包摘要](evidence/home-fix-packages.json) · [首页中英文与操作回归](evidence/home-fix-browser.json)
+
+下方原验收记录所列运行源码、截图和录屏对应首批 A01 构建。
 
 ## G0 原图和原送审包
 
