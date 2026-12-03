@@ -169,7 +169,7 @@ body.cg-quality #upgradeList .skill .ico {
 }
 `;
 
-function build(lab, out) {
+function build(lab, out, fullArt) {
   const manifest = JSON.parse(fs.readFileSync(path.join(lab, "layout-lab-manifest.json")));
   const control = manifest.variants.find(({ id }) => id === "CQ2");
   assert(control && manifest.qualityLayer === "Q1+Q2", "Build the quality lab first");
@@ -177,9 +177,12 @@ function build(lab, out) {
     assert.equal(hash(fs.readFileSync(path.join(lab, control.id, file))), spec.sha256, "Changed control asset: " + file);
   }
   const { entries } = JSON.parse(fs.readFileSync(path.join(production, "manifest.json")));
+  const additional = fullArt ? require("./crazygames-full-art.cjs") : null;
+  const additionalRoot = path.join(production, "additional");
+  const extra = fullArt ? JSON.parse(fs.readFileSync(path.join(additionalRoot, "manifest.json"))).entries : {};
   const source = path.join(lab, control.id);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: __dirname, encoding: "utf8" }).trim();
-  const report = { version: "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
+  const report = { version: fullArt ? "0.7.0-full-art-review.1" : "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
   fs.mkdirSync(out);
   for (const variant of variants) {
     const id = variant.toLowerCase();
@@ -193,10 +196,10 @@ function build(lab, out) {
     const original = catalog.player;
     const hull = entries[id + "-hull"];
     const sizeRatio = hull.nativeSize[0] / original.nativeSize[0];
-    function install(asset, key, kind) {
-      const { nativeSize, frames, sha256 } = entries[asset];
+    function install(asset, key, kind, additionalAsset = false) {
+      const { nativeSize, frames, sha256 } = (additionalAsset ? extra : entries)[asset];
       const filename = asset + "@2x.png";
-      const data = fs.readFileSync(path.join(production, "runtime", filename));
+      const data = fs.readFileSync(path.join(additionalAsset ? additionalRoot : production, "runtime", filename));
       assert.equal(hash(data), sha256, filename);
       fs.writeFileSync(path.join(assets, filename), data);
       if (key) {
@@ -221,13 +224,20 @@ function build(lab, out) {
     install("arc-hit", "a01_arc_hit", "atlas");
     install("hive-hit", "a01_hive_hit", "atlas");
     install("hangar");
+    for (const [id, spec] of Object.entries(extra)) install(id, id, spec.kind, true);
     const file = "src/game.js";
-    write(file, rewriteGame(read(file)));
+    const game = rewriteGame(read(file));
+    write(file, additional ? additional.reviseGame(game) : game);
     write("src/art-catalog.js", "window.SurvivorArtCatalog = " + JSON.stringify(catalog, null, 2) + ";\n");
     write("src/art.js", replaceOnce(read("src/art.js"), "const scale = options.scale ?? 2;",
       "const scale = options.scale ?? entry.drawScale ?? 2;"));
-    write("src/locale.css", read("src/locale.css") + heroCss);
+    write("src/locale.css", read("src/locale.css") + heroCss + (additional?.css || ""));
+    if (additional) {
+      write("src/international-i18n.js", additional.reviseLocale(read("src/international-i18n.js")));
+      write("src/audio-engine.js", additional.reviseAudio(read("src/audio-engine.js")));
+    }
     const identity = { ...manifest.source, version: report.version + "." + id, commit,
+      artCount: Object.keys(catalog).length,
       baselineCommit: manifest.source.commit,
       dirty: Boolean(execFileSync("git", ["status", "--porcelain", "--untracked-files=no"],
         { cwd: __dirname, encoding: "utf8" }).trim()) };
@@ -239,7 +249,7 @@ function build(lab, out) {
       '<div class="a01-ship-visual" aria-hidden="true">' +
       visual.replace("./assets/actors/player@2x.png", "./assets/a01/hangar@2x.png") + "</div>");
     html = replaceOnce(html, "./assets/weapons/thunderhive@2x.png", "./assets/a01/thunderhive@2x.png");
-    write("index.html", html);
+    write("index.html", additional ? additional.reviseHtml(html) : html);
     const files = {};
     for (const file of fs.readdirSync(target, { recursive: true }).sort()) {
       const location = path.join(target, file);
@@ -255,8 +265,10 @@ function build(lab, out) {
 }
 
 if (require.main === module) {
-  const [lab, out] = process.argv.slice(2);
-  if (!lab || !out) throw Error("Usage: <quality-lab> <new-art-lab-output>");
-  build(path.resolve(lab), path.resolve(out));
+  const [lab, out, flag] = process.argv.slice(2);
+  if (!lab || !out || (flag && flag !== "--full-art")) {
+    throw Error("Usage: <quality-lab> <new-art-lab-output> [--full-art]");
+  }
+  build(path.resolve(lab), path.resolve(out), flag === "--full-art");
 }
 module.exports = { rewriteGame };

@@ -78,7 +78,7 @@ async function trial(browser, engine, url, viewport, extra = "") {
     await page.waitForFunction(() => SurvivorDemo?.ready(), null, { timeout: 20000 });
     row.identity = await page.evaluate(() => SurvivorBuild);
     row.readyMs = await page.evaluate(() => performance.now());
-    assert.equal(await page.evaluate(() => SurvivorDemo.artCount()), 78);
+    assert.equal(await page.evaluate(() => SurvivorDemo.artCount()), row.identity.artCount ?? 78);
     assert.equal(await page.evaluate(() => Boolean(window.SurvivorQA)), false);
     assert(await page.locator("#startBtn").isVisible());
     row.homeEnglish = await checkHome(page);
