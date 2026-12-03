@@ -57,9 +57,9 @@ function rewriteLayout(input,variant) {
 
 module.exports = { rewriteLayout };
 if (require.main === module) {
-  const [inputDir, outputDir] = process.argv.slice(2);
-  if (!inputDir || !outputDir || process.argv.length !== 4) {
-    throw Error("Usage: node crazygames-layout-lab.cjs <unpacked-v0611-crazygames> <new-output-dir>");
+  const [inputDir, outputDir, flag] = process.argv.slice(2);
+  if (!inputDir || !outputDir || (flag !== undefined && flag !== "--quality") || process.argv.length > 5) {
+    throw Error("Usage: node crazygames-layout-lab.cjs <unpacked-v0611-crazygames> <new-output-dir> [--quality]");
   }
   const src = path.resolve(inputDir);
   const dst = path.resolve(outputDir);
@@ -92,7 +92,11 @@ if (require.main === module) {
   const baseline = inventory(src);
   if(Object.keys(baseline).length!==87) throw Error("Expected 87 baseline files; use a clean export directory");
   const variants = ["A","B","C"].map(id=>({id,files:rewriteLayout(input,id)}));
-  const report = {status:"EXPERIMENT_ONLY_NOT_FOR_SUBMISSION",source:info,baseline,variants:[]};
+  if (flag === "--quality") {
+    const { rewriteQuality } = require("./crazygames-quality-layer.cjs");
+    for (const id of ["B","C"]) variants.push({id:id+"Q",files:rewriteQuality(variants.find(v=>v.id===id).files)});
+  }
+  const report = {status:"EXPERIMENT_ONLY_NOT_FOR_SUBMISSION",source:info,baseline,qualityLayer:flag==="--quality"?"Q1":null,variants:[]};
   fs.mkdirSync(dst,{recursive:true});
   for(const {id,files} of variants) {
     const target=path.join(dst,id);
