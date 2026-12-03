@@ -2,8 +2,8 @@
 const assert = require("node:assert/strict");
 const base = require("./crazygames-round2-growth.cjs");
 
-function reviseGame(source) {
-  let game = base.reviseGame(source, { arm: "P3" });
+function applyToP3(source) {
+  let game = source;
   const changes = [
     ['        round2Growth: "P3",', '        round2Growth: "P7",'],
     ['!["P2","P3","P4","P5","P6"].includes(rules.round2Growth)',
@@ -24,4 +24,8 @@ function reviseGame(source) {
   return game;
 }
 
-module.exports = { ...base, reviseGame };
+function reviseGame(source) {
+  return applyToP3(base.reviseGame(source, { arm: "P3" }));
+}
+
+module.exports = { ...base, reviseGame, applyToP3 };
