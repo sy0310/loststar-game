@@ -93,10 +93,11 @@ if (require.main === module) {
   if(Object.keys(baseline).length!==87) throw Error("Expected 87 baseline files; use a clean export directory");
   const variants = ["A","B","C"].map(id=>({id,files:rewriteLayout(input,id)}));
   if (flag === "--quality") {
-    const { rewriteQuality } = require("./crazygames-quality-layer.cjs");
+    const { rewriteQuality, rewriteRhythm } = require("./crazygames-quality-layer.cjs");
     for (const id of ["B","C"]) variants.push({id:id+"Q",files:rewriteQuality(variants.find(v=>v.id===id).files)});
+    for (const id of ["BQ","CQ"]) variants.push({id:id+"2",files:rewriteRhythm(variants.find(v=>v.id===id).files)});
   }
-  const report = {status:"EXPERIMENT_ONLY_NOT_FOR_SUBMISSION",source:info,baseline,qualityLayer:flag==="--quality"?"Q1":null,variants:[]};
+  const report = {status:"EXPERIMENT_ONLY_NOT_FOR_SUBMISSION",source:info,baseline,qualityLayer:flag==="--quality"?"Q1+Q2":null,variants:[]};
   fs.mkdirSync(dst,{recursive:true});
   for(const {id,files} of variants) {
     const target=path.join(dst,id);
