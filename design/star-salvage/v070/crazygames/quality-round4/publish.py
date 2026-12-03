@@ -247,7 +247,8 @@ if long_run and long_run["data"].get("captureRecovery"):
 if recording:
     regression+=["",f"直录画面覆盖 {recording['video']['span']} 秒，原声音轨覆盖 {recording['audio']['span']} 秒。"
         f"画面最大包间隔 {recording['video']['largestGap']} 秒。"
-        "录像使用实际游戏画布，选卡和结算的 HTML 层另以普通实机证据核查。"]
+        "原始游戏画布是 907×510。交付文件按像素方式等比例输出为 1920×1080，保留源画面的帧数与时间轴。"
+        "选卡和结算的 HTML 层另以普通实机证据核查。"]
 regression+=["","## 最大尖峰的时间轴","",
   "相邻帧计入游戏更新与绘制的较大耗时。主线程任务取与间隔重叠的最大值。合成器、调度与其他进程的延迟在当前页面计时中只能定位到等待窗口。",""]
 regression+=table(["运行","游戏秒","间隔 ms","游戏工作 ms","长任务 ms","场上敌人","附近事件","归因"],[
@@ -271,11 +272,11 @@ if WRITE_RAW:
     for filename in ("audio-validation.json","safari.json","prototype-regression.log"): copy(ROOT/filename,filename)
     copy(ROOT/"recorded-900/realtime.json","initial-recording-startup.json")
     copy(ROOT/"recorded-900b/recorder-before-recovery.json","recording-before-recovery.json")
-    capture=ROOT/"round4-combat-1080p.webm"
+    capture=ROOT/"round4-combat-1080p.mp4"
     if capture.is_file(): copy(capture,capture.name)
 
 longrun=[]
-for name,text in [("round4-combat-1080p.webm","1080p 完整原声战斗"),("ordinary.json","普通新档实机 · 时间、构筑及结算")]:
+for name,text in [("round4-combat-1080p.mp4","1080p 完整原声战斗"),("ordinary.json","普通新档实机 · 时间、构筑及结算")]:
     if (DEST/name).is_file(): longrun.append({"href":"../evidence/"+name,"label":text})
 deaths="120 局原轨迹逐局复验。96 次实际死亡中，79 次由接触碰撞直接触发。"
 review=dict(status=status,opening=opening_text,deaths=deaths,models=models,frames=frames,

@@ -11,7 +11,7 @@
 - [HTML 审核页](review/index.html)
 - [电影版固定 ZIP](packages/lostship-v070-round4-l6-cinematic.zip) · [机库版固定 ZIP](packages/lostship-v070-round4-l6-hangar.zip) · [SHA-256](packages/SHA256SUMS)
 - [后期死亡分析](evidence/deaths.md) · [四路线平衡](evidence/balance.md) · [实机回归和长帧](evidence/regression.md)
-- [三融合 1080p 完整原声战斗](evidence/round4-combat-1080p.webm) · [零改装普通新档实机](evidence/ordinary.json)
+- [三融合 1080p 完整原声战斗](evidence/round4-combat-1080p.mp4) · [零改装普通新档实机](evidence/ordinary.json)
 
 解压任选一个固定包，用仓库的预览服务从独立目录启动。电影版是正式验证对象。机库版沿用阶段二 C3B 的首页和守卫者 B 方向，单独保留给主创审核。
 
