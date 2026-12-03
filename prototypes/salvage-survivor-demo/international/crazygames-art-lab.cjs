@@ -92,16 +92,35 @@ function rewriteGame(game) {
 
 const heroCss = `
 /* A01 art overlay on the Q1 markup. */
-body.cg-quality .intro-art > img {
-  width: min(100%, 370px); height: auto; max-height: 53vh; max-width: 100%;
-  object-fit: contain; aspect-ratio: 224 / 174;
-  filter: drop-shadow(0 10px 0 #09071c88) drop-shadow(0 0 14px #458ef043);
-}
 body.cg-quality #start > .intro-art {
+  height: auto;
+  min-width: 0;
   background:
     linear-gradient(136deg, #090c1cc7, #30224f4d 58%, #161527ba),
     url('../assets/v062/space/deep_space@2x.png') 54% 64% / cover;
   border-color: #8275b5;
+}
+body.cg-quality .a01-ship-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(88px, 18vh, 144px);
+  flex: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+body.cg-quality .a01-ship-visual > img {
+  display: block;
+  width: min(100%, 216px);
+  height: calc(100% - 16px);
+  min-height: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 #09071c88) drop-shadow(0 0 8px #458ef043);
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cg-quality .a01-ship-visual > img { filter: none; }
 }
 @media (min-width:800px) and (min-aspect-ratio:5/4) {
   body.cg-quality #start > h1 {
@@ -113,7 +132,8 @@ body.cg-quality #start > .intro-art {
     padding: clamp(8px, 2vh, 24px);
     box-shadow: inset 0 0 38px #0c132c99, 0 0 22px #7952ce20;
   }
-  body.cg-quality .intro-art > img { width: min(100%, 440px); max-height: 39vh; }
+  body.cg-quality .a01-ship-visual { height: clamp(104px, 29vh, 330px); }
+  body.cg-quality .a01-ship-visual > img { width: min(100%, 400px); }
   body.cg-quality #start .primary {
     background: linear-gradient(100deg,#ffe3af,#ffb96a);
     color:#251a36;
@@ -159,7 +179,7 @@ function build(lab, out) {
   const { entries } = JSON.parse(fs.readFileSync(path.join(production, "manifest.json")));
   const source = path.join(lab, control.id);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: __dirname, encoding: "utf8" }).trim();
-  const report = { version: "0.7.0-a01-review", commit, control: manifest.source, variants: [] };
+  const report = { version: "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
   fs.mkdirSync(out);
   for (const variant of variants) {
     const id = variant.toLowerCase();
@@ -214,7 +234,10 @@ function build(lab, out) {
     let html = replaceOnce(read("index.html"),
       read("index.html").match(/window\.SurvivorBuild\s*=\s*\{[^;]+\};/)[0],
       "window.SurvivorBuild = " + JSON.stringify(identity) + ";");
-    html = replaceOnce(html, "./assets/actors/player@2x.png", "./assets/a01/hangar@2x.png");
+    const visual = html.match(/<div class="intro-orbit"><\/div>\s*<img\s+src="\.\/assets\/actors\/player@2x\.png"[^>]*\/>/)[0];
+    html = replaceOnce(html, visual,
+      '<div class="a01-ship-visual" aria-hidden="true">' +
+      visual.replace("./assets/actors/player@2x.png", "./assets/a01/hangar@2x.png") + "</div>");
     html = replaceOnce(html, "./assets/weapons/thunderhive@2x.png", "./assets/a01/thunderhive@2x.png");
     write("index.html", html);
     const files = {};
