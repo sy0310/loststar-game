@@ -22,7 +22,10 @@ function rewriteQuality(input){
   const body=html.match(/<body class="crazygames cg-layout-[bc]">/);
   if(!body)throw Error("Q1 must be applied after B or C layout");
   html=replaceOnce(html,body[0],body[0].replace('">',' cg-quality">'));
-  const heroAnchor='<span class="intro-star star-two">✦</span>';
+  html=replaceOnce(html,'<div class="intro-art" aria-hidden="true">','<div class="intro-art">');
+  html=replaceOnce(html,'<span class="intro-star star-one">','<span class="intro-star star-one" aria-hidden="true">');
+  html=replaceOnce(html,'<span class="intro-star star-two">','<span class="intro-star star-two" aria-hidden="true">');
+  const heroAnchor='<span class="intro-star star-two" aria-hidden="true">✦</span>';
   const tiles=fusion.map(([path,name])=>'<div class="cg-fusion-tile"><img src="'+path+'" alt="" width="40" height="40"><span>'+name+'</span></div>').join("");
   html=replaceOnce(html,heroAnchor,heroAnchor+
     '<div class="cg-fusion-preview"><strong>终极融合</strong><div class="cg-fusion-tiles">'+tiles+'</div></div>');
@@ -191,4 +194,51 @@ const qualityCSS=String.raw`
   body.cg-quality .intro-art > img {filter:none;}
 }
 `;
-module.exports={rewriteQuality,keyIndex,fusion};
+
+// Q2 experiment: shorten early regular-enemy arrival travel without increasing
+// their spawn count, health, damage, speed, weapon power or XP rewards.
+// 280 comes from the fixed-seed probe. Hold through 120s, blend back by 180s.
+// This is not yet a tested or selected release balance.
+function earlyReach(halfWidth,time,desktop,special){
+  if(!desktop||special)return halfWidth;
+  const mix=Math.max(0,Math.min(1,(time-120)/60));
+  return Math.min(halfWidth,280+(halfWidth-280)*mix);
+}
+function rewriteRhythm(input){
+  let {html,game,css}=input;
+  const body=html.match(/<body class="crazygames cg-layout-[bc] cg-quality">/);
+  if(!body)throw Error("Q2 requires Q1 layout");
+  html=replaceOnce(html,body[0],body[0].replace('">',' cg-rhythm">'));
+  game=replaceOnce(game,"  let cgImpact = null;",
+    "  let cgImpact = null;\n  let cgArrivalWorld = null, cgArrivals = [];\n  "+earlyReach.toString());
+  game=replaceOnce(game,"ex = VW / 2 + 30,","ex = earlyReach(VW / 2 + 30,g.time,cgDesktop(),special),");
+  game=replaceOnce(game,"    g.enemy.push(enemy);\n    g.metrics.spawned[type]",
+    "    g.enemy.push(enemy);\n    if (cgDesktop() && !special && g.time < 180) {\n"+
+    "      if (cgArrivalWorld !== g) { cgArrivalWorld=g; cgArrivals=[]; }\n"+
+    "      const point=toScreen(enemy.x,enemy.y);\n"+
+    "      if (point.x >= 0 && point.x <= VW && point.y >= 0 && point.y <= VH) {\n"+
+    "        cgArrivals.push({x:enemy.x,y:enemy.y,time:g.time,r:enemy.radius});\n"+
+    "        if (cgArrivals.length>32) cgArrivals.shift();\n"+
+    "      }\n"+
+    "    }\n    g.metrics.spawned[type]");
+  game=replaceOnce(game,"  function render() {\n    background();\n    if (!g || !window.SurvivorArt.loaded()) return;",
+    "  function cgDrawArrivals() {\n"+
+    "    if (cgArrivalWorld!==g || !cgDesktop()) return;\n"+
+    "    cgArrivals=cgArrivals.filter(a=>g.time>=a.time&&g.time-a.time<0.42);\n"+
+    "    if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;\n"+
+    "    ctx.save();\n"+
+    "    for(const a of cgArrivals){\n"+
+    "      const p=toScreen(a.x,a.y),t=(g.time-a.time)/0.42;\n"+
+    "      ctx.globalAlpha=(1-t)*0.65;\n"+
+    "      ctx.strokeStyle='#b697f0';ctx.lineWidth=2;\n"+
+    "      ctx.beginPath();ctx.ellipse(p.x,p.y,a.r*(1.6+t),a.r*(0.65+t*0.5),0,0,T);ctx.stroke();\n"+
+    "      ctx.strokeStyle='#d7b7ff';ctx.lineWidth=1;\n"+
+    "      ctx.beginPath();ctx.ellipse(p.x,p.y,a.r*(1+t),a.r*(0.4+t*0.4),0,0,T);ctx.stroke();\n"+
+    "    }\n"+
+    "    ctx.restore();\n"+
+    "  }\n"+
+    "  function render() {\n    background();\n    if (!g || !window.SurvivorArt.loaded()) return;\n    cgDrawArrivals();");
+  return {html,game,css};
+}
+
+module.exports={rewriteQuality,rewriteRhythm,earlyReach,keyIndex,fusion};
