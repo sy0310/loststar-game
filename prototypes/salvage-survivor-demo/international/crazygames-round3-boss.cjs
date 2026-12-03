@@ -6,7 +6,7 @@ const { execFileSync } = require("node:child_process");
 const { chromium } = require("@playwright/test");
 const { swap } = require("./crazygames-round3-rules.cjs");
 
-const [baseline, candidate, output] = process.argv.slice(2);
+const [baseline, candidate, output, selected] = process.argv.slice(2);
 assert(baseline && candidate && output,"Usage: <old URL> <new URL> <new capture directory>");
 const specs = {core:1,weaver:2,ark:1,judicator:1};
 const size = {width:1280,height:720};
@@ -30,7 +30,6 @@ async function record(browser, url, label, profile, pattern) {
     });
     await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
     await page.waitForFunction(()=>SurvivorDemo?.ready(),null,{timeout:120000});
-    await page.locator("#startBtn").click();
     const cdp = await context.newCDPSession(page);
     cdp.on("Page.screencastFrame",({data,metadata,sessionId})=>{
       void cdp.send("Page.screencastFrameAck",{sessionId}).catch(()=>{});
@@ -48,7 +47,7 @@ async function record(browser, url, label, profile, pattern) {
       g.time = 728;
       g.qaLabel = profile + " · boss art fixture";
       const boss = q.enemy("boss",0,-115,2500,profile);
-      const target = g.enemy.find(enemy=>enemy.t==="boss");
+      const target = g.enemy.find(enemy=>enemy.id===boss);
       target.facing=.16;
       target.aim=Math.PI/2;
       target.fire=8;
@@ -90,8 +89,9 @@ async function record(browser, url, label, profile, pattern) {
         }
         if (clock>=4.15 && !destroyed) {
           destroyed=true;
-          actor.hit(target,9000,false,"pulse");
-          frames.push({phase:"destroyed",clock,kills:g.kills});
+          actor.hit(target,100000,false,"pulse");
+          frames.push({phase:"destroyed",clock,kills:g.kills,hp:target.hp,damage:g.metrics.damage.pulse,
+            current:q.state()===g});
         }
         actor.hud();
         q.runRender();
@@ -114,7 +114,7 @@ async function record(browser, url, label, profile, pattern) {
     const clip=path.join(output,label+"-"+profile+".mp4");
     execFileSync("ffmpeg",["-v","error","-f","concat","-safe","0","-i",list,"-vf","fps=24,format=yuv420p",
       "-c:v","libx264","-preset","ultrafast","-crf","25","-threads","2","-movflags","+faststart",clip]);
-    assert.equal(phases.at(-1).kills,1);
+    assert.equal(phases.at(-1).kills,1,JSON.stringify({profile,label,phases}));
     assert(phases.find(item=>item.phase==="transition").hp<1250);
     assert.deepEqual(errors,[]);
     return {label,profile,...start,phases,frames:frames.length};
@@ -129,6 +129,7 @@ async function main() {
   const results = [];
   try {
     for (const [profile,pattern] of Object.entries(specs)) {
+      if (selected && !selected.split(",").includes(profile)) continue;
       const old = await record(browser,baseline,"before",profile,pattern);
       const next = await record(browser,candidate,"after",profile,pattern);
       assert.deepEqual(next.geometry,old.geometry);

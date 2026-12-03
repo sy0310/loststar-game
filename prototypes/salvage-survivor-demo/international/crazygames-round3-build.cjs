@@ -5,6 +5,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const rules = require("./crazygames-round3-rules.cjs");
+const { reviseSupport } = require("./crazygames-round3-support.cjs");
 const archive = require("./crazygames-round3-archive.cjs");
 const art = require("./crazygames-round3-art.cjs");
 const formations = require("./crazygames-round2-formations.cjs");
@@ -45,7 +46,7 @@ function build() {
     clips(process.argv[3]);
     return;
   }
-  assert(directory && Object.hasOwn(bases,home) && Object.hasOwn(rules.arms,arm),
+  assert(directory && Object.hasOwn(bases,home) && (Object.hasOwn(rules.arms,arm) || arm === "support"),
     "Usage: <new folder> [arm] [cinematic|hangar] [preview folder]");
   const [relative, hash] = bases[home];
   const zip = path.join(parent, relative);
@@ -56,7 +57,8 @@ function build() {
   const write = (name,value) => fs.writeFileSync(path.join(directory,name),value);
   const baseGame = read("src/game.js");
   const waveGame = home === "hangar" ? formations.reviseGame(baseGame) : baseGame;
-  write("src/game.js",art.reviseGame(archive.reviseGame(rules.reviseGame(waveGame,{arm,leanSave:true}))));
+  const transform = arm === "support" ? reviseSupport : rules.reviseGame;
+  write("src/game.js",art.reviseGame(archive.reviseGame(transform(waveGame,{arm,leanSave:true}))));
   write("src/persistence.js",archive.reviseStore(read("src/persistence.js")));
   write("src/locale.css",read("src/locale.css") + "\n" + fs.readFileSync(path.join(__dirname,"crazygames-round3.css"),"utf8"));
   const identity = {

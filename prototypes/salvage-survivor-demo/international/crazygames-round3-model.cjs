@@ -5,10 +5,13 @@ const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { Worker, parentPort, workerData, isMainThread } = require("node:worker_threads");
 const { createModel } = require("../tests/model-harness.cjs");
-const { arms, reviseGame } = require("./crazygames-round3-rules.cjs");
+const { arms:baseArms, reviseGame } = require("./crazygames-round3-rules.cjs");
+const { reviseSupport, supportFlags } = require("./crazygames-round3-support.cjs");
+const arms = {...baseArms,support:[...baseArms.routebalance,...supportFlags]};
+const transform = (source,options) => options.arm==="support" ? reviseSupport(source,options) : reviseGame(source,options);
 const { run, summarize, policies, routes } = require("./crazygames-round2-growth-probe.cjs");
 
-const seedBase = { explore: 0x59012000, waveExplore: 0x51410000, pilot: 0x42500000, validation: 0x76410000, endurance: 0x96600000, starters: 0x26070000 };
+const seedBase = { explore: 0x59012000, waveExplore: 0x51410000, pilot: 0x42500000, supportPilot: 0x785A0000, supportValidation: 0x6FD10000, supportEndurance: 0x54130000, validation: 0x76410000, endurance: 0x96600000, starters: 0x26070000 };
 const inputs = ["game.js", "balance.js", "art-catalog.js"];
 const starters = ["cannon", "drone", "arc", "missile", "blade", "prism", "gravity"];
 const read = (base, name) => fs.readFileSync(path.join(base, "src", name), "utf8");
@@ -26,7 +29,7 @@ async function work() {
   for (const job of jobs) {
     const key = job.arm + (job.starterFix ? ":fixed" : "");
     if (!models.has(key)) {
-      const original = reviseGame(sources["game.js"], {arm:job.arm, starter:job.starterFix ?? starterFix});
+      const original = transform(sources["game.js"], {arm:job.arm, starter:job.starterFix ?? starterFix});
       const files = { ...sources, "game.js": original.replace("const QA = false;", "const QA = true;") };
       models.set(key, (await createModel(files, {width:907,height:510})).SurvivorQA);
     }
@@ -37,10 +40,10 @@ async function work() {
 async function main() {
   const [base, output, cohort = "explore", plans = "rng,p7,focus,pair,second,fusion,recovery,combined"] = process.argv.slice(2);
   assert(base && output && seedBase[cohort], "Usage: <frozen C3A> <new prefix> <explore|waveExplore|pilot|validation|endurance|starters> [arm,...]");
-  const count = Number(process.env.R3_SEEDS || {explore:6, waveExplore:6, pilot:6, validation:60, endurance:30, starters:8}[cohort]);
+  const count = Number(process.env.R3_SEEDS || {explore:6, waveExplore:6, pilot:6, supportPilot:12, supportValidation:60, supportEndurance:30, validation:60, endurance:30, starters:8}[cohort]);
   const chosen = plans.split(",");
   assert(count > 0 && chosen.every(arm => Object.hasOwn(arms, arm)));
-  const routeCohort = ["pilot", "endurance"].includes(cohort);
+  const routeCohort = ["pilot", "endurance", "supportEndurance"].includes(cohort);
   const cap = routeCohort ? 900 : cohort === "starters" ? 60 : 300;
   const cohortSeeds = seeds(cohort, count);
   const jobs = cohortSeeds.flatMap(seed => chosen.flatMap(arm => {
@@ -54,14 +57,15 @@ async function main() {
   }));
   const source = read(base, "game.js");
   const configuredBuilds = Object.fromEntries(chosen.map(arm => [arm, {
-    legacyStarter: sha(reviseGame(source, {arm, starter:false})),
-    fixedStarter: sha(reviseGame(source, {arm, starter:true})),
+    legacyStarter: sha(transform(source, {arm, starter:false})),
+    fixedStarter: sha(transform(source, {arm, starter:true})),
     flags: arms[arm],
   }]));
   const manifest = {cohort,cap,seedCount:count,seeds:cohortSeeds,plans:chosen,expected:jobs.length,
     base:Object.fromEntries(inputs.map(name => [name, sha(read(base, name))])),
     configuredBuilds, ruleSource: sha(fs.readFileSync(require.resolve("./crazygames-round3-rules.cjs"))),
     scope:"Normal fixed-step new game. Starter comparisons simulate an already purchased reservation only."};
+  if (chosen.includes("support")) manifest.supportSource = sha(fs.readFileSync(require.resolve("./crazygames-round3-support.cjs")));
   const keyOf = row => [row.seed,row.arm,row.policy,row.route,row.starter,row.starterFix].join("/");
   const validKeys = new Set(jobs.map(keyOf));
   const completed = new Set();

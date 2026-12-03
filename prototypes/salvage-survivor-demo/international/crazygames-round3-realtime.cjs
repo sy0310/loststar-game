@@ -94,7 +94,7 @@ async function main() {
         if (!q.reward(true) || !q.pick(fusion)) throw Error("Missing fusion");
       }
       const frames = [], spikes = [], events = [], cpuTasks = [];
-      let frameBefore, modeBefore, metricsCursor = g.metrics.events.length, direction = -1;
+      let frameBefore, workBefore, modeBefore, metricsCursor = g.metrics.events.length, direction = -1;
       const began = performance.now();
       let observer;
       if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
@@ -111,10 +111,11 @@ async function main() {
             const elapsed = stamp - frameBefore;
             frames.push(elapsed);
             if (elapsed > 50) spikes.push({stamp,elapsed,time:g.time, mode:g.mode,
-              update:renderStart-updateStart,render:end-renderStart, enemies:g.enemy.length,
+              update:renderStart-updateStart,render:end-renderStart, precedingWork:workBefore, enemies:g.enemy.length,
               bullets:g.shots.length, particles:g.particles.length, bosses:g.enemy.filter(enemy => enemy.t === "boss").length});
           }
           frameBefore = stamp;
+          workBefore = {stamp, update:renderStart-updateStart, render:end-renderStart, end};
           if (modeBefore !== g.mode) events.push({event:"mode:" + g.mode,start:stamp,time:g.time});
           modeBefore = g.mode;
           while (metricsCursor < g.metrics.events.length) {
