@@ -67,6 +67,32 @@ async function replay(control, useCandidate, seed) {
   return { snapshot: plain(snapshot), rewards };
 }
 
+function openingWithReservation(q, seed, weapon) {
+  const game = q.startModel(seed, { launchPlan: { weapon, paid: 200 } });
+  assert.deepEqual(plain(game.active), { [weapon]: 1 });
+  const movement = ["d", "s", "a", "w"];
+  let firstDamage = null;
+  let firstUpgrade = null;
+  let firstOffers = null;
+  while (game.time < 60-1e-6 && ["play", "upgrade"].includes(game.mode)) {
+    if (game.mode === "upgrade") {
+      if (firstUpgrade === null) {
+        firstUpgrade = game.time;
+        firstOffers = plain(game.presented);
+      }
+      const index = game.presented.findIndex(option => option.kind === "active" &&
+        !["shield", "repairpod"].includes(option.id));
+      assert(q.select(Math.max(0,index)));
+    } else {
+      game.keys = { [movement[Math.floor(game.time/1.3)%4]]: true };
+      q.step(Math.min(.45,60-game.time));
+      if (firstDamage === null && Object.values(game.metrics.damage).some(value=>value>0)) firstDamage = game.time;
+    }
+  }
+  return { weapon, seed, firstDamage, firstUpgrade, firstOffers,
+    end:game.time, killed:game.kills, level:game.level, hp:game.p.hp };
+}
+
 async function main() {
   const q = await boot("P3");
   const p0 = await boot("P0");
@@ -80,6 +106,18 @@ async function main() {
     assert.deepEqual(plain(game.presented), plain(baseline.presented));
   }
   checks.openingPreservedAndP0P1ReplayParity = true;
+  const alternateStarters = [];
+  for (const seed of [413, 92, 38191]) {
+    for (const weapon of ["drone", "arc", "missile", "blade", "prism", "gravity"]) {
+      const control = openingWithReservation(p0, seed, weapon);
+      const candidate = openingWithReservation(q, seed, weapon);
+      assert.equal(candidate.firstDamage, control.firstDamage);
+      assert.equal(candidate.firstUpgrade, control.firstUpgrade);
+      assert.deepEqual(candidate.firstOffers, control.firstOffers);
+      alternateStarters.push({ seed, weapon, control, candidate });
+    }
+  }
+  checks.legalReservationOpeningParity = alternateStarters;
   assert.equal(source("P3")["game.js"], source("P3", true)["game.js"]);
   assert.equal(reviseLocale(read(basePath,"international-i18n.js")),reviseLocale(read(p1Path,"international-i18n.js")));
   checks.builderAcceptsEitherControlSource = true;

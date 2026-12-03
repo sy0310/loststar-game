@@ -30,7 +30,7 @@ FIXTURES=prototypes/salvage-survivor-demo/international/crazygames-round2-growth
 node "$FIXTURES" "$P0" "$P1" /tmp/lostship-growth-fixtures.json
 GROWTH_ARMS=P0,P1,P2,P3,P4,P5,P6 node "$PROBE" "$P0" "$P1" /tmp/lostship-growth-explore.json
 GROWTH_CAP=10 GROWTH_ARMS=P0,P1,P2,P3,P4,P5,P6 node "$PROBE" "$P0" "$P1" /tmp/lostship-growth-opening.json
-GROWTH_SET=validation GROWTH_ARMS=P0,P3 node "$PROBE" "$P0" "$P1" /tmp/lostship-growth-validation.json
+GROWTH_SET=validation GROWTH_ARMS=P0,P3,P4 node "$PROBE" "$P0" "$P1" /tmp/lostship-growth-validation.json
 GROWTH_SET=endurance GROWTH_ARMS=P3 node "$PROBE" "$P0" "$P1" /tmp/lostship-growth-endurance.json
 ```
 
@@ -43,7 +43,7 @@ GROWTH_SET=endurance GROWTH_ARMS=P3 node "$PROBE" "$P0" "$P1" /tmp/lostship-grow
 
 ## 规则与随机数
 
-13 组确定性检查覆盖旧档、首卡、多个有效武器、目标切换、刷新、低血修复、满槽、已满级等待战利品、已进化、融合消耗、弱势经验和精英保底。P0、P1 各用 413、92、38191 同步重放至死亡或 120 秒，候选对照的快照和选项相同。[规则测试数据](rule-fixtures.json)
+14 组确定性检查覆盖旧档、首卡、多个有效武器、目标切换、刷新、低血修复、满槽、已满级等待战利品、已进化、融合消耗、弱势经验和精英保底。P0、P1 各用 413、92、38191 同步重放至死亡或 120 秒，候选对照的快照和选项相同。[规则测试数据](rule-fixtures.json)
 
 P0 的粒子在模拟更新阶段调用 `rr()`，与选卡共用 `rand()`。受控插入单个粒子会调用四次 `rand()`。种子 413 下一次抽卡的 ID 从 `lens/singularity/lock` 变为 `prism/cannon/lock`。成长实验保留现有随机流。相同种子、相同操作并且迄今产生同样状态时可逐步对照，不同选择导致实战状态或粒子数量变化后，后续随机事件可能分叉。浏览器帧率差异和渲染负载属于单独实测。
 
@@ -74,3 +74,18 @@ Chrome 和 Playwright WebKit 均通过三个 907×510 生产脚本检查。种�
 | P1 | 83 / 150 | 32 / 150 | 31 / 83 | 20 / 27 | 1,628 | 19.5 |
 
 两组均未在 300 秒内融合。P1 确实增加进化机会，但配方策略的终局击杀中位数下降 6.2%，等级中位数下降 0.5。P1 中有 57 次精英奖励开出前已具备进化条件，其中 17 次没给高级选项。[300 秒控制逐局数据](exploration-controls-300s.ndjson.gz)
+
+
+## 300 秒 P2–P4 探索
+
+| 方案 | 全部开局存活 | 三类避险策略存活 | 全部开局进化 | 避险存活者进化 | 配方存活者进化 | 配方终局击杀 / 等级中位数 | 混合终局击杀 / 等级中位数 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P0 | 89 / 150 | 89 / 90 | 0 / 150 | 0 / 89 | 0 / 30 | 1,735.5 / 20 | 1,735.5 / 20 |
+| P1 | 83 / 150 | 83 / 90 | 32 / 150 | 31 / 83 | 20 / 27 | 1,628 / 19.5 | 1,703.5 / 20 |
+| P2 | 86 / 150 | 86 / 90 | 0 / 150 | 0 / 86 | 0 / 29 | 1,741.5 / 19.5 | 1,735.5 / 19.5 |
+| P3 | 84 / 150 | 84 / 90 | 37 / 150 | 34 / 84 | 21 / 27 | 1,663.5 / 18 | 1,784 / 20 |
+| P4 | 85 / 150 | 85 / 90 | 32 / 150 | 31 / 85 | 20 / 26 | 1,669 / 19 | 1,848 / 20.5 |
+
+三类避险策略为即时攻击、配方、混合。P3、P4 的 300 秒存活超过 80%，合计存活者进化率分别为 40.5% 和 36.5%，低于 60%。配方组存活者进化率高于 60%，两个方案的配方组终局击杀和等级中位数都低于 P0。P3 和 P4 分别有 33 局终局 ≤9 级，P0 有 34 局。P3、P4 留作待审实验。P3 是 C2/C3 的探索规则。C0 游戏代码逐字节匹配冻结 P1，C2 的游戏代码 SHA-256 是 `19851a90fdc1ea9f6ce8799000ecac61c066b66986535768d10681b3fe882601`，匹配模型中的 P3 变换，平衡文件匹配 P0。[P2–P4 逐局数据](exploration-p2-p4-300s.ndjson.gz)、[最新测试计数](model-status.json)
+
+其余 6 种预约首武器也有固定步长补测。每种武器在种子 413、92、38191 各对照 P0 和 P3，一共 36 局，最长 60 秒。用合成档写入许可的 1 级预约武器，未跑真实整备购买。所有配对首伤、首张卡时间和卡池相同。弱走位策略下，旋刃的 6 次样本在 60 秒内始终没有伤害或升级。该开局问题存在于 P0 和 P3。电弧与棱镜常见约 10.3 和 11.8 秒才出现首卡，横屏默认主炮的首卡表现不能概括其他预约开局。[预约首武器单独用例](rule-fixtures.json)
