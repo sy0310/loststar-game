@@ -34,6 +34,7 @@ builds = [
     (45833, "C2 成长", "上轮美术，本轮 P3 实验"),
     (45834, "C3A 综合", "电影首页，守卫者 A，P3 实验"),
     (45835, "C3B 综合", "机库首页，守卫者 B，P3 实验"),
+    (45837, "P7A 低火力试验", "复用 C3A 美术，在低火力局限制纯配方推荐"),
 ]
 homes = [("original", "原送审版"), ("C0", "C0"), ("C3A", "电影首页"), ("C3B", "机库首页")]
 arms = [("thunderhive", "雷暴蜂群"), ("blastwheel", "爆裂刃环"), ("eventhorizon", "星环奇点"), ("ionbastion", "星舰壁垒")]
@@ -72,6 +73,8 @@ capture_groups = [
     section("18 单位与 Boss · QA", [
         ("C1A 九个普通及访客机", "captures/weapon/full-regular.png"),
         ("C1A 五种精英", "captures/weapon/full-elite.png"),
+        ("C1A 普通／访客 · 单体攻击逐项", "captures/c1a-regular-actors.jpg"),
+        ("C1A 精英 · 单体攻击逐项", "captures/c1a-elites-actors.jpg"),
         ("C0 九个普通及访客机", "captures/weapon/previous-regular.png"),
         ("C0 五种精英", "captures/weapon/previous-elite.png"),
         ("守卫者 A 发射时", "../art/evidence/new-a-core-fire.png"),
@@ -89,6 +92,10 @@ capture_groups = [
     section("实机时间轴", [
         *((f"首轮 C3A · 普通新档 {seed} · {mark} 秒", f"captures/timeline/c3a-{seed}-{mark}.png")
           for seed in [413, 92, 38191] for mark in [10, 30, 60, 120, 180]),
+        *((f"C3A · 普通新档 · {label} · {mark} 秒", f"captures/timeline/c3a-final-{run}-{mark}.png")
+          for run, label in [("ion-413", "星舰壁垒取向"), ("blast-92", "爆裂刃环取向"), ("weak-38191", "首项无走位")]
+          for mark in [30, 60, 120, 180, 300]),
+        ("C3A 首项无走位 · 121 秒失败", "captures/timeline/c3a-final-weak-result.png"),
         *((f"C1A · 连续实机 · 预装 QA · {mark} 秒", f"captures/timeline/c1a-live-{mark}.png")
           for mark in [10, 30, 60, 180, 300, 600, 900]),
     ]),
@@ -134,6 +141,27 @@ if complete:
                   for row in complete]},
     ]
 
+holdout = model_status.get("validation", {})
+if holdout.get("complete"):
+    charts.extend([
+        {"label": "独立验证 · 300 秒存活率", "unit": "%", "max": 100,
+         "rows": [{"label": row["arm"], "value": round(row["survived"] * 100 / row["starts"], 1)}
+                  for row in holdout["adaptive"]]},
+        {"label": "独立验证 · 存活样本进化率（目标 60%）", "unit": "%", "max": 100,
+         "rows": [{"label": row["arm"], "value": round(row["evolvedAmongSurvivors"] * 100 / row["survived"], 1)}
+                  for row in holdout["adaptive"]]},
+    ])
+
+for field, name in [("endurance", "P3"), ("enduranceDiagnostic", "P4")]:
+    sample = model_status.get(field, {})
+    rows = {row["group"]: row for row in sample.get("metrics", [])}
+    if sample.get("complete"):
+        charts.append({
+            "label": name + " · 900 秒定向融合 · 每路线 10 次",
+            "unit": " / 10", "max": 10,
+            "rows": [{"label": label, "value": rows[f"{name}/{id}"]["targetFused"]} for id, label in arms],
+        })
+
 gate_rows = [
     ("a00", "A00 · 原稿", "PASS", "A", "四张 PNG 本地和 GitHub 下载均核对 SHA-256、Git blob 与尺寸。"),
     ("a01", "A01 · 主舰", "PASS", "B", "48×48、两喷口、前向与碰撞通过；满级机身仍可补充更多武装特征。"),
@@ -148,18 +176,21 @@ gate_rows = [
     ("a10", "A10 · 原声", "待人工审核", None, "两组同条件原声，Chromium 与 WebKit 38 个音频检查通过。待试听。"),
     ("b01", "B00–B08 · 成长", "FAIL", None, "早期默认主炮节奏保留。P3 仍有低火力路线，配方杀敌和进化门槛未达，继续标为实验。"),
     ("device", "真实设备与盲测", "待人工审核", None, "真实手机、低配置和高刷新率尚待实机。两名评审、十名新玩家尚待安排。"),
-    ("comp", "15 款核心竞品", "BLOCKED", None, "页面访问与实际开局分别登记，部分运行只到首屏或尚未达到完整体验口径。"),
-    ("release", "平台交付", "待人工审核", None, "审阅 ZIP 已冻结。最终广告素材与重新提审由主创决定。"),
+    ("comp", "15 款核心竞品", "BLOCKED", None, "页面访问与实际开局分别登记，13 款进入实机（含 1 款开发者 Demo），有两款未取得可确认对局。"),
+    ("release", "平台交付", "待人工审核", None, "审阅 ZIP 已冻结。最终封面与发行素材待主创审核。"),
 ]
 
 report_links = [
     ("实施记录及复现", "../README.md"), ("武器、碰撞、锚点实机对照", "../evidence/weapon-collision-comparison.json"),
+    ("14 个普通、访客和精英逐个攻击、受击和死亡", "../evidence/actor-states.json"),
     ("敌方、Boss、星域和高密度性能", "../art/WORLD.md"), ("开始页、选卡和整备实测", "../interface/README.md"),
     ("跨浏览器及两种竖屏尺寸", "../evidence/browser-entry.json"), ("原生 Safari 正常开局、暂停和续档", "../evidence/safari-desktop.json"),
     ("原生 Microsoft Edge 测试", "../evidence/edge-desktop.json"),
+    ("P7A 与冻结 C3A 的浏览器首卡", "../evidence/p7-browser.json"),
     ("成长实验规程、存档、失败样本与模型文件", "../growth/README.md"), ("模型数量与分组指标", "../growth/model-status.json"),
     ("持续 900 秒实机 QA 帧率", "../evidence/qa-realtime-endurance.json"), ("竞品实玩与阻塞记录", "../evidence/COMPETITORS.md"),
     ("真实录音浏览器音频检查", "../evidence/audio-browser.json"),
+    ("技术报告及复现边界", "../evidence/TECHNICAL.md"),
     ("C0 帧时间原始数据", "../evidence/c0-performance.json"),
     ("C1A 帧时间原始数据", "../evidence/c1a-performance.json"),
     ("C3A 帧时间原始数据", "../evidence/c3a-performance.json"),
