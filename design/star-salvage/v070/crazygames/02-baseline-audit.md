@@ -3,7 +3,7 @@
 ## 基线身份
 - 英文名称 Lostship: Star Surge；运行提交 `da82075448ef6c6683bd1aaab2be61400ebcf984`，原送审 ZIP SHA-256 `add034cd587cc5f12a27631684219c88a666149b8ad6129bf9c37e7a250a2fd5`，87 文件，5,390,771 原始字节。
 - 本专项以 PR #5 head `dfb9f0480e1ddc8783ff6d0ec92c73d1e7f89c6d` 为父提交。[原记录](../../v0611/crazygames/README.md)。GitHub compare 显示原运行提交之后仅增加 README 与两张截图；未改运行代码。
-- [原 PR #5](https://github.com/sy0310/loststar-game/pull/5) 当前正文记载人工 QA 待完成，评论为空。主创报告未通过上线，但没有原始拒绝通知或 Basic Launch 数据。当前已查历史对话/仓库/开放浏览器标签，未找到实际拒审通知；未登录开发者后台查数据。**不能判定拒审属于初次 QA、仍在审核或 Basic Launch KPI。**
+- [原 PR #5](https://github.com/sy0310/loststar-game/pull/5) 历史记录人工 QA 待完成。2026-12-03 主创提供开发者后台截图：Lostship: Star Surge，提交日期 2026-11-27，Action，Basic 页签，REJECTED。平台通知 “Your submission has been rejected”；团队反馈原文：“The overall quality of the game does not yet meet the expectations of our platform”。Metrics 页显示获取数据失败。按 [官方 FAQ](https://docs.crazygames.com/faq/)，通过初次 QA 后才进入真实玩家 Basic Launch；本次证据支持初次提交质量拒审的判断，未见实际进入玩家测试的证据，不能把 Metrics 请求失败解释为 KPI 不达标。具体扣分项仍未披露。原图含账户信息，仅转录必要内容，不上传公开仓库。
 - 国内微信备案账号、TapTap、旧版 ZIP 和历史存档全部保持原状。仅独立 Draft PR，不提交平台。
 
 ## 源码与历史证据
@@ -18,16 +18,16 @@
 | R07 | 兼容性 | 原平台预览开局、选卡、暂停、结算通过；移动 WebKit 模拟触控开局失败；Chromebook、高刷新屏未覆盖。桌面首轮申请，移动触控不是桌面 Basic 的必然拒因。 | P0 / 已知缺口 |
 | R08 | 存档 | IndexedDB 持久化、旧档迁移及本地容错已有验证记录。跨设备未核验；Basic 无 SDK 合规，Full 阶段按平台要求另做。 | P1 / 待复现 |
 | R09 | 素材 | 历史三封面、横竖16.6秒预览，横版采用星云填充；有真实进阶存档。新封面与新战斗录屏要从最终同包重新生成，不借竞品图、不冒充实机。 | P1 / 待验证平台素材字段 |
-| R10 | 原始通知 | 无拒审原文；无平台 KPI；虫潮反攻成功的具体 Basic/Full 状态和提交包未获后台证据。 | BLOCKED / 不能编造 |
+| R10 | 原始通知 | 用户提供后台拒审截图；已确认总体质量反馈，未披露具体项。Metrics 获取失败；虫潮反攻成功的具体 Basic/Full 状态和提交包仍待核查。 | 反馈已确认 / 具体原因未知 |
 
 源文件：[style.css](../../../../prototypes/salvage-survivor-demo/src/style.css)、[game.js](../../../../prototypes/salvage-survivor-demo/src/game.js)、[build.py](../../../../prototypes/salvage-survivor-demo/international/build.py)；以 PR #5 基线及行号为准。
 
 ## 待补的原始记录（可在本地浏览器完成）
-1. CrazyGames 开发者后台打开该游戏详情，保存状态、提交日期/版本、QA 评论全文、实际设备配置、历史审核回执。若仍在审核不得当作拒绝。若已进 Basic，导出指标逐日数据与反馈；若初审失败，不虚构 CTR 或留存。
+1. 已取得原拒审状态、提交日期和可见反馈全文。若 Game Versions 或邮件另有详细反馈，再补录；可通过 Support 请求更具体的意见，但不把平台补充回复作为工程推进前提。没有实际玩家测试证据，不虚构 CTR 或留存。
 2. 同样记录《虫潮反攻》实际过审版本、Basic/Full 阶段、是否桌面/移动、原始审核结论。仅用作内部对照。
 3. 找回原 ZIP，先校验 SHA；找不到则从 da820754 构建，并区分原始 ZIP 与重建 ZIP（ZIP 时间戳可能不同）。
 4. 在 821×462、907×510、1216×684、1920×1080 DPR1 执行实际同包新档开局、30s/60s/120s/180s/300s、升级、暂停、失焦、刷新续档与结算。附原始录像、截图、浏览器日志、SHA。
 5. 分别测试 Chrome/Edge/Safari，4GB Chromebook 或真实等效低配（如仅模拟必须注明），60/144/165 Hz 物理一致性；如果移动未验收则保持 desktop-only 申请。原始数据不得用历史通过计数替代。
 
 ## G2 判定
-源代码静态核查已完成，原始审核通知、实际复现和同平台对照尚未完成。横屏可以做隔离原型，但不能宣称修复了真实拒审原因。只有 G1 实测、G2 原包复现和 G3 同种子对照通过才进入正式玩法改动。
+源代码静态核查及总体质量拒审通知转录已完成；具体扣分点未知，原包实际复现和同平台对照尚未完成。横屏只是待验证的体验方案，不是已证实拒审原因。只有 G1 实测、G2 原包复现和 G3 同种子对照通过才进入正式玩法改动。
