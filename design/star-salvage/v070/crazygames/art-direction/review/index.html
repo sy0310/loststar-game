@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · 星海突进 — A01 实机审核</title>
+<style>
+  :root { color-scheme: dark; --bg:#111120; --panel:#1a1a2d; --line:#524674; --ink:#f6edff; --muted:#c3b7d5; --link:#9aebfa; --warm:#ffcc8d; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif }
+  main { max-width:1440px; margin:auto; padding:clamp(14px,4vw,58px) }
+  header { border-bottom:1px solid var(--line); padding-bottom:26px }
+  h1 { font-size:clamp(28px,5vw,58px); margin:0 0 9px; line-height:1.12 }
+  h2 { font-size:clamp(21px,3vw,32px); margin:0 0 16px }
+  h3 { margin:0 0 8px; font-size:19px }
+  p { color:var(--muted); margin:8px 0 }
+  a { color:var(--link); text-underline-offset:3px }
+  nav { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:18px }
+  nav a { min-height:34px; display:inline-flex; align-items:center }
+  section { padding:25px 0; border-bottom:1px solid var(--line) }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .variants { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .panel,figure { background:var(--panel); border:1px solid var(--line); padding:12px; margin:0 }
+  figcaption { padding-top:6px; color:var(--muted) }
+  img,video { display:block; width:100%; height:auto }
+  video { background:#060613; aspect-ratio:16 / 9 }
+  .assets { display:flex; align-items:center; gap:15px; padding:12px 0 }
+  .assets img { width:96px; aspect-ratio:1; image-rendering:pixelated }
+  .tag { color:var(--warm); font-weight:700 }
+  .stack { margin-top:14px }
+  details { padding:8px 0 }
+  summary { cursor:pointer; color:var(--link) }
+  .table-wrap { overflow-x:auto }
+  table { width:100%; border-collapse:collapse }
+  th,td { padding:9px; border-bottom:1px solid var(--line); text-align:left }
+  th { color:var(--warm) }
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--warm); outline-offset:4px }
+  @media(max-width:650px) { .grid,.variants { grid-template-columns:1fr } }
+</style>
+<main>
+<header>
+  <h1>失物号 · 星海突进</h1>
+  <p>v0.7.0 · A01 主舰与雷暴蜂群审核 · 运行源码 <code>3c8d34f</code></p>
+  <p>三档战斗精灵占同样的 48×48 逻辑像素。审阅时先选舰体，再看同一构筑的闪电、蜂机与命中。点击截图可打开原始 PNG。</p>
+  <nav aria-label="审核目录">
+    <a href="#ships">三档主舰</a>
+    <a href="#comparison">原版与新版</a>
+    <a href="#fusion">融合路线</a>
+    <a href="#recordings">1080p 实录</a>
+    <a href="#baseline">原包矩阵</a>
+    <a href="../DELIVERY.md">验收与未完成项</a>
+  </nav>
+</header>
+<section id="ships">
+  <h2>主舰精度与碰撞位置</h2>
+  <p>战斗图来自 30 架敌机同屏的隔离 QA 档。三圈分别表示敌弹基础半径 10、敌舰接触基础半径 12 和旧素材表 7 原生像素对应的 14 逻辑像素。碰撞计算还会加上对方半径。</p>
+  <div class="grid variants" id="ship-grid"></div>
+</section>
+<section id="comparison">
+  <h2>原版与 V03 实际画面</h2>
+  <p>首页、首张升级和前 10 秒来自普通新档。原包保留原来居中的画幅，V03 使用 CQ2 的 16:9 横屏和原版敌机、深空场景。</p>
+  <div class="grid" id="pair-grid"></div>
+  <p class="stack"><a href="images/v03-battle-60.png">V03 · 60 秒</a> · <a href="images/v03-battle-120.png">120 秒</a> · <a href="images/v03-battle-180.png">180 秒</a> · <a href="images/v03-battle-300.png">300 秒首个 Boss</a></p>
+  <p><a href="images/v03-907-home.png">V03 907×510 首页</a> · <a href="images/v03-907-card.png">907×510 选卡</a> · <a href="images/v03-1216-battle.png">1216×684 战斗</a></p>
+</section>
+<section id="fusion">
+  <h2>雷暴蜂群</h2>
+  <p>护航蜂机与电弧各与对应配件升到 5 级，经精英奖励进化为猎手蜂群与星链雷网，再通过真实融合选卡装备雷暴蜂群。以下为隔离 QA 档，逐段触发原规则。</p>
+  <div class="grid" id="fusion-grid"></div>
+</section>
+<section id="recordings">
+  <h2>1080p 原声音画</h2>
+  <p>普通开局由脚本通过实际鼠标与选卡按钮操作。融合实录使用隔离 QA 构筑。游戏原声来自原有混音总线；首页等待开局时自然安静。</p>
+  <div class="grid" id="videos"></div>
+</section>
+<section id="baseline">
+  <h2>原包与横屏实验</h2>
+  <p>A 的 87 个运行文件与送审 ZIP 内容逐字节一致。B/C 各自用于比较 4:3 和 16:9；Q 带首页与选卡层，Q2 带已经单独建模的前期入场节奏。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">方案</th><th scope="col">907×510 首页</th><th scope="col">战斗</th><th scope="col">选卡</th><th scope="col">1080p 开局片段</th></tr></thead>
+    <tbody id="layout-rows"></tbody>
+  </table></div>
+  <details><summary>原包 QA · 精英、Boss 和其余三条融合</summary>
+    <div class="grid stack" id="other-scenes"></div>
+  </details>
+</section>
+<section>
+  <h2>素材、包体与验证</h2>
+  <p><a href="../production/manifest.json">原生尺寸、锚点、帧数与哈希</a> · <a href="../production/draw_assets.py">可编辑绘制源</a> · <a href="../evidence/asset-and-package-checks.json">素材与包体验证</a> · <a href="../evidence/index.json">测试索引</a></p>
+  <p>审核签收待主创完成。敌机、Boss、环境、其余融合与音效的全面升级在签收后推进。</p>
+</section>
+</main>
+<script>
+  const figure = (name, label) => `<figure><a href="images/${name}.png" target="_blank" rel="noopener"><img loading="lazy" src="images/${name}.png" alt="${label}"></a><figcaption>${label}</figcaption></figure>`;
+  const pair = (id, text) => figure("original-" + id, "原送审包 · " + text) + figure("v03-" + id, "V03 · " + text);
+  document.querySelector("#ship-grid").innerHTML = [
+    ["v01",24,45701], ["v02",32,45702], ["v03",48,45703],
+  ].map(([id, size, port]) => `<article class="panel">
+    <h3>${id.toUpperCase()} · ${size}×${size} 原生</h3>
+    <div class="assets">
+      <a href="../production/native/${id}-assembled.png"><img src="../production/native/${id}-assembled.png" alt="${id.toUpperCase()} 透明主舰"></a>
+      <div><a href="../production/native/${id}-assembled.png">原生 PNG</a> ·
+      <a href="../production/runtime/${id}-assembled@2x.png">2× PNG</a><br>
+      <a href="../production/layers/${id}-assembled-plating.png">舰身层</a> ·
+      <a href="../production/layers/${id}-assembled-reactor.png">反应堆层</a></div>
+    </div>
+    <nav><a href="http://127.0.0.1:${port}/">本机试玩</a><a href="packages/lostship-v070-a01-${id}.zip">下载 ZIP</a></nav>
+    ${figure(id+"-dense", "30 敌同屏 · QA")}
+    ${figure(id+"-collision", "三套碰撞口径 · QA")}
+  </article>`).join("");
+  document.querySelector("#pair-grid").innerHTML = [["home","首页"],["battle-10","10 秒实战"],["first-upgrade","首次升级"],["natural-result","普通新档结算（原包战败 / V03 主动结束）"]].map(([id,label]) => pair(id,label)).join("");
+  document.querySelector("#fusion-grid").innerHTML = [["ordinary","基础蜂机与电弧"],["evolved","双进化"],["fusion-card","雷暴蜂群融合选卡"],["thunderhive","六架蜂机与连锁命中"]].map(([id,label]) => pair(id,label)).join("");
+  document.querySelector("#videos").innerHTML = [
+    ["v03-home","V03 首页"],["v03-opening","V03 普通开局与选卡"],
+    ["v03-fusion-choice","V03 真实融合选卡到命中 · QA"],
+    ["v03-thunderhive","V03 持续连锁命中 · QA"],["original-opening","原包普通开局"],
+    ["original-thunderhive","原包雷暴蜂群 QA"]
+  ].map(([id,label]) => `<figure><video controls playsinline preload="none" aria-label="${label}"><source src="videos/${id}.mp4" type="video/mp4"></video><figcaption>${label} · <a href="videos/${id}.mp4">下载 MP4</a></figcaption></figure>`).join("");
+  document.querySelector("#layout-rows").innerHTML = ["A","B","C","BQ","CQ","BQ2","CQ2"].map(id => `<tr>
+    <th scope="row">${id}</th><td><a href="images/${id}-907-home.png">首页</a></td>
+    <td><a href="images/${id}-907-battle.png">战斗</a></td>
+    <td><a href="images/${id}-907-upgrade.png">选卡</a></td>
+    <td><a href="videos/${id==="A" ? "original-opening" : "g0-"+id.toLowerCase()}.mp4">打开 MP4</a></td></tr>`).join("");
+  document.querySelector("#other-scenes").innerHTML = [
+    ["elite","精英"],["boss","Boss"],["blastwheel","爆裂刃环"],["eventhorizon","星环奇点"],["ionbastion","星舰壁垒"]
+  ].map(([id,label]) => figure("original-"+id,label+" · 原包 QA")).join("");
+</script>
+</html>

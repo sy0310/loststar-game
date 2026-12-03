@@ -7,8 +7,8 @@ const { chromium } = require("@playwright/test");
 const { steer } = require("../tests/capture-v065.cjs");
 
 const [url, destination, kind, canRecord] = process.argv.slice(2);
-assert(url && destination && ["natural", "fixture", "parity", "performance"].includes(kind),
-  "Usage: <url> <new-output-dir> <natural|fixture|parity|performance> [--record]");
+assert(url && destination && ["natural", "fixture", "fusion-choice", "parity", "performance"].includes(kind),
+  "Usage: <url> <new-output-dir> <natural|fixture|fusion-choice|parity|performance> [--record]");
 const out = path.resolve(destination);
 fs.mkdirSync(out, { recursive: false });
 const report = { url, kind, errors: [], mediaCancellations: [], capture: [], screenshots: [] };
@@ -81,7 +81,7 @@ async function startCompositor(context, page, name, audio) {
 
 function summarize(g) {
   return { seconds: g.time, level: g.level, kills: g.kills, credits: g.credits,
-    hp: g.p.hp, mode: g.mode, enemy: g.enemy.length, evolved: g.evolved, fused: g.fused, events: g.metrics.events };
+    hp: g.p.hp, maxhp: g.p.maxhp, mode: g.mode, enemy: g.enemy.length, evolved: g.evolved, fused: g.fused, events: g.metrics.events };
 }
 
 async function natural(context, page) {
@@ -101,6 +101,7 @@ async function natural(context, page) {
   let held = false, direction = -1, milestone = 0, firstCard = false;
   const marks = [10, 30, 60, 120, 180, 300];
   const max = Number(process.env.A01_NATURAL_SECONDS || 300);
+  const exitLoop = process.env.A01_EXIT_LOOP === "1";
   const start = Date.now();
   const cards = page.locator("#upgradeList [data-pick]");
   const route = ["arc","drone","lock","capacitor","hunterswarm","chainstorm","thunderhive"];
@@ -133,7 +134,7 @@ async function natural(context, page) {
         await stop();
         stop = null;
       }
-      if (g.time >= max) break;
+      if (g.time >= max || (exitLoop && g.credits >= 60 && g.time >= 20)) break;
       if (!held) {
         await page.mouse.move(1340, 800);
         await page.mouse.down();
@@ -149,11 +150,27 @@ async function natural(context, page) {
   if (held) await page.mouse.up();
   if (stop) await stop();
   report.end = summarize(await page.evaluate(() => SurvivorDemo.state()));
+  if (exitLoop && report.end.mode === "play") {
+    await page.keyboard.press("p");
+    await page.locator("#leaveBtn").click();
+    await page.waitForFunction(() => SurvivorDemo.state()?.mode === "results" && !SurvivorDemo.saving());
+    report.end = summarize(await page.evaluate(() => SurvivorDemo.state()));
+    report.voluntaryExit = true;
+  }
   if (report.end.mode === "results") {
     await snap(page, "natural-result");
+    if (exitLoop && await page.locator("#upgradeHullBtn").isEnabled()) {
+      const before = await page.evaluate(() => SurvivorDemo.profile());
+      await page.locator("#upgradeHullBtn").click();
+      await page.waitForFunction((hull) => SurvivorDemo.profile().hull > hull, before.hull);
+      const after = await page.evaluate(() => SurvivorDemo.profile());
+      report.purchase = { before, after };
+    }
     await page.locator("#retryBtn").click();
     await page.waitForFunction(() => SurvivorDemo.state()?.mode === "play");
     report.restart = true;
+    report.nextMaxHull = await page.evaluate(() => SurvivorDemo.state().p.maxhp);
+    if (report.purchase) assert(report.nextMaxHull > report.end.maxhp);
   }
 }
 
@@ -206,7 +223,7 @@ async function stage(page, name, debug = false, replay = false) {
       g.p.shield = 8;
     }
     if (name === "elite" || name === "boss") q.enemy(name, 65, -110, 7000, name === "boss" ? "core" : "hunter");
-    else for (let i = 0, count = name === "card" ? 0 : 30; i < count; i++) {
+    else for (let i = 0, count = 30; i < count; i++) {
       const angle = (i + .35) * Math.PI * 2 / count;
       const radius = 110 + (i % 5) * 27;
       q.enemy(i % 2 ? "ranger" : "skimmer", Math.cos(angle) * radius, Math.sin(angle) * radius, 1400);
@@ -276,6 +293,32 @@ async function fixtures(context, page) {
   assert(report.scenes.thunderhive.damage.thunderhive > 0);
 }
 
+async function fusionChoice(context, page) {
+  const setup = await stage(page, "card");
+  const index = setup.presented.indexOf("thunderhive");
+  assert(index >= 0);
+  const card = page.locator("#upgradeList [data-pick]").nth(index);
+  await card.waitFor({ state: "visible" });
+  await snap(page, "before-choice");
+  const stop = await startCompositor(context, page, "fusion-choice-take", true);
+  await sleep(1000);
+  await card.click();
+  await page.waitForFunction(() => {
+    const state = SurvivorDemo.state();
+    return state?.fused.thunderhive && state.metrics.damage.thunderhive > 0;
+  });
+  await snap(page, "after-choice");
+  await sleep(7000);
+  await stop();
+  report.outcome = await page.evaluate(() => {
+    const g = SurvivorDemo.state();
+    return { acts: g.metrics.events.filter((event) => event.kind === "evo" || event.kind === "fusion"),
+      orbits: SurvivorQA.orbits().drone.length, damage: g.metrics.damage.thunderhive, shots: g.metrics.shots.hive };
+  });
+  assert.equal(report.outcome.orbits, 6);
+  assert(report.outcome.shots > 0 && report.outcome.damage > 0);
+}
+
 async function parity(page) {
   report.checks = await page.evaluate(() => {
     const q = SurvivorQA, art = SurvivorArt.catalog;
@@ -321,7 +364,11 @@ async function parity(page) {
 async function performanceCheck(page) {
   await stage(page, "thunderhive");
   report.performance = await page.evaluate(async () => {
+    const fixture = SurvivorQA.state();
+    for (const enemy of fixture.enemy) enemy.hp = enemy.maxhp = 1e7;
+    fixture.p.inv = 35;
     const intervals = [];
+    const heapStart = performance.memory?.usedJSHeapSize ?? null;
     await new Promise((resolve) => {
       let first, previous;
       function tick(now) {
@@ -337,7 +384,8 @@ async function performanceCheck(page) {
     const p = (q) => intervals[Math.floor((intervals.length-1)*q)];
     const g = SurvivorDemo.state();
     return { frames: intervals.length, p50: p(.5), p95: p(.95), p99: p(.99), max: intervals.at(-1),
-      fps: intervals.length / 30, gameSeconds: g.time, ships: g.enemy.length, audio: SurvivorAudio.inspect() };
+      fps: intervals.length / 30, gameSeconds: g.time, ships: g.enemy.length, heapStart,
+      heapEnd: performance.memory?.usedJSHeapSize ?? null, audio: SurvivorAudio.inspect() };
   });
 }
 
@@ -371,6 +419,7 @@ async function run() {
       await page.locator("#startBtn").click();
       await page.waitForFunction(() => !SurvivorDemo.saving());
       if (kind === "fixture") await fixtures(context, page);
+      if (kind === "fusion-choice") await fusionChoice(context, page);
       if (kind === "parity") await parity(page);
       if (kind === "performance") await performanceCheck(page);
     }
