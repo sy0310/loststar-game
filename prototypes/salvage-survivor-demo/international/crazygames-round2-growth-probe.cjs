@@ -310,6 +310,6 @@ async function main() {
 }
 if(isMainThread) {
   if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});
-  module.exports = { summarize, seedSet, policies, routes };
+  module.exports = { summarize, seedSet, policies, routes, dist, weapons };
 }
 else worker().catch(e=>{console.error(e);process.exitCode=1;});
