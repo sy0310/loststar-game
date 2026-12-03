@@ -17,6 +17,30 @@ function keyIndex(mode,event){
      ["INPUT","TEXTAREA","SELECT"].includes(event.target?.tagName))return -1;
   return /^[1-3]$/.test(event.key)?Number(event.key)-1:-1;
 }
+
+// Shows the current genuine build recipe; never influences the random card pool,
+// upgrade cost, RNG, profile, save format or game balance.
+function routeProgress(game,recipes,fusions,names,activeMax,passiveMax){
+  if(!game)return null;
+  const active=game.active||{},passive=game.passive||{},evolved=game.evolved||{},fused=game.fused||{};
+  const available=recipes.filter(([a])=>active[a]>0);
+  const chosen=available.find(([a])=>a===game.buildFocus) ||
+    available.slice().sort((a,b)=>(active[b[0]]||0)-(active[a[0]]||0))[0];
+  if(!chosen)return null;
+  const [weapon,support,result]=chosen;
+  const advanced=fusions.find(([a,b,id])=>(a===weapon||b===weapon)&&!fused[id]);
+  const hasEvolved=Boolean(evolved[weapon]);
+  const basic=(hasEvolved?"✓ ":"")+(names[weapon]||weapon)+" "+(active[weapon]||0)+"/"+activeMax+
+    " ＋ "+(names[support]||support)+" "+(passive[support]||0)+"/"+passiveMax+" → "+(names[result]||result);
+  let ultimate="";
+  if(advanced){
+    const [a,b,id]=advanced,ra=recipes.find(x=>x[0]===a),rb=recipes.find(x=>x[0]===b);
+    if(ra&&rb)ultimate=(evolved[a]?"✓ ":"")+(names[ra[2]]||ra[2])+" ＋ "+
+      (evolved[b]?"✓ ":"")+(names[rb[2]]||rb[2])+" → "+(names[id]||id);
+  }
+  return {basic,ultimate};
+}
+
 function rewriteQuality(input){
   let {html,game,css}=input;
   const body=html.match(/<body class="crazygames cg-layout-[bc]">/);
@@ -29,10 +53,11 @@ function rewriteQuality(input){
   const tiles=fusion.map(([path,name])=>'<div class="cg-fusion-tile"><img src="'+path+'" alt="" width="40" height="40"><span>'+name+'</span></div>').join("");
   html=replaceOnce(html,heroAnchor,heroAnchor+
     '<div class="cg-fusion-preview"><strong>终极融合</strong><div class="cg-fusion-tiles">'+tiles+'</div></div>');
+  html=replaceOnce(html,'<p class="small" id="fusionGuide"></p>','<p class="small" id="fusionGuide"></p><div id="cgRouteGuide" class="cg-route-guide" hidden><div id="cgRouteBasic"></div><div id="cgRouteUltimate"></div></div>');
   // A local, nonpersistent visual cue. No RNG calls, no new gameplay state.
   game=replaceOnce(game,"  function resize() {",
     "  const cgDesktop = () => window.matchMedia?.("+JSON.stringify(desktopQuery)+")?.matches === true;\n"+
-    "  let cgImpact = null;\n  "+keyIndex.toString()+"\n  function resize() {");
+    "  let cgImpact = null;\n  "+keyIndex.toString()+"\n  "+routeProgress.toString()+"\n  function resize() {");
   game=replaceOnce(game,'      g.metrics.shieldsBlocked++;',
     '      g.metrics.shieldsBlocked++;\n      cgImpact = { world:g, time:g.time, type:"shield" };');
   game=replaceOnce(game,'    g.metrics.shipDamage += damage;',
@@ -70,6 +95,9 @@ function rewriteQuality(input){
     '      return;\n'+
     '    }');
   game=replaceOnce(game,'    updateRerollButton();\n    $("upgradeBuild").textContent =',
+    '    const cgRoute=cgDesktop()?routeProgress(g,EVO,FUSION,NAMES,activeMaximum(),passiveMaximum()):null;\n'+
+    '    $("cgRouteGuide").hidden=!cgRoute;\n'+
+    '    if(cgRoute){ $("cgRouteBasic").textContent=cgRoute.basic; $("cgRouteUltimate").textContent=cgRoute.ultimate; $("cgRouteUltimate").hidden=!cgRoute.ultimate; }\n'+
     '    if (cgDesktop()) for (const button of $("upgradeList").querySelectorAll?.("[data-pick]") || []) {\n'+
     '      button.setAttribute("aria-keyshortcuts",String(Number(button.dataset.pick)+1));\n'+
     '    }\n    updateRerollButton();\n    $("upgradeBuild").textContent =');
@@ -84,6 +112,7 @@ function rewriteQuality(input){
 const qualityCSS=String.raw`
 /* Q1 presentation hypothesis. Original PNGs, no substitute art, no extra network dependencies. */
 .cg-fusion-preview { display:none; }
+.cg-route-guide {display:none;}
 @media (min-width:800px) and (min-aspect-ratio:5/4) {
   body.cg-quality #start {
     width:100%; left:0; transform:none;
@@ -168,6 +197,9 @@ const qualityCSS=String.raw`
   body.cg-quality #upgradeList .skill .tag {color:#a3e4ee;font-size:11px;}
   body.cg-quality #upgradeList .skill .rank {color:#ffe1a9;}
   body.cg-quality #upgrade .build-footer {font-size:12px;}
+  body.cg-quality #upgrade #fusionGuide {display:none;}
+  body.cg-quality #upgrade .cg-route-guide {display:grid;gap:3px;font-size:11px;line-height:1.35;padding:6px 10px;text-align:center;background:#111c30;border:1px solid #60768e;color:#c6e6ef;overflow-wrap:anywhere;}
+  body.cg-quality #cgRouteUltimate {color:#f4d59c;}
   body.cg-quality #toast.visible {
     background:#142538eF;border:1px solid #73d9e8;color:#e6f9f9;
     width:fit-content;max-width:80%;left:50%;transform:translateX(-50%);
@@ -241,4 +273,4 @@ function rewriteRhythm(input){
   return {html,game,css};
 }
 
-module.exports={rewriteQuality,rewriteRhythm,earlyReach,keyIndex,fusion};
+module.exports={rewriteQuality,rewriteRhythm,earlyReach,keyIndex,fusion,routeProgress};
