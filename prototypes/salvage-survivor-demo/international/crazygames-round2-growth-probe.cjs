@@ -100,7 +100,7 @@ function measure(g) {
     attackCount:weapons.filter(id=>g.active[id]).length + Object.keys(g.fused).length };
 }
 
-async function run(q, job, cap) {
+async function run(q, job, cap, hooks = {}) {
   const g = q.startModel(job.seed, job.starter ? { launchPlan:{weapon:job.starter} } : {});
   const random = pickerRng(job.seed);
   const route = routes.find(({id})=>id===job.route);
@@ -133,7 +133,7 @@ async function run(q, job, cap) {
         )[0];
         if (target && g.level >= 3) q.setGrowthRoute(target.actives[0]);
       }
-      const selection=choose(g,job.policy,random,route);
+      const selection=(hooks.choose || choose)(g,job.policy,random,route);
       for (const data of routes) if (options.some(({id})=>id===data.id)) progress[data.id].firstOffer ??=g.time;
       const ready = routes.flatMap(({actives, passives, evolutions})=>actives.flatMap((id,i)=>
         g.active[id]===5 && g.passive[passives[i]]===5 && !g.evolved[id] ? [evolutions[i]] : []));
@@ -163,11 +163,12 @@ async function run(q, job, cap) {
       const d = Math.floor(g.time / 1.3) % compass.length;
       g.keys = {[compass[d]]:true};
     } else if (g.time >= aimAt) {
-      direction=steer(g,direction,true,{...viewport,hudTop:105});
-      g.keys=Object.fromEntries(inputDirections[direction].map(key=>[key,true]));
+      direction=(hooks.steer || steer)(g,direction,true,{...viewport,hudTop:105});
+      g.keys=Object.fromEntries((inputDirections[direction] || []).map(key=>[key,true]));
       aimAt=g.time+.35;
     }
     q.step(Math.min(.45, cap-g.time));
+    hooks.sample?.(g);
     if (firstFire===null && Object.keys(g.metrics.shots).some(id=>id==="pulse"||weapons.includes(id))) firstFire=g.time;
     if (firstThreat===null && g.enemy.some(enemy=>Math.hypot(enemy.x-g.p.x,enemy.y-g.p.y)<230)) firstThreat=g.time;
     if (g.kills>clock) {
@@ -313,4 +314,4 @@ async function main() {
 if (require.main === module) {
   (isMainThread ? main() : worker()).catch(error => { console.error(error); process.exitCode = 1; });
 }
-module.exports = { run, summarize, seedSet, policies, routes, dist, weapons };
+module.exports = { run, summarize, seedSet, policies, routes, dist, weapons, choose, pressure, routeScore };

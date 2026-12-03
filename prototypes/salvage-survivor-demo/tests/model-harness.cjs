@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const { webcrypto } = require("node:crypto");
 const folder = path.resolve(__dirname, "..");
 
-async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {}) {
+async function createModel(sourceFiles = {}, { width = 390, height = 844, native = false } = {}) {
   const elements = new Map();
   const context2d = new Proxy(
     {},
@@ -86,11 +86,12 @@ async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {})
     },
   };
   scope.window = scope;
-  vm.createContext(scope);
-  vm.runInContext(
-    sourceFiles["art-catalog.js"] || fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"),
-    scope,
-  );
+  if (!native) vm.createContext(scope);
+  // The packaged scripts receive the same model APIs in either execution mode.
+  const execute = (source, filename) => native
+    ? vm.compileFunction(source, Object.keys(scope), {filename})(...Object.values(scope))
+    : vm.runInContext(source, scope, {filename});
+  execute(sourceFiles["art-catalog.js"] || fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"), "art-catalog.js");
   for (const [id, entry] of Object.entries(scope.SurvivorArtCatalog))
     if (
       sourceFiles["art-catalog.js"] ||
@@ -100,12 +101,7 @@ async function createModel(sourceFiles = {}, { width = 390, height = 844 } = {})
     )
       scope.SurvivorArt.catalog[id] = entry;
   for (const file of ["balance.js", "game.js"])
-    vm.runInContext(
-      sourceFiles[file] ||
-        fs.readFileSync(path.join(folder, "src", file), "utf8"),
-      scope,
-      { filename: file },
-    );
+    execute(sourceFiles[file] || fs.readFileSync(path.join(folder, "src", file), "utf8"), file);
   await new Promise((resolve) => setImmediate(resolve));
   if (!scope.SurvivorDemo.ready())
     throw Error("Model adapter did not initialize");
