@@ -30,6 +30,7 @@ Chrome 增加 4× CPU 限速实机开局和三次重开。FPS 59.9、p95 16.7 ms
 ## 存档及功能
 
 - PASS：Chrome 和 WebKit 中，同源替换包后 P0/P1 的已展示卡与版本规则保持原值。P3 以实验字段标识新档。P4 培养目标刷新后保留。13 类增长规则及边界回归覆盖满槽、低血修复、精英奖励、满级待进化、已进化、融合消费、刷新与损坏快照。[规则与迁移](../growth/README.md)
+- PASS：普通 C3A 新档三局累计实赚 291 零件。对同一结算按钮发出重复点击，每局仅入账一次。实购船体 Lv1 后预约电弧，刷新保留付费结果，下一局只消耗一次预约，起始装备电弧 Lv1、最大船体 116。首张卡的重复数字键只装备一次。[普通存档完整购买路径](wallet-browser.json)
 - PASS：原生 macOS Safari 普通开局、首卡数字键、暂停、刷新和恢复已选的主炮 Lv2。使用独立的无痕窗口，正常 UI 可操作。[原生 Safari](safari-desktop.json)
 - PASS：原生 Microsoft Edge 开局、首卡、暂停续档和三次重开。官方签名的 158.0.4370.45 测试包临时解包，常规浏览器设置未改。同种子 413 在内建 120 Hz 屏幕实测 119.96 FPS，帧间隔 p95 9.2 ms，实际游戏推进 10.009 秒。相同 Edge 的 60 Hz 无头浏览器推进 10.029 秒。观测范围限于连续 10 秒普通开局。[原生 120 Hz](edge-desktop.json) · [无头 60 Hz](edge-headless-60hz.json)
 - PASS：回归原有模式的自动化模型、材质检查与四融合固定步长回放。新旧美术同条件伤害、敌方几何和出弹一致；C2 与 C3A 在种子 413/92/38191 玩法投影一致。[战斗回放](weapon-collision-comparison.json) · [C2/C3A 比较](../growth/c2-c3a-parity.json) · [原模型](existing-model-suite.log) · [原材质](existing-art-suite.log)

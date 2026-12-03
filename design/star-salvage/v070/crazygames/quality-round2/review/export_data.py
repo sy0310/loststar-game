@@ -186,6 +186,7 @@ report_links = [
     ("敌方、Boss、星域和高密度性能", "../art/WORLD.md"), ("开始页、选卡和整备实测", "../interface/README.md"),
     ("跨浏览器及两种竖屏尺寸", "../evidence/browser-entry.json"), ("原生 Safari 正常开局、暂停和续档", "../evidence/safari-desktop.json"),
     ("原生 Microsoft Edge 测试", "../evidence/edge-desktop.json"),
+    ("普通实机结算、永久强化与起始预约", "../evidence/wallet-browser.json"),
     ("P7A 与冻结 C3A 的浏览器首卡", "../evidence/p7-browser.json"),
     ("成长实验规程、存档、失败样本与模型文件", "../growth/README.md"), ("模型数量与分组指标", "../growth/model-status.json"),
     ("持续 900 秒实机 QA 帧率", "../evidence/qa-realtime-endurance.json"), ("竞品实玩与阻塞记录", "../evidence/COMPETITORS.md"),
