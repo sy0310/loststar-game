@@ -172,7 +172,8 @@ function bossFixture({ profile, pose }) {
 }
 
 function transitionFixture({ index, reduced }) {
-  const q = SurvivorQA, g = q.state();
+  const q = SurvivorQA, g = q.startModel(51722);
+  g.mode = "pause";
   const art = SurvivorArt, draw = art.draw;
   const frames = [];
   for (const since of [0, .625, 1.25, 1.875, 2.5]) {
