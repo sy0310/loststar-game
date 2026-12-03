@@ -35,6 +35,7 @@ builds = [
     (45834, "C3A 综合", "电影首页，守卫者 A，P3 实验"),
     (45835, "C3B 综合", "机库首页，守卫者 B，P3 实验"),
     (45837, "P7A 低火力试验", "复用 C3A 美术，在低火力局限制纯配方推荐"),
+    (45838, "F1 敌群编队", "四向围攻、包抄、扇面、纵队和突击编队"),
 ]
 homes = [("original", "原送审版"), ("C0", "C0"), ("C3A", "电影首页"), ("C3B", "机库首页")]
 arms = [("thunderhive", "雷暴蜂群"), ("blastwheel", "爆裂刃环"), ("eventhorizon", "星环奇点"), ("ionbastion", "星舰壁垒")]
@@ -52,6 +53,10 @@ capture_groups = [
     section("首页与尺寸", ((f"{name} · {size}", f"captures/home/{id}-{size}.png")
         for size in ["907x510", "1920x1080", "320x568", "390x844"] for id, name in homes)),
     section("战斗、选卡与结算", [
+        ("F1 · 多编队开局 10 秒", "captures/f1-battle-10.png"),
+        ("F1 · 突击编队入场 · QA", "../formations/f1-charge-formation.png"),
+        ("F1 · 突刺机锁线预警 · QA", "../formations/f1-charge-warning.png"),
+        ("F1 · 突刺机冲锋 · QA", "../formations/f1-charge-dash.png"),
         ("原版开局 10 秒", "../../art-direction/review/images/original-battle-10.png"),
         ("C1A 开局 10 秒", "captures/c1a-battle-10.png"),
         ("原版普通选卡", "../../art-direction/review/images/original-first-upgrade.png"),
@@ -101,6 +106,7 @@ capture_groups = [
     ]),
 ]
 videos = entries([
+    ("F1 · 多编队普通开局 · 原声", "video/f1-wave-opening.mp4"),
     ("C0 · 普通开局 · 38191 · 原声", "video/c0-opening.mp4"),
     ("C1A · 普通开局 · 38191 · 原声", "video/c1a-opening.mp4"),
     ("C0 · 雷暴蜂群 · 同条件 QA · 原声", "video/c0-thunderhive.mp4"),
@@ -181,6 +187,7 @@ gate_rows = [
 ]
 
 report_links = [
+    ("出怪编队、冲锋及新旧档验证", "../formations/README.md"),
     ("实施记录及复现", "../README.md"), ("武器、碰撞、锚点实机对照", "../evidence/weapon-collision-comparison.json"),
     ("14 个普通、访客和精英逐个攻击、受击和死亡", "../evidence/actor-states.json"),
     ("敌方、Boss、星域和高密度性能", "../art/WORLD.md"), ("开始页、选卡和整备实测", "../interface/README.md"),
@@ -201,7 +208,11 @@ result = {
     "builds": [{"label": label, "scope": scope, "url": f"http://127.0.0.1:{port}/"} for port, label, scope in builds],
     "captures": capture_groups, "videos": videos, "world": world, "assetLabels": known_asset_labels, "charts": charts,
     "reports": [{"label": label, "href": source} for label, source in report_links if exists(source)],
-    "packages": [{"label": row["id"], "href": "../packages/" + row["file"], **row} for row in packages["packages"]],
+    "packages": [
+        {"label": row["id"], "href": "../" + directory + "/" + row["file"], **row}
+        for directory, document in [("packages", packages), ("formations", data("../formations/package.json"))]
+        for row in document.get("packages", [])
+    ],
     "gates": [{"id": id, "label": label, "status": status, "grade": grade, "evidence": evidence}
               for id, label, status, grade, evidence in gate_rows],
 }
