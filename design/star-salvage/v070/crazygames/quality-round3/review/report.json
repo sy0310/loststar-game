@@ -4,12 +4,12 @@
     [
       "300 秒独立成长门槛",
       "RUNNING",
-      "564 / 1500"
+      "1263 / 1500"
     ],
     [
       "四路线 900 秒门槛",
-      "RUNNING",
-      "68 / 120"
+      "PASS",
+      "目标融合 102 / 120，每条路线 30 局"
     ],
     [
       "新旧随机流与历史规则兼容",
@@ -23,8 +23,8 @@
     ],
     [
       "普通新档进化图鉴与恢复",
-      "FAIL",
-      "正常战斗证据尚未取得"
+      "PASS",
+      "正常战斗和重载"
     ],
     [
       "cef9c04 存档正常续玩",
@@ -32,9 +32,24 @@
       "原规则、原卡池与键盘选卡"
     ],
     [
+      "旧回执迁移和重复保护",
+      "PASS",
+      "四条图鉴、七组事务检查"
+    ],
+    [
+      "独立成长触发条件",
+      "PASS",
+      "升满、精英、双进化与经验回收"
+    ],
+    [
+      "连续重开与融合卡预览",
+      "PASS",
+      "8 次重开，4 路预览"
+    ],
+    [
       "四个 Boss 渲染、碰撞和炮口",
-      "FAIL",
-      "2 / 4"
+      "PASS",
+      "4 / 4"
     ],
     [
       "1080P 带声完整压力战斗",
@@ -47,85 +62,167 @@
       "12 次完成交叉淡化"
     ],
     [
+      "历史 633.4ms 帧定位",
+      "BLOCKED",
+      "旧报告无原始时间戳。新测仍捕获尾部长帧"
+    ],
+    [
       "1080P 原声文件",
       "PASS",
       "来自实际浏览器合成帧和游戏音轨"
+    ],
+    [
+      "返修单变量独立成长门槛",
+      "RUNNING",
+      "独立种子 · 121 / 900"
+    ],
+    [
+      "返修版四路线普通新档",
+      "RUNNING",
+      "6 / 120"
     ]
   ],
   "holdout": [
     [
       "rng",
-      "67 / 68",
-      "24 / 67",
-      1622,
-      19
-    ],
-    [
-      "p7",
-      "67 / 68",
-      "25 / 67",
-      1588.5,
+      "151 / 152",
+      "59 / 151",
+      1722.5,
       19.0
     ],
     [
+      "p7",
+      "151 / 152",
+      "60 / 151",
+      1684,
+      19
+    ],
+    [
       "focus",
-      "68 / 68",
-      "28 / 68",
-      1834,
-      21
+      "149 / 150",
+      "62 / 149",
+      1817.0,
+      20.0
     ],
     [
       "earned",
-      "67 / 67",
-      "36 / 67",
-      1971,
-      21
+      "151 / 151",
+      "80 / 151",
+      1854.0,
+      20.0
     ],
     [
       "routebalance",
-      "66 / 66",
-      "35 / 66",
-      1974.0,
-      21.0
+      "151 / 151",
+      "81 / 151",
+      1842,
+      20
     ]
   ],
   "routes": [
     [
       "雷暴蜂群",
-      "10 / 17",
-      "9 / 17",
-      "8 / 17",
-      "3 / 17",
-      130.5
+      "22 / 30",
+      "21 / 30",
+      "19 / 30",
+      "5 / 30",
+      133
     ],
     [
       "爆裂刃环",
-      "16 / 17",
-      "16 / 17",
-      "16 / 17",
-      "1 / 17",
-      70.0
+      "27 / 30",
+      "27 / 30",
+      "27 / 30",
+      "2 / 30",
+      80
     ],
     [
       "星环奇点",
-      "15 / 17",
-      "15 / 17",
-      "15 / 17",
-      "1 / 17",
-      115
+      "26 / 30",
+      "26 / 30",
+      "26 / 30",
+      "2 / 30",
+      111.5
     ],
     [
       "星舰壁垒",
-      "17 / 17",
-      "17 / 17",
-      "17 / 17",
-      "16 / 17",
-      61
+      "30 / 30",
+      "30 / 30",
+      "30 / 30",
+      "26 / 30",
+      63.0
+    ]
+  ],
+  "supportHoldout": [
+    [
+      "rng",
+      13,
+      "7 / 7",
+      "3 / 7",
+      "0 / 2",
+      841.5,
+      15.0
+    ],
+    [
+      "routebalance",
+      55,
+      "12 / 12",
+      "9 / 12",
+      "0 / 3",
+      1720,
+      20
+    ],
+    [
+      "support",
+      53,
+      "10 / 10",
+      "8 / 10",
+      "1 / 3",
+      1664.0,
+      20.0
+    ]
+  ],
+  "supportRoutes": [
+    [
+      "雷暴蜂群",
+      2,
+      2,
+      0,
+      0,
+      355.41
+    ],
+    [
+      "爆裂刃环",
+      2,
+      2,
+      0,
+      0,
+      313.83
+    ],
+    [
+      "星环奇点",
+      1,
+      1,
+      0,
+      0,
+      353.17
+    ],
+    [
+      "星舰壁垒",
+      1,
+      1,
+      1,
+      1,
+      471.38
     ]
   ],
   "growthFiles": [
     [
       "分策略与四路线成长报告",
+      "../evidence/growth.md"
+    ],
+    [
+      "成长统计 JSON",
       "../evidence/growth-summary.json"
     ],
     [
@@ -173,12 +270,56 @@
       "../evidence/holdout-manifest.json"
     ],
     [
-      "endurance 运行清单",
-      "../evidence/endurance-manifest.json"
+      "endurance 逐局数据",
+      "../evidence/endurance.ndjson.gz"
+    ],
+    [
+      "endurance 配置、样本和分布",
+      "../evidence/endurance-summary.json"
     ],
     [
       "玩法随机流、旧规则与保存快照测试",
       "../evidence/rng-parity.json"
+    ],
+    [
+      "历史回执、图鉴写入和重复结算回归",
+      "../evidence/store-contract.json"
+    ],
+    [
+      "单变量触发条件",
+      "../evidence/path-tests.json"
+    ],
+    [
+      "连续重开与卡片播放检查",
+      "../evidence/browser-smoke.json"
+    ],
+    [
+      "四条融合实装与实际命中",
+      "../evidence/fusion-fixtures.json"
+    ],
+    [
+      "精英配套战利品的零级配件、存档和独立进化检查",
+      "../evidence/support-contract.json"
+    ],
+    [
+      "support-pilot 运行清单",
+      "../evidence/support-pilot-manifest.json"
+    ],
+    [
+      "support-validation 运行清单",
+      "../evidence/support-validation-manifest.json"
+    ],
+    [
+      "support-control 运行清单",
+      "../evidence/support-control-manifest.json"
+    ],
+    [
+      "support-endurance 运行清单",
+      "../evidence/support-endurance-manifest.json"
+    ],
+    [
+      "配套战利品返修汇总",
+      "../evidence/support-summary.json"
     ]
   ],
   "starters": [
@@ -225,27 +366,48 @@
       "../evidence/wallet-earned.png"
     ],
     [
+      "真实取得的图鉴记录",
+      "../evidence/archive-natural.png"
+    ],
+    [
       "普通预约旋刃首卡",
       "../evidence/starter-blade.png"
     ]
   ],
-  "boss": [],
+  "boss": [
+    [
+      "星海守卫者 · 第二与第三阶段对照",
+      "../evidence/boss-core.mp4"
+    ],
+    [
+      "裂隙织网者 · 第二与第三阶段对照",
+      "../evidence/boss-weaver.mp4"
+    ],
+    [
+      "机雷方舟 · 第二与第三阶段对照",
+      "../evidence/boss-ark.mp4"
+    ],
+    [
+      "双相裁决舰 · 第二与第三阶段对照",
+      "../evidence/boss-judicator.mp4"
+    ]
+  ],
   "fusions": [
     [
-      "雷暴蜂群 · 第二阶段实机预览",
-      "../previews/thunderhive-fusion.mp4"
+      "雷暴蜂群 · 第二与第三阶段对照",
+      "../evidence/fusion-thunderhive.mp4"
     ],
     [
-      "爆裂刃环 · 第二阶段实机预览",
-      "../previews/blastwheel-fusion.mp4"
+      "爆裂刃环 · 第二与第三阶段对照",
+      "../evidence/fusion-blastwheel.mp4"
     ],
     [
-      "星环奇点 · 第二阶段实机预览",
-      "../previews/eventhorizon-fusion.mp4"
+      "星环奇点 · 第二与第三阶段对照",
+      "../evidence/fusion-eventhorizon.mp4"
     ],
     [
-      "星舰壁垒 · 第二阶段实机预览",
-      "../previews/ionbastion-fusion.mp4"
+      "星舰壁垒 · 第二与第三阶段对照",
+      "../evidence/fusion-ionbastion.mp4"
     ]
   ],
   "live": [
@@ -286,6 +448,38 @@
       202,
       34,
       1116.5999999999767
+    ],
+    [
+      "Chrome CPU 4×",
+      75.89570000002813,
+      4,
+      2,
+      1,
+      266.6999999999998
+    ],
+    [
+      "返修版 Chrome 92",
+      180.9395999999204,
+      0,
+      0,
+      0,
+      null
+    ],
+    [
+      "返修版 Chrome 413",
+      180.21399999976543,
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "返修版 Edge 38191",
+      180.97070000034972,
+      1,
+      0,
+      0,
+      null
     ]
   ],
   "performanceFiles": [
@@ -308,6 +502,10 @@
     [
       "Edge 38191 重跑 原始时间轴",
       "../evidence/round3-live-edge-repeat.json.gz"
+    ],
+    [
+      "Chrome CPU 4× 原始时间轴",
+      "../evidence/round3-low-config.json.gz"
     ],
     [
       "长帧表与最高三帧",

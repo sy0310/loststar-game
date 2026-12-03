@@ -43,6 +43,7 @@ async function main() {
   const edge = setting === "edge" && process.env.R3_EDGE;
   assert(setting !== "edge" || edge, "Set R3_EDGE to the official Edge executable");
   const browser = await chromium.launch({
+    ignoreDefaultArgs:["--mute-audio"],
     ...(edge ? {executablePath:edge} : {channel:"chrome"}),
     args:[
       "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",

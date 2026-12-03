@@ -13,7 +13,7 @@ evidence = out / "evidence"
 review = out / "review"
 evidence.mkdir(exist_ok=True)
 combat = {"thunderhive": "雷暴蜂群", "blastwheel": "爆裂刃环", "eventhorizon": "星环奇点", "ionbastion": "星舰壁垒"}
-bosses = {"core": "守卫", "weaver": "织网者", "ark": "运载舰", "judicator": "裁决者"}
+bosses = {"core": "星海守卫者", "weaver": "裂隙织网者", "ark": "机雷方舟", "judicator": "双相裁决舰"}
 weapon_names = {"drone": "无人机", "arc": "电弧", "missile": "导弹", "blade": "旋刃", "prism": "棱镜", "gravity": "引力井"}
 avoid = {"firepower", "recipe", "mixed"}
 model_dir = root / "round3-models"
@@ -124,7 +124,8 @@ for route,name in combat.items():
                    fusedVictories=sum(r["victory"] for r in merged),
                    medianEnd=mid(r["end"] for r in rows),
                    medianFusion=mid(r["progress"][route]["fused"] for r in merged),
-                   damage10Median=mid(damage), kills10Median=mid(kills),
+                   damage10Median=mid(damage), kills10Median=mid(kills), tenSecondSamples=len(kills),
+                   bossClears=sum(r["bossKills"] > 0 for r in rows),
                    bottlenecks=dict(Counter(r["progress"][route]["bottleneck"] for r in rows if r not in merged)))
     route_report[name] = details
     route_table.append([name,*[fraction(details[field],count) for field in ("double","offered","fused","victories")], details["kills10Median"]])
@@ -142,7 +143,45 @@ dump(evidence / "growth-summary.json", {
     "routeComplete":long_done,"routeRuns":len(route_rows),"targetFusions":fusions_total, "routeGate": long_ok if long_done else None,
     "routeSummary":route_report,
 })
-growth_files.insert(0,["分策略与四路线成长报告","../evidence/growth-summary.json"])
+growth_files.insert(0,["分策略与四路线成长报告","../evidence/growth.md"])
+growth_files.insert(1,["成长统计 JSON","../evidence/growth-summary.json"])
+lines = [
+    "# 第三阶段成长报告",
+    "",
+    "同一版 F1 敌群、固定步长普通新档、无预装、无永久整备。1500 局独立验证的五个方案共用同一套 60 个新种子，每个种子运行随机、首项、即时火力、配方与混合五种策略。四路线 120 局使用另一套 30 个新种子，按目标配方作选卡评分。",
+    "",
+    "300 秒对照完成 " + fraction(len(holdout),1500) + "。900 秒路线完成 " + fraction(len(route_rows),120) + "。",
+    "",
+    "| 方案 | 避险策略存活 | 存活者进化 | 配方终局击杀中位数 | 配方终局等级中位数 | 全部样本不超过 9 级 |",
+    "| --- | ---: | ---: | ---: | ---: | ---: |",
+]
+for arm in arms:
+    if arm in arm_summary:
+        v = arm_summary[arm]
+        lines.append("| " + " | ".join(map(str, (arm, fraction(v["survived"],v["cautious"]),
+             fraction(v["advanced"],v["survived"]),v["recipeKills"],v["recipeLevel"],v["weak"]))) + " |")
+lines += [
+    "",
+    "300 秒既有门槛为避险策略至少 80% 存活、存活者至少 60% 进化，并比较配方策略的终局击杀、等级与新随机基线。独立批次未完整时，表中计数仅是运行进度。",
+    "",
+    "| 目标 | 目标融合 | 通关 | 融合且通关 | 至少击败一位 Boss | 融合中位时间（秒） | 融合后 10 秒伤害中位数 | 样本数 |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+]
+for name,v in route_report.items():
+    lines.append("| " + " | ".join(str(a) if a is not None else "—" for a in (name,fraction(v["fused"],v["starts"]),
+       v["victories"],v["fusedVictories"],v["bossClears"],v["medianFusion"],v["damage10Median"],v["tenSecondSamples"])) + " |")
+lines += [
+    "",
+    "融合后 10 秒只统计目标为该局首个实装融合、且熬过观察窗的对局。终局统计保留早亡；伤害按目标融合武器实际命中归因。",
+    "",
+    "| 目标 | 武器等级未到 | 前置配件或奖励阻断 | 第二进化 | 双进化后无卡 | 已见卡未选 |",
+    "| --- | ---: | ---: | ---: | ---: | ---: |",
+]
+for name,v in route_report.items():
+    fields = ("weapon-ranks","partner-or-reward","second-evolution","no-fusion-offer","offer-not-selected")
+    lines.append("| " + " | ".join([name,*[str(v["bottlenecks"].get(k,0)) for k in fields]]) + " |")
+lines += ["", "四路线仍按原审核门槛验收。已冻结的 `cef9c04`／P0–P7 作为历史证据对照。数值门槛的比较使用同一 F1、同一视觉随机分离之后的规则。"]
+(evidence / "growth.md").write_text("\n".join(lines) + "\n")
 rng_test = read(model_dir / "rng-parity.json")
 if rng_test:
     checks.append(checkbox("新旧随机流与历史规则兼容",rng_test["status"]=="PASS","三种子精确对照"))
@@ -174,6 +213,19 @@ checks.append(checkbox("普通新档进化图鉴与恢复",bool(natural_archive)
                       "正常战斗和重载" if natural_archive else "正常战斗证据尚未取得"))
 migration_ok = any(report.get("migration",{}).get("status")=="PASS" for report in players)
 checks.append(checkbox("cef9c04 存档正常续玩",migration_ok,"原规则、原卡池与键盘选卡"))
+store = read(model_dir / "store-contract.json")
+if store:
+    checks.append(checkbox("旧回执迁移和重复保护",store.get("status")=="PASS","四条图鉴、七组事务检查"))
+    growth_files.append(["历史回执、图鉴写入和重复结算回归",publish(model_dir/"store-contract.json","store-contract.json")])
+paths = read(model_dir / "path-tests.json")
+if paths:
+    checks.append(checkbox("独立成长触发条件",paths.get("status")=="PASS","升满、精英、双进化与经验回收"))
+    growth_files.append(["单变量触发条件",publish(model_dir/"path-tests.json","path-tests.json")])
+smoke = read(root/"round3-browser-smoke"/"smoke.json")
+if smoke:
+    checks.append(checkbox("连续重开与融合卡预览",smoke.get("status")=="PASS",
+          str(len(smoke.get("restarts",[])))+" 次重开，"+str(len(smoke.get("previews",[])))+" 路预览"))
+    growth_files.append(["连续重开与卡片播放检查",publish(root/"round3-browser-smoke"/"smoke.json","browser-smoke.json")])
 
 player_shots = []
 for name,title in [("wallet-earned.png","正常对局赚取预约零件"),("archive-natural.png","真实取得的图鉴记录"),
@@ -184,8 +236,12 @@ for name,title in [("wallet-earned.png","正常对局赚取预约零件"),("arch
             player_shots.append([title, link])
             break
 
-boss_proof = read(root / "round3-boss-retry" / "boss.json")
-publish(root / "round3-boss-retry" / "boss.json","boss-fixtures.json")
+boss_proof = read(root / "round3-boss-cdp" / "boss.json")
+late_boss_proof = read(root / "round3-boss-cdp-late" / "boss.json")
+boss_verified = {pair["next"]["profile"]:pair
+                 for batch in (boss_proof,late_boss_proof) for pair in batch.get("results",[])}
+boss_proof = {"status":"PASS" if len(boss_verified)==4 else "PARTIAL", "results":list(boss_verified.values())}
+dump(evidence/"boss-fixtures.json",boss_proof)
 checks.append(checkbox("四个 Boss 渲染、碰撞和炮口",boss_proof.get("status")=="PASS",
                        str(len(boss_proof.get("results",[]))) + " / 4"))
 boss_media = [[title + " · 第二与第三阶段对照", "../evidence/boss-"+key+".mp4"] for key,title in bosses.items()
@@ -193,8 +249,12 @@ boss_media = [[title + " · 第二与第三阶段对照", "../evidence/boss-"+ke
 fusion_media = []
 for key,title in combat.items():
     file = evidence / ("fusion-"+key+".mp4")
-    fusion_media.append([title + " · 第三阶段实战" if file.is_file() else title + " · 第二阶段实机预览",
+    fusion_media.append([title + " · 第二与第三阶段对照" if file.is_file() else title + " · 第二阶段实机预览",
                          "../evidence/"+file.name if file.is_file() else "../previews/"+key+"-fusion.mp4"])
+
+fusion_proof = publish(root/"round3-fusion-clips"/"fusions.json","fusion-fixtures.json")
+if fusion_proof:
+    growth_files.append(["四条融合实装与实际命中",fusion_proof])
 
 live_media = []
 for file in sorted(evidence.glob("live-1080*.mp4")):
@@ -210,6 +270,9 @@ names = [
     ("round3-live-38191", "Edge 38191 首次"),
     ("round3-live-edge-repeat", "Edge 38191 重跑"),
     ("round3-low-config", "Chrome CPU 4×"),
+    ("round3-rc2-live-92", "返修版 Chrome 92"),
+    ("round3-rc2-live-413", "返修版 Chrome 413"),
+    ("round3-rc2-live-38191", "返修版 Edge 38191"),
 ]
 for identifier,label in names:
     file = root / identifier / "realtime.json"
@@ -224,6 +287,10 @@ for identifier,label in names:
     if data.get("status"):
         perf_links.append([label+" 原始时间轴",compress(file, identifier + ".json.gz")])
     top = sorted(sample.get("spikes",[]),key=lambda row:row["elapsed"],reverse=True)[:3]
+    playback = sample.get("audioFull",{}).get("externalMusic",{}).get("playbackEvents",[])
+    for spike in top:
+        spike["nearbyAudio"] = [event for event in playback
+                                if abs(event.get("pageMs", -1000)-spike["stamp"]) < 250]
     diag.append(dict(label=label,status=data.get("status","RUNNING"),captureError=data.get("error"),wall=sample["wall"],
         gameSeconds=sample["time"], raf95=sample.get("p95"), raf99=sample.get("p99"), max=sample.get("max"),
         counts=[sample["above50"],sample["above100"],sample["above250"]], top=top,
@@ -231,8 +298,63 @@ for identifier,label in names:
 dump(evidence/"frame-summary.json",diag)
 checks.append(checkbox("1080P 带声完整压力战斗",completed>=3,str(completed)+" 场达到 900 秒且击败 Boss"))
 checks.append(checkbox("实际音乐资源切换",crossfades>0,str(crossfades)+" 次完成交叉淡化"))
+checks.append(["历史 633.4ms 帧定位","BLOCKED","旧报告无原始时间戳。新测仍捕获尾部长帧"])
+support_check = publish(model_dir/"support-contract.json","support-contract.json")
+if support_check:
+    growth_files.append(["精英配套战利品的零级配件、存档和独立进化检查",support_check])
 checks.append(checkbox("1080P 原声文件",bool(live_media),"来自实际浏览器合成帧和游戏音轨"))
 perf_links.append(["长帧表与最高三帧", "../evidence/frame-summary.json"])
+
+pilot, pilot_done, pilot_links = data_for("support-pilot")
+support_validate, support_done, support_links = data_for("support-validation")
+support_control, control_done, control_links = data_for("support-control")
+support_routes, support_route_done, route_links = data_for("support-endurance")
+growth_files.extend(pilot_links + support_links + control_links + route_links)
+support_table = []
+for arm in ("rng","routebalance","support"):
+    subset = [r for r in support_validate + support_control if r["arm"]==arm]
+    cautious = [r for r in subset if r["policy"] in avoid]
+    survivors = [r for r in cautious if r["survived"]]
+    advanced = sum(r["firstEvolution"] is not None for r in survivors)
+    firepower = [r for r in survivors if r["policy"]=="firepower"]
+    recipe = [r for r in subset if r["policy"]=="recipe"]
+    if subset:
+        support_table.append([arm,len(subset),fraction(len(survivors),len(cautious)),fraction(advanced,len(survivors)),
+                              fraction(sum(r["firstEvolution"] is not None for r in firepower),len(firepower)),
+                              mid(r["kills"] for r in recipe),mid(r["level"] for r in recipe)])
+support_route_table = []
+for key,name in combat.items():
+    subset = [r for r in support_routes if r.get("route")==key]
+    merged = [r for r in subset if r["progress"][key]["fused"] is not None]
+    if subset:
+        support_route_table.append([name,len(subset),len(merged),sum(r["victory"] for r in subset),
+                                    sum(r["victory"] for r in merged),mid(r["progress"][key]["fused"] for r in merged)])
+if support_validate or support_control:
+    description = "独立种子 · " + fraction(len(support_validate)+len(support_control),900)
+    complete = bool(support_done and control_done)
+    if complete:
+        final = [r for r in support_validate if r["arm"]=="support"]
+        cumulative = [r for r in final if r["policy"] in avoid]
+        survived = [r for r in cumulative if r["survived"]]
+        evolved = sum(r["firstEvolution"] is not None for r in survived)
+        reference = support_table[0]
+        comparison = next(row for row in support_table if row[0]=="support")
+        qualified = (len(survived)>=.8*len(cumulative) and evolved>=.6*len(survived)
+                     and comparison[-2]>=reference[-2] and comparison[-1]>=reference[-1])
+        checks.append(checkbox("返修单变量独立成长门槛",qualified,
+                               description + "，进化 " + fraction(evolved,len(survived))))
+    else:
+        checks.append(["返修单变量独立成长门槛","RUNNING",description])
+if support_route_done:
+    target = sum(row[2] for row in support_route_table)
+    support_route_ok = target>=.60*len(support_routes) and all(row[4]>0 for row in support_route_table)
+    checks.append(checkbox("返修版四路线普通新档",support_route_ok,
+                          "目标融合 " + fraction(target,len(support_routes))))
+elif support_routes:
+    checks.append(["返修版四路线普通新档","RUNNING",fraction(len(support_routes),120)])
+dump(evidence/"support-summary.json",{"pilot":len(pilot),"pilotComplete":pilot_done, "holdoutComplete":bool(support_done and control_done),
+    "holdout":support_table, "enduranceComplete":support_route_done,"routes":support_route_table})
+growth_files.append(["配套战利品返修汇总","../evidence/support-summary.json"])
 
 identity = read(out/"packages/index.json").get("packages",[{}])[0]
 data = {
@@ -241,6 +363,8 @@ data = {
     "checks":checks,
     "holdout":holdout_table,
     "routes":route_table,
+    "supportHoldout":support_table,
+    "supportRoutes":support_route_table,
     "growthFiles":growth_files,
     "starters":starter_table,
     "playerShots":player_shots,

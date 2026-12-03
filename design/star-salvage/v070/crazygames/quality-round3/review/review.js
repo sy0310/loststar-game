@@ -63,6 +63,8 @@ fetch("report.json")
     }
     addRows("holdout", data.holdout);
     addRows("routes", data.routes);
+    addRows("support-holdout", data.supportHoldout || []);
+    addRows("support-routes", data.supportRoutes || []);
     addRows("starters", data.starters);
     addRows("performance", data.performance.map(row=>[row[0],...row.slice(1).map(number)]));
     addMedia("boss-clips",data.boss);
