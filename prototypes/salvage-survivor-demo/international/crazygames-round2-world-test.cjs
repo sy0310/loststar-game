@@ -39,7 +39,7 @@ async function setup(browser, url, reducedMotion = "no-preference") {
       .replace("      start: reset,", `      start: reset,
       worldReview: {
         hit: hurtEnemy, fire: enemyFire, circles: enemyCircles, port: enemyPort, pose: enemyPose,
-        hud: updateHud,
+        hud: updateHud, screen: toScreen,
       },`);
     await route.fulfill({ response, body: source });
   });
@@ -144,7 +144,7 @@ function bossFixture({ profile, pose }) {
   const drawLog = [];
   const art = SurvivorArt, draw = art.draw;
   art.draw = (ctx, id, ...args) => {
-    if (id.startsWith("r2_boss_")) drawLog.push([id, args[2]]);
+    if (id.startsWith("r2_boss_")) drawLog.push([id, args[2], args[0], args[1]]);
     return draw(ctx,id,...args);
   };
   try {
@@ -164,7 +164,9 @@ function bossFixture({ profile, pose }) {
     world.hud();
     q.runRender();
   } finally { art.draw = draw; }
-  return { geometry, drawLog, hp: boss.hp, kills: g.kills, shots: g.enemyShots,
+  const beam = g.hazards.find((hazard) => hazard.kind === "beam" && hazard.owner === boss.id);
+  const actualBeam = beam && { origin: world.screen(beam.x, beam.y), heading: beam.heading };
+  return { geometry, drawLog, actualBeam, hp: boss.hp, kills: g.kills, shots: g.enemyShots,
     hazards: g.hazards, pickups: g.pickups, damage: g.metrics.damage,
     phase: boss.hp < boss.maxhp/2 ? 2 : 1 };
 }
@@ -262,6 +264,13 @@ function assertActorParity(old, next) {
           assert(result.drawLog.some(([id]) => id.endsWith(layer)), `${profile} ${layer}`);
       }
       if (fixture === "fire") assert(result.drawLog.some(([id]) => id.endsWith("_fire")), `${profile} muzzle layer`);
+      if (profile === "core" && fixture === "fire") {
+        const [, {angle,scale}, x, y] = result.drawLog.find(([id]) => id.endsWith("_fire"));
+        const { origin, heading } = result.actualBeam;
+        assert(Math.abs(angle - heading - Math.PI / 2) < 1e-10, "Guardian beam angle");
+        assert(Math.abs(origin.x - (x + Math.sin(angle) * 34 * scale)) < 1e-10, "Guardian beam port X");
+        assert(Math.abs(origin.y - (y - Math.cos(angle) * 34 * scale)) < 1e-10, "Guardian beam port Y");
+      }
       if (fixture === "phase") assert(result.phase === 2 && result.hp > 0, `${profile} phase change`);
     }
   }

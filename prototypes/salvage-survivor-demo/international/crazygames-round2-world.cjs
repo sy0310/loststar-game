@@ -163,12 +163,15 @@ function bossRuntime(guardian) {
     if (firing < .225) {
       const muzzle = visual + "_fire";
       const guardian = worldBossArt.boss === visual;
-      const launchAngle = guardian ? state.fireAim + Math.PI / 2 : heading;
+      const beam = guardian && g.hazards.find((hazard) =>
+        hazard.kind === "beam" && hazard.owner === enemy.id && hazard.age < .225);
+      const origin = beam ? toScreen(beam.x, beam.y) : point;
+      const launchAngle = guardian ? (beam?.heading ?? state.fireAim) + Math.PI / 2 : heading;
       // The Guardian fires from its original center port while its hull turns toward the aim.
       // Recenter the source flash from its nose-painted position so it meets the real beam.
       const originOffset = guardian ? 34 * scale : 0;
-      art.draw(ctx, muzzle, point.x - Math.sin(launchAngle) * originOffset,
-        point.y + Math.cos(launchAngle) * originOffset, {
+      art.draw(ctx, muzzle, origin.x - Math.sin(launchAngle) * originOffset,
+        origin.y + Math.cos(launchAngle) * originOffset, {
           angle: launchAngle, scale, frame: reduced ? 2 : art.frameAt(muzzle, firing * 1000),
         });
     }
