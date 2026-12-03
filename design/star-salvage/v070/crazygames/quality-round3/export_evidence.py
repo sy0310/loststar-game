@@ -148,6 +148,8 @@ dump(evidence / "growth-summary.json", {
 })
 growth_files.insert(0,["分策略与四路线成长报告","../evidence/growth.md"])
 growth_files.insert(1,["成长统计 JSON","../evidence/growth-summary.json"])
+if (evidence/"weak-firepower.json").is_file():
+    growth_files.insert(2,["26 局低火力配对复查","../evidence/weak-firepower.json"])
 lines = [
     "# 第三阶段成长报告",
     "",
@@ -229,6 +231,11 @@ if smoke:
     checks.append(checkbox("连续重开与融合卡预览",smoke.get("status")=="PASS",
           str(len(smoke.get("restarts",[])))+" 次重开，"+str(len(smoke.get("previews",[])))+" 路预览"))
     growth_files.append(["连续重开与卡片播放检查",publish(root/"round3-browser-smoke"/"smoke.json","browser-smoke.json")])
+smoke_support = read(root/"round3-support-smoke"/"smoke.json")
+if smoke_support:
+    checks.append(checkbox("返修版连续重开与融合预览",smoke_support.get("status")=="PASS",
+          str(len(smoke_support.get("restarts",[])))+" 次重开，"+str(len(smoke_support.get("previews",[])))+" 路预览"))
+    growth_files.append(["返修版连续重开与卡片播放",publish(root/"round3-support-smoke"/"smoke.json","support-smoke.json")])
 
 player_shots = []
 for name,title in [("wallet-earned.png","正常对局赚取预约零件"),("archive-natural.png","真实取得的图鉴记录"),
@@ -268,6 +275,7 @@ for file in sorted(evidence.glob("live-1080*.mp4")):
 perf_links = [["长帧定位与浏览器记录","../evidence/performance.md"]]
 perf_rows = []
 completed = 0
+support_completed = 0
 crossfades = 0
 diag = []
 names = [
@@ -279,6 +287,7 @@ names = [
     ("round3-rc2-live-92", "返修版 Chrome 92"),
     ("round3-rc2-live-413", "返修版 Chrome 413"),
     ("round3-rc2-live-38191", "返修版 Edge 38191"),
+    ("round3-support-low-config", "返修版 Chrome CPU 4×"),
 ]
 for identifier,label in names:
     file = root / identifier / "realtime.json"
@@ -286,8 +295,11 @@ for identifier,label in names:
     if not data or not data.get("rows"):
         continue
     sample = data.get("end") or data["rows"][-1]
-    if sample["time"] >= 900 and sample["mode"] == "results" and sample["hp"] > 0 and sample["bossKilled"]:
-        completed += 1
+    if data.get("status")=="PASS" and sample["time"] >= 900 and sample["mode"] == "results" and sample["hp"] > 0 and sample["bossKilled"]:
+        if identifier.startswith("round3-rc2-"):
+            support_completed += 1
+        else:
+            completed += 1
     crossfades += sample.get("audioFull",{}).get("externalMusic",{}).get("fadesCompleted",0)
     perf_rows.append([label,sample["time"],sample["above50"],sample["above100"],sample["above250"],sample.get("max")])
     if data.get("status"):
@@ -302,12 +314,16 @@ for identifier,label in names:
         counts=[sample["above50"],sample["above100"],sample["above250"]], top=top,
         audio=sample.get("audioFull",{}).get("externalMusic",{}).get("fadesCompleted",0)))
 dump(evidence/"frame-summary.json",diag)
-checks.append(checkbox("1080P 带声完整压力战斗",completed>=3,str(completed)+" 场达到 900 秒且击败 Boss"))
+checks.append(checkbox("首轮 1080P 带声完整压力战斗",completed>=3,str(completed)+" 场达到 900 秒且击败 Boss"))
+checks.append(checkbox("返修版 1080P 带声完整压力战斗",support_completed>=3,str(support_completed)+" 场达到 900 秒且击败 Boss"))
 checks.append(checkbox("实际音乐资源切换",crossfades>0,str(crossfades)+" 次完成交叉淡化"))
 checks.append(["历史 633.4ms 帧定位","BLOCKED","旧报告无原始时间戳。新测仍捕获尾部长帧"])
 support_check = publish(model_dir/"support-contract.json","support-contract.json")
 if support_check:
     growth_files.append(["精英配套战利品的零级配件、存档和独立进化检查",support_check])
+target_replay = publish(model_dir/"target-replay.json","target-replay.json")
+if target_replay:
+    growth_files.append(["四条既有通关种子的定向回归",target_replay])
 checks.append(checkbox("1080P 原声文件",bool(live_media),"来自实际浏览器合成帧和游戏音轨"))
 perf_links.append(["长帧表与最高三帧", "../evidence/frame-summary.json"])
 for name,file in [("冻结素材字节回归","asset-parity.json"),("保存快照微基准","snapshot-bench.json")]:
@@ -364,11 +380,35 @@ elif support_routes:
 dump(evidence/"support-summary.json",{"pilot":len(pilot),"pilotComplete":pilot_done, "holdoutComplete":bool(support_done and control_done),
     "holdout":support_table, "enduranceComplete":support_route_done,"routes":support_route_table})
 growth_files.append(["配套战利品返修汇总","../evidence/support-summary.json"])
+followup = [
+    "# 精英配套战利品返修",
+    "",
+    "启用配套补给的玩家须已获得一件满级武器、未完成进化，且处于自由探索状态。精英实际掉落的缓存允许放入那件武器的匹配配件。每箱仍为 1–3 级，配件占正常槽位。选择缓存后，进化和融合均通过各自正常选卡取得。",
+    "",
+    "探索小样本使用 12 个配对种子。即时火力策略的进化从 0/12 变为 3/12。配方策略 12/12，混合策略 9/12，两臂相同。探索结果单列。",
+    "",
+    "第二轮独立验证共有 60 个新种子，三种规则各跑五种策略。避险策略包括即时火力、配方与混合。下表在批次未完成时显示当前进度。",
+    "",
+    "| 规则 | 全部开局 | 避险存活 | 避险存活者进化 | 即时火力存活者进化 | 配方终局击杀中位数 | 配方终局等级中位数 |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+]
+followup.extend("| " + " | ".join(map(str, row)) + " |" for row in support_table)
+followup += [
+    "",
+    "返修版 900 秒另取 30 个新种子，每条目标路线各运行 30 局普通新档。",
+    "",
+    "| 目标 | 开局 | 目标融合 | 通关 | 目标融合且通关 | 融合中位秒数 |",
+    "| --- | ---: | ---: | ---: | ---: | ---: |",
+]
+followup.extend("| " + " | ".join(str(cell) if cell is not None else "—" for cell in row) + " |" for row in support_route_table)
+followup += ["", "所有样本保留失败与早亡。两轮独立种子及四路线种子分批保存，数据文件记录基包、规则转换及已编译代码的哈希值。"]
+(evidence/"support-review.md").write_text("\n".join(followup)+"\n")
+growth_files.append(["配套战利品实验及四路线报告","../evidence/support-review.md"])
 
 identity = read(out/"packages/index.json").get("packages",[{}])[0]
 data = {
-    "identity": "规则 " + str(identity.get("arm","routebalance")) + " · 电影版构建 " + str(identity.get("commit",""))[:12] +
-                " · 固定 ZIP SHA-256 " + str(identity.get("sha256","")),
+    "identity": "首轮电影候选 " + str(identity.get("commit",""))[:12] +
+                " · 返修包 5365079731a1 · 各固定包 SHA-256 见包体索引",
     "checks":checks,
     "holdout":holdout_table,
     "routes":route_table,

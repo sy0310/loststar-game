@@ -1,10 +1,10 @@
 {
-  "identity": "规则 routebalance · 电影版构建 757f21b4eb2e · 固定 ZIP SHA-256 8dda822910a572f61bc3913031e2d2074fda00010dfbd6cf714264f6403923cd",
+  "identity": "首轮电影候选 757f21b4eb2e · 返修包 5365079731a1 · 各固定包 SHA-256 见包体索引",
   "checks": [
     [
       "300 秒独立成长门槛",
-      "RUNNING",
-      "1374 / 1500"
+      "FAIL",
+      "1500 局 · 每组 60 个新种子、5 种策略"
     ],
     [
       "四路线 900 秒门槛",
@@ -47,19 +47,29 @@
       "8 次重开，4 路预览"
     ],
     [
+      "返修版连续重开与融合预览",
+      "PASS",
+      "8 次重开，4 路预览"
+    ],
+    [
       "四个 Boss 渲染、碰撞和炮口",
       "PASS",
       "4 / 4"
     ],
     [
-      "1080P 带声完整压力战斗",
+      "首轮 1080P 带声完整压力战斗",
       "PASS",
-      "4 场达到 900 秒且击败 Boss"
+      "3 场达到 900 秒且击败 Boss"
+    ],
+    [
+      "返修版 1080P 带声完整压力战斗",
+      "PASS",
+      "3 场达到 900 秒且击败 Boss"
     ],
     [
       "实际音乐资源切换",
       "PASS",
-      "12 次完成交叉淡化"
+      "24 次完成交叉淡化"
     ],
     [
       "历史 633.4ms 帧定位",
@@ -73,50 +83,50 @@
     ],
     [
       "返修单变量独立成长门槛",
-      "RUNNING",
-      "独立种子 · 347 / 900"
+      "PASS",
+      "独立种子 · 900 / 900，进化 108 / 180"
     ],
     [
       "返修版四路线普通新档",
-      "RUNNING",
-      "19 / 120"
+      "FAIL",
+      "目标融合 92 / 120"
     ]
   ],
   "holdout": [
     [
       "rng",
-      "164 / 165",
-      "64 / 164",
-      1706,
-      19
+      "179 / 180",
+      "69 / 179",
+      1752.0,
+      19.5
     ],
     [
       "p7",
-      "164 / 165",
-      "65 / 164",
-      1662,
-      19
+      "179 / 180",
+      "70 / 179",
+      1690.5,
+      19.0
     ],
     [
       "focus",
-      "164 / 165",
-      "67 / 164",
-      1817,
-      20
+      "179 / 180",
+      "75 / 179",
+      1817.0,
+      20.0
     ],
     [
       "earned",
-      "165 / 165",
-      "88 / 165",
+      "180 / 180",
+      "96 / 180",
       1869.0,
       20.0
     ],
     [
       "routebalance",
-      "163 / 163",
-      "85 / 163",
+      "180 / 180",
+      "96 / 180",
       1869.0,
-      20.5
+      20.0
     ]
   ],
   "routes": [
@@ -156,64 +166,64 @@
   "supportHoldout": [
     [
       "rng",
-      69,
-      "41 / 41",
-      "15 / 41",
-      "0 / 13",
-      1113.0,
-      15.0
+      300,
+      "180 / 180",
+      "65 / 180",
+      "0 / 60",
+      1518.0,
+      17.0
     ],
     [
       "routebalance",
-      141,
-      "31 / 31",
-      "18 / 31",
-      "0 / 9",
-      1866.5,
+      300,
+      "180 / 180",
+      "98 / 180",
+      "0 / 60",
+      1946.5,
       21.0
     ],
     [
       "support",
-      137,
-      "29 / 29",
-      "21 / 29",
-      "3 / 8",
-      1866.5,
+      300,
+      "180 / 180",
+      "108 / 180",
+      "10 / 60",
+      1946.5,
       21.0
     ]
   ],
   "supportRoutes": [
     [
       "雷暴蜂群",
-      5,
-      3,
-      0,
-      0,
-      450.62
+      30,
+      14,
+      2,
+      2,
+      455.31
     ],
     [
       "爆裂刃环",
-      5,
-      4,
-      0,
-      0,
-      363.76
+      30,
+      24,
+      1,
+      1,
+      347.45
     ],
     [
       "星环奇点",
-      5,
-      5,
+      30,
+      24,
       0,
       0,
-      363.6
+      348.83
     ],
     [
       "星舰壁垒",
-      4,
-      4,
-      3,
-      3,
-      470.22
+      30,
+      30,
+      21,
+      21,
+      472.47
     ]
   ],
   "growthFiles": [
@@ -224,6 +234,10 @@
     [
       "成长统计 JSON",
       "../evidence/growth-summary.json"
+    ],
+    [
+      "26 局低火力配对复查",
+      "../evidence/weak-firepower.json"
     ],
     [
       "f1-explore 逐局数据",
@@ -266,8 +280,12 @@
       "../evidence/starter-1-summary.json"
     ],
     [
-      "holdout 运行清单",
-      "../evidence/holdout-manifest.json"
+      "holdout 逐局数据",
+      "../evidence/holdout.ndjson.gz"
+    ],
+    [
+      "holdout 配置、样本和分布",
+      "../evidence/holdout-summary.json"
     ],
     [
       "endurance 逐局数据",
@@ -294,6 +312,10 @@
       "../evidence/browser-smoke.json"
     ],
     [
+      "返修版连续重开与卡片播放",
+      "../evidence/support-smoke.json"
+    ],
+    [
       "第三阶段四条融合实装与实际命中",
       "../evidence/fusion-fixtures.json"
     ],
@@ -306,6 +328,10 @@
       "../evidence/support-contract.json"
     ],
     [
+      "四条既有通关种子的定向回归",
+      "../evidence/target-replay.json"
+    ],
+    [
       "support-pilot 逐局数据",
       "../evidence/support-pilot.ndjson.gz"
     ],
@@ -314,20 +340,36 @@
       "../evidence/support-pilot-summary.json"
     ],
     [
-      "support-validation 运行清单",
-      "../evidence/support-validation-manifest.json"
+      "support-validation 逐局数据",
+      "../evidence/support-validation.ndjson.gz"
     ],
     [
-      "support-control 运行清单",
-      "../evidence/support-control-manifest.json"
+      "support-validation 配置、样本和分布",
+      "../evidence/support-validation-summary.json"
     ],
     [
-      "support-endurance 运行清单",
-      "../evidence/support-endurance-manifest.json"
+      "support-control 逐局数据",
+      "../evidence/support-control.ndjson.gz"
+    ],
+    [
+      "support-control 配置、样本和分布",
+      "../evidence/support-control-summary.json"
+    ],
+    [
+      "support-endurance 逐局数据",
+      "../evidence/support-endurance.ndjson.gz"
+    ],
+    [
+      "support-endurance 配置、样本和分布",
+      "../evidence/support-endurance-summary.json"
     ],
     [
       "配套战利品返修汇总",
       "../evidence/support-summary.json"
+    ],
+    [
+      "配套战利品实验及四路线报告",
+      "../evidence/support-review.md"
     ]
   ],
   "starters": [
@@ -471,27 +513,35 @@
     ],
     [
       "返修版 Chrome 92",
-      750.866799999224,
-      3,
+      900,
+      15,
+      1,
       0,
-      0,
-      null
+      133.19999999995343
     ],
     [
       "返修版 Chrome 413",
-      751.2677999988521,
-      4,
+      900,
+      20,
+      2,
       0,
-      0,
-      null
+      133.30000000004657
     ],
     [
       "返修版 Edge 38191",
-      751.0552000000715,
-      4,
-      0,
-      0,
-      null
+      900,
+      16,
+      1,
+      1,
+      333.30000000004657
+    ],
+    [
+      "返修版 Chrome CPU 4×",
+      75.57550000000408,
+      3,
+      2,
+      1,
+      316.60000000000036
     ]
   ],
   "performanceFiles": [
@@ -518,6 +568,22 @@
     [
       "Chrome CPU 4× 原始时间轴",
       "../evidence/round3-low-config.json.gz"
+    ],
+    [
+      "返修版 Chrome 92 原始时间轴",
+      "../evidence/round3-rc2-live-92.json.gz"
+    ],
+    [
+      "返修版 Chrome 413 原始时间轴",
+      "../evidence/round3-rc2-live-413.json.gz"
+    ],
+    [
+      "返修版 Edge 38191 原始时间轴",
+      "../evidence/round3-rc2-live-38191.json.gz"
+    ],
+    [
+      "返修版 Chrome CPU 4× 原始时间轴",
+      "../evidence/round3-support-low-config.json.gz"
     ],
     [
       "长帧表与最高三帧",
