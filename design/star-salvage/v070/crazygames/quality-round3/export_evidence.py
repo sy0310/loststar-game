@@ -57,9 +57,12 @@ def data_for(tag):
     if not manifest:
         return [], None, []
     with (model_dir / (tag + ".ndjson")).open() as source:
-        rows = [json.loads(line) for line in source if line.rstrip().endswith("}")]
+        rows = [json.loads(line) for line in source if line.endswith("\n")]
     links = []
     if summary and len(rows) == manifest["expected"]:
+        assert len({(r["arm"],r["seed"],r["policy"],r.get("route"),r.get("starter"),r.get("starterFix"))
+                    for r in rows}) == manifest["expected"], tag
+        assert {r["seed"] for r in rows} == set(manifest["seeds"]), tag
         links.append([tag + " 逐局数据", compress(model_dir / (tag + ".ndjson"), tag + ".ndjson.gz")])
         links.append([tag + " 配置、样本和分布", publish(model_dir / (tag + ".summary.json"), tag + "-summary.json")])
     else:
@@ -248,17 +251,20 @@ boss_media = [[title + " · 第二与第三阶段对照", "../evidence/boss-"+ke
               if (evidence / ("boss-"+key+".mp4")).is_file()]
 fusion_media = []
 for key,title in combat.items():
-    file = evidence / ("fusion-"+key+".mp4")
+    precise = evidence / ("fusion-c3a-"+key+".mp4")
+    file = precise if precise.is_file() else evidence / ("fusion-"+key+".mp4")
     fusion_media.append([title + " · 第二与第三阶段对照" if file.is_file() else title + " · 第二阶段实机预览",
                          "../evidence/"+file.name if file.is_file() else "../previews/"+key+"-fusion.mp4"])
 
 fusion_proof = publish(root/"round3-fusion-clips"/"fusions.json","fusion-fixtures.json")
 if fusion_proof:
-    growth_files.append(["四条融合实装与实际命中",fusion_proof])
+    growth_files.append(["第三阶段四条融合实装与实际命中",fusion_proof])
+if (evidence/"fusion-c3a-fixtures.json").is_file():
+    growth_files.append(["C3A 四条融合实装与实际命中","../evidence/fusion-c3a-fixtures.json"])
 
 live_media = []
 for file in sorted(evidence.glob("live-1080*.mp4")):
-    live_media.append(["1920×1080 · 游戏原声", "../evidence/" + file.name])
+    live_media.append(["返修版 · 1920×1080 游戏原声" if "support" in file.name else "电影候选 · 1920×1080 游戏原声", "../evidence/" + file.name])
 perf_links = [["长帧定位与浏览器记录","../evidence/performance.md"]]
 perf_rows = []
 completed = 0
@@ -304,6 +310,9 @@ if support_check:
     growth_files.append(["精英配套战利品的零级配件、存档和独立进化检查",support_check])
 checks.append(checkbox("1080P 原声文件",bool(live_media),"来自实际浏览器合成帧和游戏音轨"))
 perf_links.append(["长帧表与最高三帧", "../evidence/frame-summary.json"])
+for name,file in [("冻结素材字节回归","asset-parity.json"),("保存快照微基准","snapshot-bench.json")]:
+    if (evidence/file).is_file():
+        perf_links.append([name,"../evidence/"+file])
 
 pilot, pilot_done, pilot_links = data_for("support-pilot")
 support_validate, support_done, support_links = data_for("support-validation")
