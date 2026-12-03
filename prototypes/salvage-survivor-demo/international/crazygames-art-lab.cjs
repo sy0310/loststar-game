@@ -182,7 +182,7 @@ function build(lab, out, fullArt) {
   const extra = fullArt ? JSON.parse(fs.readFileSync(path.join(additionalRoot, "manifest.json"))).entries : {};
   const source = path.join(lab, control.id);
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: __dirname, encoding: "utf8" }).trim();
-  const report = { version: fullArt ? "0.7.0-full-art-review.1" : "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
+  const report = { version: fullArt ? "0.7.0-full-art-review.2" : "0.7.0-a01-review-home.1", commit, control: manifest.source, variants: [] };
   fs.mkdirSync(out);
   for (const variant of variants) {
     const id = variant.toLowerCase();

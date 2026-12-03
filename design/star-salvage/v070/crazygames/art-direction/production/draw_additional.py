@@ -40,7 +40,12 @@ class Export:
             assert frame.size == (width, height)
             sheet.alpha_composite(frame, (i * width, 0))
             old = base.get("frames")
-            anchor = old[min(i, len(old)-1)]["anchor"] if old else [width/2, height/2]
+            if old:
+                original_frame = old[min(i, len(old)-1)]
+                ax, ay = original_frame["anchor"]
+                anchor = [ax * width / original_frame["width"], ay * height / original_frame["height"]]
+            else:
+                anchor = [width/2, height/2]
             data = dict(x=i*width, y=0, width=width, height=height, anchor=anchor, bounds=frame.getbbox())
             if durations:
                 data["durationMs"] = durations[i]

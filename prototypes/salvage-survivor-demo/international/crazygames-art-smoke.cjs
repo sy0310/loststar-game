@@ -6,10 +6,14 @@ const path = require("node:path");
 const { chromium, webkit } = require("@playwright/test");
 
 const [out, ...urls] = process.argv.slice(2);
-assert(out && urls.length === 3, "Usage: <new-output> <V01 URL> <V02 URL> <V03 URL>");
+const full = urls.at(-1) === "--full";
+if (full) urls.pop();
+assert(out && urls.length === 3, "Usage: <new-output> <V01 URL> <V02 URL> <V03 URL> [--full]");
 fs.mkdirSync(out, { recursive: false });
 const rows = [];
-const sizes = [[821,462], [907,510], [1216,684], [1920,1080]];
+const sizes = full
+  ? [[821,462], [907,510], [1077,606], [1216,684], [1280,720], [1366,768], [1536,864], [1920,1080]]
+  : [[821,462], [907,510], [1216,684], [1920,1080]];
 
 async function checkHome(page) {
   const geometry = await page.evaluate(() => {

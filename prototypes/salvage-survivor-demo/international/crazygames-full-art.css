@@ -97,7 +97,12 @@ body.cg-full-art #results .result-grid > div {
 }
 body.cg-full-art #results .result-grid b {color:var(--foil)}
 @media (min-width:800px) and (min-aspect-ratio:5/4) {
+  body.cg-full-art #start {
+    background: linear-gradient(110deg,#1011279a,#141327e8 72%),
+      url('../assets/a01/deep_space@2x.png') center / cover;
+  }
   body.cg-full-art #start > h1 {font-style:oblique 9deg}
+  body.cg-full-art #upgradeList .skill .ico img {width:48px;height:48px}
   body.cg-full-art #hud {width:min(49%,410px)}
   body.cg-full-art #results .cg-result-banner {min-height:101px;padding-left:18px}
   body.cg-full-art #results .actions {grid-template-columns: 2fr 1fr}
