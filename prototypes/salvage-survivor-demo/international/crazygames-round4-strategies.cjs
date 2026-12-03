@@ -136,4 +136,4 @@ function controllers(job) {
   if (job.pilot==="aware") hooks.steer=aware;
   return hooks;
 }
-module.exports={controllers};
+module.exports={controllers,aware,defense,select};

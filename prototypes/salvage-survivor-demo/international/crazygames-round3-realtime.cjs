@@ -13,6 +13,8 @@ assert(url && out, "Usage: <URL> <new report directory> <seed> [chrome|cpu4|edge
 const size = {width:1920,height:1080};
 const seconds = Number(secondsText);
 const seed = Number(seedText);
+const startAt = Number(process.env.R3_TRACE_START_AT || 0);
+assert(startAt >= 0 && startAt < seconds && seconds <= 900,"Invalid trace time window");
 const pathModule = file => path.join(out,file);
 const sha = body => createHash("sha256").update(body).digest("hex");
 
@@ -37,7 +39,7 @@ function instrument(source) {
 
 async function main() {
   fs.mkdirSync(out);
-  const report = {seed, setting, size, requested:seconds, rows:[], errors:[],
+  const report = {seed, setting, size, startAt, requested:seconds, rows:[], errors:[],
     scope:"Physical RAF and WebAudio, legal prebuilt three fusions and refits in a QA browser overlay, standard damage and enemy schedule."};
   const save = () => fs.writeFileSync(pathModule("realtime.json"),JSON.stringify(report,null,2) + "\n");
   const edge = setting === "edge" && process.env.R3_EDGE;
@@ -79,7 +81,7 @@ async function main() {
     await page.locator("#startBtn").click();
     await page.waitForFunction(() => SurvivorAudio.inspect().contextState === "running" && SurvivorAudio.inspect().unlocked);
     report.audioUnlockedByStart = true;
-    await page.evaluate(({ steerSource, directions, recipes, seed, video, composite }) => {
+    await page.evaluate(({ steerSource, directions, recipes, seed, video, composite, startAt }) => {
       const q = SurvivorQA;
       const pilot = (0,eval)("(" + steerSource + ")");
       const g = q.startModel(seed,{hull:3,gun:3,engineering:{version:1,thrusters:6,salvage:6,plating:6}});
@@ -93,6 +95,11 @@ async function main() {
           if (!q.reward(true) || !q.pick(evolution)) throw Error("Missing evolution");
         }
         if (!q.reward(true) || !q.pick(fusion)) throw Error("Missing fusion");
+      }
+      if (startAt) {
+        g.time=startAt;
+        g.milestoneSeen=SurvivorBalance.showcase.milestones.filter(item=>item.at<startAt)
+          .map(item=>item.type+":"+item.at);
       }
       const frames = [], spikes = [], events = [], cpuTasks = [];
       let frameBefore, workBefore, modeBefore, metricsCursor = g.metrics.events.length, direction = -1;
@@ -188,8 +195,8 @@ async function main() {
         recorder.start(1200);
         window.r3VideoBegan = performance.now();
       }
-    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture!=="no",composite});
-    const milestones = [...new Set([10,30,60,120,180,300,450,600,750,seconds].filter(n=>n<=seconds))];
+    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture!=="no",composite,startAt});
+    const milestones = [...new Set([10,30,60,120,180,300,450,600,750,seconds].filter(n=>n>startAt&&n<=seconds))];
     for (const target of milestones) {
       await page.waitForFunction(t => {
         const g = SurvivorDemo.state();
