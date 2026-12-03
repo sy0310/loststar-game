@@ -6,8 +6,8 @@ const assert=require("node:assert/strict");
 const { spawn }=require("node:child_process");
 const { Worker }=require("node:worker_threads");
 
-const [url,out,setting="idle",seconds="900",browser="chrome"]=process.argv.slice(2);
-assert(url && out && ["idle","controlled","low"].includes(setting));
+const [url,out,setting="idle",seconds="900",browser="chrome",capture="no"]=process.argv.slice(2);
+assert(url && out && ["idle","controlled","low"].includes(setting) && ["no","video","composite"].includes(capture));
 const workers=setting==="controlled"?2:0;
 const machines=Array.from({length:workers},()=>new Worker(`
   let value=9;
@@ -25,7 +25,7 @@ function sampleHost(){
 sampleHost();
 const timer=setInterval(sampleHost,10000);
 const test=spawn(process.execPath,[path.join(__dirname,"crazygames-round3-realtime.cjs"),url,out,"92",
-  setting==="low"?"cpu4":browser,"no",seconds],{stdio:"inherit"});
+  setting==="low"?"cpu4":browser,capture,seconds],{stdio:"inherit"});
 function stop(){test.kill("SIGTERM");}
 process.once("SIGINT",stop);
 process.once("SIGTERM",stop);
@@ -34,7 +34,7 @@ test.once("exit",async(code,signal)=>{
   sampleHost();
   await Promise.all(machines.map(worker=>worker.terminate()));
   if(fs.existsSync(out)) fs.writeFileSync(path.join(out,"host.json"),JSON.stringify({
-    setting,workers,workerDuty:"160 ms work + 140 ms nominal pause",
+    setting,workers,capture,workerDuty:workers?"160 ms work + 140 ms nominal pause":null,
     cpus:os.cpus().length,platform:os.platform(),model:os.cpus()[0].model,memory:os.totalmem(),
     elapsedSamples:snapshots, exit:code,signal
   },null,2)+"\n");

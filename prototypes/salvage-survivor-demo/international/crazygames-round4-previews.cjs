@@ -13,6 +13,9 @@ const digest=value=>createHash("sha256").update(value).digest("hex");
 
 async function take(context,page,route,kind) {
   const id=route[6], folder=path.join(output,id+"-"+kind);
+  const weapons=kind==="fusion" ? [id] : [route[2],route[5]];
+  // Drone bullets retain their original combat metric when the launcher evolves.
+  const metrics=weapons.map(weapon=>[weapon,weapon==="hunterswarm"?"drone":weapon]);
   fs.mkdirSync(folder);
   const options=await loadout(page,route,kind==="fusion"?"card":"evolved");
   await page.evaluate(()=>{
@@ -47,10 +50,10 @@ async function take(context,page,route,kind) {
     g.p.shield=1;
     SurvivorQA.forceDamage(10);
   });
-  await page.waitForFunction(({route,kind})=>{
+  await page.waitForFunction(keys=>{
     const g=SurvivorQA.state();
-    return (kind==="fusion" ? [route[6]] : [route[2],route[5]]).some(id=>g.metrics.damage[id]>0);
-  }, {route,kind},{polling:100,timeout:15000});
+    return keys.every(([,metric])=>g.metrics.damage[metric]>0);
+  },metrics,{polling:100,timeout:15000});
   await page.waitForTimeout(3250);
   await cdp.send("Page.stopScreencast");
   await cdp.detach();
@@ -66,13 +69,12 @@ async function take(context,page,route,kind) {
   execFileSync("ffmpeg",["-v","error","-f","concat","-safe","0","-i",list,
     "-vf","scale=640:-2,fps=24,format=yuv420p","-c:v","libx264","-preset","fast","-crf","23","-threads","2",
     "-movflags","+faststart",path.join(output,file)]);
-  const measured=await page.evaluate(({route,kind})=>{
+  const measured=await page.evaluate(keys=>{
     const g=SurvivorQA.state();
-    const ids=kind==="fusion"?[route[6]]:[route[2],route[5]];
-    return {damage:Object.fromEntries(ids.map(id=>[id,g.metrics.damage[id]||0])),
+    return {damage:Object.fromEntries(keys.map(([id,metric])=>[id,g.metrics.damage[metric]])),
       effects:[g.metrics.hiveIntercepts||0,g.metrics.bladePushes||0,g.metrics.gravityShotSeconds||0],
       gameSecond:g.time};
-  },{route,kind});
+  },metrics);
   return {id,kind,file,frames:frames.length,measured,sha256:digest(fs.readFileSync(path.join(output,file)))};
 }
 
