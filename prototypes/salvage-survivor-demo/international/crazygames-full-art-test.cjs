@@ -4,9 +4,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("@playwright/test");
+const { steer, inputDirections } = require("../tests/capture-v065.cjs");
 
-const [previous, candidate, out] = process.argv.slice(2);
-assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output>");
+const [previous, candidate, out, flag] = process.argv.slice(2);
+assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance]");
 fs.mkdirSync(out);
 
 const routes = [
@@ -99,14 +100,15 @@ async function biome(page, id, index) {
     g.encounters.schedule = [];
     g.active = {};
     g.time = index * 180 + 8;
-    g.p.inv = 30;
+    g.mode = "pause";
+    g.p.inv = 0;
     g.qaLabel = id;
     g.pickups = [
       { type:"xp", x:-44, y:82, value:2, t:25 },
       { type:"scrap", x:0, y:82, value:4, t:25 },
       { type:"heal", x:44, y:82, value:18, t:25 },
     ];
-    g.hazards = [{ kind:"mine", stage:"fuse", x:125, y:-95, age:.1, radius:42, ttl:9 }];
+    g.hazards = [{ kind:"mine", stage:"fuse", x:125, y:-95, age:.1, radius:42, duration:6, fuse:.6 }];
     const art = SurvivorArt, draw = art.draw;
     const drawn = new Set();
     art.draw = (ctx, asset, ...args) => { drawn.add(asset); draw(ctx,asset,...args); };
@@ -120,18 +122,80 @@ async function biome(page, id, index) {
   }, { id, index });
 }
 
-async function run(browser, url, label) {
-  const context = await browser.newContext({ viewport:{width:1216,height:684} });
-  const page = await context.newPage();
-  const result = { label, url, errors:[], replays:[], selections:[], roster:[], stages:[] };
-  page.on("pageerror", e=>result.errors.push(e.message));
-  page.on("response", r=>{ if (r.status() >= 400) result.errors.push(r.status()+" "+r.url()); });
+async function enableQa(page) {
   await page.route("**/src/game.js", async route => {
     const response = await route.fetch();
     const text = await response.text();
     assert.equal(text.split("const QA = false;").length,2);
     await route.fulfill({ response, body:text.replace("const QA = false;", "const QA = true;") });
   });
+}
+
+async function endurance(browser, url) {
+  const context = await browser.newContext({viewport:{width:1216,height:684}});
+  try {
+    const page = await context.newPage();
+    await enableQa(page);
+    await page.goto(url);
+    await page.waitForFunction(()=>SurvivorDemo?.ready());
+    await page.evaluate(({ steerSource, directions, recipes }) => {
+      const steer = (0,eval)("("+steerSource+")");
+      const q=SurvivorQA;
+      const g=q.startModel(92,{ hull:3, gun:3, engineering:{version:1,thrusters:6,salvage:6,plating:6} });
+      g.active={};
+      g.qaLabel="900 s fixed-step · legal prebuilt equipment";
+      for (const [a, pa, ea, b, pb, eb, id] of recipes) {
+        for (const [weapon, passive, evolved] of [[a,pa,ea],[b,pb,eb]]) {
+          for (let i=0;i<5;i++) if (!q.pick(weapon)||!q.pick(passive)) throw Error("Invalid equipment");
+          if (!q.reward(true)||!q.pick(evolved)) throw Error("Invalid evolution");
+        }
+        if (!q.reward(true)||!q.pick(id)) throw Error("Invalid fusion");
+      }
+      let direction=-1;
+      window.artReviewAdvance=()=>{
+        const until=g.time+18;
+        const selected=[];
+        while (g.time<until && ["play","upgrade"].includes(g.mode)) {
+          if (g.mode==="upgrade") {
+            const index=Math.max(0,g.presented.findIndex(item=>item.id==="repair"));
+            selected.push(g.presented[index].id);
+            if (!q.select(index)) throw Error("Stale choice");
+          }
+          direction=steer(g,direction,true);
+          g.keys=Object.fromEntries(directions[direction].map(key=>[key,true]));
+          q.step(.25);
+        }
+        return {time:g.time,mode:g.mode,hp:g.p.hp,kills:g.kills,bossKilled:g.bossKilled,
+          credits:g.credits,level:g.level,selected};
+      };
+    }, {steerSource:steer.toString(), directions:inputDirections, recipes:[routes[3],routes[0],routes[2]]});
+    const rows=[];
+    for (let index=0;index<55;index++) {
+      const row=await page.evaluate(()=>artReviewAdvance());
+      rows.push(row);
+      if (row.mode==="results" || row.time>=900) break;
+    }
+    const end=rows.at(-1);
+    assert.equal(end.mode,"results");
+    assert.equal(end.time,900);
+    assert(end.hp>0 && end.bossKilled);
+    const result=await page.locator("#resultTitle").textContent();
+    const build=await page.evaluate(()=>SurvivorBuild);
+    await page.screenshot({ path:path.join(out,"endurance.png") });
+    fs.writeFileSync(path.join(out,"endurance.json"),JSON.stringify({
+      scope:"Accelerated fixed-step actual package, legal preset three fusions and refits, normal wave schedule, no damage bypass",
+      build,rows,end,result
+    },null,2)+"\n");
+  } finally { await context.close(); }
+}
+
+async function run(browser, url, label) {
+  const context = await browser.newContext({ viewport:{width:1216,height:684} });
+  const page = await context.newPage();
+  const result = { label, url, errors:[], replays:[], selections:[], roster:[], stages:[] };
+  page.on("pageerror", e=>result.errors.push(e.message));
+  page.on("response", r=>{ if (r.status() >= 400) result.errors.push(r.status()+" "+r.url()); });
+  await enableQa(page);
   const shot = (name) => page.screenshot({ path:path.join(out, label+"-"+name+".png") });
   try {
     await page.goto(url);
@@ -193,6 +257,10 @@ async function run(browser, url, label) {
 (async()=>{
   const browser=await chromium.launch({ channel:"chrome" });
   try{
+    if (flag==="--endurance") {
+      await endurance(browser,candidate);
+      return;
+    }
     const control=await run(browser,previous,"previous");
     const full=await run(browser,candidate,"full");
     assert.deepEqual(full.replays,control.replays);
