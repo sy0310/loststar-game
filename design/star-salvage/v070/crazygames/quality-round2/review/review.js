@@ -71,6 +71,22 @@ function status(value) {
   return element;
 }
 
+function reviewChoice(key, label) {
+  const select = node("select");
+  select.setAttribute("aria-label", label + " · 主创评级");
+  for (const [value, text] of [["", "待审核"], ["A", "A · 可保留"], ["B", "B · 局部优化"],
+    ["C", "C · 重新制作"], ["D", "D · 更换方向"]]) {
+    const choice = node("option", text);
+    choice.value = value;
+    select.append(choice);
+  }
+  try { select.value = localStorage.getItem("lostship-v070-round2-grade:" + key) || ""; } catch {}
+  select.addEventListener("change", () => {
+    try { localStorage.setItem("lostship-v070-round2-grade:" + key, select.value); } catch {}
+  });
+  return select;
+}
+
 function render(data, assets, concepts) {
   for (const build of data.builds) {
     const card = node("article", null, "card");
@@ -124,9 +140,20 @@ function render(data, assets, concepts) {
   table("package-list", ["构建", "压缩包", "SHA-256"], data.packages.map((row) => [
     row.label, link(row.href, row.file), node("code", row.sha256),
   ]));
-  table("gate-list", ["项目", "验证", "人工等级", "证据及待确认"], data.gates.map((row) => [
-    row.label, status(row.status), row.grade || "待人工审核", row.evidence,
+  const assessments = data.gates.map((row) => ({ ...row, select: reviewChoice(row.id, row.label) }));
+  table("gate-list", ["项目", "验证", "自评", "证据及待确认", "主创评级"], assessments.map((row) => [
+    row.label, status(row.status), row.grade || "待人工审核", row.evidence, row.select,
   ]));
+  panel("export").addEventListener("click", () => {
+    const records = assessments.map(({ id, label, select }) => ({ id, label, grade: select.value || null }));
+    const blob = new Blob([JSON.stringify({ build: data.sourceCommit, records }, null, 2) + "\n"],
+      { type: "application/json" });
+    const source = URL.createObjectURL(blob);
+    const anchor = link(source);
+    anchor.download = "lostship-round2-review.json";
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(source), 2000);
+  });
 }
 
 async function load(href) {

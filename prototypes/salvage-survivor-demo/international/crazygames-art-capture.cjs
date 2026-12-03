@@ -105,7 +105,18 @@ async function natural(context, page) {
   const progression = process.env.A01_CAPTURE_PROGRESSION === "1";
   const start = Date.now();
   const cards = page.locator("#upgradeList [data-pick]");
-  const route = ["arc","drone","lock","capacitor","hunterswarm","chainstorm","thunderhive"];
+  const routes = {
+    thunderhive: ["arc", "drone", "lock", "capacitor", "hunterswarm", "chainstorm", "thunderhive"],
+    blastwheel: ["missile", "blade", "cooler", "magnet", "meteorbarrage", "spiralsaw", "blastwheel"],
+    eventhorizon: ["prism", "gravity", "refraction", "singularity", "kaleidoscope", "collapse", "eventhorizon"],
+    ionbastion: ["cannon", "shield", "lens", "armor", "piercebeam", "reactiveaegis", "ionbastion"],
+  };
+  const routeId = process.env.A01_FUSION_ROUTE || "thunderhive";
+  const route = routes[routeId];
+  assert(route, "Unknown natural browser capture route");
+  const weak = process.env.A01_CAPTURE_POLICY === "first-still";
+  report.policy = weak ? "First option and no steering" : "Route-biased real choices and adaptive steering";
+  if (!weak) report.target = routeId;
   report.samples = [];
   report.picks = [];
   const recordedUpgradeKinds = new Set();
@@ -121,6 +132,7 @@ async function natural(context, page) {
         await sleep(canRecord === "--record" ? 1500 : 120);
       }
       let index = g.presented.findIndex((entry) => entry.id === "repair" && g.p.hp < g.p.maxhp * .55);
+      if (weak) index = 0;
       if (progression && index < 0) index = g.presented.findIndex((entry) => entry.kind === "evo" || entry.kind === "fusion");
       if (progression && index < 0) index = g.presented.findIndex((entry) => entry.recipeRecommended && route.includes(entry.id));
       if (index < 0) index = g.presented.findIndex((entry) => route.includes(entry.id));
@@ -148,6 +160,10 @@ async function natural(context, page) {
         stop = null;
       }
       if (g.time >= max || (exitLoop && g.credits >= 60 && g.time >= 20)) break;
+      if (weak) {
+        await sleep(120);
+        continue;
+      }
       if (!held) {
         await page.mouse.move(1340, 800);
         await page.mouse.down();

@@ -7,8 +7,7 @@ const { chromium } = require("@playwright/test");
 const { steer, inputDirections } = require("../tests/capture-v065.cjs");
 
 const [previous, candidate, out, flag] = process.argv.slice(2);
-assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance|--realtime|--weapons]");
-fs.mkdirSync(out);
+
 
 const routes = [
   ["drone","lock","hunterswarm","arc","capacitor","chainstorm","thunderhive"],
@@ -313,7 +312,9 @@ async function run(browser, url, label) {
   return result;
 }
 
-(async()=>{
+async function main() {
+  assert(previous && candidate && out, "Usage: <A01 URL> <full-art URL> <new-output> [--endurance|--realtime|--weapons]");
+  fs.mkdirSync(out);
   const browser=await chromium.launch({ channel:"chrome" });
   try{
     if (flag === "--endurance" || flag === "--realtime") {
@@ -331,4 +332,7 @@ async function run(browser, url, label) {
   }finally{
     await browser.close();
   }
-})().catch(error=>{console.error(error);process.exitCode=1;});
+}
+
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { routes, loadout, enableQa };
