@@ -1,0 +1,322 @@
+{
+  "identity": "规则 routebalance · 电影版构建 757f21b4eb2e · 固定 ZIP SHA-256 8dda822910a572f61bc3913031e2d2074fda00010dfbd6cf714264f6403923cd",
+  "checks": [
+    [
+      "300 秒独立成长门槛",
+      "RUNNING",
+      "564 / 1500"
+    ],
+    [
+      "四路线 900 秒门槛",
+      "RUNNING",
+      "68 / 120"
+    ],
+    [
+      "新旧随机流与历史规则兼容",
+      "PASS",
+      "三种子精确对照"
+    ],
+    [
+      "真实预约、购买和一次性消费",
+      "PASS",
+      "6 / 6"
+    ],
+    [
+      "普通新档进化图鉴与恢复",
+      "FAIL",
+      "正常战斗证据尚未取得"
+    ],
+    [
+      "cef9c04 存档正常续玩",
+      "PASS",
+      "原规则、原卡池与键盘选卡"
+    ],
+    [
+      "四个 Boss 渲染、碰撞和炮口",
+      "FAIL",
+      "2 / 4"
+    ],
+    [
+      "1080P 带声完整压力战斗",
+      "PASS",
+      "4 场达到 900 秒且击败 Boss"
+    ],
+    [
+      "实际音乐资源切换",
+      "PASS",
+      "12 次完成交叉淡化"
+    ],
+    [
+      "1080P 原声文件",
+      "PASS",
+      "来自实际浏览器合成帧和游戏音轨"
+    ]
+  ],
+  "holdout": [
+    [
+      "rng",
+      "67 / 68",
+      "24 / 67",
+      1622,
+      19
+    ],
+    [
+      "p7",
+      "67 / 68",
+      "25 / 67",
+      1588.5,
+      19.0
+    ],
+    [
+      "focus",
+      "68 / 68",
+      "28 / 68",
+      1834,
+      21
+    ],
+    [
+      "earned",
+      "67 / 67",
+      "36 / 67",
+      1971,
+      21
+    ],
+    [
+      "routebalance",
+      "66 / 66",
+      "35 / 66",
+      1974.0,
+      21.0
+    ]
+  ],
+  "routes": [
+    [
+      "雷暴蜂群",
+      "10 / 17",
+      "9 / 17",
+      "8 / 17",
+      "3 / 17",
+      130.5
+    ],
+    [
+      "爆裂刃环",
+      "16 / 17",
+      "16 / 17",
+      "16 / 17",
+      "1 / 17",
+      70.0
+    ],
+    [
+      "星环奇点",
+      "15 / 17",
+      "15 / 17",
+      "15 / 17",
+      "1 / 17",
+      115
+    ],
+    [
+      "星舰壁垒",
+      "17 / 17",
+      "17 / 17",
+      "17 / 17",
+      "16 / 17",
+      61
+    ]
+  ],
+  "growthFiles": [
+    [
+      "分策略与四路线成长报告",
+      "../evidence/growth-summary.json"
+    ],
+    [
+      "f1-explore 逐局数据",
+      "../evidence/f1-explore.ndjson.gz"
+    ],
+    [
+      "f1-explore 配置、样本和分布",
+      "../evidence/f1-explore-summary.json"
+    ],
+    [
+      "exploration-2 逐局数据",
+      "../evidence/exploration-2.ndjson.gz"
+    ],
+    [
+      "exploration-2 配置、样本和分布",
+      "../evidence/exploration-2-summary.json"
+    ],
+    [
+      "route-pilot 逐局数据",
+      "../evidence/route-pilot.ndjson.gz"
+    ],
+    [
+      "route-pilot 配置、样本和分布",
+      "../evidence/route-pilot-summary.json"
+    ],
+    [
+      "starter-final 逐局数据",
+      "../evidence/starter-final.ndjson.gz"
+    ],
+    [
+      "starter-final 配置、样本和分布",
+      "../evidence/starter-final-summary.json"
+    ],
+    [
+      "starter-1 逐局数据",
+      "../evidence/starter-1.ndjson.gz"
+    ],
+    [
+      "starter-1 配置、样本和分布",
+      "../evidence/starter-1-summary.json"
+    ],
+    [
+      "holdout 运行清单",
+      "../evidence/holdout-manifest.json"
+    ],
+    [
+      "endurance 运行清单",
+      "../evidence/endurance-manifest.json"
+    ],
+    [
+      "玩法随机流、旧规则与保存快照测试",
+      "../evidence/rng-parity.json"
+    ]
+  ],
+  "starters": [
+    [
+      "无人机",
+      "PASS",
+      5.37,
+      114
+    ],
+    [
+      "电弧",
+      "PASS",
+      5.34,
+      114
+    ],
+    [
+      "导弹",
+      "PASS",
+      4.0,
+      114
+    ],
+    [
+      "旋刃",
+      "PASS",
+      4.97,
+      172
+    ],
+    [
+      "棱镜",
+      "PASS",
+      5.33,
+      114
+    ],
+    [
+      "引力井",
+      "PASS",
+      7.29,
+      117
+    ]
+  ],
+  "playerShots": [
+    [
+      "正常对局赚取预约零件",
+      "../evidence/wallet-earned.png"
+    ],
+    [
+      "普通预约旋刃首卡",
+      "../evidence/starter-blade.png"
+    ]
+  ],
+  "boss": [],
+  "fusions": [
+    [
+      "雷暴蜂群 · 第二阶段实机预览",
+      "../previews/thunderhive-fusion.mp4"
+    ],
+    [
+      "爆裂刃环 · 第二阶段实机预览",
+      "../previews/blastwheel-fusion.mp4"
+    ],
+    [
+      "星环奇点 · 第二阶段实机预览",
+      "../previews/eventhorizon-fusion.mp4"
+    ],
+    [
+      "星舰壁垒 · 第二阶段实机预览",
+      "../previews/ionbastion-fusion.mp4"
+    ]
+  ],
+  "live": [
+    [
+      "1920×1080 · 游戏原声",
+      "../evidence/live-1080-actual.mp4"
+    ]
+  ],
+  "performance": [
+    [
+      "Chrome 92",
+      900,
+      1097,
+      356,
+      62,
+      1233.3000000000466
+    ],
+    [
+      "Chrome 413",
+      900,
+      1249,
+      423,
+      48,
+      816.5999999999767
+    ],
+    [
+      "Edge 38191 首次",
+      900,
+      1297,
+      446,
+      73,
+      null
+    ],
+    [
+      "Edge 38191 重跑",
+      900,
+      638,
+      202,
+      34,
+      1116.5999999999767
+    ]
+  ],
+  "performanceFiles": [
+    [
+      "长帧定位与浏览器记录",
+      "../evidence/performance.md"
+    ],
+    [
+      "Chrome 92 原始时间轴",
+      "../evidence/round3-live-92.json.gz"
+    ],
+    [
+      "Chrome 413 原始时间轴",
+      "../evidence/round3-live-413.json.gz"
+    ],
+    [
+      "Edge 38191 首次 原始时间轴",
+      "../evidence/round3-live-38191.json.gz"
+    ],
+    [
+      "Edge 38191 重跑 原始时间轴",
+      "../evidence/round3-live-edge-repeat.json.gz"
+    ],
+    [
+      "长帧表与最高三帧",
+      "../evidence/frame-summary.json"
+    ]
+  ],
+  "pending": [
+    "BLOCKED · 真实手机。开发机当前没有可用的已连接 iOS 或 Android 真机。",
+    "PENDING · 真人人工听感和主创美术签收。",
+    "PENDING · 两位独立评审和十人盲测。"
+  ]
+}

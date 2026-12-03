@@ -62,12 +62,34 @@ async function main() {
     base:Object.fromEntries(inputs.map(name => [name, sha(read(base, name))])),
     configuredBuilds, ruleSource: sha(fs.readFileSync(require.resolve("./crazygames-round3-rules.cjs"))),
     scope:"Normal fixed-step new game. Starter comparisons simulate an already purchased reservation only."};
-  fs.writeFileSync(output + ".manifest.json", JSON.stringify(manifest,null,2) + "\n", {flag:"wx"});
+  const keyOf = row => [row.seed,row.arm,row.policy,row.route,row.starter,row.starterFix].join("/");
+  const validKeys = new Set(jobs.map(keyOf));
+  const completed = new Set();
   const rows = [];
-  const raw = fs.createWriteStream(output + ".ndjson", {flags:"wx"});
+  const resume = process.env.R3_RESUME_FROM;
+  if (resume) {
+    const earlier = JSON.parse(fs.readFileSync(resume + ".manifest.json","utf8"));
+    for (const key of ["cohort","cap","seeds","plans","expected","base","configuredBuilds","ruleSource"])
+      assert.deepEqual(earlier[key],manifest[key],"Resume source does not match " + key);
+    const lines = fs.readFileSync(resume + ".ndjson","utf8").split("\n");
+    lines.pop(); // Ignore any incomplete final write after interruption.
+    for (const line of lines) {
+      const row = JSON.parse(line);
+      const key = keyOf(row);
+      assert(validKeys.has(key) && !completed.has(key),"Unexpected or repeated saved job " + key);
+      completed.add(key);
+      rows.push(row);
+    }
+    manifest.resumedRows = rows.length;
+    manifest.resumeFileSha256 = sha(fs.readFileSync(resume + ".ndjson"));
+  }
+  fs.writeFileSync(output + ".manifest.json",JSON.stringify(manifest,null,2) + "\n",{flag:"wx"});
+  const raw = fs.createWriteStream(output + ".ndjson",{flags:"wx"});
+  for (const row of rows) raw.write(JSON.stringify(row) + "\n");
   const workers = Number(process.env.R3_WORKERS || 6);
   const queues = Array.from({length:workers}, () => []);
-  for (const [i, job] of jobs.entries()) queues[i % workers].push(job);
+  const pending = jobs.filter(job => !completed.has(keyOf(job)));
+  for (const [i,job] of pending.entries()) queues[i % workers].push(job);
   await Promise.all(queues.filter(q => q.length).map(queue => new Promise((resolve,reject) => {
     const worker = new Worker(__filename, {workerData:{base,cap,jobs:queue,starterFix:true}});
     worker.on("message", row => {

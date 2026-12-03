@@ -1,0 +1,258 @@
+"""Publish reproducible review data from one stage-three work directory."""
+from pathlib import Path
+from collections import Counter
+from statistics import median
+import gzip
+import json
+import shutil
+import sys
+
+root = Path(sys.argv[1])
+out = Path(__file__).resolve().parent
+evidence = out / "evidence"
+review = out / "review"
+evidence.mkdir(exist_ok=True)
+combat = {"thunderhive": "雷暴蜂群", "blastwheel": "爆裂刃环", "eventhorizon": "星环奇点", "ionbastion": "星舰壁垒"}
+bosses = {"core": "守卫", "weaver": "织网者", "ark": "运载舰", "judicator": "裁决者"}
+weapon_names = {"drone": "无人机", "arc": "电弧", "missile": "导弹", "blade": "旋刃", "prism": "棱镜", "gravity": "引力井"}
+avoid = {"firepower", "recipe", "mixed"}
+model_dir = root / "round3-models"
+
+def read(file):
+    return json.loads(file.read_text()) if file.is_file() else {}
+
+def dump(file, data):
+    file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+def publish(src, name):
+    if not src.is_file():
+        return None
+    shutil.copyfile(src, evidence / name)
+    return "../evidence/" + name
+
+def compress(src, name):
+    if not src.is_file():
+        return None
+    with src.open("rb") as source, (evidence / name).open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=6) as target:
+            shutil.copyfileobj(source, target)
+    return "../evidence/" + name
+
+def checkbox(name, ok, text):
+    return [name, "PASS" if ok else "FAIL", text]
+
+def fraction(n, d):
+    return str(n) + " / " + str(d)
+
+def pct(n, d):
+    return round(100 * n / d, 1) if d else None
+
+def mid(seq):
+    values = list(seq)
+    return round(median(values), 2) if values else None
+
+def data_for(tag):
+    manifest = read(model_dir / (tag + ".manifest.json"))
+    summary = read(model_dir / (tag + ".summary.json"))
+    if not manifest:
+        return [], None, []
+    with (model_dir / (tag + ".ndjson")).open() as source:
+        rows = [json.loads(line) for line in source if line.rstrip().endswith("}")]
+    links = []
+    if summary and len(rows) == manifest["expected"]:
+        links.append([tag + " 逐局数据", compress(model_dir / (tag + ".ndjson"), tag + ".ndjson.gz")])
+        links.append([tag + " 配置、样本和分布", publish(model_dir / (tag + ".summary.json"), tag + "-summary.json")])
+    else:
+        links.append([tag + " 运行清单", publish(model_dir / (tag + ".manifest.json"), tag + "-manifest.json")])
+    return rows, bool(summary and len(rows) == manifest["expected"]), links
+
+checks = []
+growth_files = []
+for tag in ("f1-explore", "exploration-2", "route-pilot", "starter-final", "starter-1"):
+    _, done, links = data_for(tag)
+    if done:
+        growth_files.extend(links)
+
+holdout, holdout_done, links = data_for("holdout")
+growth_files.extend(links)
+arm_summary = {}
+for arm in list(dict.fromkeys(row["arm"] for row in holdout)):
+    rows = [r for r in holdout if r["arm"] == arm]
+    cautious = [r for r in rows if r["policy"] in avoid]
+    survived = [r for r in cautious if r["survived"]]
+    advanced = sum(r["firstEvolution"] is not None for r in survived)
+    recipe = [r for r in rows if r["policy"] == "recipe"]
+    arm_summary[arm] = dict(jobs=len(rows), seeds=len({r["seed"] for r in rows}), cautious=len(cautious),
+        survived=len(survived), advanced=advanced,
+        recipeKills=mid(r["kills"] for r in recipe), recipeLevel=mid(r["level"] for r in recipe),
+        weak=sum(r["level"] <= 9 for r in rows))
+
+arms = ["rng", "p7", "focus", "earned", "routebalance"]
+holdout_table = [[arm, fraction(v["survived"], v["cautious"]), fraction(v["advanced"], v["survived"]),
+                  v["recipeKills"], v["recipeLevel"]]
+                 for arm in arms if (v := arm_summary.get(arm))]
+best = arm_summary.get("routebalance", {})
+rng = arm_summary.get("rng", {})
+basic_ok = bool(best and rng and best["survived"] >= .8 * best["cautious"] and
+                best["advanced"] >= .6 * best["survived"] and
+                best["recipeKills"] >= rng["recipeKills"] and best["recipeLevel"] >= rng["recipeLevel"])
+if holdout_done:
+    checks.append(checkbox("300 秒独立成长门槛", basic_ok,
+        str(len(holdout)) + " 局 · 每组 60 个新种子、5 种策略"))
+else:
+    checks.append(["300 秒独立成长门槛","RUNNING",str(len(holdout)) + " / 1500"])
+
+route_rows, long_done, links = data_for("endurance")
+growth_files.extend(links)
+route_table, route_report = [], {}
+for route,name in combat.items():
+    rows = [r for r in route_rows if r.get("route") == route]
+    if not rows:
+        continue
+    merged = [r for r in rows if r["progress"][route]["fused"] is not None]
+    damage = []
+    kills = []
+    for r in merged:
+        window = r["fusionWindow"]
+        if window and window["id"] == route and window["after"]:
+            kills.append(window["after"]["kills"])
+            damage.append(window["after"]["damage"].get(route, 0) - window["totalDamage"])
+    count = len(rows)
+    details = dict(starts=count, double=sum(r["progress"][route]["bothEvolved"] is not None for r in rows),
+                   offered=sum(r["progress"][route]["firstOffer"] is not None for r in rows),
+                   fused=len(merged), victories=sum(r["victory"] for r in rows),
+                   fusedVictories=sum(r["victory"] for r in merged),
+                   medianEnd=mid(r["end"] for r in rows),
+                   medianFusion=mid(r["progress"][route]["fused"] for r in merged),
+                   damage10Median=mid(damage), kills10Median=mid(kills),
+                   bottlenecks=dict(Counter(r["progress"][route]["bottleneck"] for r in rows if r not in merged)))
+    route_report[name] = details
+    route_table.append([name,*[fraction(details[field],count) for field in ("double","offered","fused","victories")], details["kills10Median"]])
+fusions_total = sum(row["fused"] for row in route_report.values())
+long_ok = bool(long_done and len(route_report)==4 and fusions_total >= .60*len(route_rows) and
+               all(v["fused"] and v["fusedVictories"] for v in route_report.values()))
+if long_done:
+    checks.append(checkbox("四路线 900 秒门槛", long_ok,
+        "目标融合 " + fraction(fusions_total,len(route_rows)) + "，每条路线 30 局"))
+else:
+    checks.append(["四路线 900 秒门槛","RUNNING",str(len(route_rows)) + " / 120"])
+
+dump(evidence / "growth-summary.json", {
+    "holdoutComplete":holdout_done, "holdoutRuns":len(holdout), "arms":arm_summary, "compositeGate":basic_ok if holdout_done else None,
+    "routeComplete":long_done,"routeRuns":len(route_rows),"targetFusions":fusions_total, "routeGate": long_ok if long_done else None,
+    "routeSummary":route_report,
+})
+growth_files.insert(0,["分策略与四路线成长报告","../evidence/growth-summary.json"])
+rng_test = read(model_dir / "rng-parity.json")
+if rng_test:
+    checks.append(checkbox("新旧随机流与历史规则兼容",rng_test["status"]=="PASS","三种子精确对照"))
+    growth_files.append(["玩法随机流、旧规则与保存快照测试",publish(model_dir / "rng-parity.json", "rng-parity.json")])
+
+player_dirs = ("round3-player-rc1","round3-player-retry","round3-player-final")
+players = [read(root / key / "player.json") for key in player_dirs]
+starters = {}
+natural_archive = None
+for key, report in zip(player_dirs,players):
+    if report:
+        publish(root / key / "player.json",key + ".json")
+    for starter in report.get("starters", []):
+        weapon = starter["weapon"]
+        if starter.get("status") == "PASS" or starters.get(weapon,{}).get("status") != "PASS":
+            starters[weapon] = starter
+    if report.get("naturalArchive", {}).get("status") == "PASS":
+        natural_archive = report["naturalArchive"]
+
+starter_table = []
+for key, title in weapon_names.items():
+    result = starters.get(key, {})
+    first = result.get("value",{}).get("first",{})
+    starter_table.append([title,result.get("status","PENDING"),round(first["time"],2) if "time" in first else None,
+                          round(first["damage"],2) if "damage" in first else None])
+booked = sum(row[1] == "PASS" for row in starter_table)
+checks.append(checkbox("真实预约、购买和一次性消费",booked==6,fraction(booked,6)))
+checks.append(checkbox("普通新档进化图鉴与恢复",bool(natural_archive),
+                      "正常战斗和重载" if natural_archive else "正常战斗证据尚未取得"))
+migration_ok = any(report.get("migration",{}).get("status")=="PASS" for report in players)
+checks.append(checkbox("cef9c04 存档正常续玩",migration_ok,"原规则、原卡池与键盘选卡"))
+
+player_shots = []
+for name,title in [("wallet-earned.png","正常对局赚取预约零件"),("archive-natural.png","真实取得的图鉴记录"),
+                   ("starter-blade.png","普通预约旋刃首卡")]:
+    for key in reversed(player_dirs):
+        link = publish(root / key / name,name)
+        if link:
+            player_shots.append([title, link])
+            break
+
+boss_proof = read(root / "round3-boss-retry" / "boss.json")
+publish(root / "round3-boss-retry" / "boss.json","boss-fixtures.json")
+checks.append(checkbox("四个 Boss 渲染、碰撞和炮口",boss_proof.get("status")=="PASS",
+                       str(len(boss_proof.get("results",[]))) + " / 4"))
+boss_media = [[title + " · 第二与第三阶段对照", "../evidence/boss-"+key+".mp4"] for key,title in bosses.items()
+              if (evidence / ("boss-"+key+".mp4")).is_file()]
+fusion_media = []
+for key,title in combat.items():
+    file = evidence / ("fusion-"+key+".mp4")
+    fusion_media.append([title + " · 第三阶段实战" if file.is_file() else title + " · 第二阶段实机预览",
+                         "../evidence/"+file.name if file.is_file() else "../previews/"+key+"-fusion.mp4"])
+
+live_media = []
+for file in sorted(evidence.glob("live-1080*.mp4")):
+    live_media.append(["1920×1080 · 游戏原声", "../evidence/" + file.name])
+perf_links = [["长帧定位与浏览器记录","../evidence/performance.md"]]
+perf_rows = []
+completed = 0
+crossfades = 0
+diag = []
+names = [
+    ("round3-live-92", "Chrome 92"),
+    ("round3-live-413", "Chrome 413"),
+    ("round3-live-38191", "Edge 38191 首次"),
+    ("round3-live-edge-repeat", "Edge 38191 重跑"),
+    ("round3-low-config", "Chrome CPU 4×"),
+]
+for identifier,label in names:
+    file = root / identifier / "realtime.json"
+    data = read(file)
+    if not data or not data.get("rows"):
+        continue
+    sample = data.get("end") or data["rows"][-1]
+    if sample["time"] >= 900 and sample["mode"] == "results" and sample["hp"] > 0 and sample["bossKilled"]:
+        completed += 1
+    crossfades += sample.get("audioFull",{}).get("externalMusic",{}).get("fadesCompleted",0)
+    perf_rows.append([label,sample["time"],sample["above50"],sample["above100"],sample["above250"],sample.get("max")])
+    if data.get("status"):
+        perf_links.append([label+" 原始时间轴",compress(file, identifier + ".json.gz")])
+    top = sorted(sample.get("spikes",[]),key=lambda row:row["elapsed"],reverse=True)[:3]
+    diag.append(dict(label=label,status=data.get("status","RUNNING"),captureError=data.get("error"),wall=sample["wall"],
+        gameSeconds=sample["time"], raf95=sample.get("p95"), raf99=sample.get("p99"), max=sample.get("max"),
+        counts=[sample["above50"],sample["above100"],sample["above250"]], top=top,
+        audio=sample.get("audioFull",{}).get("externalMusic",{}).get("fadesCompleted",0)))
+dump(evidence/"frame-summary.json",diag)
+checks.append(checkbox("1080P 带声完整压力战斗",completed>=3,str(completed)+" 场达到 900 秒且击败 Boss"))
+checks.append(checkbox("实际音乐资源切换",crossfades>0,str(crossfades)+" 次完成交叉淡化"))
+checks.append(checkbox("1080P 原声文件",bool(live_media),"来自实际浏览器合成帧和游戏音轨"))
+perf_links.append(["长帧表与最高三帧", "../evidence/frame-summary.json"])
+
+identity = read(out/"packages/index.json").get("packages",[{}])[0]
+data = {
+    "identity": "规则 " + str(identity.get("arm","routebalance")) + " · 电影版构建 " + str(identity.get("commit",""))[:12] +
+                " · 固定 ZIP SHA-256 " + str(identity.get("sha256","")),
+    "checks":checks,
+    "holdout":holdout_table,
+    "routes":route_table,
+    "growthFiles":growth_files,
+    "starters":starter_table,
+    "playerShots":player_shots,
+    "boss":boss_media,
+    "fusions":fusion_media,
+    "live":live_media,
+    "performance":perf_rows,
+    "performanceFiles":perf_links,
+    "pending":[
+        "BLOCKED · 真实手机。开发机当前没有可用的已连接 iOS 或 Android 真机。",
+        "PENDING · 真人人工听感和主创美术签收。",
+        "PENDING · 两位独立评审和十人盲测。",
+    ]
+}
+dump(review/"report.json",data)

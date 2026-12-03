@@ -9,7 +9,7 @@ const { steer, inputDirections } = require("../tests/capture-v065.cjs");
 const { swap } = require("./crazygames-round3-rules.cjs");
 
 const [url, out, seedText = "28177", setting = "chrome", capture = "no", secondsText = "900"] = process.argv.slice(2);
-assert(url && out, "Usage: <URL> <new report directory> <seed> [chrome|cpu4|edge] [video|no] [seconds]");
+assert(url && out, "Usage: <URL> <new report directory> <seed> [chrome|cpu4|edge] [video|composite|no] [seconds]");
 const size = {width:1920,height:1080};
 const seconds = Number(secondsText);
 const seed = Number(seedText);
@@ -51,7 +51,9 @@ async function main() {
   });
   try {
     report.browser = browser.version();
-    const context = await browser.newContext({viewport:size,deviceScaleFactor:1});
+    const composite = capture === "composite";
+    const context = await browser.newContext({viewport:size,deviceScaleFactor:1,
+      ...(composite && {recordVideo:{dir:out,size}})});
     const page = await context.newPage();
     page.on("pageerror", error => report.errors.push(error.message));
     await page.route("**/src/game.js", async route => {
@@ -65,18 +67,18 @@ async function main() {
       await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
     }
     let recording;
-    if (capture === "video") {
-      recording = fs.createWriteStream(pathModule("gameplay.webm"),{flags:"wx"});
+    if (capture !== "no") {
+      recording = fs.createWriteStream(pathModule(composite ? "audio.webm" : "gameplay.webm"),{flags:"wx"});
       await page.exposeFunction("r3WriteVideo", encoded =>
         new Promise((resolve,reject) => recording.write(Buffer.from(encoded,"base64"), error => error ? reject(error) : resolve())));
     }
-    await page.goto(url);
-    await page.waitForFunction(() => SurvivorDemo?.ready());
+    await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
+    await page.waitForFunction(() => SurvivorDemo?.ready(),null,{timeout:120000});
     report.build = await page.evaluate(() => SurvivorBuild);
     await page.locator("#startBtn").click();
     await page.waitForFunction(() => SurvivorAudio.inspect().contextState === "running" && SurvivorAudio.inspect().unlocked);
     report.audioUnlockedByStart = true;
-    await page.evaluate(({ steerSource, directions, recipes, seed, video }) => {
+    await page.evaluate(({ steerSource, directions, recipes, seed, video, composite }) => {
       const q = SurvivorQA;
       const pilot = (0,eval)("(" + steerSource + ")");
       const g = q.startModel(seed,{hull:3,gun:3,engineering:{version:1,thrusters:6,salvage:6,plating:6}});
@@ -110,7 +112,7 @@ async function main() {
             frames.push(elapsed);
             if (elapsed > 50) spikes.push({stamp,elapsed,time:g.time, mode:g.mode,
               update:renderStart-updateStart,render:end-renderStart, enemies:g.enemy.length,
-              bullets:g.bullets.length, particles:g.particles.length, bosses:g.enemy.filter(enemy => enemy.t === "boss").length});
+              bullets:g.shots.length, particles:g.particles.length, bosses:g.enemy.filter(enemy => enemy.t === "boss").length});
           }
           frameBefore = stamp;
           if (modeBefore !== g.mode) events.push({event:"mode:" + g.mode,start:stamp,time:g.time});
@@ -140,8 +142,8 @@ async function main() {
         const result = {time:g.time, mode:g.mode, wall:(now-began)/1000,hp:g.p.hp,kills:g.kills,level:g.level,
           bossKilled:g.bossKilled, fusions:Object.keys(g.fused),
           enemies:g.enemy.length, memory:performance.memory?.usedJSHeapSize ?? null,
-          audio:{unlocked:sound.unlocked,context:sound.contextState,muted:sound.state?.muted,
-            starts:sound.musicStarts,mediaStarts:sound.media?.mediaStarts,played:sound.played},
+          audio:{unlocked:sound.unlocked,context:sound.contextState,muted:sound.settings?.muted,
+            starts:sound.musicStarts,mediaStarts:sound.externalMusic?.mediaStarts,played:sound.played},
           frameCount:frames.length, above50:spikes.length, above100:spikes.filter(v=>v.elapsed>100).length,
           above250:spikes.filter(v=>v.elapsed>250).length};
         if (!full) return result;
@@ -157,11 +159,12 @@ async function main() {
       };
       if (video) {
         const canvas = document.querySelector("canvas");
-        const gameVideo = canvas.captureStream(30).getVideoTracks()[0];
+        const gameVideo = composite ? null : canvas.captureStream(30).getVideoTracks()[0];
         const gameAudio = SurvivorAudio.recordingStream()?.getAudioTracks()[0];
-        if (!gameVideo || !gameAudio) throw Error("Both actual tracks are required");
-        const recorder = new MediaRecorder(new MediaStream([gameVideo,gameAudio]),{
-          mimeType:"video/webm;codecs=vp8,opus",videoBitsPerSecond:1000000,audioBitsPerSecond:92000,
+        if ((!composite && !gameVideo) || !gameAudio) throw Error("Missing capture track");
+        const recorder = new MediaRecorder(new MediaStream([gameVideo,gameAudio].filter(Boolean)),{
+          mimeType:composite ? "audio/webm;codecs=opus" : "video/webm;codecs=vp8,opus",
+          videoBitsPerSecond:1000000,audioBitsPerSecond:92000,
         });
         let write = Promise.resolve();
         recorder.ondataavailable = ({data}) => {
@@ -173,7 +176,7 @@ async function main() {
               reader.onerror = reject;
               reader.readAsDataURL(data);
             });
-            await window.r3WriteVideo(dataUrl.split(",")[1]);
+            await window.r3WriteVideo(dataUrl.slice(dataUrl.indexOf(";base64,") + 8));
           });
         };
         window.r3StopVideo = () => new Promise((resolve,reject) => {
@@ -181,8 +184,9 @@ async function main() {
           recorder.stop();
         });
         recorder.start(1200);
+        window.r3VideoBegan = performance.now();
       }
-    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture==="video"});
+    }, {steerSource:steer.toString(),directions:inputDirections,recipes:[routes[3],routes[0],routes[2]],seed,video:capture!=="no",composite});
     const milestones = [...new Set([10,30,60,120,180,300,450,600,750,seconds].filter(n=>n<=seconds))];
     for (const target of milestones) {
       await page.waitForFunction(t => {
@@ -193,13 +197,23 @@ async function main() {
       report.rows.push(row);
       save();
       console.log(setting,seed,target,row.mode,row.time.toFixed(1),row.kills);
-      if ([30,300,600,seconds].includes(target)) await page.screenshot({path:pathModule("live-" + target + ".png")});
-      if (row.mode === "results") break;
+      if (target === seconds || row.mode === "results") break;
+      if ([30,300,600].includes(target) && process.env.R3_SCREENSHOTS === "1")
+        await page.screenshot({path:pathModule("live-" + target + ".png"),timeout:8000}).catch(error => {
+          (report.captureErrors ??= []).push(error.message);
+        });
     }
     report.end = await page.evaluate(() => r3Read(true));
     if (recording) {
       await page.evaluate(() => r3StopVideo());
       await new Promise((resolve,reject) => recording.end(error => error ? reject(error) : resolve()));
+    }
+    if (composite) {
+      report.compositor = {initialAudioOffset:await page.evaluate(()=>r3VideoBegan/1000)};
+      const video = page.video();
+      await context.close();
+      await video.saveAs(pathModule("compositor.webm"));
+      await video.delete();
     }
     report.status = report.end.time >= seconds && report.end.audio.context === "running" &&
       report.end.audio.unlocked && !report.end.audio.muted &&
