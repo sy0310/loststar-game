@@ -93,6 +93,7 @@ function bossRuntime(guardian) {
     if (enemy.t !== "boss") return;
     const state = worldBossStates.get(enemy) || {};
     state[signal] = g.time;
+    if (signal === "fire") state.fireAim = enemy.aim;
     worldBossStates.set(enemy, state);
   }
   function worldBossWreck(enemy) {
@@ -161,9 +162,15 @@ function bossRuntime(guardian) {
     const firing = g.time - (state?.fire ?? -1);
     if (firing < .225) {
       const muzzle = visual + "_fire";
-      art.draw(ctx, muzzle, point.x, point.y, {
-        angle: heading, scale, frame: reduced ? 2 : art.frameAt(muzzle, firing * 1000),
-      });
+      const guardian = worldBossArt.boss === visual;
+      const launchAngle = guardian ? state.fireAim + Math.PI / 2 : heading;
+      // The Guardian fires from its original center port while its hull turns toward the aim.
+      // Recenter the source flash from its nose-painted position so it meets the real beam.
+      const originOffset = guardian ? 34 * scale : 0;
+      art.draw(ctx, muzzle, point.x - Math.sin(launchAngle) * originOffset,
+        point.y + Math.cos(launchAngle) * originOffset, {
+          angle: launchAngle, scale, frame: reduced ? 2 : art.frameAt(muzzle, firing * 1000),
+        });
     }
   }
 `;
