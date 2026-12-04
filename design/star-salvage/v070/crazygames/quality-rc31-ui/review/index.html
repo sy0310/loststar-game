@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.1 局部返修审核</title>
+<link rel="stylesheet" href="review.css">
+<main>
+  <header>
+    <p class="version">LOSTSHIP / 0.7.0-rc3.1</p>
+    <h1>像素界面与隐藏探索</h1>
+    <p>同一固定场景，由 RC3 和 RC3.1 的实际运行包渲染。晚段战斗和满图鉴使用测试布置。首次发现、刷新续玩和结算使用游戏本身的流程。</p>
+    <nav aria-label="审核资料">
+      <a href="http://127.0.0.1:45964/">本地试玩</a>
+      <a href="../packages/lostship-v070-rc3.1.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+      <a href="../README.md">验收记录</a>
+      <a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a>
+    </nav>
+  </header>
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">同状态对照</h2>
+    <div class="controls">
+      <label>视口 <select id="viewport"></select></label>
+      <label>状态 <select id="scene"></select></label>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <div class="compare">
+      <figure><a id="before-link"><img id="before-shot" alt="RC3 游戏画面"></a><figcaption>RC3 · 审核基线 7ba3495</figcaption></figure>
+      <figure><a id="after-link"><img id="after-shot" alt="RC3.1 游戏画面"></a><figcaption>RC3.1 · 机械像素 A</figcaption></figure>
+    </div>
+  </section>
+  <section aria-labelledby="video-title">
+    <h2 id="video-title">实机动态</h2>
+    <p>907×510 浏览器实录。浏览器录制未采集音轨。战斗晚段使用测试布置，实际播放、交互与存档由运行包执行。</p>
+    <div class="compare">
+      <figure><video controls playsinline preload="metadata" poster="media/before-907-boss-2.png" src="media/before-907-tour.webm"></video><figcaption>RC3 · Boss、无尽和结算</figcaption></figure>
+      <figure><video controls playsinline preload="metadata" poster="media/after-907-boss-2.png" src="media/after-907-tour.webm"></video><figcaption>RC3.1 · Boss、无尽和结算</figcaption></figure>
+      <figure><video controls playsinline preload="metadata" poster="media/before-exploration-legal-fusion.png" src="media/before-exploration.webm"></video><figcaption>RC3 · 雷暴蜂群发现对照</figcaption></figure>
+      <figure><video controls playsinline preload="metadata" poster="media/after-exploration-partner-lit.png" src="media/after-exploration.webm"></video><figcaption>RC3.1 · 隐藏搭档、共鸣、装配和四条融合</figcaption></figure>
+    </div>
+  </section>
+  <section class="links" aria-labelledby="checks-title">
+    <h2 id="checks-title">复核数据</h2>
+    <p>几何数据包含控件边界、遮挡和点击命中。休止画面中的多个 Boss 使用原规则显示第一位存活 Boss 的血条。</p>
+    <nav aria-label="浏览器数据">
+      <a href="browser-chrome.json">Chrome</a>
+      <a href="browser-edge.json">Edge</a>
+      <a href="browser-webkit.json">WebKit</a>
+      <a href="../PLAYTEST.md">主创签收表</a>
+    </nav>
+  </section>
+</main>
+<script src="review.js"></script>

@@ -19,41 +19,67 @@
       icon(id,24)+(rank ? '<small>'+rank+'</small>' : '')+'</span>';
   };
   const wire = () => '<span class="rc3-wire" aria-hidden="true"></span>';
-  function recipe(id,data,offer=false) {
-    const {evo,fusion,known,game,maxActive,maxPassive} = data;
-    const basic = evo.find(trio=>trio.includes(id));
-    const evolved = base => evo.find(([id])=>id===base)[2];
-    const final = fusion.find(([a,b,result])=>result===id || evolved(a)===id || evolved(b)===id);
-    if (!basic && final && (known[final[2]] || (offer && final[2]===id))) {
-      const [a,b,result]=final;
-      return '<span class="rc3-recipe" data-state="'+(offer ? 'offer' : 'known')+'">'+
-        glyph(data,evolved(a))+wire()+glyph(data,evolved(b))+wire()+glyph(data,result)+'</span>';
+  const chain = (state, parts, kind) => '<span class="rc3-recipe" data-chain="'+
+    kind+'" data-state="'+state+'">'+parts.join(wire())+'</span>';
+  function fusionChain(id,data,offered) {
+    const {evo,fusion,known,game,maxActive}=data;
+    const evolved = base => evo.find(([weapon])=>weapon===base)?.[2];
+    const route = fusion.find(([a,b,result])=>result===id || evolved(a)===id || evolved(b)===id);
+    if (!route) return "";
+    const [a,b,result]=route;
+    const first=evolved(a), second=evolved(b);
+    const offer=offered && id===result;
+    if (offer || known[result]) {
+      const chartered=offer && !(game?.evolved[a] && game?.evolved[b]);
+      return chain(offer ? "offer" : "known",
+        [glyph(data,chartered ? a : first),glyph(data,chartered ? b : second),glyph(data,result)],"fusion");
     }
-    if (!basic) return "";
+    const held = (base,evolution) => !!game?.active[base] && game.evolved[base]===evolution;
+    const left=held(a,first), right=held(b,second);
+    const partnerHeld=id===first ? right : id===second ? left : left && right;
+    if (!partnerHeld) return chain("unknown",[slot],"fusion");
+    const ready=left && right && game.active[a]===maxActive && game.active[b]===maxActive && !game.fused[result];
+    const caption=ready ? bilingual("融合共鸣","Fusion resonance") : bilingual("搭档已安装","Partner installed");
+    return '<span class="rc31-resonance"><small>'+caption+'</small>'+
+      chain(ready ? "ready" : "resonance",[glyph(data,first),glyph(data,second),slot],"fusion")+'</span>';
+  }
+  function recipe(id,data,offer=false) {
+    const {evo,known,game,maxActive,maxPassive} = data;
+    const basic = evo.find(trio=>trio.includes(id));
+    if (!basic) return fusionChain(id,data,offer);
     const [weapon,part,result]=basic;
     const a=game?.active[weapon] || 0, b=game?.passive[part] || 0;
-    if (known[result] || (offer && id===result)) {
-      const state=offer && id===result ? 'offer' : 'known';
-      return '<span class="rc3-recipe" data-state="'+state+'">'+glyph(data,weapon,game && !offer ? String(a) : maxActive)+
-        wire()+glyph(data,part,game && !offer ? String(b) : maxPassive)+wire()+glyph(data,result)+
-        (final && !known[final[2]] && id===result ? wire()+slot : '')+'</span>';
+    const showResult=offer && id===result;
+    let evolution;
+    if (known[result] || showResult) {
+      evolution=chain(showResult ? "offer" : "known",
+        [glyph(data,weapon,a || maxActive),glyph(data,part,b || maxPassive),glyph(data,result)],"evolution");
+    } else if (a && b) {
+      evolution=chain(a===maxActive && b===maxPassive ? "ready" : "resonance",
+        [glyph(data,weapon,a),glyph(data,part,b),slot],"evolution");
+    } else {
+      evolution=blank();
     }
-    if (!a || !b) return blank();
-    const state=a>=maxActive && b>=maxPassive ? 'ready' : 'resonance';
-    return '<span class="rc3-recipe" data-state="'+state+'">'+glyph(data,weapon,a)+wire()+
-      glyph(data,part,b)+wire()+slot+'</span>';
+    if (id!==result) return evolution;
+    const partner=fusionChain(id,data,false);
+    return partner ? '<span class="rc31-recipes">'+evolution+partner+'</span>' : evolution;
   }
   function ranks(from,to,cap) {
     return '<span class="rc3-level" aria-hidden="true">'+Array.from({length:cap},(_,i)=>
       '<i data-rank="'+(i<from ? "held" : i<to ? "next" : "open")+'"></i>').join('')+'</span>';
   }
   function cards(list,data) {
+    resetScroll("upgrade");
     for (const card of Array.from(list.querySelectorAll('[data-pick]'))) {
       const option=data.game.presented[Number(card.dataset.pick)];
       if (!option) continue;
       const {id,kind,level}=option;
       card.querySelectorAll('.tag:empty,.r2-card-recommendation,.cg-recipe-pick,.cg-fire-pick').forEach(node=>node.remove());
       delete card.dataset.recommended;
+      if (kind==='evo' || kind==='fusion') {
+        card.dataset.armament=kind;
+        card.style.setProperty('--armament-art','url("./assets/a01/'+id+'@2x.png")');
+      }
       if (kind==='r5Growth') card.dataset.special=id.startsWith('r5Tune-') ? 'fusion' : 'utility';
       const type=card.querySelector('.type-label');
       if (type && kind==='evo') type.innerHTML=bilingual("进化武装","Evolved armament");
@@ -75,12 +101,16 @@
     if (!items.length) return '<span class="rc3-empty">—</span>';
     return items.map(([id,rank])=>glyph(data,id,rank)).join('');
   }
-  function weapon(list,name,detail,data) {
-    list.innerHTML=list.armaments.map(([id,rank])=>
-      '<button class="rc3-slot" type="button" aria-label="'+label(data,id)+(rank ? ' Lv '+rank:'')+'" title="'+label(data,id)+'">'+
-      icon(id,32)+(rank ? '<small>'+rank+'</small>' : '')+'</button>').join('');
+  function weapon(list,items,capacity,name,detail,data) {
+    list.innerHTML=items.map(([id,rank])=>{
+      const tier=data.fusion.some(([, ,result])=>id===result) ? "fusion" :
+        data.evo.some(([, ,result])=>id===result) ? "evo" : "base";
+      return '<button class="rc3-slot" data-tier="'+tier+'" type="button" aria-label="'+
+        label(data,id)+(rank ? ' Lv '+rank:'')+'" title="'+label(data,id)+'">'+
+        icon(id,32)+(rank ? '<small>'+rank+'</small>' : '')+'</button>';
+    }).join('')+'<span class="rc3-slot rc31-free" aria-hidden="true"></span>'.repeat(Math.max(0,capacity-items.length));
     Array.from(list.querySelectorAll('button')).forEach((button,i)=>{
-      const [id,rank]=list.armaments[i];
+      const [id,rank]=items[i];
       const show=()=>{
         name.textContent=label(data,id)+(rank ? ' · Lv '+rank : '');
         detail.innerHTML='<p>'+(data.descriptions[id] || data.upgrades[id]?.[2] || '')+'</p>'+recipe(id,data);
@@ -115,45 +145,75 @@
     const name=$('rc3PauseName'), detail=$('rc3PauseDetail');
     name.innerHTML=bilingual("检查已装载武装","Inspect installed equipment");
     detail.replaceChildren();
-    for (const [id,list] of [["rc3PauseActive",active],["rc3PausePassive",passive],["rc3PauseUpgrades",upgrade]]) {
-      const dom=$(id);
-      dom.armaments=list;
-      weapon(dom,name,detail,data);
+    resetScroll("pause");
+    for (const [id,items,capacity] of [["rc3PauseActive",active,game.rules.activeSlots],
+      ["rc3PausePassive",passive,game.rules.passiveSlots],["rc3PauseUpgrades",upgrade,0]]) {
+      weapon($(id),items,capacity,name,detail,data);
     }
+    const language=$("pause").querySelector(".language-toggle,[data-language-toggle]");
+    if (language) $("pause").querySelector("header").append(language);
   }
   const attackPreview = (id,kind,data) => {
     const path=kind==='fusion' ? './assets/r3-preview/'+id+'-fusion.mp4' : './assets/rc3/preview/'+id+'.mp4';
     return '<details class="rc3-preview"><summary>'+bilingual("实战预览","Attack preview")+
       '</summary><video controls muted playsinline preload="none" aria-label="'+label(data,id)+'" src="'+path+'"></video></details>';
   };
+  function resetScroll(screen) {
+    const scroll=$(screen)?.querySelector(".rc31-scroll");
+    if (scroll) scroll.scrollTop=0;
+  }
+  function archiveDetail(id,kind,data) {
+    const advanced=kind==="evo" || kind==="fusion";
+    const item=data.known[id], spec=data.upgrades[id];
+    const best=data.records.filter(row=>row.fusions?.includes(id) || row.evolutions?.includes(id))
+      .reduce((n,row)=>Math.max(n,row.time),0);
+    return '<h3>'+label(data,id)+'</h3><p>'+
+      (data.descriptions[id] || (spec ? bilingual(spec[2],spec[3]) : ''))+'</p>'+
+      (advanced ? '<p>'+bilingual("首获","First obtained")+' '+(item.time===null ? '—' : data.fmt(item.time))+
+        (best ? ' · '+bilingual("个人最佳","Personal best")+' '+data.fmt(best) : '')+'</p>' : '')+
+      recipe(id,data)+(advanced ? attackPreview(id,kind,data) : '');
+  }
   function archive(data) {
-    const render=(ids,kind)=>ids.map(id=>{
-      const item=data.known[id];
-      if ((kind==='evo' || kind==='fusion') && !item)
-        return '<li class="rc3-vault rc3-unknown"><span class="rc3-socket" aria-hidden="true"></span></li>';
-      const top=kind==='evo' || kind==='fusion';
-      const spec=data.upgrades[id];
-      const best=data.records.filter(row=>row.fusions?.includes(id) || row.evolutions?.includes(id))
-        .reduce((n,row)=>Math.max(n,row.time),0);
-      return '<li class="rc3-vault">'+icon(id,64)+'<div><strong>'+label(data,id)+'</strong><p>'+
-        (data.descriptions[id] || (spec ? bilingual(spec[2],spec[3]) : ''))+'</p>'+
-        (top ? '<p>'+bilingual("首获","First obtained")+' '+(item.time===null ? '—' : data.fmt(item.time))+
-          (best ? ' · '+bilingual("个人最佳","Personal best")+' '+data.fmt(best) : '')+'</p>' : '')+
-        recipe(id,data)+(top ? attackPreview(id,kind,data) : '')+'</div></li>';
-    }).join('');
-    $('rc3ArchiveArms').innerHTML=render(data.activeIds,'active');
-    $('rc3ArchiveParts').innerHTML=render(data.passiveIds,'passive');
-    $('r3Evolutions').innerHTML=render(data.evo.map(row=>row[2]),'evo');
-    $('r3Fusions').innerHTML=render(data.fusion.map(row=>row[2]),'fusion');
-    $('rc3ArchiveEndless').innerHTML=render(Object.keys(data.upgrades),'upgrade');
+    const detail=$("rc31ArchiveDetail");
+    const sections=[
+      ["rc3ArchiveArms",data.activeIds,"active"],["rc3ArchiveParts",data.passiveIds,"passive"],
+      ["r3Evolutions",data.evo.map(row=>row[2]),"evo"],["r3Fusions",data.fusion.map(row=>row[2]),"fusion"],
+      ["rc3ArchiveEndless",Object.keys(data.upgrades),"upgrade"]
+    ];
+    for (const [pane,ids,kind] of sections) {
+      const advanced=kind==="evo" || kind==="fusion";
+      const grid=$(pane);
+      grid.innerHTML=ids.map((id,index)=>{
+        if (advanced && !data.known[id])
+          return '<li class="rc3-vault rc3-unknown"><span class="rc3-socket" aria-hidden="true"></span></li>';
+        if (!detail) return '<li class="rc3-vault">'+icon(id,64)+'<div>'+archiveDetail(id,kind,data)+'</div></li>';
+        return '<li class="rc3-vault"><button type="button" class="rc31-archive-item" data-tier="'+kind+
+          '" data-item="'+index+'" aria-pressed="false" aria-controls="rc31ArchiveDetail">'+
+          icon(id,64)+'<strong>'+label(data,id)+'</strong></button></li>';
+      }).join('');
+      if (!detail) continue;
+      grid.onclick=event=>{
+        const button=event.target.closest("[data-item]");
+        if (!button) return;
+        const id=ids[Number(button.dataset.item)];
+        for (const choice of grid.querySelectorAll("button")) choice.setAttribute("aria-pressed",String(choice===button));
+        detail.innerHTML='<div class="rc31-archive-entry">'+icon(id,64)+'<div>'+archiveDetail(id,kind,data)+'</div></div>';
+        detail.hidden=false;
+      };
+    }
     const tabs=Array.from($('rc3ArchiveTabs').querySelectorAll('[data-pane]'));
     for (const tab of tabs) tab.onclick=()=>{
+      if (detail) {
+        detail.replaceChildren();
+        detail.hidden=true;
+        resetScroll("r3Archive");
+      }
       for (const choice of tabs) {
         const on=choice===tab;
         choice.setAttribute('aria-pressed',String(on));
         const pane=$(choice.dataset.pane);
         pane.hidden=!on;
-        if (!on) for (const video of pane.querySelectorAll('video')) video.pause();
+        if (!on) for (const video of pane.querySelectorAll("video")) video.pause();
       }
     };
     tabs.find(tab=>tab.getAttribute('aria-pressed')==='true')?.click();
@@ -176,13 +236,14 @@
   let revealTimer;
   function discovery(id,data) {
     const element=$('rc3Discovery');
-    element.innerHTML=icon(id,64)+'<span><small>'+bilingual("武装图鉴新发现","New archive discovery")+
+    element.innerHTML='<span class="rc31-assembly">'+icon(id,64)+'</span><span><small>'+bilingual("武装图鉴新发现","New archive discovery")+
       '</small><strong>'+label(data,id)+'</strong></span>';
     element.hidden=false;
     clearTimeout(revealTimer);
     revealTimer=setTimeout(()=>element.hidden=true,1500);
   }
   function gate(data) {
+    resetScroll("r5Gate");
     const [weapons,,]=loadout(data,data.game.r5.standard);
     $('r5GateBuild').innerHTML=strip(weapons,data);
     const next=newDiscoveries(data, data.runId);
@@ -196,6 +257,11 @@
     return items.length ? '<strong>'+bilingual("本局新发现","Discoveries this voyage")+'</strong><span>'+strip(items,data)+'</span>' : '';
   }
   function result(summary,data,best) {
+    resetScroll("results");
+    if (summary.victory && summary.voyage?.standard && !summary.voyage.endless) {
+      $("resultTitle").innerHTML=bilingual("突破封锁 · 安全返航","Blockade broken · Safely returned");
+      $("resultDesc").innerHTML=bilingual("标准航行已记录。整备失物号，或再试一套武装。","Standard voyage recorded. Refit Lostship or try a new loadout.");
+    }
     const row=$('r2ResultRoute');
     row.hidden=false;
     row.innerHTML=newDiscoveries(data,summary.id)+'<span>'+bilingual("个人最佳","Personal best")+' '+
