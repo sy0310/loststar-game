@@ -30,6 +30,7 @@ const fixture=`
     damage:damageShip,
     continue:r5Continue,
     giveUpgrade:()=>levelUp(),
+    setKills:value=>{g.kills=value;},
     collision:()=>{const target=spawnEnemy("skimmer"); target.x=g.p.x; target.y=g.p.y; target.speed=0;},
   };
 `;
@@ -38,6 +39,7 @@ async function main(){
   fs.mkdirSync(out);
   const result={scope:"Production HTTP, Chrome and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",cases:[]};
   const errors=[];
+  let diagnosticPage;
   const executablePath=process.env.R5_EDGE_BINARY;
   const engine=process.env.R5_WEBKIT ? "WebKit" : executablePath ? "Microsoft Edge" : "Google Chrome";
   const browser=engine==="WebKit" ? await webkit.launch() : await chromium.launch({...(executablePath ? {executablePath} : {channel:"chrome"}),
@@ -93,6 +95,7 @@ async function main(){
 
     const context=await browser.newContext({viewport:{width:1280,height:720}});
     const page=await context.newPage();
+    diagnosticPage=page;
     page.on("pageerror",e=>errors.push(e.message));
     const route = async request=>{
       const response=await request.fetch();
@@ -118,7 +121,9 @@ async function main(){
     await page.locator("#continueBtn").click();
     await mode("upgrade");
     assert.deepEqual((await page.evaluate(observe)).g.presented,beforeChoice.g.presented);
-    await page.locator("#upgradeList [data-pick]").first().click();
+    const unchangedHull=beforeChoice.g.presented.findIndex(card=>!["armor","repair"].includes(card.id));
+    assert(unchangedHull>=0);
+    await page.locator(`#upgradeList [data-pick="${unchangedHull}"]`).click();
     await mode("r5Gate");
     const gate=await page.evaluate(observe);
     assert.equal(gate.g.time,900);
@@ -198,10 +203,48 @@ async function main(){
     assert.equal(settled.profile.runs,3);
     assert(settled.lastResult.voyage.standard.complete);
     assert.equal(settled.lastResult.voyage.endless,null);
-    assert.deepEqual(errors,[]);
     result.cases.push({case:"safe return settles exactly once",credits:settled.profile.credits});
+
+    await page.locator("#menuBtn").click();
+    await page.locator("#start [data-language-toggle]").click();
+    await wait(page,()=>document.documentElement.lang==="zh-CN");
+    await begin();
+    await page.evaluate(()=>{R5BoundaryFixture.prepare(899.99,80,0);R5BoundaryFixture.update(.02);});
+    await mode("r5Gate");
+    await page.locator("#r5Continue").click();
+    await mode("play");
+    await page.evaluate(()=>{
+      R5BoundaryFixture.prepare(3661.04,80,0);
+      R5BoundaryFixture.setKills(98765432);
+    });
+    await page.keyboard.press("p");
+    await mode("pause");
+    await page.locator("#leaveBtn").click();
+    await mode("results");
+    await page.locator("#r5ResultRecords").click();
+    await page.locator("#r5BoardMode").selectOption("endless");
+    const longRow=page.locator("#r5Scores tr").first();
+    assert.match(await longRow.innerText(),/1:01:01/);
+    assert.match(await longRow.innerText(),/98765432/);
+    assert.match(await longRow.innerText(),/主动返航/);
+    for (const [width,height] of [[821,462],[907,510],[1280,720],[1920,1080],[390,844]]) {
+      await page.setViewportSize({width,height});
+      const box=await page.locator("#r5BoardScreen").boundingBox();
+      assert(box.x>=-1 && box.y>=-1 && box.x+box.width<=width+1 && box.y+box.height<=height+1);
+      if (width===390) await page.screenshot({path:path.join(out,"records-390-zh.png")});
+    }
+    result.cases.push({case:"Chinese board with over-hour display and eight-digit kills at all viewports",time:"1:01:01",kills:98765432});
+    assert.deepEqual(errors,[]);
     result.status="PASS";snap();
-  } catch(error){result.status="FAIL";result.error=String(error);result.errors=errors;snap();throw error;}
+  } catch(error){
+    result.status="FAIL";result.error=String(error);result.errors=errors;
+    result.diagnostic=await diagnosticPage?.evaluate(()=>({
+      last:SurvivorDemo.store().lastResult?.voyage,mode:SurvivorDemo.state()?.mode,
+      save:document.getElementById("saveStatus")?.textContent,
+      table:document.getElementById("r5Scores")?.innerText,
+    })).catch(()=>null);
+    snap();throw error;
+  }
   finally{await browser.close();}
 }
 

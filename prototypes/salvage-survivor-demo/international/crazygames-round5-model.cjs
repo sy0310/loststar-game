@@ -8,6 +8,8 @@ const {run, choose, routeScore} = require("./crazygames-round2-growth-probe.cjs"
 const {controllers, aware} = require("./crazygames-round4-strategies.cjs");
 const {steer, inputDirections} = require("../tests/capture-v065.cjs");
 const {standard} = require("./crazygames-round5-balance.cjs");
+const {swap} = require("./crazygames-round3-rules.cjs");
+const {instrument} = require("./crazygames-round4-telemetry.cjs");
 const sha=value=>createHash("sha256").update(value).digest("hex");
 const files=["game.js","balance.js","art-catalog.js"];
 const read=root=>Object.fromEntries(files.map(name=>[name,fs.readFileSync(path.join(root,"src",name),"utf8")]));
@@ -17,6 +19,13 @@ function transform(sources,job,support) {
   if (job.arm==="L6") return sources["game.js"];
   const text=standard(sources["game.js"],job.arm);
   return job.curve ? require("./crazygames-round5-runtime.cjs").voyage(text,job.curve,job.growth || "EG0") : text;
+}
+
+function auditDamage(source) {
+  const heal='          if (r5Balance()) g.metrics.r5Repair = (g.metrics.r5Repair || 0) + restored;\n';
+  const log='          r4Log("heal",{source:"pickup",amount:restored,hp:g.p.hp,max:g.p.maxhp});';
+  // Round five tracks the same pickup heal for recommendations. Keep both measurements in order.
+  return swap(instrument(swap(source,heal,"")),log,heal+log);
 }
 
 function hooksFor(job) {
@@ -55,10 +64,11 @@ async function worker() {
   const base=read(roots.l6), support=read(roots.support)["game.js"];
   let cached, q;
   for (const job of jobs) {
-    const key=[job.arm,job.curve,job.growth].join("/");
+    const key=implementation(job);
     if (cached!==key) {
       cached=key;
-      const text=transform(base,job,support).replace("const QA = false;","const QA = true;");
+      const raw=transform(base,job,support);
+      const text=(job.audit ? auditDamage(raw) : raw).replace("const QA = false;","const QA = true;");
       q=(await createModel({...base,"game.js":text},{width:907,height:510,native:true})).SurvivorQA;
     }
     const hooks=hooksFor(job), trends=[];
@@ -78,9 +88,12 @@ async function worker() {
     row.finalHull=100*g.p.hp/g.p.maxhp;
     row.endless=g.r5 || null;
     row.effects={hive:g.metrics.hiveIntercepts||0,blade:g.metrics.bladePushes||0,well:g.metrics.gravityShotSeconds||0};
+    if (job.audit) row.late=q.lateAudit();
     parentPort.postMessage(row);
   }
 }
+
+const implementation=job=>[job.arm,job.curve,job.growth,...(job.audit ? ["damage"] : [])].join("/");
 
 async function main() {
   const [l6,support,plan,out]=process.argv.slice(2);
@@ -90,16 +103,16 @@ async function main() {
   const keys=new Set(jobs.map(j=>JSON.stringify(j)));
   assert.equal(keys.size,jobs.length,"Duplicate matrix entries");
   const base=read(l6), control=read(support);
-  const arms=new Map(jobs.map(j=>[[j.arm,j.curve,j.growth].join("/"),j]));
+  const arms=new Map(jobs.map(j=>[implementation(j),j]));
   const manifest={jobs,
     sources:Object.fromEntries(Object.entries(roots).map(([id,root])=>[id,
       Object.fromEntries(Object.entries(read(root)).map(([name,src])=>[name,sha(src)]))])),
     transformed:Object.fromEntries([...arms].map(([id,j])=>[id,sha(transform(base,j,control["game.js"]))])),
+    ...(jobs.some(j=>j.audit) ? {telemetry:sha(fs.readFileSync(require.resolve("./crazygames-round4-telemetry.cjs")))} : {}),
     trendFields:["time","hull","maxHull","kills","enemies","output","shipDamage","repair","blocks","controlled","shield","tier","credits"]};
   fs.writeFileSync(out+".manifest.json",JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
   const log=fs.createWriteStream(out+".ndjson",{flags:"wx"});
   const queues=Array.from({length:Number(process.env.R5_WORKERS||6)},()=>[]);
-  const implementation = job => [job.arm,job.curve,job.growth].join("/");
   [...jobs].sort((a,b)=>implementation(a).localeCompare(implementation(b)))
     .forEach((job,i)=>queues[i%queues.length].push(job));
   let done=0;

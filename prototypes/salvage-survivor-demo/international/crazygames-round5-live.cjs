@@ -199,6 +199,9 @@ async function main(){
         processes:cpu.processInfo.map(item=>({type:item.type,id:item.id,cpuTime:item.cpuTime}))};
     }
     await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording,weak});
+    const gateCapture=process.env.R5_GATE_CAPTURE==="1" ?
+      require("./crazygames-round5-gate-film.cjs").captureGate(page,path.join(out,"gate-film"))
+        .catch(error=>({status:"FAIL",error:String(error)})) : null;
     let gate=false;
     const milestones=[10,60,180,300,600,900,1200,1500,1800,2100,2400,2700,3000,3300,3600,cap];
     for(const target of milestones.filter((n,i,a)=>n<=cap&&a.indexOf(n)===i).sort((a,b)=>a-b)){
@@ -210,6 +213,7 @@ async function main(){
       if (!gate && row.mode==="r5Gate") {
         report.gate=row;save();
         await page.screenshot({path:path.join(out,"stage-900.png"),timeout:15000});
+        if (gateCapture) await new Promise(resolve=>setTimeout(resolve,1800));
         await page.locator("#r5Continue").click();
         await page.waitForFunction(()=>SurvivorDemo.state()?.r5?.phase==="endless" && !SurvivorDemo.saving());
         gate=true;
@@ -264,6 +268,7 @@ async function main(){
       await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="results" && !SurvivorDemo.saving());
     }
     report.after=await page.evaluate(()=>({profile:SurvivorDemo.profile(),result:SurvivorDemo.store()?.lastResult}));
+    if (gateCapture) report.gateCapture=await gateCapture;
     const completed=weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
       : goalFusion ? report.end.fused[goalFusion]&&report.fusionAttack?.damage>0
       : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
