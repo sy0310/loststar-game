@@ -10,7 +10,9 @@ const files=root=>Object.fromEntries(["game.js","balance.js","art-catalog.js","p
   [name,fs.readFileSync(path.join(root,"src",name),"utf8")]));
 
 async function open(sources){
-  return (await createModel({...sources,"game.js":swap(sources["game.js"],"const QA = false;","const QA = true;")},
+  let source=swap(sources["game.js"],"const QA = false;","const QA = true;");
+  source=swap(source,"      start: reset,","      frameEnemy:(dt)=>{g.time+=dt;updateEnemies(dt);},\n      start: reset,");
+  return (await createModel({...sources,"game.js":source},
     {width:907,height:510,native:true})).SurvivorQA;
 }
 
@@ -20,6 +22,14 @@ function reachGate(engine){
   engine.step(.04);
   assert.equal(g.mode,"r5Gate");
   return g;
+}
+
+function lateDisplacement(engine,game){
+  game.time=1800;
+  const x=game.p.x+130,y=game.p.y;
+  game.enemy=[{id:102,t:"skimmer",speed:112,radius:16,hp:100,x,y,disabled:0,fire:10,phase:0}];
+  engine.frameEnemy(1/60);
+  return x-game.enemy[0].x;
 }
 
 async function main(){
@@ -43,7 +53,15 @@ async function main(){
   const invalid=structuredClone(revised.snapshot());
   invalid.game.rules.r5Contact="unexpected";
   assert.throws(()=>revised.validate(invalid));
+  const oldDistance=lateDisplacement(old,gate);
+  const t1Distance=lateDisplacement(revised,fresh);
+  assert(t1Distance<oldDistance);
+  fresh.rules=structuredClone(gate.rules);
+  fresh.r5=structuredClone(gate.r5);
+  const inherited=lateDisplacement(revised,fresh);
+  assert.equal(inherited,oldDistance);
   fs.writeFileSync(out,JSON.stringify({status:"PASS",oldRule:gate.r5.conditions.rule,
-    newEndless:fresh.r5.conditions.rule,standardSeconds:fresh.r5.standard.time},null,2)+"\n",{flag:"wx"});
+    newEndless:"r5.2/L7C2/E3/EG2R",standardSeconds:fresh.r5.standard.time,
+    lateDistance:{old:oldDistance,new:t1Distance,oldOnNewPackage:inherited}},null,2)+"\n",{flag:"wx"});
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

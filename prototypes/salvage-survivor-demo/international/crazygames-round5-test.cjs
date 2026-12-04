@@ -172,6 +172,11 @@ async function main(){
     assert.equal(settled.profile.runs,1);
     assert.deepEqual(settled.profile.voyages.entries.map(row=>row.mode).sort(),["endless","standard"]);
     assert.equal(settled.lastResult.voyage.standard.time,900);
+    if (endless.g.rules.r5Contact==="T1") {
+      const rules=Object.fromEntries(settled.profile.voyages.entries.map(row=>[row.mode,row.rule]));
+      assert.deepEqual(rules,{standard:"r5.1/L7C2/E3/EG2R",endless:"r5.2/L7C2/E3/EG2R"});
+      result.cases.push({case:"standard record remains in its original group, changed endless rules have their own record",rules});
+    }
     result.cases.push({case:"persisted 899.99 choice, 900 gate, continuation and post-20-minute return",laps:1,
       sameRun:gate.run===endless.run,credits:settled.profile.credits,threat:later.g.r5.tier});
     await page.locator("#r5ResultRecords").click();

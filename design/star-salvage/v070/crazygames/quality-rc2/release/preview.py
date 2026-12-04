@@ -14,6 +14,12 @@ CUTS=[
     ('ordinary-blastwheel/combat.webm',1751,4.9,'普通新档无尽爆裂刃环实际命中','ordinary-blastwheel/live.json'),
     ('weapon-previews/eventhorizon.webm',6.7,4.9,'实际星环奇点融合攻击，隔离预装','weapon-previews/previews.json'),
 ]
+T1_CUTS=[
+    ('t1-ordinary-long/combat.webm',24,3.2,'RC2 普通新档主炮实战','t1-ordinary-long/live.json'),
+    ('t1-evo/chainstorm.webm',3.0,3.8,'RC2 实际星链雷网攻击，隔离预装','t1-evo/previews.json'),
+    ('t1-ordinary-long/combat.webm',1751,4.9,'RC2 普通无尽爆裂刃环有效实战','t1-ordinary-long/live.json'),
+    ('t1-weapons/eventhorizon.webm',6.7,4.9,'RC2 实际星环奇点融合，隔离预装','t1-weapons/previews.json'),
+]
 INTRO=.8
 
 
@@ -34,15 +40,15 @@ def verify_intro(cover, output, geometry):
     return similarity
 
 
-def render(root, ratio):
+def render(root, ratio, cuts, prefix):
     width,height=RATIO[ratio]
     cover=HERE/f'battle-cover-{ratio}.png'
-    output=HERE/f'battle-preview-{ratio}.mp4'
+    output=HERE/f'{prefix}battle-preview-{ratio}.mp4'
     geometry=f'scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height}'
     common='setsar=1,format=yuv420p,fps=30,setpts=PTS-STARTPTS'
     args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-t',str(INTRO),'-i',str(cover)]
     filters=[f'[0:v]{geometry},{common}[v0]']
-    for index,(filename,offset,duration,_,_) in enumerate(CUTS,1):
+    for index,(filename,offset,duration,_,_) in enumerate(cuts,1):
         args+=['-ss',str(offset),'-t',str(duration),'-i',str(root/filename)]
         filters.append(f'[{index}:v]{geometry},{common}[v{index}]')
     labels=''.join(f'[v{i}]' for i in range(len(filters)))
@@ -58,17 +64,25 @@ def render(root, ratio):
                 coverSha256=digest(cover),firstFrameSSIM=verify_intro(cover,output,geometry),**result)
 
 
-def main(root):
+def main(root,t1=False):
+    cuts=list(T1_CUTS if t1 else CUTS)
+    prefix='t1-' if t1 else ''
+    if t1:
+        ordinary=json.loads((root/'t1-ordinary-long/live.json').read_text())
+        assert ordinary['end']['time']>30 and not ordinary['prepared']
+        if ordinary['end']['wall']<1757:
+            cuts[2]=('t1-weapons/blastwheel.webm',5,4.9,'RC2 实际爆裂刃环命中，隔离预装','t1-weapons/previews.json')
     shots=[]
-    for name,offset,duration,scene,proof in CUTS:
+    for name,offset,duration,scene,proof in cuts:
         evidence=json.loads((root/proof).read_text())
-        assert evidence['status']=='PASS'
+        receipt=(evidence.get('after',{}).get('result') or {}).get('voyage') or {}
+        assert evidence['status']=='PASS' or t1 and (receipt.get('endless') or {}).get('reason')=='lost'
         shots.append(dict(original=name,scene=scene,start=offset,seconds=duration,sourceSha256=digest(root/name),
                           runtime=evidence['source']))
     assert len({shot['runtime'] for shot in shots})==1
-    info=dict(coverSeconds=INTRO,playbackSpeed=1,sources=shots,outputs=[render(root,ratio) for ratio in RATIO])
-    (HERE/'previews.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
+    info=dict(coverSeconds=INTRO,playbackSpeed=1,sources=shots,outputs=[render(root,ratio,cuts,prefix) for ratio in RATIO])
+    (HERE/(prefix+'previews.json')).write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]),'--t1' in sys.argv[2:])

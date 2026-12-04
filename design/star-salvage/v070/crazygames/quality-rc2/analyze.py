@@ -127,6 +127,10 @@ def defense_kit(row):
     return f"{kit['active'].get('repairpod',0)} / {shield} / {kit['passive'].get('armor',0)}"
 
 
+def opening(row):
+    return row['milestones'].get('900'),row['builds'].get('900'),[d for d in row['decisions'] if d['time']<900]
+
+
 def publish(file,manifest,name,data):
     entries=read(manifest)
     fields={key for job in entries['jobs'] for key in job}
@@ -151,9 +155,13 @@ def main(root):
         base=lookup.get((row['seed'],row['route']))
         if base is None or row is base:
             continue
-        start=lambda r: (r['milestones'].get('900'),r['builds'].get('900'),[d for d in r['decisions'] if d['time']<900])
-        exact+=start(row)==start(base)
+        exact+=opening(row)==opening(base)
         total+=1
+    final=runs['holdout']
+    baseline={(r['seed'],r['route'],r['pilot']):r for r in final if not r['arms']}
+    matched=[(r,baseline[(r['seed'],r['route'],r['pilot'])]) for r in final
+             if r['arms'] and (r['seed'],r['route'],r['pilot']) in baseline]
+    confirm=sum(opening(a)==opening(b) for a,b in matched)
     lines=['# RC2 后期专项实证','',
            f'标准模式完全同条件对照 {exact}/{total}，比较 900 秒状态、武装和完整选卡。记录从原始固定 RC1/EG2 运行时推进。','',
            'V0 为原有预测；V1 约 0.45 秒实际决策节奏，按真实追击倍率、冲锋、预警、减速与恢复预测；V2 在相同更新时钟下约 0.90 秒决策，缩短预测并量化位置。它们是自动测试控制器。','',
@@ -161,6 +169,9 @@ def main(root):
     header=['控制器','规则','目标路线','局数','15分钟','20分钟','30分钟','40分钟','60分钟','存活中位秒','右截尾','致死来源']
     for name,group in [('已知配对筛选',screen),('V1 下后段单变量',runs['precise']),('新种子独立验证',runs['holdout'])]:
         lines.extend(['## '+name,'',*table(header,configs(group)),''])
+    lines.extend([f'独立验证标准段完全一致 {confirm}/{len(matched)} 组。', '',
+        *table(['飞行','试验','路线','配对','双臂活到22:30','结束秒差中位','到30分','到40分','实际扣血/分','接触次数','预测走廊'],
+               comparison(final,[])), ''])
     lines.extend(['## 后段试验同种子配对','',
                   *table(['飞行','试验','路线','配对','双臂活到22:30','结束秒差中位','到30分','到40分','实际扣血/分','接触次数','预测走廊'],
                          comparison(screen,runs['precise'])),''])
