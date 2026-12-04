@@ -15,6 +15,7 @@ assert(url && out && route && ["ordinary","prepared"].includes(kind));
 const prepared=kind==="prepared";
 const goalFusion=process.env.R5_FUSION_EVIDENCE==="1" && !prepared ? routeName : null;
 const weak=process.env.R5_WEAK_PILOT==="1" && !prepared;
+const smoke=process.env.R5_SMOKE_ONLY==="1" && !prepared && cap<=90;
 const preparedFrom=Number(process.env.R5_PREPARED_FROM || 0);
 const throttle=Number(process.env.R5_CPU_THROTTLE || 1);
 assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<900 && (!preparedFrom || prepared));
@@ -135,7 +136,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
 async function main(){
   fs.mkdirSync(out);
   const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
-    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,throttle,rows:[],errors:[],
+    clockRate:1,requested:cap,prepared,preparedFrom,weak,smoke,viewport,seed,route:routeName,goalFusion,throttle,rows:[],errors:[],
     host:{model:os.cpus()[0]?.model,logicalCpus:os.cpus().length,memoryBytes:os.totalmem()}};
   const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
@@ -272,7 +273,8 @@ async function main(){
     }
     report.after=await page.evaluate(()=>({profile:SurvivorDemo.profile(),result:SurvivorDemo.store()?.lastResult}));
     if (gateCapture) report.gateCapture=await gateCapture;
-    const completed=weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
+    const completed=smoke ? report.end.time>=cap && report.end.mode==="play"
+      : weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
       : goalFusion ? report.end.fused[goalFusion]&&report.fusionAttack?.damage>0
       : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
     report.status=completed&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
