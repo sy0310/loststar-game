@@ -15,6 +15,8 @@ const diagnosis=[1187184640,1187394098,1187603556,1187813014,1188022472,11882319
   1188441388,1188650846,1188860304,1189069762,1189279220,1189488678];
 const holdout=Array.from({length:30},(_,index)=>createHash("sha256")
   .update("lostship-rc3-random-discovery-holdout-2026-12-04-"+index).digest().readUInt32BE(0));
+const finalSeeds=Array.from({length:30},(_,index)=>createHash("sha256")
+  .update("lostship-rc3-retained-growth-independent-2026-12-04-"+index).digest().readUInt32BE(0));
 function pick(game,policy,random,knownRoute) {
   if (policy==="random") return Math.floor(random()*game.presented.length);
   const hull=game.p.hp/game.p.maxhp;
@@ -87,9 +89,9 @@ async function work(roots,jobs) {
 }
 async function main() {
   const [phase,baseline,visual,current,out,parallel="5"]=process.argv.slice(2);
-  assert(["parity","diagnosis","holdout","refinement","confirm"].includes(phase) && baseline && visual && current && out);
-  const seeds=["holdout","confirm"].includes(phase)?holdout:phase==="parity"?diagnosis.slice(0,4):diagnosis;
-  assert.equal(new Set([...diagnosis,...holdout]).size,42);
+  assert(["parity","diagnosis","holdout","refinement","confirm","final"].includes(phase) && baseline && visual && current && out);
+  const seeds=phase==="final"?finalSeeds:["holdout","confirm"].includes(phase)?holdout:phase==="parity"?diagnosis.slice(0,4):diagnosis;
+  assert.equal(new Set([...diagnosis,...holdout,...finalSeeds]).size,72);
   const oldArms=phase==="parity"?["rc2","visual"]:phase==="refinement"?["rc3Initial","rc3"]:phase==="confirm"?["rc3"]:["rc2","rc3"];
   const jobs=seeds.flatMap(seed=>policies.flatMap(policy=>oldArms.map(arm=>({seed,policy,arm,cap:phase==="parity"?960:1200}))));
   fs.writeFileSync(out,"",{flag:"wx"});

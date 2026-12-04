@@ -1,0 +1,40 @@
+@font-face { font-family:PixelReview;src:url("../art/fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2") format("woff2");font-display:swap }
+:root { color-scheme:dark;font:15px/1.5 system-ui,sans-serif;color:#eeeaf9;background:#080b18;--edge:#4f5e88;--signal:#91eee4 }
+* { box-sizing:border-box }
+body { margin:0 }
+.wrap { width:min(1220px,calc(100% - 30px));margin:auto }
+.mast { background:linear-gradient(90deg,#0b1024,#211632);border-bottom:1px solid var(--edge);padding:18px 0 }
+h1,h2,h3,button { font-family:PixelReview,system-ui,sans-serif;font-weight:400 }
+h1 { margin:0 0 12px;font-size:clamp(30px,5vw,54px) }
+h1 small { font-size:.48em;color:var(--signal) }
+h2 { color:var(--signal);margin:18px 0 6px }
+h3 { margin:2px 0 8px }
+p { margin:8px 0 }
+nav { display:flex;flex-wrap:wrap;gap:6px }
+button,select,input { border:1px solid var(--edge);border-radius:2px;background:#151b36;color:#eeeaf9;padding:5px 9px }
+button { cursor:pointer }
+a { color:var(--signal) }
+nav a { display:inline-block;padding:5px 9px;border:1px solid var(--edge);text-decoration:none }
+nav a.primary { background:#f0bd83;color:#12182a }
+module,article { display:block;background:#13172b;border:1px solid var(--edge);margin:8px 0;padding:10px }
+.views { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:7px }
+figure { margin:0 }
+figure button { display:block;width:100%;padding:0 }
+figure img,video { display:block;width:100%;height:auto }
+figcaption { font-size:.87em;color:#c2c9e1 }
+.review-input { display:flex;flex-wrap:wrap;gap:6px;margin-top:7px }
+.review-input input { flex:1;min-width:12rem }
+#gallery { display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:6px;margin-top:7px }
+#gallery article { margin:0;text-align:center }
+#gallery .icons { display:flex;align-items:center;justify-content:center;gap:3px }
+#gallery .icons button { padding:0;display:grid;place-items:center;min-width:42px;min-height:66px }
+#gallery .icons img,dialog img.pixel { image-rendering:pixelated }
+#detail { width:min(96vw,1240px);max-height:95vh;overflow:auto;background:#10182a;border:1px solid var(--edge) }
+#detail::backdrop { background:#050613d9 }
+#detail form { text-align:right;margin-bottom:7px }
+#detail img.pixel { width:min(100%,384px);margin:auto }
+footer { padding:12px 0 35px }
+#gallery { grid-template-columns:repeat(auto-fit,minmax(188px,1fr)) }
+#gallery .icons figure img { max-width:64px;height:64px;object-fit:contain }
+#parts { display:flex;flex-wrap:wrap;gap:7px }
+#parts img { width:50px;height:50px;image-rendering:pixelated }

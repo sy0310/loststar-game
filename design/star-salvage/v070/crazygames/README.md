@@ -1,5 +1,7 @@
 # CrazyGames v0.7.0 · 阶段执行与验收
 
+2026-12-04 新增独立 RC3 像素界面及武装探索候选，供主创审核。[RC3 试玩、四个固定包与证据](quality-rc3-ui/README.md)
+
 2026-12-04 冻结 `0.7.0-rc2` 电影版，供桌面真人验收及 Basic Launch 准备。[当前交接](quality-rc2/basic-launch/README.md) · [电影版试玩与审核](quality-rc2/README.md)
 
 2026-12-03 本地 G0／G1 切片已交付 Draft PR #6。原始送审包和概念原图已恢复并校验，三个横屏主舰档位与雷暴蜂群实机对照进入主创审核。下方各历史阶段的记录保留采集当时的状态。[第一阶段交付](art-direction/DELIVERY.md) · [实机审核页](art-direction/review/index.html)
