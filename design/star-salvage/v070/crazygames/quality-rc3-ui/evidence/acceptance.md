@@ -1,6 +1,6 @@
 # RC3 技术验收与自评
 
-当前对象为 `0.7.0-rc3` 电影版，审核基线 `fc6e9d7`，包体构建 `91cffa9`。综合包 SHA-256 `0d6eb8201297913693ab8285ba369aad4805035be8374472b971eb8003e97afa`。
+当前对象为 `0.7.0-rc3` 电影版，审核基线 `fc6e9d7`，包体构建 `55bbbb3`。综合包 SHA-256 `f462a8ab927f2871bedbe8d33c32d1145d4fea8de46a036fbc27092e5984e6cf`。
 
 [四个固定包](../packages/index.json) · [实际 HTML 审核](../review/index.html)
 
@@ -16,7 +16,7 @@
 | 审核页放大与审核意见导出 | PASS | 实际素材、影片和已填意见本地读回 [HTML 校验](review-page.json) |
 | 连续重开与资源计时 | PASS | 连续三次同页面重开、每局只入账一次；84 张 PNG 和双字体可本地解码 [记录](interaction-performance.json) |
 | 旧 RC2 在途卡 | PASS | 同源换包复现，保留原始 run_id、三张待选卡和原规则组。契约另验已有定向目标的旧快照 [实机](browser-legacy.json) · [状态契约](package-and-rules-contract.json) |
-| D0–D4、结算与发现 | PASS（隔离实机） | 真实卡与存档事务，看到后跳过不解锁，选到才记录，立即刷新继续同局，进化、融合、阶段切换、双次返航点击与分榜成功。装备准备只用于复现状态 [实机](browser-fixture.json) · [操作录像](../review/media/fixture.webm) |
+| D0–D4、结算与发现 | PASS（隔离实机） | 真实卡与存档事务，看到后跳过不解锁，选到才记录，立即刷新继续同局，进化、融合、阶段切换、双次返航点击与分榜成功。已知配方显示真实 2 级与 1 级，另检查全 12 项图鉴布局。装备准备只用于复现状态 [实机](browser-fixture.json) · [操作录像](../review/media/fixture.webm) |
 | 起始武器 | PASS | 实际预约扣 200、刷新保留、出发消耗一次。六把和免费主炮各记录实际首段命中 [记录](starter-capture.json) |
 | 基础战斗和新旧规则 | PASS | Visual A 的 20 组签名等价，固定包对照验证存档、阶段、结算及 T1 追击不变 [模型与契约](growth.md) |
 | 固定候选长时间普通战斗 | 进行中 | 最终 ZIP 从普通新档运行，原声与实际时钟 |

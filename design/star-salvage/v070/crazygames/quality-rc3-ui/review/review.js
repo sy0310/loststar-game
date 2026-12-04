@@ -1,13 +1,13 @@
 "use strict";
 const modules=[
   ["卡片与字体","旧版、机械 A、能源 B、综合","旧版:rc2-cards","机械 A:visual-a-cards","能源 B:visual-b-cards","综合:desktop-cards","821×462:small-cards","1920×1080 中文:zh-cards"],
-  ["D0–D2 配方状态","隔离状态，使用生产界面渲染","旧版公开关系:rc2-cards","D0 空框:fixture-d0","D1 实际拥有搭档:fixture-d1","D2 满级充能:fixture-d2-pause"],
+  ["D0–D2 配方状态","隔离状态，使用生产界面渲染","旧版公开关系:rc2-cards","D0 空框:fixture-d0","D1 实际拥有搭档:fixture-d1","D2 满级充能:fixture-d2-pause","已知配方实时等级:fixture-known-ranks"],
   ["D3–D4 高级装备","隔离装备，实际产出卡与选卡事务","RC2 进化:rc2-evolution","RC2 融合:rc2-fusion","进化可选:fixture-d3-evo","进化取得:fixture-d4-evo","融合可选:fixture-d3-fusion","融合取得:fixture-d4-fusion"],
   ["暂停","同一逻辑按视口重新布局","RC2:rc2-pause","机械 A:visual-a-pause","能源 B:visual-b-pause","综合桌面:desktop-pause","综合触控视口:mobile-pause"],
   ["战斗仪表","船体、计时、击落、等级及小图标","旧版:rc2-hud","综合:desktop-hud","触控视口:mobile-hud"],
   ["飞船整备","原高精度舰体与实际强化","旧版:rc2-dock","综合:desktop-dock","触控视口:mobile-dock"],
   ["起始武器","免费主炮和六种预约","旧版:rc2-launch","综合:desktop-launch","触控视口:mobile-launch"],
-  ["武装图鉴","新档与三项已记录发现","旧版:rc2-archive","新档:desktop-archive","三个已发现项:fixture-partial-archive"],
+  ["武装图鉴","新档与三项已记录发现","旧版:rc2-archive","新档:desktop-archive","三个已发现项:fixture-partial-archive","十二项展示检查:fixture-full-archive"],
   ["精英战利品与无尽强化","隔离复现真实合法卡池","RC2 强化:rc2-endless","精英战利品:fixture-d3-evo","真实强化选卡:fixture-endless-options"],
   ["突破封锁","15 分钟原规则与新版表现","RC2:rc2-gate","RC3:fixture-gate"],
   ["结算及纪录","同局返航、实际装备与记录","RC2 结算:rc2-result","RC3 结算:fixture-result","RC2 纪录:rc2-board","RC3 纪录:fixture-board"],

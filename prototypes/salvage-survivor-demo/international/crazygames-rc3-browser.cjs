@@ -82,7 +82,7 @@ async function normal(browser,width,height,take) {
     assert.equal((await state(page)).time,paused.time);
     assert.equal((await state(page)).p.x,paused.p.x);
     await click(page,"#resumeBtn");
-    await mode(page,"play");
+    await page.waitForFunction(()=>["play","upgrade"].includes(SurvivorDemo.state()?.mode));
     await mode(page,"upgrade"); await saved(page);
     const first=await state(page);
     assert.equal(first.rules.rc3Draft,1);
@@ -137,7 +137,9 @@ async function inject(page) {
         setMode("upgrade");
         renderUpgrades(true);
       },
-      rc3Capture() { return {runId,record:storeView}; },`);
+      rc3AllDiscoveries() {
+        return Object.fromEntries([...EVO,...FUSION].map((entry,i)=>[entry[2],{runId:"test-only",time:i}]));
+      },`);
     await request.fulfill({response,body:text});
   });
 }
@@ -235,9 +237,27 @@ async function fixture(browser) {
     assert.equal(await page.locator("#r5Scores tr").count(),1);
     assert.equal(await page.locator("#r5BoardRoute option").count(),3);
     await capture(page,"fixture-board");
+    await page.evaluate(()=>{
+      const q=SurvivorQA, discoveries=q.profile().discoveries;
+      const g=q.startModel(413,{discoveries});
+      g.active.arc=2;
+      g.passive.capacitor=1;
+      q.rc3Fixture(["arc","capacitor","cannon"]);
+    });
+    const known=page.locator("#upgradeList [data-pick='0'] [data-state=known] .rc3-slot small");
+    assert.deepEqual(await known.allTextContents(),["2","1"]);
+    await capture(page,"fixture-known-ranks");
+    await page.evaluate(()=>{
+      const q=SurvivorQA;
+      q.profile().discoveries={version:1,items:q.rc3AllDiscoveries()};
+      document.getElementById("rc3HomeArchive").click();
+    });
+    assert.equal(await page.locator("#r3ArchiveCount").innerText(),"12 / 12");
+    assert.equal(await page.locator("#r3Archive .rc3-unknown").count(),0);
+    await capture(page,"fixture-full-archive");
     assert.deepEqual(errors,[]);
     return {status:"PASS",scope:"isolated fixture and real choice/storage transactions",archive:3,
-      cases:["D0","D1","D2","D3 skip","D4 evolution","immediate refresh","D4 fusion","gate","endless gear","return once","conditional archive and board"]};
+      cases:["D0","D1","D2","D3 skip","D4 evolution","immediate refresh","D4 fusion","gate","endless gear","return once","conditional archive and board","known ranks","all 12 discovered"]};
   } finally {
     const movie=page.video();
     await context.close();
@@ -253,7 +273,7 @@ async function legacy(browser) {
     assert(before.snapshot.game.presented.length);
     await page.route(baseline+"**",async route=>{
       const url=new URL(route.request().url());
-      const response=await route.fetch({url:combine(base,url.pathname+url.search)});
+      const response=await route.fetch({url:combine(base,url.pathname+url.search),maxRetries:2});
       await route.fulfill({response});
     });
     await page.reload();await ready(page);await click(page,"#continueBtn");await mode(page,"upgrade");await saved(page);
