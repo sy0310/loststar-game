@@ -1,1 +1,1 @@
-document.getElementById('verdict').textContent='RC1 正在并行试玩和回归。候选结论以完整配对和独立验证为准。';
+document.getElementById('verdict').textContent='T1 单项已冻结供对照试玩。30 颗新种子的验证、正常实机和真人观察将决定最终推荐。';
