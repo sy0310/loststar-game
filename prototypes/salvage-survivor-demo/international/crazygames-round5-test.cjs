@@ -30,6 +30,7 @@ const fixture=`
     damage:damageShip,
     continue:r5Continue,
     giveUpgrade:()=>levelUp(),
+    clearShield:()=>{g.p.shield=0;},
     setKills:value=>{g.kills=value;},
     collision:()=>{const target=spawnEnemy("skimmer"); target.x=g.p.x; target.y=g.p.y; target.speed=0;},
   };
@@ -234,6 +235,39 @@ async function main(){
       if (width===390) await page.screenshot({path:path.join(out,"records-390-zh.png")});
     }
     result.cases.push({case:"Chinese board with over-hour display and eight-digit kills at all viewports",time:"1:01:01",kills:98765432});
+    if (await page.locator("#rcScoreHint").count()) {
+      assert(await page.locator("#rcScoreHint").isVisible());
+      assert.match(await page.locator("#rcScoreHint").innerText(),/横向滚动/);
+      await page.locator("#r5BoardBack").click();
+      await page.locator("#menuBtn").click();
+      const beforeDeath=(await page.evaluate(observe)).profile;
+      await begin();
+      await page.evaluate(()=>{R5BoundaryFixture.prepare(899.99,80,31);R5BoundaryFixture.update(.02);});
+      await mode("r5Gate");
+      assert.equal((await page.evaluate(observe)).profile.credits,beforeDeath.credits);
+      await page.locator("#r5Continue").click();
+      await mode("play");
+      await page.evaluate(()=>R5BoundaryFixture.giveUpgrade());
+      await mode("upgrade");
+      await page.locator("#upgradeList [data-pick]").first().click();
+      await mode("play");
+      await page.evaluate(()=>{
+        R5BoundaryFixture.prepare(1199.99,1,31);
+        R5BoundaryFixture.clearShield();
+        R5BoundaryFixture.damage(10000);
+        R5BoundaryFixture.damage(10000);
+      });
+      await mode("results");
+      const lost=await page.evaluate(observe);
+      assert.equal(lost.profile.credits,beforeDeath.credits+31);
+      assert.equal(lost.profile.runs,beforeDeath.runs+1);
+      assert(lost.lastResult.voyage.standard.complete);
+      assert.equal(lost.lastResult.voyage.endless.reason,"lost");
+      await page.reload({waitUntil:"domcontentloaded"});await ready();
+      const reloaded=await page.evaluate(()=>({profile:SurvivorDemo.profile(),lastResult:SurvivorDemo.store().lastResult}));
+      assert.deepEqual(reloaded,{profile:lost.profile,lastResult:lost.lastResult});
+      result.cases.push({case:"mobile hint, endless card and death settle once through a reload",credited:31});
+    }
     assert.deepEqual(errors,[]);
     result.status="PASS";snap();
   } catch(error){

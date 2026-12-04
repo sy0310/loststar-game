@@ -19,7 +19,7 @@ const smoke=process.env.R5_SMOKE_ONLY==="1" && !prepared && cap<=90;
 const growthAware=process.env.RC_GROWTH_PILOT==="1";
 const preparedFrom=Number(process.env.R5_PREPARED_FROM || 0);
 const throttle=Number(process.env.R5_CPU_THROTTLE || 1);
-assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<900 && (!preparedFrom || prepared));
+assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<cap && (!preparedFrom || prepared));
 assert(Number.isFinite(throttle) && throttle>=1 && throttle<=8);
 const viewport=prepared?{width:1920,height:1080}:goalFusion?{width:907,height:510}:{width:1280,height:720};
 const arsenal=["cannon","drone","arc","missile","blade","prism","gravity"];
@@ -195,6 +195,11 @@ async function main(){
       }
       // The endurance fixture has surplus hull so renderer/load limits are observable at minute 60.
       game.p.maxhp=50000;game.p.hp=50000;
+      if (preparedFrom>=900) {
+        game.time=899.99;
+        q.step(.04);
+        if (!await q.r5Continue()) throw Error("Prepared test endless entry failed");
+      }
       if (preparedFrom) game.time=preparedFrom;
       game.persisted=true;
       if(!await q.save()) throw Error("Prepared test save failed");
@@ -223,7 +228,7 @@ async function main(){
         .catch(error=>({status:"FAIL",error:String(error)})) : null;
     let gate=false;
     const milestones=[10,60,180,300,600,900,1200,1500,1800,2100,2400,2700,3000,3300,3600,cap];
-    for(const target of milestones.filter((n,i,a)=>n<=cap&&a.indexOf(n)===i).sort((a,b)=>a-b)){
+    for(const target of milestones.filter((n,i,a)=>n>preparedFrom&&n<=cap&&a.indexOf(n)===i).sort((a,b)=>a-b)){
       await page.waitForFunction(({target,gate,goalFusion})=>{
         const g=window.SurvivorQA?.state() || SurvivorDemo.state();
         return g.time>=target || g.mode==="results" || !gate&&g.mode==="r5Gate" || !!(goalFusion&&g.fused[goalFusion]);
@@ -292,7 +297,7 @@ async function main(){
     const completed=smoke ? report.end.time>=cap && ["play","upgrade"].includes(report.end.mode)
       : weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
       : goalFusion ? report.end.fused[goalFusion]&&report.fusionAttack?.damage>0
-      : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
+      : report.end.time>=cap&&(gate || preparedFrom>0);
     report.status=completed&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
     save();
     await flushFilm();

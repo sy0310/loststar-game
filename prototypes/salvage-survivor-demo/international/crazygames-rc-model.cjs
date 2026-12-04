@@ -13,10 +13,31 @@ const sha=data=>createHash("sha256").update(data).digest("hex");
 function read(root) {
   return Object.fromEntries(["game.js","balance.js","art-catalog.js"].map(name=>[name,fs.readFileSync(path.join(root,"src",name),"utf8")]));
 }
-const key=job=>`${job.growth}/${job.audit ? "audit" : "ordinary"}/${job.noPush ? "no-push" : "normal"}`;
+const key=job=>[job.growth,job.audit ? "audit" : "ordinary",job.noPush ? "no-push" : "normal",
+  ...(job.contactPatch ? [job.contactPatch] : [])].join("/");
+
+function contactTrial(source, trial) {
+  const gate='r5Open() && g.time>=1500 && Object.keys(g.fused).length===1';
+  if (trial==="hive") {
+    return swap(source,'threat.disabled=Math.max(threat.disabled||0,threat.t==="elite"?.13:.27);',
+      `threat.disabled=Math.max(threat.disabled||0,threat.t==="elite"?.13:(${gate}?.57:.27));`);
+  }
+  if (trial==="well") {
+    const withDrag=swap(source,'      enemy.gravitySlow = 0;',`      const rcChargeDrag = enemy.gravitySlow >= .70 && ${gate} && g.fused.eventhorizon ? .58 : 1;
+      enemy.gravitySlow = 0;`);
+    return swap(withDrag,'speed = newCombat() ? 350 : 315;','speed = (newCombat() ? 350 : 315) * rcChargeDrag;');
+  }
+  if (trial==="shield") {
+    return swap(source,'            enemy.disabled = 0.4;',
+      `            enemy.disabled = ${gate} && g.fused.ionbastion && enemy.t!=="boss" ? .72 : .4;`);
+  }
+  assert.equal(trial,"blade-control");
+  return source;
+}
 
 function rules(source,job){
-  const text=gameRules(source,job.growth);
+  const baseline=gameRules(source,job.growth);
+  const text=job.contactPatch ? contactTrial(baseline,job.contactPatch) : baseline;
   return job.noPush ? swap(text,'if (g.fused.blastwheel && lateRule("push")) lateBladePush(enemy);',
     'if (false && g.fused.blastwheel && lateRule("push")) lateBladePush(enemy);') : text;
 }

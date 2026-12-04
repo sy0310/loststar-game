@@ -9,6 +9,10 @@ const [url,out]=process.argv.slice(2);
 assert(url && out);
 const duration=process.env.R5_PREVIEW_SECONDS ? Number(process.env.R5_PREVIEW_SECONDS) : 15;
 assert(Number.isFinite(duration) && duration>=8 && duration<=30);
+const evolutions=process.env.R5_PREVIEW_STAGE==="EVO";
+const kits=evolutions ? routes.flatMap(route=>route.evolutions.map((id,i)=>({
+  id,actives:[route.actives[i]],passives:[route.passives[i]],evolutions:[id],fusion:false,
+}))) : routes.map(route=>({...route,fusion:true}));
 
 async function equip(route) {
   const q=SurvivorQA, game=q.state();
@@ -20,7 +24,7 @@ async function equip(route) {
     }
     if(!q.reward(true) || !q.pick(route.evolutions[i])) throw Error("Illegal preview evolution");
   }
-  if(!q.reward(true) || !q.pick(route.id)) throw Error("Illegal preview fusion");
+  if(route.fusion && (!q.reward(true) || !q.pick(route.id))) throw Error("Illegal preview fusion");
   game.time=899.98;
   game.p.hp=game.p.maxhp=625;
   game.enemy=[];game.enemyShots=[];game.pickups=[];
@@ -59,7 +63,7 @@ async function main(){
   const result={scope:"Actual 25 minute E3 wave and weapon damage. One isolated prepared QA loadout per clip. Native wall time and mixed in-game audio.",
     browser:b.version(),routes:[]};
   try {
-    for (const route of routes) {
+    for (const route of kits) {
       const context=await b.newContext({viewport:{width:907,height:510}});
       try {
         await context.addInitScript(()=>{
@@ -89,10 +93,14 @@ async function main(){
           const g=SurvivorDemo.state();
           if(g.mode==="upgrade") document.querySelector("#upgradeList [data-pick]")?.click();
           if(g.time>=began+duration) return {time:g.time,tier:g.r5.tier,damage:g.metrics.damage,
+            active:g.active,evolved:g.evolved,fused:g.fused,blocks:g.metrics.shieldsBlocked,
             sound:SurvivorAudio.inspect().contextState};
         },timing,{timeout:60000});
         const proof=await stop.jsonValue();
-        assert(proof.damage[route.id]>0);
+        const sourceId=route.id==="hunterswarm" ? "drone" : route.id;
+        assert(proof.damage[sourceId]>0,JSON.stringify({expected:sourceId,...proof}));
+        if(!route.fusion) assert(Object.values(proof.evolved).includes(route.id));
+        else assert(proof.fused[route.id]);
         assert.equal(proof.sound,"running");
         await page.screenshot({path:path.join(out,route.id+".png"),timeout:20000});
         const video=await page.evaluate(()=>{
