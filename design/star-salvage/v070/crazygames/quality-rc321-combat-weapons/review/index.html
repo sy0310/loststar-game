@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 RC3.2.1 · 首批武器实战审核</title>
+<style>
+:root{color-scheme:dark;color:#eaf5fc;background:#0d1524;font:16px/1.6 system-ui,sans-serif}
+body{max-width:1180px;margin:24px auto;padding:0 14px}header,section{background:#162136;border:1px solid #466079;padding:15px;margin:0 0 15px}
+h1,h2,p{margin:0 0 9px}a{color:#9de9fa}img,video{display:block;width:100%;height:auto}video{max-width:750px;margin:10px 0}
+label{display:inline-grid;gap:4px;min-width:180px;margin:4px 8px 4px 0}select,input,button{font:inherit;color:inherit;background:#151d2d;border:1px solid #638399;padding:5px 9px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
+:focus-visible{outline:2px solid #a9eff8;outline-offset:2px}
+</style>
+<header>
+  <p>LOSTSHIP / RC3.2.1 / B · B · A</p>
+  <h1>首批主武器实战一致性</h1>
+  <p>已签收三件 UI 图标。下面复核实战造型、发射与放电，战斗画面均来自运行包。</p>
+  <div class="actions"><a href="http://127.0.0.1:45984/">本地试玩</a><a href="../packages/lostship-v070-rc3.2.1-bba.zip">固定 ZIP</a>
+  <a href="../packages/SHA256SUMS">SHA-256</a><a href="../README.md">制作和回归记录</a>
+  <button id="export">导出人工签收记录</button></div>
+</header>
+<main id="reviews"></main>
+<script>
+const records=[
+  ["cannon","w01-cannon","W01 脉冲主炮 · B",["实战造型","攻击动态"]],
+  ["drone","w02-drone","W02 护航无人机 · B",["实战造型","飞行及攻击动态"]],
+  ["arc","w03-arc","W03 电弧线圈 · A",["实战对应","放电动态"]],
+  ["combined","04-combined","三武器综合",["整体美术协调性","UI 与实战一致性"]]
+];
+const key="lostship-rc321-combat-review";
+let notes={};
+try{notes=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{}
+for(const [id,file,title,items] of records){
+  const section=document.createElement("section");
+  section.innerHTML='<h2>'+title+'</h2><a href="boards/'+file+'.png"><img alt="'+title+'审核板" loading="lazy" src="boards/'+file+'.png"></a>'+
+    (id==="combined"?"":'<video controls playsinline preload="none" src="motion/'+id+'.mp4"></video><p><a href="motion/'+id+
+    '.gif">内嵌尺寸 GIF</a> · <a href="motion/'+id+'-original.webm">1280 × 720 原录屏</a></p>');
+  items.forEach((name,i)=>{
+    const label=document.createElement("label");
+    const rating=['待审核','A 通过','B 局部精修','C 需要返工','D 更换方向'];
+    label.append(document.createTextNode(name));
+    const select=document.createElement("select");
+    for(const option of rating) select.add(new Option(option));
+    const note=document.createElement("input");
+    note.type="text";note.placeholder="补充意见";note.setAttribute("aria-label",name+"补充意见");
+    const code=id+"-"+i;
+    select.value=notes[code]?.rating||rating[0];
+    note.value=notes[code]?.note||"";
+    const save=()=>{
+      notes[code]={item:name,rating:select.value,note:note.value};
+      try{localStorage.setItem(key,JSON.stringify(notes));}catch{}
+    };
+    select.onchange=save;note.oninput=save;
+    label.append(select,note);section.append(label);
+  });
+  document.getElementById("reviews").append(section);
+}
+document.getElementById("export").onclick=()=>{
+  const file=new Blob([JSON.stringify({candidate:"RC3.2.1",iconSet:"B/B/A",notes},null,2)],{type:"application/json"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(file);link.download="lostship-rc321-combat-review.json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>
