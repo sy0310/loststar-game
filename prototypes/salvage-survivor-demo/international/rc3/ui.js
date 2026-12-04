@@ -13,15 +13,18 @@
   const slot = '<span class="rc3-slot rc3-unknown" aria-hidden="true"></span>';
   const label = (data,id) => data.names[id] || data.upgrades[id]?.[0] || id;
   const blank = () => '<span class="rc3-recipe" data-state="unknown">'+slot+'</span>';
-  const glyph = (data,id,rank) => '<span class="rc3-slot" title="'+label(data,id)+'" aria-label="'+label(data,id)+'">'+
-    icon(id,24)+(rank ? '<small>'+rank+'</small>' : '')+'</span>';
+  const glyph = (data,id,rank) => {
+    const title=label(data,id)+(rank ? " Lv "+rank : "");
+    return '<span class="rc3-slot" role="img" title="'+title+'" aria-label="'+title+'">'+
+      icon(id,24)+(rank ? '<small>'+rank+'</small>' : '')+'</span>';
+  };
   const wire = () => '<span class="rc3-wire" aria-hidden="true"></span>';
   function recipe(id,data,offer=false) {
     const {evo,fusion,known,game,maxActive,maxPassive} = data;
     const basic = evo.find(trio=>trio.includes(id));
     const evolved = base => evo.find(([id])=>id===base)[2];
     const final = fusion.find(([a,b,result])=>result===id || evolved(a)===id || evolved(b)===id);
-    if (final && (!basic || basic[2]===id) && (known[final[2]] || (offer && final[2]===id))) {
+    if (!basic && final && (known[final[2]] || (offer && final[2]===id))) {
       const [a,b,result]=final;
       return '<span class="rc3-recipe" data-state="'+(offer ? 'offer' : 'known')+'">'+
         glyph(data,evolved(a))+wire()+glyph(data,evolved(b))+wire()+glyph(data,result)+'</span>';
@@ -65,7 +68,7 @@
         card.insertAdjacentHTML('beforeend',ranks(from,level,cap));
       }
       if (["active","passive","evo","fusion"].includes(kind))
-        card.insertAdjacentHTML("beforeend",recipe(id,data,true));
+        card.insertAdjacentHTML("beforeend",recipe(id,data,kind==="evo" || kind==="fusion"));
     }
   }
   function strip(items,data) {
