@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "Fixed-step model plus transactional board policy",
+  "results": [
+    {
+      "name": "actual rule partitions and ten-row retention",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy snapshot keeps original settlement and rules",
+      "result": "PASS"
+    },
+    {
+      "name": "prepared save continues, advances stage, grows, and does not end at 60 minutes",
+      "result": [
+        {
+          "time": 1200.04,
+          "threat": 2,
+          "enemies": 3,
+          "bytes": 5782
+        },
+        {
+          "time": 1500.04,
+          "threat": 3,
+          "enemies": 4,
+          "bytes": 6364
+        },
+        {
+          "time": 1800.04,
+          "threat": 4,
+          "enemies": 5,
+          "bytes": 6972
+        },
+        {
+          "time": 2400.0400000000004,
+          "threat": 5,
+          "enemies": 6,
+          "bytes": 7562
+        },
+        {
+          "time": 3600.0400000000004,
+          "threat": 9,
+          "enemies": 7,
+          "bytes": 8113
+        },
+        {
+          "time": 3660.0400000000004,
+          "threat": 9,
+          "enemies": 7,
+          "bytes": 8174
+        }
+      ]
+    }
+  ]
+}
