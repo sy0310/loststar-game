@@ -62,7 +62,8 @@ def archive(root, name):
         hi = HERE/'media'/'prepared-minute60.mp4'
         if not hi.exists():
             subprocess.run(['ffmpeg','-v','error','-xerror','-n','-threads','3','-ss',str(completed['wall']-38),'-t','37','-i',str(raw),
-                            '-c:v','libx264','-crf','20','-preset','fast','-pix_fmt','yuv420p','-threads','3',
+                            '-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0','-c:v','libx264','-crf','20',
+                            '-preset','fast','-pix_fmt','yuv420p','-threads','3',
                             '-c:a','aac','-b:a','96k','-movflags','+faststart',str(hi)],check=True)
         hi.with_suffix('.json').write_text(json.dumps(inspect(hi),indent=2)+'\n')
     for frame in ('actual-1800.png','actual-3600.png','restored-3600.png'):

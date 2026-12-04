@@ -185,7 +185,9 @@ def write_review(matrix, live, exact_standard):
     data = {
         'metrics':[{'label':label,'value':value} for label,value in base],
         'live':links(asset('普通新档突破封锁前后页面与原声','media/ordinary-gate.mp4'),
-                     asset('八种进化实战合辑','media/evolutions.mp4'),*mature),
+                     asset('八种进化实战合辑','media/evolutions.mp4'),*mature,
+                     asset('压力局第 60 分钟实战片段','media/prepared-minute60.mp4'),
+                     asset('刷新后同一局截图','media/prepared-full-restored-3600.png')),
         'performance':links(asset('性能、长帧与负载分组','evidence/performance.md'),
                            asset('六把预约武器、图鉴与旧档','evidence/starter-regression.json')),
         'release':links(asset('横版封面','release/cover-landscape.png'),asset('竖版封面','release/cover-portrait.png'),
@@ -313,6 +315,10 @@ def main(root):
     for name, run in live.items():
         last=run.get('end') or (run['rows'] or [{}])[-1]
         out.append(f"- `{name}` · {run.get('status','运行中')} · {last.get('time',0):.2f} 秒 · 击落 {last.get('kills',0)} · 累计零件 {last.get('credits',0)}")
+        receipt=run.get('after',{}).get('result') or {}
+        voyage=(receipt.get('voyage') or {}).get('endless') or {}
+        if name=='ordinary-loss' and voyage.get('reason')=='lost':
+            out.append('  - 该次驱动目标为存活 40 分钟，经历标准突破后自然失守。测试日志及失败录像原样归档。')
         if '--archive' in sys.argv and run.get('end'):
             (proof/(name+'.json')).write_bytes((root/name/'live.json').read_bytes())
     (proof/'report.md').write_text('\n'.join(out)+'\n')

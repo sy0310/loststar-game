@@ -278,10 +278,16 @@
 
 ## 实机记录
 
-- `rc-prepared-60` · 运行中 · 2400.19 秒 · 击落 30331 · 累计零件 4754
+- `rc-prepared-60` · PASS · 3600.54 秒 · 击落 48095 · 累计零件 7146
 - `ordinary-blastwheel` · PASS · 1860.48 秒 · 击落 6798 · 累计零件 5224
-- `ordinary-loss` · 运行中 · 1500.23 秒 · 击落 7689 · 累计零件 2412
+- `ordinary-loss` · FAIL · 1885.16 秒 · 击落 9838 · 累计零件 3909
+  - 该次驱动目标为存活 40 分钟，经历标准突破后自然失守。测试日志及失败录像原样归档。
 - `thunderhive` · PASS · 468.17 秒 · 击落 3372 · 累计零件 928
 - `blastwheel` · PASS · 505.74 秒 · 击落 2922 · 累计零件 1738
 - `eventhorizon` · PASS · 528.22 秒 · 击落 4591 · 累计零件 1428
 - `ionbastion` · PASS · 773.74 秒 · 击落 4236 · 累计零件 1214
+- `isolated-fps` · PASS · 1560.32 秒 · 击落 680 · 累计零件 86
+- `isolated-host-load` · PASS · 1560.21 秒 · 击落 686 · 累计零件 59
+- `isolated-throttled` · PASS · 1560.13 秒 · 击落 706 · 累计零件 168
+- `cold-no-video` · PASS · 75.24 秒 · 击落 202 · 累计零件 80
+- `cold-video` · PASS · 75.23 秒 · 击落 340 · 累计零件 155

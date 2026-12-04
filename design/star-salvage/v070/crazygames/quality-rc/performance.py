@@ -84,9 +84,13 @@ def core(root):
         log.extend([*table(['游戏秒','JS堆 MiB','敌人 / 友弹 / 敌弹 / 拾取 / 粒子','宿主 1/5/15 分钟负载'],batches), ''])
         if lf:=run.get('longSave'):
             log.extend([f"同一局刷新恢复到 {lf['time']:.2f} 秒，暂停保存 {lf['pauseMs']} ms，刷新继续 {lf['resumeMs']} ms，存档 {lf['bytes']} 字节。",''])
+        damages = {weapon:round(end.get('damage',{}).get(weapon,0),1) for weapon in end['fused']}
+        if any(damages.values()):
+            values=' / '.join(f'{weapon} {amount:,.1f}' for weapon,amount in damages.items())
+            log.extend([f'同期装载的融合攻击日志 {values}。', ''])
         log.extend([f'[原始性能及事件数据]({name}.json)', ''])
     log.extend(['## 历史长帧', '',
-                '保留历史 633.4 ms 和 3216.5 ms 证据。当前记录的相邻模式及 LongTask 仅用于时间对齐。没有浏览器栈和可重复条件时，原因留作未定位。'])
+                '当前记录的相邻模式及 LongTask 用于时间对齐。没有浏览器栈和可重复条件时，原因留作未定位。[633.4 ms 历史取证限制](../../quality-round3/evidence/performance.md) · [3216.5 ms 历史实机](../../quality-round5/evidence/performance.md)'])
     (HERE/'evidence/performance.md').write_text('\n'.join(log)+'\n')
 
 

@@ -44,6 +44,26 @@ window.RCReview = {
       "label": "普通零改装继续无尽",
       "path": "../media/ordinary-full.mp4",
       "note": "31.01 分钟，累计 5224 零件"
+    },
+    {
+      "label": "普通零改装失守证据",
+      "path": "../media/ordinary-loss.mp4",
+      "note": "31.42 分钟，累计 3909 零件"
+    },
+    {
+      "label": "1920×1080 视口预装长测，画布原声录制",
+      "path": "../media/prepared-full.mp4",
+      "note": "60.01 分钟，累计 7146 零件"
+    },
+    {
+      "label": "压力局第 60 分钟实战片段",
+      "path": "../media/prepared-minute60.mp4",
+      "note": null
+    },
+    {
+      "label": "刷新后同一局截图",
+      "path": "../media/prepared-full-restored-3600.png",
+      "note": null
     }
   ],
   "performance": [

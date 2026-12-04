@@ -98,6 +98,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
     const row={time:g.time,mode:g.mode,hull:g.p.hp,maxHull:g.p.maxhp,kills:g.kills,level:g.level,
       credits:g.credits,bosses:g.metrics.killed.boss || 0,phase:g.r5.phase,tier:g.r5.tier,
       active:g.active,passive:g.passive,evolved:g.evolved,fused:g.fused,upgrades:g.r5.upgrades,
+      damage:{...g.metrics.damage},shieldBlocks:g.metrics.shieldsBlocked,
       entities:{enemies:g.enemy.length,shots:g.shots.length,hostile:g.enemyShots.length,
         pickups:g.pickups.length,particles:g.particles.length,metrics:g.metrics.events.length},
       memory:performance.memory?.usedJSHeapSize || null,
