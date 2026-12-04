@@ -273,6 +273,12 @@ async function legacy(browser) {
     assert(before.snapshot.game.presented.length);
     await page.route(baseline+"**",async route=>{
       const url=new URL(route.request().url());
+      const boundary=/^\/(?:src\/rc3-|assets\/rc3\/)/;
+      const replaced=["/","/index.html","/src/game.js","/round5-manifest.json"];
+      if(!replaced.includes(url.pathname) && !boundary.test(url.pathname)) {
+        await route.continue();
+        return;
+      }
       const response=await route.fetch({url:combine(base,url.pathname+url.search),maxRetries:2});
       await route.fulfill({response});
     });

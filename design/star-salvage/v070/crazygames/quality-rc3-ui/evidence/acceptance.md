@@ -11,15 +11,18 @@
 | Chrome 桌面 | PASS | 821×462、907×510、1077×606、1216×684、1280×720、1366×768、1536×864、1920×1080。普通入口、鼠标或数字键、重复按键保护、音量、刷新、暂停、返回图鉴和启动 [实测](browser-matrix.json) |
 | 触控尺寸 | PASS（模拟） | 360×640、360×800、390×844、430×932。实际页面触控选卡与暂停 [实测](browser-matrix.json) · [触控录像](../review/media/mobile.webm) |
 | Microsoft Edge / WebKit 引擎 | PASS | 两者均在 907×510 通过核心浏览器流程 [Edge](browser-edge.json) · [WebKit](browser-webkit.json) |
+| 预约取消 | PASS | 真实预约扣 200，连续取消只退 200 [记录](background-and-cancel.json) |
+| 浏览器后台 | SIMULATED | 测试 Chrome 未报告自动切换标签后的可见性变化。注入实际可见性事件后，游戏停在暂停且航时不前进 [记录](background-and-cancel.json) |
 | 原生 Safari | BLOCKED | 实际 WebDriver 会话请求提示未开启 Allow Remote Automation [原始响应](browser-safari.json) |
 | 实体手机 | BLOCKED | 本轮宿主未发现可供实测的实体手机 [设备记录](physical-mobile.json) |
 | 审核页放大与审核意见导出 | PASS | 实际素材、影片和已填意见本地读回 [HTML 校验](review-page.json) |
-| 连续重开与资源计时 | PASS | 连续三次同页面重开、每局只入账一次；84 张 PNG 和双字体可本地解码 [记录](interaction-performance.json) |
+| 连续重开与资源计时 | PASS | 连续三次同页面重开、每局只入账一次；84 张 PNG 和双字体可本地解码 [并行工作时抽测](interaction-performance.json) · [模型结束后抽测](interaction-idle.json) |
 | 旧 RC2 在途卡 | PASS | 同源换包复现，保留原始 run_id、三张待选卡和原规则组。契约另验已有定向目标的旧快照 [实机](browser-legacy.json) · [状态契约](package-and-rules-contract.json) |
 | D0–D4、结算与发现 | PASS（隔离实机） | 真实卡与存档事务，看到后跳过不解锁，选到才记录，立即刷新继续同局，进化、融合、阶段切换、双次返航点击与分榜成功。已知配方显示真实 2 级与 1 级，另检查全 12 项图鉴布局。装备准备只用于复现状态 [实机](browser-fixture.json) · [操作录像](../review/media/fixture.webm) |
 | 起始武器 | PASS | 实际预约扣 200、刷新保留、出发消耗一次。六把和免费主炮各记录实际首段命中 [记录](starter-capture.json) |
 | 基础战斗和新旧规则 | PASS | Visual A 的 20 组签名等价，固定包对照验证存档、阶段、结算及 T1 追击不变 [模型与契约](growth.md) |
-| 固定候选长时间普通战斗 | 进行中 | 最终 ZIP 从普通新档运行，原声与实际时钟 |
+| 固定候选长时间普通战斗 | PASS | 901.34 秒，普通新档实际取得两次进化与星舰壁垒，跨过 15 分钟进入无尽后返航。4357 击落，1136 零件一次结算，帧间隔超过 50 / 100 / 250 ms 为 24 / 6 / 0。[实机报告](ordinary-performance.md) |
+| 固定包 CI | PASS | GitHub Actions 在源码提交重建四个固定包并逐文件比对 [CI 记录](https://github.com/sy0310/loststar-game/actions/runs/47365813684) |
 | 人工签收 | 待主创 | 视觉与交互手感由主创查看实际候选后独立评级 |
 
 ## A/B/C/D 自评

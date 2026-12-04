@@ -10,7 +10,7 @@
 | [探索 45953](http://127.0.0.1:45953/) | 隐藏探索与新档规则，沿用对照外观 | [Discovery ZIP](packages/lostship-v070-rc3-discovery.zip) |
 | [RC2 电影版 45915](http://127.0.0.1:45915/) | 原始冻结对照 | [RC2 交接目录](../quality-rc2/basic-launch/README.md) |
 
-[可交互 HTML 审核 45935](http://127.0.0.1:45935/review/) · [SHA-256 与构建身份](packages/index.json) · [验收与自评](evidence/acceptance.md) · [成长对照](evidence/growth.md)
+[可交互 HTML 审核 45935](http://127.0.0.1:45935/review/) · [SHA-256 与构建身份](packages/index.json) · [验收与自评](evidence/acceptance.md) · [成长对照](evidence/growth.md) · [固定包普通新档全程原声](review/media/ordinary-real-time.mp4) · [固定包 CI](https://github.com/sy0310/loststar-game/actions/runs/47365813684)
 
 ## G0–G6 实施索引
 
@@ -29,3 +29,5 @@
 在 `packages` 下通过 `shasum -a 256 -c SHA256SUMS` 核对。每份 ZIP 解到新目录，在包含 `index.html` 的目录运行 `python3 -m http.server 45954`。其他候选用表内各自端口，参加初次体验者使用独立浏览器配置。审核页以本目录为静态服务根运行在 45935。
 
 构建通过 `prototypes/salvage-survivor-demo/international/crazygames-rc3-build.cjs <新目录> <候选>` 从固定 RC2 ZIP 派生。使用构建 SHA 检出运行，`package.py --verify` 可验证二进制、公用素材与历史包一致性。
+
+原始验证入口位于 `prototypes/salvage-survivor-demo/international/`。浏览器使用 `crazygames-rc3-browser.cjs <RC2 URL> <RC3 URL> <输出目录> <matrix|fixture|legacy|edge|webkit>`。成长使用 `crazygames-rc3-model.cjs final <RC2解包目录> <视觉A解包目录> <RC3解包目录> <输出NDJSON>`。原声实跑使用 `RC_GROWTH_PILOT=1 R5_GATE_CAPTURE=1 node crazygames-round5-live.cjs <RC3 URL> <新输出目录> ionbastion 721222113 901 ordinary video`。浏览器录制使用项目 Playwright 依赖。

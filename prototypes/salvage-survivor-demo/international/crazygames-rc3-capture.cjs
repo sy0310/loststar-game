@@ -38,7 +38,12 @@ async function shots(browser,name,url) {
     await click(page,"#r3DockArchive");await snap("archive");
     await click(page,"#r3ArchiveClose");await click(page,"#closeDockBtn");
     await click(page,"#startBtn");await wait(page);await snap("hud");
-    await page.keyboard.press("p");await wait(page);await snap("pause");
+    await page.evaluate(()=>{
+      const g=SurvivorQA.state();
+      if (g.mode==="upgrade") document.querySelector("#upgradeList [data-pick]")?.click();
+      if (g.mode==="play") document.getElementById("pauseBtn").click();
+    });
+    await page.locator("#pause").waitFor({state:"visible"});await wait(page);await snap("pause");
     await click(page,"#resumeBtn");
     await page.evaluate(()=>{
       const q=SurvivorQA,g=q.state();

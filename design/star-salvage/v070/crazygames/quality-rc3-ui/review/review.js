@@ -54,6 +54,10 @@ for(const [title,file] of [["桌面键盘与鼠标","desktop"],["触控模拟","
   $("films").append(el("figure",{},el("video",{src:"media/"+file+".webm",controls:"",preload:"none"}),
     el("figcaption",{},title)));
 }
+for(const [title,file] of [["正常新档 15 分钟全程原声","ordinary-real-time"],["普通实机突破封锁","ordinary-gate"]]){
+  $("films").append(el("figure",{},el("video",{src:"media/"+file+".mp4",controls:"",preload:"none"}),
+    el("figcaption",{},title)));
+}
 const category={all:"全部",active:"主动",passive:"配件",evo:"进化",fusion:"融合",support:"功能",endless:"无尽强化"};
 $("group").replaceChildren(...Object.entries(category).map(([value,text])=>el("option",{value},text)));
 Promise.all(["../art/generated/index.json","rc2-icons.json"].map(url=>fetch(url).then(response=>response.json())))
