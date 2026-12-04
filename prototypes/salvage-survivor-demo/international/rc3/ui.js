@@ -277,6 +277,24 @@
     }
     if (Array.from(select.options).some(option=>option.value===current)) select.value=current;
   }
+  document.addEventListener("keydown",event=>{
+    const target=event.target;
+    if (!(target instanceof HTMLElement)) return;
+    const panel=target.closest("#pause,#results,#r3Archive,#r5Gate,#upgrade");
+    if (!panel || !panel.querySelector(".rc31-scroll")) return;
+    if (event.key===" " && target.closest("button,summary,video")) {
+      event.stopPropagation();
+      return;
+    }
+    if (!target.classList.contains("rc31-scroll")) return;
+    const pages=target.clientHeight;
+    const offset={ArrowDown:32,ArrowUp:-32,PageDown:pages,PageUp:-pages,
+      End:target.scrollHeight,Home:-target.scrollHeight," ":event.shiftKey ? -pages : pages}[event.key];
+    if (offset===undefined) return;
+    event.preventDefault();
+    event.stopPropagation();
+    target.scrollTop+=offset;
+  });
   try {
     if (localStorage.getItem("lostship.rc3.motion")==="reduce") document.body.classList.add("rc3-still");
   } catch {}

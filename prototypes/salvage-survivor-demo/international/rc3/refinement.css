@@ -158,7 +158,7 @@ body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #pause .rc31-actions button
     repeating-linear-gradient(90deg,#314250 0 2px,transparent 2px 4px) center/19px 3px no-repeat,
     linear-gradient(145deg,#060a14,#141c2b);
 }
-.rc31 .rc31-touch { display:none; }
+.rc31 .rc31-touch,.rc31 #rc31TouchFlightHint { display:none; }
 .rc31 .rc3-slot small {
   min-width:12px;
   text-align:center;
@@ -277,6 +277,20 @@ body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgradeList [data-armament="fusion"] 
 .rc31 #r5Gate #r5GateTitle { margin:3px 0 1px; }
 .rc31 #r5Gate .rc31-scroll { text-align:center; }
 .rc31 #r5Gate #r5GateNumbers strong { font-size:clamp(24px,6vh,40px); color:#e2fbff; }
+@media (pointer:coarse) {
+  .rc31 #footHint { display:none; }
+  .rc31 #footHint:not([hidden]) + #rc31TouchFlightHint {
+    display:block;
+    position:absolute;
+    inset:auto 0 calc(var(--safe-bottom) + 26px);
+    z-index:3;
+    pointer-events:none;
+    text-align:center;
+    color:#b9adc9;
+    font-size:11px;
+    text-shadow:0 1px #101020;
+  }
+}
 @media (pointer:coarse), (max-width:799px), (max-aspect-ratio:5/4) {
   .rc31 .rc31-keyboard { display:none; }
   .rc31 .rc31-touch { display:inline; }

@@ -23,6 +23,9 @@ const footer = content => '<footer class="rc31-actions">' + content + '</footer>
 function layout(html) {
   html = replace(html, '</head>', '<link rel="stylesheet" href="./src/rc31.css"></head>');
   html = replace(html, 'rc3-ui rc3-a"', 'rc3-ui rc3-a rc31"');
+  html = replace(html, '<div id="footHint" hidden>按住并拖动 · 自动攻击</div>',
+    '<div id="footHint" hidden>按住并拖动 · 自动攻击</div><div id="rc31TouchFlightHint">'+
+    localized("按住并拖动 · 武器自动攻击","Drag to move · Auto-fire")+'</div>');
   html = region(html, '<div id="hud" hidden>', '<div id="toast"', old => {
     const pluck = (marker, next) => old.slice(old.indexOf(marker), old.indexOf(next, old.indexOf(marker)));
     const hull = pluck('<div class="ship-health">','<div class="run-clock">') +

@@ -201,6 +201,10 @@ async function ui(browser, address, width, height, kind) {
     report.identity=await page.evaluate(()=>SurvivorBuild);
     report.art=await waitForArt(page,kind==="after" && width===821);
     await newRun(page);
+    if (kind==="after" && width<800) {
+      assert(await page.locator("#rc31TouchFlightHint").isVisible());
+      assert.equal(await page.locator("#footHint").isVisible(),false);
+    }
     report.hud={};
     for (const scene of ["normal","full","boss-1","boss-2","endless","multi-hour"]) {
       await setBattle(page,scene);
@@ -271,7 +275,7 @@ async function ui(browser, address, width, height, kind) {
     if (kind==="after") {
       const evolution=page.locator('#r3Evolutions button').filter({has:page.locator('img[src*="reactiveaegis"]')});
       await evolution.focus();
-      await page.keyboard.press("Enter");
+      await page.keyboard.press("Space");
       assert(await page.locator("#rc31ArchiveDetail").isVisible());
       assert.equal(await page.locator('#rc31ArchiveDetail [data-chain="fusion"][data-state="known"] img').count(),3);
       await click(page,"#rc31ArchiveDetail summary");
