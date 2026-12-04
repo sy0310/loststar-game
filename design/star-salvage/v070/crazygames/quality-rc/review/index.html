@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《失物号》 v0.7.0 RC1 审核</title>
+<link rel="stylesheet" href="review.css">
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="tag">0.7.0-rc1 · L7C2 / E3 / EG2R</p>
+    <h1>失物号 <span>星海突进</span></h1>
+    <p>发行候选审核。真人盲测、独立评审和主创签收待完成。</p>
+    <div class="actions">
+      <a href="http://127.0.0.1:45911/">试玩电影版</a>
+      <a href="http://127.0.0.1:45912/">试玩机库版</a>
+      <a href="http://127.0.0.1:45913/">对照 EG2</a>
+    </div>
+  </div>
+</header>
+<nav class="wrap" aria-label="审核分区">
+  <a href="#combat">实战</a><a href="#growth">成长与经济</a><a href="#platform">技术验收</a><a href="#release">发行资料</a>
+</nav>
+<main class="wrap">
+  <section aria-labelledby="combat">
+    <h2 id="combat">四条融合路线</h2>
+    <p>普通新档从主炮开局，在浏览器以真实帧率取得融合后截帧。每张卡可播放同一固定包的预装武装实战预览，声音由游戏引擎生成。</p>
+    <div class="grid">
+      <figure><video controls preload="none" poster="../media/ordinary-thunderhive.png" src="../media/weapon-thunderhive.webm" aria-label="雷暴蜂群实战预览"></video><figcaption>雷暴蜂群 · 7:48</figcaption></figure>
+      <figure><video controls preload="none" poster="../media/ordinary-blastwheel.png" src="../media/weapon-blastwheel.webm" aria-label="爆裂刃环实战预览"></video><figcaption>爆裂刃环 · 8:26</figcaption></figure>
+      <figure><video controls preload="none" poster="../media/ordinary-eventhorizon.png" src="../media/weapon-eventhorizon.webm" aria-label="星环奇点实战预览"></video><figcaption>星环奇点 · 8:48</figcaption></figure>
+      <figure><video controls preload="none" poster="../media/ordinary-ionbastion.png" src="../media/weapon-ionbastion.webm" aria-label="星舰壁垒实战预览"></video><figcaption>星舰壁垒 · 12:54</figcaption></figure>
+    </div>
+    <p><a href="../evidence/weapons.json">预览对应攻击、命中与音频记录</a></p>
+    <div class="grid wide">
+      <figure><img src="../media/gate-boundary-fixture.png" alt="边界夹具中打开的突破封锁面板"><figcaption>十五分钟胜利面板 · 边界夹具</figcaption></figure>
+      <figure class="narrow"><img src="../media/records-mobile-fixture.png" alt="带滚动提示的中文手机尺寸榜单"><figcaption>390 px 中文榜单 · 浏览器视口</figcaption></figure>
+    </div>
+    <h3>首页主创签收</h3>
+    <div class="grid">
+      <figure><img src="../media/home-cinematic.png" alt="电影版首页。左侧是标题和操作按钮，右侧是飞船"><figcaption>电影版 · 优先候选</figcaption></figure>
+      <figure><img src="../media/home-hangar.png" alt="机库版首页及飞船"><figcaption>机库版 · 同一战斗规则</figcaption></figure>
+    </div>
+    <div id="live" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="growth">
+    <h2 id="growth">成长与经济</h2>
+    <dl id="metrics"></dl>
+    <p><a href="../evidence/report.md">模型原始口径、配对结果和失守报告</a></p>
+    <p id="economy"></p>
+  </section>
+  <section aria-labelledby="platform">
+    <h2 id="platform">技术与人工验收</h2>
+    <div class="links">
+      <a href="../evidence/browser-chrome.json">Chrome 回归</a>
+      <a href="../evidence/browser-edge.json">Edge 回归</a>
+      <a href="../evidence/browser-webkit.json">WebKit 回归</a>
+      <a href="../evidence/browser-safari.json">原生 Safari 阻塞记录</a>
+      <a href="../evidence/core.json">旧档与随机数回归</a>
+      <a href="../PLAYTEST.md">真人盲测和独立评审表</a>
+    </div>
+    <div id="performance"></div>
+    <p>原生 Safari 自动化受权限阻塞。实体手机和独立低配置设备待取得。自动测试可验证音频运行，人工听感单列。</p>
+  </section>
+  <section aria-labelledby="release">
+    <h2 id="release">发行资料</h2>
+    <div class="links">
+      <a href="../packages/lostship-v070-rc1.zip">电影版固定包</a>
+      <a href="../packages/lostship-v070-rc1-hangar.zip">机库版固定包</a>
+      <a href="../packages/lostship-v070-rc1-backup-eg2.zip">EG2 备选固定包</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+      <a href="../release/README.md">官方要求、英文文案和提交说明</a>
+    </div>
+    <div id="releaseMedia"></div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a></footer>
+<script src="results.js" defer></script>
+<script src="review.js" defer></script>
+</body>
+</html>

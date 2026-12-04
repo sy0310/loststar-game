@@ -6,6 +6,8 @@
 
 Basic Launch 的公开要求包含包文件数不超过 1,500、总文件 ≤250 MB、首下载 ≤50 MB。Basic SDK 可选。Full Launch 有单独的 SDK 与 QA 要求，现有游戏条目是否允许重新申请或需新条目由平台当前状态确定。[技术要求](https://docs.crazygames.com/requirements/technical/) · [发行阶段](https://docs.crazygames.com/) · [更新及重新提交 FAQ](https://docs.crazygames.com/faq/)
 
+交付 [横版封面](cover-landscape.png)、[竖版封面](cover-portrait.png)、[方版封面](cover-square.png)、[横版预览](preview-landscape.mp4) 和 [竖版预览](preview-portrait.mp4)。两版预览均为 17.77 秒，开头 0.8 秒为对应封面，其余剪辑来自四条路线普通新档。原声体验另见审核页的实机片段。[取景及 SHA-256](previews.json) · [封面 SHA-256](covers.json)
+
 ## English listing
 
 **Lostship: Star Surge**
