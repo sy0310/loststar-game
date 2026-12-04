@@ -7,7 +7,7 @@ import json
 import sys
 
 HERE=Path(__file__).resolve().parent
-COHORTS={'screen':288,'precise':144,'kits':48,'growth':48,'holdout':240}
+COHORTS={'screen':288,'precise':144,'kits':48,'nonblade':9,'growth':48,'holdout':240}
 ROUTES={'thunderhive':'雷暴蜂群','blastwheel':'爆裂刃环','eventhorizon':'星环奇点','ionbastion':'星舰壁垒'}
 STAGES=(900,1200,1800,2400,3600)
 SOURCE={'collision':'接触','ordinaryProjectile':'普通弹','elite':'精英','boss':'Boss','mine':'地雷','otherHazard':'危险区域'}
@@ -121,6 +121,12 @@ def opportunity(items):
                med([row['end'] for row in data])]
 
 
+def defense_kit(row):
+    kit=row['finalBuild']
+    shield='壁垒' if 'ionbastion' in kit['fused'] else kit['active'].get('shield',0)
+    return f"{kit['active'].get('repairpod',0)} / {shield} / {kit['passive'].get('armor',0)}"
+
+
 def publish(file,manifest,name,data):
     entries=read(manifest)
     fields={key for job in entries['jobs'] for key in job}
@@ -159,11 +165,12 @@ def main(root):
                   *table(['飞行','试验','路线','配对','双臂活到22:30','结束秒差中位','到30分','到40分','实际扣血/分','接触次数','预测走廊'],
                          comparison(screen,runs['precise'])),''])
     lines.extend(['## 防具及实际单双融合控制','',
-        *table(['路线','实际预装','目标防具阶','固定强化总级','样本','到30分','到40分','结束中位秒'],
-            [[ROUTES[k[0]],' + '.join(ROUTES[id] for id in k[1]),k[2],k[3],len(items),
+        *table(['路线','实际预装','目标防具阶','实配修理/盾/装甲','固定强化总级','样本','到30分','到40分','结束中位秒'],
+            [[ROUTES[k[0]],' + '.join(ROUTES[id] for id in k[1]),k[2],k[3],k[4],len(items),
               sum(reached(r,1800) for r in items),sum(reached(r,2400) for r in items),med([r['end'] for r in items])]
-             for k,items in sorted(make_groups(runs['kits'],lambda r:(r['route'],tuple(r['kit']),r['defense'],sum(r['upgrades'].values()))).items())]),'',
-        '预装采用合法装备或进化配方，锁定后段武装与指定强化。壁垒使用其固有盾。对照使用普通船体，独立普通新档另报。','',
+             for k,items in sorted(make_groups(runs['kits']+runs['nonblade'],lambda r:
+                 (r['route'],tuple(r['kit']),r['defense'],defense_kit(r),sum(r['upgrades'].values()))).items())]),'',
+        '预装采用合法装备或进化配方，锁定后段武装与指定强化。壁垒使用固有盾，合成留下的实际装甲如表所示。双融合另有不含刃环的同种子三组对照。对照使用普通船体，独立普通新档另报。','',
         '## 自愿强化及装备竞争','',
         *table(['规则','选卡','路线','局数','取得强化的局','强化出现','与进化/融合/防御同屏','最终多融合局','防御实际选取','存活中位秒'],
                opportunity([r for r in screen if r['pilot']=='V2' and not r['arms']]+runs['growth'])),''])

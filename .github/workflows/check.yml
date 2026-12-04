@@ -309,6 +309,11 @@ jobs:
           if test -f "$task_rc2_contract"; then
             node "$task_rc2_contract" "$task_rc_test/rc" "$task_rc_test/rc2-contract.json"
           fi
+          if test -f "$task_rc_root/quality-rc2/packages/SHA256SUMS"; then
+            python3 "$task_rc_root/quality-rc2/package.py" --verify
+            unzip -q "$task_rc_root/quality-rc2/packages/lostship-v070-rc2.zip" -d "$task_rc_test/rc2"
+            node prototypes/salvage-survivor-demo/international/crazygames-rc2-package-test.cjs "$task_rc_test/rc" "$task_rc_test/rc2" "$task_rc_test/rc2-package.json"
+          fi
       - name: Use Ubuntu archive for browser dependencies
         run: |
           sudo python3 - <<'PY'

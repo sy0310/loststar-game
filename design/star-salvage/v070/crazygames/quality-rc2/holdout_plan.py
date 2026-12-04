@@ -31,12 +31,17 @@ def main(root,selected):
     assert len(set(seeds))==30 and set(seeds).isdisjoint(known)
     seed_template=json.loads((HERE/'experiments/screen.json').read_text())[0]
     colors=('thunderhive','blastwheel','eventhorizon','ionbastion')
-    choices=[('V1',[]),('V2',[])] if selected=='RC1' else [('V2',[]),('V2',selected.split('+'))]
-    jobs=[dict(seed_template,seed=seed,route=route,pilot=pilot,arms=arms,cap=3600)
-          for seed in seeds for route in colors for pilot,arms in choices]
+    jobs=[]
+    for index,seed in enumerate(seeds):
+        pilot='V1' if index%5<3 else 'V2'
+        choices=[('V1',[]),('V2',[])] if selected=='RC1' else [(pilot,[]),(pilot,selected.split('+'))]
+        jobs.extend(dict(seed_template,seed=seed,route=route,pilot=pilot,arms=arms,cap=3600)
+                    for route in colors for pilot,arms in choices)
     (root/'holdout-plan.json').write_text(json.dumps(jobs,indent=2)+'\n')
     (root/'holdout-seed-audit.json').write_text(json.dumps(dict(selected=selected,knownUnique=len(known),
-        newSeeds=seeds,seedDisjoint=True,pilotAndArm=choices,cases=len(jobs)),indent=2)+'\n')
+        newSeeds=seeds,seedDisjoint=True,cases=len(jobs),
+        controlDesign='V1 and V2 on every seed' if selected=='RC1' else
+                      '18 V1 seeds, 12 V2 seeds, static assignment, same pilot per pair'),indent=2)+'\n')
 
 
 if __name__=='__main__':
