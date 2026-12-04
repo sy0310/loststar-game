@@ -4,6 +4,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const {chromium, webkit} = require("@playwright/test");
 const [baseline, candidate, out, browserName="chrome"] = process.argv.slice(2);
+const reviewRecording=process.env.RC31_RECORD==="1";
 const dimensions = [[821,462],[907,510],[1920,1080],[390,844],[800,360]];
 const mode = (page, value) => page.waitForFunction(value => SurvivorDemo.state()?.mode===value,value);
 const saved = page => page.waitForFunction(() => SurvivorDemo.ready() && !SurvivorDemo.saving());
@@ -191,7 +192,10 @@ async function ui(browser, address, width, height, kind) {
   page.on("response",response=>{if (response.status()>=400) failed.push(response.status()+" "+response.url());});
   const report={kind,width,height};
   async function capture(scene,selected=true) {
-    if (selected && browserName==="chrome" && width!==800) await shot(page,prefix+"-"+scene);
+    if (selected && browserName==="chrome" && width!==800) {
+      await shot(page,prefix+"-"+scene);
+      if (film && reviewRecording) await page.waitForTimeout(1050);
+    }
   }
   try {
     await fixtureAccess(page);
@@ -328,6 +332,8 @@ async function exploration(browser,address,kind) {
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   const snap=async (route,step)=>{
     if (route===0 && browserName==="chrome") await shot(page,kind+"-exploration-"+step);
+    if (browserName==="chrome" && reviewRecording && (route===0 || step==="first-discovery"))
+      await page.waitForTimeout(step==="first-discovery"?750:1050);
   };
   const readDiscoveries=()=>page.evaluate(()=>SurvivorDemo.profile().discoveries?.items || {});
   const pick=async (id, route, step)=>{
@@ -420,6 +426,18 @@ async function exploration(browser,address,kind) {
       await pick(fusion,index,"legal-fusion");
       await snap(index,"first-discovery");
       assert((await state(page)).fused[fusion]);
+      if (reviewRecording) {
+        await page.evaluate(()=>{
+          const q=SurvivorQA,g=q.state(),{x,y}=g.p;
+          for (let i=0;i<14;i++) {
+            const angle=i*Math.PI/7, radius=95+(i%3)*32;
+            q.enemy("skimmer",x+Math.cos(angle)*radius,y+Math.sin(angle)*radius,90);
+          }
+          window.fixtureHold=false;
+        });
+        await page.waitForTimeout(2400);
+        await page.evaluate(()=>window.fixtureHold=true);
+      }
       const beforeReload=(await readDiscoveries())[fusion];
       const run=await page.evaluate(()=>SurvivorDemo.store().active.id);
       await page.reload();await saved(page);
@@ -548,7 +566,12 @@ async function parity(browser, addresses) {
     browserName==="edge"?{executablePath:process.env.RC31_EDGE}:{});
   try {
     const report={engine:browser.version(),browser:browserName,ui:[],exploration:{},ordinary:[]};
-    if (process.env.RC31_EXPLORE) {
+    if (reviewRecording) {
+      for (const [kind,address] of [["before",baseline],["after",candidate]]) {
+        report.ui.push(await ui(browser,address,907,510,kind));
+        report.exploration[kind]=await exploration(browser,address,kind);
+      }
+    } else if (process.env.RC31_EXPLORE) {
       const variant=process.env.RC31_EXPLORE;
       report.exploration[variant]=await exploration(browser,variant==="before"?baseline:candidate,variant);
     } else if (process.env.RC31_QUICK) {
@@ -572,6 +595,6 @@ async function parity(browser, addresses) {
         report.battleParity=await parity(browser,[baseline,candidate]);
       }
     }
-    await fs.writeFile(path.join(out,"browser-"+browserName+".json"),JSON.stringify(report,null,2)+"\n");
+    await fs.writeFile(path.join(out,reviewRecording?"browser-video.json":"browser-"+browserName+".json"),JSON.stringify(report,null,2)+"\n");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
