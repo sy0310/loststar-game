@@ -9,6 +9,8 @@ SOURCE=Path(sys.argv[1])
 DEST=Path(__file__).resolve().parent/"packages"
 PAIRS=[("c1-cinematic","c1-standard"),("c2-cinematic","c2-e1"),("c3-cinematic","c3-e2"),
        ("c4-cinematic","c4-e3"),("final-candidate","candidate-cinematic"),("final-hangar","candidate-hangar")]
+if (SOURCE/"growth-preview").is_dir():
+    PAIRS.append(("growth-preview","growth-preview"))
 DEST.mkdir(exist_ok=True)
 
 def digest(path):
@@ -40,7 +42,8 @@ for dir,name in PAIRS:
         pack(root,file)
     items.append(verify(file,root))
 
-themed=items[-2:]
+themed=[item for item in items if "-candidate-" in item["file"]]
+assert len(themed)==2
 gameplay=("src/game.js","src/persistence.js","src/balance.js","src/art-catalog.js")
 for name in gameplay:
     assert themed[0]["build"]["files"][name]==themed[1]["build"]["files"][name],name

@@ -8,6 +8,10 @@ OUT = Path(__file__).resolve().parent / "evidence/performance.md"
 RUNS = {
     "final-pressure": "1920×1080 实时预装长测，采样期间并行运行模型及普通局",
     "isolated-fps": "1920×1080 固定负载段，暂停本次批量模型",
+    "isolated-throttled": "1920×1080 固定负载段，原生 Chrome 模拟 4 倍 CPU 节流",
+    "cold-no-video": "最终固定包冷开局，真实音频，关闭录屏",
+    "cold-video": "最终固定包冷开局，真实音频，同时录屏",
+    "voice-burst": "三个融合同时开火的声部上限检查，含预装武器的提示音和实际战斗",
     "ordinary-30": "普通零改装，自动操作，规则 L7C2 / E3 / EG2",
     "ordinary-30-retry": "普通零改装，自动操作，第二颗种子",
     "ordinary-r2": "背景对齐固定包，普通零改装，自动操作",
@@ -78,7 +82,7 @@ def event_rows(end):
         wall = gap["wall"] * 1000
         offset = end.get("navigationOffset")
         aligned_wall = wall + offset if offset is not None else None
-        spans = "—" if aligned_wall is None else sum(start + duration >= aligned_wall - 160 and start <= aligned_wall
+        spans = "—" if aligned_wall is None else sum(start + duration >= aligned_wall - gap["gap"] and start <= aligned_wall
                                                      for start, duration in end.get("tasks", []))
         modes = [e[1] for e in engine_events if abs(e[2] - wall) < 190]
         rows.append([seconds(gap), round(gap["wall"], 2), round(gap["gap"], 1),
@@ -107,9 +111,13 @@ def main():
                            "GPU 核占用近似 %", "渲染进程核占用近似 %", "未结算零件"], sample_summary(run)))
         if saved := run.get("longSave"):
             text.extend(["", f"暂停并保存 {saved['pauseMs']} ms，刷新及继续 {saved['resumeMs']} ms。恢复时 {saved['time']:.2f} 秒，存档 {saved['bytes']} 字节，同一对局 ID。"])
+        if label=="voice-burst" and (sound:=end.get("sound",{})).get("limits"):
+            text.extend(["", f"峰值 SFX {sound['maxSfx']}/{sound['limits']['sfx']}，峰值总声部 {sound['maxTotalVoices']}/{sound['limits']['voices']}。限额触发 {sound['voiceDrops']} 次。人工听感另行验收。"])
         text.extend(["", f"[原始浏览器数据]({label}.json)", ""])
     text.extend(["## 宿主与真机范围", "", "真实低配置设备与手机待实测。宿主特征与所有浏览器运行状态按原始资料归档。",
-                 "历史 1516.6 ms 宿主并行长帧与历史低配置约 300 ms 长帧保留在第四阶段，此处比较同类帧间隔。"])
+                 "长局宿主为 Apple M2 Pro、10 逻辑核、16 GiB、macOS 27.2.1。空闲对照排除本轮的批量模型及其它实跑浏览器，系统后台仍照常运行。",
+                 "历史 1516.6 ms 宿主并行长帧与历史低配置约 300 ms 长帧保留在第四阶段。实跑的 r2 普通局在游戏时间 1.38 秒、录制墙钟 3.26 秒出现 3216.5 ms 帧间隔。该截点周围未观察到选卡、阶段切换或存档恢复，现有时钟无法定位单一原因。",
+                 "最终 r3 普通实跑最长帧 216.6 ms。空闲对照、合成 CPU 节流调试及两次冷启动的最长帧均为约 33.4 ms。复测未出现同类秒级长帧。"])
     OUT.write_text("\n".join(text) + "\n")
 
 

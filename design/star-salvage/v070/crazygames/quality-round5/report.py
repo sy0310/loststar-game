@@ -12,10 +12,12 @@ DEST=Path(__file__).resolve().parent
 E=DEST/"evidence"
 ROUTES={"thunderhive":"雷暴蜂群","blastwheel":"爆裂刃环","eventhorizon":"星环奇点","ionbastion":"星舰壁垒"}
 MATRICES={"g0":480,"g1-live":540,"hive":15,"g3":80,"g4-standard":480,"g4-cross":120,
-          "g4-opening":360,"g4-endless":120,"forensic":8}
+          "g4-opening":360,"g4-endless":120,"forensic":8,"opening-repair-screen":216,"opening-repair-holdout":360,
+          "opening-focused-screen":72,"growth-access":24,"cross-same-input":60}
 CHECKS=[900,1200,1500,1800,2400,3600]
 LIVE_NAMES=("g2-ordinary-live","e3-ordinary-live","ordinary-30","ordinary-30-retry","ordinary-r2","ordinary-blastwheel","fast-standard-fail","fusion-thunderhive",
-            "fusion-blastwheel","fusion-eventhorizon","fusion-ionbastion","final-pressure","isolated-fps")
+            "fusion-blastwheel","fusion-eventhorizon","fusion-ionbastion","final-pressure","isolated-fps","isolated-throttled",
+            "cold-no-video","cold-video","voice-burst")
 
 def read(path):
     return json.loads(path.read_text()) if path.is_file() else {}
@@ -55,7 +57,7 @@ def dataize(row):
         row["clear900"]=bool(row["endless"].get("standard"))
     else:
         row["clear900"]=row["victory"]
-    row["caps"]=row["end"]>=row.get("cap",900)-1e-6 and bool(row.get("endless")) and row["status"]=="play"
+    row["caps"]=row["end"]>=row.get("cap",900)-1e-6 and bool(row.get("endless")) and row["hp"]>0 and row["status"] in ("play","upgrade")
     if series:
         bounds=[("early",0,300),("middle",300,600),("late",600,900),
                 ("deep",900,1200),("siege",1200,1800),("extreme",1800,2400),("beyond",2400,3600)]
@@ -111,6 +113,8 @@ def outcomes(records,*fields):
           evolutionMedian=mid([x["firstEvolution"] for x in items if x["firstEvolution"] is not None]),
           fusionLived=mid([round(x["end"]-fused(x),2) for x in items if fused(x) is not None]),
           upgrades=mid([x.get("spells",0) for x in items]),
+          adopted=sum(x.get("spells",0)>0 for x in items),
+          lateMultifusion=sum(x["end"]>=2400 and len(x["finalBuild"]["fused"])>1 for x in items),
           failures=dict(Counter(x.get("progress",{}).get(x.get("route"),{}).get("bottleneck")
                                 for x in items if x.get("route") and fused(x) is None))))
     return rows
@@ -131,6 +135,16 @@ def compare_pairs(records):
             result[label]=[counts[(True,True)],counts[(True,False)],counts[(False,True)],counts[(False,False)]]
         data.append(result)
     return data
+
+def opening_rows(records):
+    result=[]
+    by_policy=group(records,"arm","policy")
+    groups=list(by_policy.items())+[((arm,"三策略合计"),data) for (arm,),data in group(records,"arm").items()]
+    for (arm,policy),rows in groups:
+        alive=[row for row in rows if row["survived"]]
+        result.append({"arm":arm,"policy":policy,"n":len(rows),"alive":len(alive),
+                       "evo":sum(row["firstEvolution"] is not None for row in alive)})
+    return result
 
 def public(name,partial=False):
     file=ROOT/(name+".ndjson")
@@ -153,15 +167,13 @@ def main():
     curves=outcomes(data["g3"],"curve","growth")
     paths=outcomes(data["g4-standard"],"arm","route")
     crossed=outcomes(data["g4-cross"],"arm","card","move")
+    crossing_same=outcomes(data["cross-same-input"],"arm","card","move")
     limits=outcomes(data["g4-endless"],"arm","route")
-    opening=[]
-    for (arm,policy),rows in group(data["g4-opening"],"arm","policy").items():
-        alive=[r for r in rows if r["survived"]]
-        opening.append({"arm":arm,"policy":policy,"n":len(rows),"alive":len(alive),"evo":sum(r["firstEvolution"] is not None for r in alive)})
-    for (arm,),rows in group(data["g4-opening"],"arm").items():
-        alive=[r for r in rows if r["survived"]]
-        opening.append({"arm":arm,"policy":"三策略合计","n":len(rows),"alive":len(alive),
-                        "evo":sum(r["firstEvolution"] is not None for r in alive)})
+    opening=opening_rows(data["g4-opening"])
+    open_screen=opening_rows(data["opening-repair-screen"])
+    open_holdout=opening_rows(data["opening-repair-holdout"])
+    focused_screen=opening_rows(data["opening-focused-screen"])
+    access=outcomes(data["growth-access"],"curve","growth")
     paired=compare_pairs(data["g4-standard"])
     windows=[]
     for (arm,route),rows in group(data["g4-standard"],"arm","route").items():
@@ -200,20 +212,23 @@ def main():
                 for image in (ROOT/name).glob("*.png"):
                     shutil.copyfile(image,E/(name+"-"+image.name))
     for name,source in (("starter-regression","player.json"),("edge-regression","browser.json"),("edge-smoke","browser.json"),
-                        ("safari-regression","browser.json"),("webkit-regression","browser.json")):
+                        ("safari-regression","browser.json"),("webkit-regression","browser.json"),
+                        ("release-r3/edge","browser.json"),("release-r3/webkit","browser.json")):
         file=ROOT/name/source
         if file.is_file():
             row=read(file)
-            packed[name]={k:row.get(k) for k in ("browser","version","scope","status","error")}
+            label=name.replace("/","-")
+            packed[label]={k:row.get(k) for k in ("browser","version","scope","status","error")}
             if name=="safari-regression" and "You must enable" in (row.get("error") or ""):
                 packed[name]["status"]="BLOCKED"
             if name=="starter-regression":
                 packed[name]["starters"]=[{k:v for k,v in item["value"].items() if k in ("weapon","first")}
                                            for item in row.get("starters",[]) if item.get("status")=="PASS"]
-            if "--raw" in sys.argv: shutil.copyfile(file,E/(name+".json"))
+            if "--raw" in sys.argv: shutil.copyfile(file,E/(label+".json"))
     for path in sorted([*E.glob("*.webm"),*E.glob("*.mp4")]):
         title={"ordinary-gate.mp4":"最终候选普通零改装局 · 完整页面、阶段选择与原声",
                "ordinary-gate.webm":"最终规则较早构建 · 15 分钟前后 Canvas 原声实录",
+               "ordinary-30.mp4":"最终固定包 · 爆裂刃环普通零改装 31 分钟原声完整记录",
                "ordinary-30.webm":"最终候选普通零改装局 · 完整原声实录",
                "preliminary-gate.webm":"E3 预筛版 · 15 分钟前后原声实录"}.get(path.name,path.stem)
         if path.stem.startswith("preview-"):
@@ -229,6 +244,9 @@ def main():
                 "ordinary-30-stage-900.png":"最终候选 · 普通零改装局 15:00",
                 "ordinary-30-entered-endless.png":"该普通局保留武装进入无尽",
                 "ordinary-r2-stage-900.png":"背景对齐版 · 普通零改装局 15:00",
+                "ordinary-blastwheel-stage-900.png":"最终固定包 · 爆裂刃环普通零改装局 15:00",
+                "ordinary-blastwheel-entered-endless.png":"爆裂刃环普通局保留原武装进入无尽",
+                "growth-access-actual.png":"已开放强化位的候选 · 实际选卡界面，预装 QA 档",
                 "tile-before.png":"实际渲染固定镜头 · 瓦片边缘修正前",
                 "tile-after.png":"实际渲染固定镜头 · 瓦片边缘修正后",
                 "fast-standard-fail-actual-180.png":"最终候选 · 普通档船体失守",
@@ -262,6 +280,8 @@ def main():
            "较早的复盘发现，首次进化后缺第二件武器的配件。额外战利品试验把现有精英箱首两级优先指向合法配件，沿用奖励总预算。",
            "", "## 无尽曲线与成长筛选", "",
            table(curves,None,[("curve","曲线"),("growth","成长"),("n","局数"),("times","900 / 1200 / 1500 / 1800 / 2400 / 3600 到达"),("censored","到达上限")]),
+           "", "G3 默认选卡在 1800 秒上限内基本看不到强化卡。补测在保留两个普通选择的前提下，每三次等级晋升最多把一个选位给实际成长卡，同时启用明确会采用合法强化的模型策略。", "",
+           table(access,None,[("growth","成长选位实验"),("n","样本"),("adopted","取得强化"),("times","900 / 1200 / 1500 / 1800 / 2400 / 3600 到达"),("censored","到达上限")]),
            "", "## 独立验证", "",
            table(paths,None,[("route","路线"),*maincols]),"",
            table(paired,None,[("route","路线"),("n","完成配对"),("win","达成 900 秒"),("fused","取得目标融合")]),
@@ -269,8 +289,17 @@ def main():
            "实际通关为 900 秒存活并完成标准里程碑。达到更长测试上限的存活样本按右截尾记录。","",
            table(opening,None,[("arm","规则"),("policy","避险选卡"),("n","样本"),("alive","300 秒存活"),("evo","存活者进化")]),"",
            "沿用第四阶段三个避险策略合计门槛，300 秒存活至少 80%，存活者进化至少 60%。三个单项也逐一公开。", "",
+           "### 首五分钟返修补测", "",
+           "L7O1 优先使用实际取得的随机精英箱等级为未定向新档推进已有武器配对。L7O2 额外在第三个普通选择槽推荐一项配方。沿用预算、等级上限和正常卡池。", "",
+           table([r for r in open_screen if r["policy"]=="三策略合计"],None,
+                 [("arm","已知种子规则"),("n","样本"),("alive","300 秒存活"),("evo","存活者进化")]), "",
+           table(open_holdout,None,[("arm","全新种子规则"),("policy","策略"),("n","样本"),("alive","300 秒存活"),("evo","存活者进化")]), "",
+           table(focused_screen,None,[("arm","定向精英箱已知种子"),("policy","策略"),("n","样本"),("alive","300 秒存活"),("evo","存活者进化")]), "",
+           "两次独立开局验收分别使用 60 颗未参与调参的种子。固定 C1–C4 和综合候选继续保留 L7C2，开局返修单独验收。", "",
            table(crossed,None,[("move","走位"),("card","选卡"),*maincols]),"",
-           table(limits,None,[("route","路线"),("n","样本"),("times","900 / 1200 / 1500 / 1800 / 2400 / 3600 到达"),("censored","到达上限"),("deaths","船体失守"),("upgrades","强化中位等级合计")]),
+           "下表固定同一组四个开局输入，逐一运行全部五种选卡与三种走位。用于核对策略本身产生的差异。", "",
+           table(crossing_same,None,[("move","同种子走位"),("card","同种子选卡"),*maincols]),"",
+           table(limits,None,[("route","路线"),("n","样本"),("times","900 / 1200 / 1500 / 1800 / 2400 / 3600 到达"),("censored","到达上限"),("deaths","船体失守"),("upgrades","强化中位等级合计"),("lateMultifusion","40 分钟多融合")]),
            "", "## 无尽失守专项", "",
            md_table(["路线","种子","失守或上限秒数","致命来源","最后 30 秒受击事件数"],
                     [(ROUTES[x["route"]],x["seed"],x["end"],(x["fatal"] or {}).get("source"),len(x["last30"])) for x in diagnostics]),
@@ -283,7 +312,9 @@ def main():
     lines.extend(["","阶段数据中的输出、受伤、修复和挡伤按存活期间每秒量化。比较配方前后各 45 秒时，取已采到的可战斗窗口。",
                   "`summary.json` 同时保留三个标准阶段和成长前后武器输出、击杀、受伤、修复、挡伤、敌人数量、控制、船体、护盾，另列防御等级组、各时点零件与延续时间。"])
     model_data=dict(done=done,expected=MATRICES,baseline=g0,baselines=baselines,screen=screen,hive=hive,curves=curves,paired=paired,
-        paths=paths,cross=crossed,opening=opening,limits=limits,live=live,checks=packed,windows=windows,repair=repair,
+        paths=paths,cross=crossed,crossSame=crossing_same,opening=opening,openingRepairScreen=open_screen,openingRepairHoldout=open_holdout,
+        openingFocusedScreen=focused_screen,growthAccess=access,
+        limits=limits,live=live,checks=packed,windows=windows,repair=repair,
         supplies=supplies,media=media,files=files,images=images,diagnostics=diagnostics)
     (E/"comparison.md").write_text("\n".join(lines)+"\n")
     (E/"summary.json").write_text(json.dumps(model_data,ensure_ascii=False,indent=2)+"\n")

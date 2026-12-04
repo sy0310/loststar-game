@@ -36,15 +36,20 @@ table("baselines",["规则","局数","900 秒达成","目标融合","融合中�
 table("screen",["规则","局数","900 秒达成","目标融合","融合中位秒","船体中位 %"],R.screen.map(small));
 table("hive",["规则","局数","900 秒达成","目标融合","融合中位秒","船体中位 %"],R.hive.map(small));
 table("cross",["规则","选卡","走位","局数","900 秒达成","融合"],R.cross.map(x=>[x.arm,x.card,x.move,x.n,fmt(x.win,x.n),x.fusions]));
+table("crossSame",["选卡","走位","局数","900 秒达成","融合"],
+  (R.crossSame||[]).map(x=>[x.card,x.move,x.n,fmt(x.win,x.n),x.fusions]));
 table("paired",["路线","配对数","达成900秒共同 / 仅L6 / 仅新 / 均失败","融合共同 / 仅L6 / 仅新 / 均失败"],
   R.paired?.map(x=>[names[x.route],x.n,x.win.join(" / "),x.fused.join(" / ")])||[]);
 table("opening",["规则","选卡","局数","300 秒存活","存活者进化"],
   R.opening.map(x=>[x.arm,x.policy,x.n,fmt(x.alive,x.n),fmt(x.evo,x.alive)]));
+table("openingRepair",["规则","选卡","局数","300 秒存活","存活者进化"],
+  (R.openingRepairHoldout||[]).map(x=>[x.arm,x.policy,x.n,fmt(x.alive,x.n),fmt(x.evo,x.alive)]));
 const period={early:"0–5分钟",middle:"5–10分钟",late:"10–15分钟",evolutionBefore:"进化前",evolutionAfter:"进化后",fusionBefore:"目标融合前",fusionAfter:"目标融合后"};
 table("windows",["规则","路线","时间窗","样本","输出/秒","击杀/秒","受伤/秒","修复/秒","挡伤/秒","敌人数","控场数","船体%","护盾"],
   (R.windows||[]).flatMap(x=>Object.entries(period).filter(([k])=>x[k]?.n).map(([k,label])=>[x.arm,names[x.route],label,x[k].n,...x[k].values])));
 const labels=["15 分钟","20 分钟","25 分钟","30 分钟","40 分钟","60 分钟"];
 table("stages",["曲线","成长","局数",...labels],R.curves.map(x=>[x.curve,x.growth,x.n,...x.times]));
+table("growthAccess",["成长","局数","实际取得强化",...labels],(R.growthAccess||[]).map(x=>[x.growth,x.n,x.adopted,...x.times]));
 for(const entry of R.limits){
   const title=element("h3",names[entry.route]+" · "+entry.censored+" 局到测试上限"), chart=element("div");
   chart.className="chart";

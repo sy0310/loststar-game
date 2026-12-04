@@ -4,11 +4,16 @@
     "g1-live": 540,
     "hive": 15,
     "g3": 80,
-    "g4-standard": 299,
+    "g4-standard": 480,
     "g4-cross": 120,
     "g4-opening": 360,
-    "g4-endless": 84,
-    "forensic": 8
+    "g4-endless": 120,
+    "forensic": 8,
+    "opening-repair-screen": 216,
+    "opening-repair-holdout": 360,
+    "opening-focused-screen": 72,
+    "growth-access": 24,
+    "cross-same-input": 60
   },
   "expected": {
     "g0": 480,
@@ -19,7 +24,12 @@
     "g4-cross": 120,
     "g4-opening": 360,
     "g4-endless": 120,
-    "forensic": 8
+    "forensic": 8,
+    "opening-repair-screen": 216,
+    "opening-repair-holdout": 360,
+    "opening-focused-screen": 72,
+    "growth-access": 24,
+    "cross-same-input": 60
   },
   "baseline": {
     "equal": 480,
@@ -48,6 +58,8 @@
       "evolutionMedian": 188.73,
       "fusionLived": 351.32,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 52,
         "no-fusion-offer": 5,
@@ -75,6 +87,8 @@
       "evolutionMedian": 189.27,
       "fusionLived": 368.5,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 3,
         "second-evolution": 20,
@@ -105,6 +119,8 @@
       "evolutionMedian": 179.93,
       "fusionLived": 319.23,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 14,
         "partner-or-reward": 12,
@@ -132,6 +148,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 375.95,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -160,6 +178,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 372.79,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -188,6 +208,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 372.79,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -216,6 +238,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 372.79,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -244,6 +268,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 377.11,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 3,
         "second-evolution": 9,
@@ -272,6 +298,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 372.71,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 8,
         "partner-or-reward": 8,
@@ -300,6 +328,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 376.98,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -328,6 +358,8 @@
       "evolutionMedian": 191.88,
       "fusionLived": 375.95,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 9,
         "partner-or-reward": 8,
@@ -358,6 +390,8 @@
       "evolutionMedian": 210.71,
       "fusionLived": 377.68,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 5,
         "partner-or-reward": 3
@@ -384,6 +418,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 287.57,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 4,
         "partner-or-reward": 2
@@ -410,6 +446,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 366.09,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 5,
         "partner-or-reward": 2
@@ -436,6 +474,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 366.09,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 5,
         "partner-or-reward": 2
@@ -462,6 +502,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 447.72,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 2,
         "no-fusion-offer": 2,
@@ -489,6 +531,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 366.09,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 5,
         "partner-or-reward": 2
@@ -515,6 +559,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 366.09,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 1,
         "second-evolution": 4,
@@ -542,6 +588,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 287.57,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 4,
         "partner-or-reward": 2
@@ -568,6 +616,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 287.57,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 4,
         "partner-or-reward": 2
@@ -594,6 +644,8 @@
       "evolutionMedian": 210.78,
       "fusionLived": 287.57,
       "upgrades": 0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 4,
         "partner-or-reward": 2
@@ -623,6 +675,8 @@
       "evolutionMedian": 186.14,
       "fusionLived": 1161.41,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     },
     {
@@ -647,6 +701,8 @@
       "evolutionMedian": 186.14,
       "fusionLived": 1196.73,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 1
       }
@@ -673,6 +729,8 @@
       "evolutionMedian": 186.14,
       "fusionLived": 1237.26,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     },
     {
@@ -697,6 +755,8 @@
       "evolutionMedian": 186.14,
       "fusionLived": 1237.26,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     },
     {
@@ -721,71 +781,73 @@
       "evolutionMedian": 186.14,
       "fusionLived": 1237.26,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     }
   ],
   "paired": [
     {
       "route": "thunderhive",
-      "n": 15,
+      "n": 60,
       "win": [
-        15,
-        0,
+        57,
+        3,
         0,
         0
       ],
       "fused": [
-        8,
-        0,
-        7,
-        0
+        30,
+        2,
+        24,
+        4
       ]
     },
     {
       "route": "blastwheel",
-      "n": 14,
+      "n": 60,
       "win": [
-        14,
+        60,
         0,
         0,
         0
       ],
       "fused": [
-        10,
+        41,
         0,
-        2,
-        2
+        13,
+        6
       ]
     },
     {
       "route": "eventhorizon",
-      "n": 15,
+      "n": 60,
       "win": [
-        14,
-        1,
-        0,
-        0
+        51,
+        5,
+        2,
+        2
       ],
       "fused": [
-        10,
+        36,
         0,
-        2,
-        3
+        9,
+        15
       ]
     },
     {
       "route": "ionbastion",
-      "n": 15,
+      "n": 60,
       "win": [
-        15,
+        60,
         0,
         0,
         0
       ],
       "fused": [
-        15,
+        59,
         0,
-        0,
+        1,
         0
       ]
     }
@@ -813,6 +875,8 @@
       "evolutionMedian": 241.67,
       "fusionLived": 350.2,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 18,
         "no-fusion-offer": 1
@@ -840,6 +904,8 @@
       "evolutionMedian": 191.07,
       "fusionLived": 319.03,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 17,
         "no-fusion-offer": 4,
@@ -868,6 +934,8 @@
       "evolutionMedian": 149.07,
       "fusionLived": 354.75,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1
       }
@@ -894,6 +962,8 @@
       "evolutionMedian": 232.15,
       "fusionLived": 225.44,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 24,
         "no-fusion-offer": 3,
@@ -903,13 +973,13 @@
     {
       "arm": "L7C2",
       "route": "blastwheel",
-      "n": 14,
-      "win": 14,
-      "fusions": 12,
-      "fusionMedian": 422.82,
+      "n": 60,
+      "win": 60,
+      "fusions": 54,
+      "fusionMedian": 442.08,
       "hull": 100.0,
       "times": [
-        14,
+        60,
         0,
         0,
         0,
@@ -918,24 +988,26 @@
       ],
       "censored": 0,
       "deaths": 0,
-      "evolved": 14,
-      "evolutionMedian": 238.8,
-      "fusionLived": 477.19,
+      "evolved": 60,
+      "evolutionMedian": 242.14,
+      "fusionLived": 457.91,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
-        "second-evolution": 2
+        "second-evolution": 6
       }
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
-      "n": 15,
-      "win": 14,
-      "fusions": 12,
-      "fusionMedian": 431.76,
-      "hull": 89.39,
+      "n": 60,
+      "win": 53,
+      "fusions": 45,
+      "fusionMedian": 516.8,
+      "hull": 90.94,
       "times": [
-        14,
+        53,
         0,
         0,
         0,
@@ -943,25 +1015,29 @@
         0
       ],
       "censored": 0,
-      "deaths": 1,
-      "evolved": 15,
-      "evolutionMedian": 166.38,
-      "fusionLived": 468.25,
-      "upgrades": 0,
+      "deaths": 7,
+      "evolved": 59,
+      "evolutionMedian": 191.75,
+      "fusionLived": 383.2,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
-        "second-evolution": 3
+        "second-evolution": 13,
+        "partner-or-reward": 1,
+        "no-fusion-offer": 1
       }
     },
     {
       "arm": "L7C2",
       "route": "ionbastion",
-      "n": 15,
-      "win": 15,
-      "fusions": 15,
-      "fusionMedian": 541.53,
-      "hull": 100,
+      "n": 60,
+      "win": 60,
+      "fusions": 60,
+      "fusionMedian": 538.39,
+      "hull": 95.13,
       "times": [
-        15,
+        60,
         0,
         0,
         0,
@@ -970,22 +1046,24 @@
       ],
       "censored": 0,
       "deaths": 0,
-      "evolved": 15,
-      "evolutionMedian": 149.03,
-      "fusionLived": 358.47,
-      "upgrades": 0,
+      "evolved": 60,
+      "evolutionMedian": 149.07,
+      "fusionLived": 361.61,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     },
     {
       "arm": "L7C2",
       "route": "thunderhive",
-      "n": 15,
-      "win": 15,
-      "fusions": 15,
-      "fusionMedian": 580.42,
-      "hull": 93.57,
+      "n": 60,
+      "win": 57,
+      "fusions": 54,
+      "fusionMedian": 572.22,
+      "hull": 93.36,
       "times": [
-        15,
+        57,
         0,
         0,
         0,
@@ -993,12 +1071,18 @@
         0
       ],
       "censored": 0,
-      "deaths": 0,
-      "evolved": 15,
-      "evolutionMedian": 180.7,
-      "fusionLived": 319.58,
-      "upgrades": 0,
-      "failures": {}
+      "deaths": 3,
+      "evolved": 59,
+      "evolutionMedian": 232.15,
+      "fusionLived": 327.77,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "second-evolution": 4,
+        "partner-or-reward": 1,
+        "no-fusion-offer": 1
+      }
     }
   ],
   "cross": [
@@ -1025,6 +1109,8 @@
       "evolutionMedian": 311.62,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 3,
         "weapon-ranks": 1
@@ -1053,6 +1139,8 @@
       "evolutionMedian": 456.0,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 2,
         "weapon-ranks": 2
@@ -1081,6 +1169,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 2,
         "weapon-ranks": 2
@@ -1109,6 +1199,8 @@
       "evolutionMedian": 191.47,
       "fusionLived": 426.45,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 1,
         "partner-or-reward": 1,
@@ -1138,6 +1230,8 @@
       "evolutionMedian": 209.98,
       "fusionLived": 197.95,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1,
         "no-fusion-offer": 1
@@ -1166,6 +1260,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 3,
         "partner-or-reward": 1
@@ -1194,6 +1290,8 @@
       "evolutionMedian": 147.82,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 3,
         "second-evolution": 1
@@ -1222,6 +1320,8 @@
       "evolutionMedian": 462.12,
       "fusionLived": 433.7,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 3
       }
@@ -1249,6 +1349,8 @@
       "evolutionMedian": 276.28,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1,
         "partner-or-reward": 2,
@@ -1278,6 +1380,8 @@
       "evolutionMedian": 642.64,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 4
       }
@@ -1305,6 +1409,8 @@
       "evolutionMedian": 531.3,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 2,
         "second-evolution": 1,
@@ -1334,6 +1440,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 4
       }
@@ -1361,6 +1469,8 @@
       "evolutionMedian": 151.83,
       "fusionLived": 536.57,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 1,
         "no-fusion-offer": 1,
@@ -1390,6 +1500,8 @@
       "evolutionMedian": 192.71,
       "fusionLived": 390.62,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1
       }
@@ -1417,6 +1529,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 2,
         "partner-or-reward": 2
@@ -1445,6 +1559,8 @@
       "evolutionMedian": 311.62,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 3,
         "weapon-ranks": 1
@@ -1473,6 +1589,8 @@
       "evolutionMedian": 456.0,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 2,
         "partner-or-reward": 2
@@ -1501,6 +1619,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 3,
         "partner-or-reward": 1
@@ -1529,6 +1649,8 @@
       "evolutionMedian": 191.47,
       "fusionLived": 488.53,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 2,
         "second-evolution": 1
@@ -1557,6 +1679,8 @@
       "evolutionMedian": 209.98,
       "fusionLived": 373.55,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1
       }
@@ -1584,6 +1708,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 2,
         "partner-or-reward": 2
@@ -1612,6 +1738,8 @@
       "evolutionMedian": 147.82,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "partner-or-reward": 3,
         "second-evolution": 1
@@ -1640,6 +1768,8 @@
       "evolutionMedian": 534.02,
       "fusionLived": 441.67,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 2
       }
@@ -1667,6 +1797,8 @@
       "evolutionMedian": 276.28,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1,
         "partner-or-reward": 3
@@ -1695,6 +1827,8 @@
       "evolutionMedian": 473.65,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 4
       }
@@ -1722,6 +1856,8 @@
       "evolutionMedian": 519.22,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "second-evolution": 1,
         "partner-or-reward": 2,
@@ -1751,6 +1887,8 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 4
       }
@@ -1778,6 +1916,8 @@
       "evolutionMedian": 150.49,
       "fusionLived": 537.6,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 1,
         "partner-or-reward": 1,
@@ -1807,6 +1947,8 @@
       "evolutionMedian": 192.71,
       "fusionLived": 447.33,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "no-fusion-offer": 1
       }
@@ -1834,6 +1976,454 @@
       "evolutionMedian": null,
       "fusionLived": null,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "weapon-ranks": 3,
+        "partner-or-reward": 1
+      }
+    }
+  ],
+  "crossSame": [
+    {
+      "arm": "L7C2",
+      "card": "firepower",
+      "move": "basic",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 0,
+      "evolutionMedian": null,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "partner-or-reward": 3,
+        "weapon-ranks": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "firepower",
+      "move": "high",
+      "n": 4,
+      "win": 3,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 49.65,
+      "times": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 1,
+      "evolved": 4,
+      "evolutionMedian": 361.24,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "partner-or-reward": 3,
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "firepower",
+      "move": "weak",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 276.08,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "weapon-ranks": 4
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "mixed",
+      "move": "basic",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 150.05,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "partner-or-reward": 1,
+        "weapon-ranks": 2,
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "mixed",
+      "move": "high",
+      "n": 4,
+      "win": 3,
+      "fusions": 3,
+      "fusionMedian": 741.68,
+      "hull": 72.14,
+      "times": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 1,
+      "evolved": 4,
+      "evolutionMedian": 341.87,
+      "fusionLived": 158.32,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "mixed",
+      "move": "weak",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 151.75,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "partner-or-reward": 1,
+        "weapon-ranks": 2,
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "ordinary",
+      "move": "basic",
+      "n": 4,
+      "win": 0,
+      "fusions": 1,
+      "fusionMedian": 544.27,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 147.82,
+      "fusionLived": 99.9,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "partner-or-reward": 3
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "ordinary",
+      "move": "high",
+      "n": 4,
+      "win": 3,
+      "fusions": 4,
+      "fusionMedian": 793.03,
+      "hull": 85.86,
+      "times": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 1,
+      "evolved": 4,
+      "evolutionMedian": 301.5,
+      "fusionLived": 90.03,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {}
+    },
+    {
+      "arm": "L7C2",
+      "card": "ordinary",
+      "move": "weak",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 151.45,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "weapon-ranks": 3,
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "random",
+      "move": "basic",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 1,
+      "evolutionMedian": 196.33,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "weapon-ranks": 3,
+        "second-evolution": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "random",
+      "move": "high",
+      "n": 4,
+      "win": 4,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 60.29,
+      "times": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 0,
+      "evolved": 4,
+      "evolutionMedian": 627.04,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "second-evolution": 1,
+        "partner-or-reward": 2,
+        "weapon-ranks": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "random",
+      "move": "weak",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 0,
+      "evolutionMedian": null,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "weapon-ranks": 4
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "target",
+      "move": "basic",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 2,
+      "evolutionMedian": 159.51,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {
+        "second-evolution": 2,
+        "partner-or-reward": 1,
+        "weapon-ranks": 1
+      }
+    },
+    {
+      "arm": "L7C2",
+      "card": "target",
+      "move": "high",
+      "n": 4,
+      "win": 3,
+      "fusions": 4,
+      "fusionMedian": 589.02,
+      "hull": 78.93,
+      "times": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 1,
+      "evolved": 4,
+      "evolutionMedian": 216.15,
+      "fusionLived": 310.99,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
+      "failures": {}
+    },
+    {
+      "arm": "L7C2",
+      "card": "target",
+      "move": "weak",
+      "n": 4,
+      "win": 0,
+      "fusions": 0,
+      "fusionMedian": null,
+      "hull": 0.0,
+      "times": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "censored": 0,
+      "deaths": 4,
+      "evolved": 0,
+      "evolutionMedian": null,
+      "fusionLived": null,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
         "weapon-ranks": 3,
         "partner-or-reward": 1
@@ -1898,55 +2488,315 @@
       "evo": 101
     }
   ],
+  "openingRepairScreen": [
+    {
+      "arm": "L7C2",
+      "policy": "recipe",
+      "n": 24,
+      "alive": 24,
+      "evo": 24
+    },
+    {
+      "arm": "L7C2",
+      "policy": "mixed",
+      "n": 24,
+      "alive": 24,
+      "evo": 16
+    },
+    {
+      "arm": "L7C2",
+      "policy": "firepower",
+      "n": 24,
+      "alive": 24,
+      "evo": 2
+    },
+    {
+      "arm": "L7O1",
+      "policy": "mixed",
+      "n": 24,
+      "alive": 24,
+      "evo": 16
+    },
+    {
+      "arm": "L7O1",
+      "policy": "firepower",
+      "n": 24,
+      "alive": 24,
+      "evo": 2
+    },
+    {
+      "arm": "L7O1",
+      "policy": "recipe",
+      "n": 24,
+      "alive": 24,
+      "evo": 24
+    },
+    {
+      "arm": "L7O2",
+      "policy": "mixed",
+      "n": 24,
+      "alive": 24,
+      "evo": 16
+    },
+    {
+      "arm": "L7O2",
+      "policy": "firepower",
+      "n": 24,
+      "alive": 23,
+      "evo": 3
+    },
+    {
+      "arm": "L7O2",
+      "policy": "recipe",
+      "n": 24,
+      "alive": 24,
+      "evo": 24
+    },
+    {
+      "arm": "L7C2",
+      "policy": "三策略合计",
+      "n": 72,
+      "alive": 72,
+      "evo": 42
+    },
+    {
+      "arm": "L7O1",
+      "policy": "三策略合计",
+      "n": 72,
+      "alive": 72,
+      "evo": 42
+    },
+    {
+      "arm": "L7O2",
+      "policy": "三策略合计",
+      "n": 72,
+      "alive": 71,
+      "evo": 43
+    }
+  ],
+  "openingRepairHoldout": [
+    {
+      "arm": "L7C2",
+      "policy": "recipe",
+      "n": 60,
+      "alive": 60,
+      "evo": 59
+    },
+    {
+      "arm": "L7C2",
+      "policy": "mixed",
+      "n": 60,
+      "alive": 60,
+      "evo": 44
+    },
+    {
+      "arm": "L7C2",
+      "policy": "firepower",
+      "n": 60,
+      "alive": 60,
+      "evo": 12
+    },
+    {
+      "arm": "L7O2",
+      "policy": "recipe",
+      "n": 60,
+      "alive": 60,
+      "evo": 59
+    },
+    {
+      "arm": "L7O2",
+      "policy": "mixed",
+      "n": 60,
+      "alive": 60,
+      "evo": 44
+    },
+    {
+      "arm": "L7O2",
+      "policy": "firepower",
+      "n": 60,
+      "alive": 60,
+      "evo": 4
+    },
+    {
+      "arm": "L7C2",
+      "policy": "三策略合计",
+      "n": 180,
+      "alive": 180,
+      "evo": 115
+    },
+    {
+      "arm": "L7O2",
+      "policy": "三策略合计",
+      "n": 180,
+      "alive": 180,
+      "evo": 107
+    }
+  ],
+  "openingFocusedScreen": [
+    {
+      "arm": "L7O3",
+      "policy": "mixed",
+      "n": 24,
+      "alive": 24,
+      "evo": 17
+    },
+    {
+      "arm": "L7O3",
+      "policy": "recipe",
+      "n": 24,
+      "alive": 24,
+      "evo": 24
+    },
+    {
+      "arm": "L7O3",
+      "policy": "firepower",
+      "n": 24,
+      "alive": 24,
+      "evo": 2
+    },
+    {
+      "arm": "L7O3",
+      "policy": "三策略合计",
+      "n": 72,
+      "alive": 72,
+      "evo": 43
+    }
+  ],
+  "growthAccess": [
+    {
+      "curve": "E3",
+      "growth": "EG0",
+      "n": 8,
+      "win": 8,
+      "fusions": 8,
+      "fusionMedian": 510.47,
+      "hull": 0.0,
+      "times": [
+        8,
+        8,
+        7,
+        5,
+        2,
+        0
+      ],
+      "censored": 2,
+      "deaths": 6,
+      "evolved": 8,
+      "evolutionMedian": 242.22,
+      "fusionLived": 1387.43,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 2,
+      "failures": {}
+    },
+    {
+      "curve": "E3",
+      "growth": "EG1B",
+      "n": 8,
+      "win": 8,
+      "fusions": 8,
+      "fusionMedian": 510.47,
+      "hull": 0.0,
+      "times": [
+        8,
+        8,
+        6,
+        5,
+        1,
+        0
+      ],
+      "censored": 1,
+      "deaths": 7,
+      "evolved": 8,
+      "evolutionMedian": 242.22,
+      "fusionLived": 1282.68,
+      "upgrades": 1.5,
+      "adopted": 5,
+      "lateMultifusion": 1,
+      "failures": {}
+    },
+    {
+      "curve": "E3",
+      "growth": "EG2B",
+      "n": 8,
+      "win": 8,
+      "fusions": 8,
+      "fusionMedian": 510.47,
+      "hull": 0.0,
+      "times": [
+        8,
+        8,
+        7,
+        5,
+        1,
+        0
+      ],
+      "censored": 1,
+      "deaths": 7,
+      "evolved": 8,
+      "evolutionMedian": 242.22,
+      "fusionLived": 1306.84,
+      "upgrades": 1.5,
+      "adopted": 5,
+      "lateMultifusion": 1,
+      "failures": {}
+    }
+  ],
   "limits": [
     {
       "arm": "L7C2",
       "route": "blastwheel",
-      "n": 11,
-      "win": 11,
-      "fusions": 11,
-      "fusionMedian": 349.77,
-      "hull": 0,
+      "n": 30,
+      "win": 29,
+      "fusions": 29,
+      "fusionMedian": 435.18,
+      "hull": 0.0,
       "times": [
-        11,
-        11,
-        11,
-        11,
-        10,
-        1
+        29,
+        29,
+        29,
+        29,
+        28,
+        4
       ],
-      "censored": 1,
-      "deaths": 10,
-      "evolved": 11,
-      "evolutionMedian": 206.58,
-      "fusionLived": 2725.43,
-      "upgrades": 12,
-      "failures": {}
+      "censored": 4,
+      "deaths": 26,
+      "evolved": 29,
+      "evolutionMedian": 229.5,
+      "fusionLived": 2751.57,
+      "upgrades": 15.0,
+      "adopted": 29,
+      "lateMultifusion": 26,
+      "failures": {
+        "partner-or-reward": 1
+      }
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
-      "n": 25,
-      "win": 24,
-      "fusions": 23,
-      "fusionMedian": 528.22,
-      "hull": 0,
+      "n": 30,
+      "win": 28,
+      "fusions": 27,
+      "fusionMedian": 527.42,
+      "hull": 0.0,
       "times": [
+        28,
         24,
-        20,
-        13,
-        8,
+        17,
+        10,
         0,
         0
       ],
       "censored": 0,
-      "deaths": 25,
-      "evolved": 24,
+      "deaths": 30,
+      "evolved": 28,
       "evolutionMedian": 182.29,
-      "fusionLived": 1065.37,
-      "upgrades": 0,
+      "fusionLived": 1092.73,
+      "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {
-        "partner-or-reward": 1,
+        "partner-or-reward": 2,
         "no-fusion-offer": 1
       }
     },
@@ -1972,30 +2822,34 @@
       "evolutionMedian": 149.01,
       "fusionLived": 1181.98,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     },
     {
       "arm": "L7C2",
       "route": "thunderhive",
-      "n": 18,
-      "win": 18,
-      "fusions": 18,
-      "fusionMedian": 662.52,
+      "n": 30,
+      "win": 30,
+      "fusions": 30,
+      "fusionMedian": 617.2,
       "hull": 0.0,
       "times": [
-        18,
-        17,
+        30,
+        27,
+        23,
         15,
-        10,
         0,
         0
       ],
       "censored": 0,
-      "deaths": 18,
-      "evolved": 18,
-      "evolutionMedian": 236.61,
-      "fusionLived": 1191.35,
+      "deaths": 30,
+      "evolved": 30,
+      "evolutionMedian": 234.3,
+      "fusionLived": 1158.46,
       "upgrades": 0.0,
+      "adopted": 0,
+      "lateMultifusion": 0,
       "failures": {}
     }
   ],
@@ -5695,7 +6549,7 @@
     "ordinary-r2": {
       "scope": "Ordinary production new save",
       "requested": 1860,
-      "status": null,
+      "status": "PASS",
       "gate": {
         "time": 900,
         "mode": "r5Gate",
@@ -6429,9 +7283,566 @@
               }
             ]
           }
+        },
+        {
+          "time": 1200.2743999996562,
+          "mode": "play",
+          "hull": 125,
+          "maxHull": 125,
+          "kills": 6099,
+          "level": 33,
+          "credits": 1653,
+          "bosses": 4,
+          "phase": "endless",
+          "tier": 2,
+          "active": {
+            "drone": 5,
+            "repairpod": 5,
+            "arc": 5,
+            "blade": 2
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 38,
+            "shots": 0,
+            "hostile": 9,
+            "pickups": 138,
+            "particles": 6,
+            "metrics": 180
+          },
+          "memory": 13522234,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 3140,
+              "hit": 5384,
+              "explosion": 2893,
+              "pickup": 1120,
+              "scrap": 477,
+              "upgrade": 29,
+              "enemyCharge": 1217,
+              "enemyFire": 1195,
+              "drone": 1298,
+              "shield": 44,
+              "hurt": 18,
+              "evolution": 2,
+              "boss": 10,
+              "fusion": 1,
+              "arc": 864,
+              "victory": 1,
+              "blade": 154
+            },
+            "musicStarts": 8
+          },
+          "wall": 1207.4765,
+          "profile": {
+            "host": {
+              "load": [
+                18.3671875,
+                44.74658203125,
+                54.2421875
+              ],
+              "freeBytes": 68665344
+            },
+            "timers": {
+              "LayoutDuration": 13.28377,
+              "ScriptDuration": 78.618267,
+              "TaskDuration": 162.604614,
+              "JSHeapUsedSize": 12817016
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 57754,
+                "cpuTime": 14.580243
+              },
+              {
+                "type": "renderer",
+                "id": 57819,
+                "cpuTime": 0.138284
+              },
+              {
+                "type": "renderer",
+                "id": 57820,
+                "cpuTime": 668.731368
+              },
+              {
+                "type": "renderer",
+                "id": 57815,
+                "cpuTime": 0.292202
+              },
+              {
+                "type": "GPU",
+                "id": 57767,
+                "cpuTime": 231.766701
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 57772,
+                "cpuTime": 0.460431
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 57775,
+                "cpuTime": 0.147291
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 57826,
+                "cpuTime": 6.655376
+              }
+            ]
+          }
+        },
+        {
+          "time": 1500.20059999961,
+          "mode": "play",
+          "hull": 124.8442715860251,
+          "maxHull": 125,
+          "kills": 7566,
+          "level": 37,
+          "credits": 2444,
+          "bosses": 4,
+          "phase": "endless",
+          "tier": 3,
+          "active": {
+            "drone": 5,
+            "repairpod": 5,
+            "arc": 5,
+            "blade": 5
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 37,
+            "shots": 2,
+            "hostile": 7,
+            "pickups": 128,
+            "particles": 19,
+            "metrics": 266
+          },
+          "memory": 18971004,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 3885,
+              "hit": 7421,
+              "explosion": 3572,
+              "pickup": 1437,
+              "scrap": 694,
+              "upgrade": 33,
+              "enemyCharge": 1568,
+              "enemyFire": 1583,
+              "drone": 1637,
+              "shield": 75,
+              "hurt": 52,
+              "evolution": 2,
+              "boss": 17,
+              "fusion": 1,
+              "arc": 1699,
+              "victory": 1,
+              "blade": 959
+            },
+            "musicStarts": 9
+          },
+          "wall": 1507.618300000012,
+          "profile": {
+            "host": {
+              "load": [
+                34.80224609375,
+                32.80859375,
+                45.478515625
+              ],
+              "freeBytes": 128417792
+            },
+            "timers": {
+              "LayoutDuration": 16.425201,
+              "ScriptDuration": 99.745257,
+              "TaskDuration": 204.626944,
+              "JSHeapUsedSize": 18157036
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 57754,
+                "cpuTime": 17.612317
+              },
+              {
+                "type": "renderer",
+                "id": 57819,
+                "cpuTime": 0.151736
+              },
+              {
+                "type": "renderer",
+                "id": 57820,
+                "cpuTime": 774.076539
+              },
+              {
+                "type": "renderer",
+                "id": 57815,
+                "cpuTime": 0.306019
+              },
+              {
+                "type": "GPU",
+                "id": 57767,
+                "cpuTime": 287.817404
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 57772,
+                "cpuTime": 0.491017
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 57775,
+                "cpuTime": 0.162724
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 57826,
+                "cpuTime": 8.237039
+              }
+            ]
+          }
+        },
+        {
+          "time": 1800.2764999995525,
+          "mode": "play",
+          "hull": 67.34808189285162,
+          "maxHull": 125,
+          "kills": 9146,
+          "level": 41,
+          "credits": 3379,
+          "bosses": 4,
+          "phase": "endless",
+          "tier": 4,
+          "active": {
+            "drone": 5,
+            "repairpod": 5,
+            "arc": 5,
+            "blade": 5,
+            "missile": 5
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 38,
+            "shots": 1,
+            "hostile": 4,
+            "pickups": 134,
+            "particles": 23,
+            "metrics": 234
+          },
+          "memory": 8658806,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 4635,
+              "hit": 9644,
+              "explosion": 4295,
+              "pickup": 1816,
+              "scrap": 963,
+              "upgrade": 37,
+              "enemyCharge": 1956,
+              "enemyFire": 2011,
+              "drone": 1977,
+              "shield": 115,
+              "hurt": 101,
+              "evolution": 2,
+              "boss": 23,
+              "fusion": 1,
+              "arc": 2520,
+              "victory": 1,
+              "blade": 1859,
+              "missile": 150
+            },
+            "musicStarts": 11
+          },
+          "wall": 1808.137,
+          "profile": {
+            "host": {
+              "load": [
+                10.63525390625,
+                24.92138671875,
+                38.83447265625
+              ],
+              "freeBytes": 74661888
+            },
+            "timers": {
+              "LayoutDuration": 19.760046,
+              "ScriptDuration": 121.925858,
+              "TaskDuration": 248.541286,
+              "JSHeapUsedSize": 7956964
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 57754,
+                "cpuTime": 20.574975
+              },
+              {
+                "type": "renderer",
+                "id": 57819,
+                "cpuTime": 0.166474
+              },
+              {
+                "type": "renderer",
+                "id": 57820,
+                "cpuTime": 886.68269
+              },
+              {
+                "type": "renderer",
+                "id": 57815,
+                "cpuTime": 0.324408
+              },
+              {
+                "type": "GPU",
+                "id": 57767,
+                "cpuTime": 342.984533
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 57772,
+                "cpuTime": 0.540455
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 57775,
+                "cpuTime": 0.179666
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 57826,
+                "cpuTime": 9.731918
+              }
+            ]
+          }
+        },
+        {
+          "time": 1860.1376999995605,
+          "mode": "play",
+          "hull": 36.90629903116927,
+          "maxHull": 125,
+          "kills": 9505,
+          "level": 42,
+          "credits": 3632,
+          "bosses": 5,
+          "phase": "endless",
+          "tier": 4,
+          "active": {
+            "drone": 5,
+            "repairpod": 5,
+            "arc": 5,
+            "blade": 5,
+            "missile": 5
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 35,
+            "shots": 0,
+            "hostile": 22,
+            "pickups": 111,
+            "particles": 11,
+            "metrics": 265
+          },
+          "memory": 9638342,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 4787,
+              "hit": 10126,
+              "explosion": 4441,
+              "pickup": 1928,
+              "scrap": 1033,
+              "upgrade": 38,
+              "enemyCharge": 2031,
+              "enemyFire": 2109,
+              "drone": 2044,
+              "shield": 127,
+              "hurt": 121,
+              "evolution": 2,
+              "boss": 25,
+              "fusion": 1,
+              "arc": 2680,
+              "victory": 1,
+              "blade": 2052,
+              "missile": 194
+            },
+            "musicStarts": 11
+          },
+          "wall": 1868.039699999988,
+          "profile": {
+            "host": {
+              "load": [
+                13.080078125,
+                23.11962890625,
+                37.21728515625
+              ],
+              "freeBytes": 63225856
+            },
+            "timers": {
+              "LayoutDuration": 20.443607,
+              "ScriptDuration": 126.314095,
+              "TaskDuration": 257.249966,
+              "JSHeapUsedSize": 9115448
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 57754,
+                "cpuTime": 21.215205
+              },
+              {
+                "type": "renderer",
+                "id": 57819,
+                "cpuTime": 0.168502
+              },
+              {
+                "type": "renderer",
+                "id": 57820,
+                "cpuTime": 910.159614
+              },
+              {
+                "type": "renderer",
+                "id": 57815,
+                "cpuTime": 0.330028
+              },
+              {
+                "type": "GPU",
+                "id": 57767,
+                "cpuTime": 354.108757
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 57772,
+                "cpuTime": 0.54795
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 57775,
+                "cpuTime": 0.184807
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 57826,
+                "cpuTime": 10.04925
+              }
+            ]
+          }
         }
       ],
-      "end": null,
+      "end": {
+        "time": 1860.2042999995604,
+        "mode": "play",
+        "hull": 36.966239031169145,
+        "maxHull": 125,
+        "kills": 9506,
+        "level": 42,
+        "credits": 3636,
+        "bosses": 5,
+        "phase": "endless",
+        "tier": 4,
+        "active": {
+          "drone": 5,
+          "repairpod": 5,
+          "arc": 5,
+          "blade": 5,
+          "missile": 5
+        },
+        "passive": {
+          "lens": 5,
+          "armor": 5
+        },
+        "evolved": {},
+        "fused": {
+          "ionbastion": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 34,
+          "shots": 2,
+          "hostile": 22,
+          "pickups": 111,
+          "particles": 11,
+          "metrics": 266
+        },
+        "memory": 10641022,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "cannon": 4787,
+            "hit": 10127,
+            "explosion": 4442,
+            "pickup": 1929,
+            "scrap": 1034,
+            "upgrade": 38,
+            "enemyCharge": 2032,
+            "enemyFire": 2109,
+            "drone": 2045,
+            "shield": 127,
+            "hurt": 121,
+            "evolution": 2,
+            "boss": 25,
+            "fusion": 1,
+            "arc": 2681,
+            "victory": 1,
+            "blade": 2052,
+            "missile": 194
+          },
+          "musicStarts": 11
+        },
+        "wall": 1868.0968000000119,
+        "lastAlive": 1860.1042999995602,
+        "p50": 16.699999999953434,
+        "p95": 16.700000000186265,
+        "p99": 16.800000000046566,
+        "max": 3216.5,
+        "frames": 111306,
+        "fps": 59.83897892356822,
+        "over50": 18,
+        "over100": 4,
+        "over250": 1
+      },
       "source": "ac6adeb02472443b6ed2294032a2c3a654fd3696c9a7bfbdda673267392d221b",
       "build": {
         "version": "0.7.0-round5.e3.r2",
@@ -6458,8 +7869,72 @@
     "ordinary-blastwheel": {
       "scope": "Ordinary production new save",
       "requested": 1860,
-      "status": null,
-      "gate": null,
+      "status": "PASS",
+      "gate": {
+        "time": 900,
+        "mode": "r5Gate",
+        "hull": 125,
+        "maxHull": 125,
+        "kills": 3242,
+        "level": 35,
+        "credits": 2158,
+        "bosses": 3,
+        "phase": "gate",
+        "tier": 0,
+        "active": {
+          "cannon": 5,
+          "repairpod": 5,
+          "shield": 5,
+          "drone": 1
+        },
+        "passive": {
+          "cooler": 5,
+          "magnet": 5,
+          "armor": 5
+        },
+        "evolved": {
+          "shield": "reactiveaegis"
+        },
+        "fused": {
+          "blastwheel": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 38,
+          "shots": 4,
+          "hostile": 0,
+          "pickups": 0,
+          "particles": 0,
+          "metrics": 191
+        },
+        "memory": 12704719,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "cannon": 2743,
+            "hit": 4857,
+            "explosion": 1670,
+            "scrap": 502,
+            "pickup": 1469,
+            "upgrade": 30,
+            "blade": 1692,
+            "missile": 850,
+            "enemyCharge": 748,
+            "enemyFire": 573,
+            "hurt": 12,
+            "boss": 6,
+            "evolution": 3,
+            "shield": 8,
+            "fusion": 1,
+            "drone": 75,
+            "victory": 1
+          },
+          "musicStarts": 5
+        },
+        "wall": 901.8551000000239
+      },
       "rows": [
         {
           "time": 10.051800000011934,
@@ -6902,9 +8377,841 @@
               }
             ]
           }
+        },
+        {
+          "time": 600.1144000004016,
+          "mode": "play",
+          "hull": 105,
+          "maxHull": 105,
+          "kills": 2882,
+          "level": 29,
+          "credits": 1676,
+          "bosses": 2,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 4
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 1
+          },
+          "evolved": {},
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 37,
+            "shots": 3,
+            "hostile": 0,
+            "pickups": 2,
+            "particles": 0,
+            "metrics": 170
+          },
+          "memory": 9833957,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 1619,
+              "hit": 3216,
+              "explosion": 1380,
+              "scrap": 396,
+              "pickup": 1177,
+              "upgrade": 25,
+              "blade": 972,
+              "missile": 850,
+              "enemyCharge": 479,
+              "enemyFire": 372,
+              "hurt": 12,
+              "boss": 4,
+              "evolution": 2,
+              "shield": 7,
+              "fusion": 1
+            },
+            "musicStarts": 4
+          },
+          "wall": 601.4473000000119,
+          "profile": {
+            "host": {
+              "load": [
+                18.09716796875,
+                44.25244140625,
+                54.01220703125
+              ],
+              "freeBytes": 66764800
+            },
+            "timers": {
+              "LayoutDuration": 6.031104,
+              "ScriptDuration": 37.230509,
+              "TaskDuration": 76.28083,
+              "JSHeapUsedSize": 9128728
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 7.466353
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.081503
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 273.350244
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.212645
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 113.574453
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.279833
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.085359
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 3.367425
+              }
+            ]
+          }
+        },
+        {
+          "time": 900.0118000000476,
+          "mode": "play",
+          "hull": 125,
+          "maxHull": 125,
+          "kills": 3242,
+          "level": 35,
+          "credits": 2158,
+          "bosses": 3,
+          "phase": "endless",
+          "tier": 1,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 5,
+            "drone": 1
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 5
+          },
+          "evolved": {
+            "shield": "reactiveaegis"
+          },
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 38,
+            "shots": 4,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 192
+          },
+          "memory": 8155396,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 2743,
+              "hit": 4857,
+              "explosion": 1670,
+              "scrap": 502,
+              "pickup": 1469,
+              "upgrade": 30,
+              "blade": 1692,
+              "missile": 850,
+              "enemyCharge": 748,
+              "enemyFire": 573,
+              "hurt": 12,
+              "boss": 7,
+              "evolution": 3,
+              "shield": 8,
+              "fusion": 1,
+              "drone": 75,
+              "victory": 1
+            },
+            "musicStarts": 6
+          },
+          "wall": 903.8666999999881,
+          "profile": {
+            "host": {
+              "load": [
+                35.64599609375,
+                33.046875,
+                45.41455078125
+              ],
+              "freeBytes": 77414400
+            },
+            "timers": {
+              "LayoutDuration": 9.002181,
+              "ScriptDuration": 55.410873,
+              "TaskDuration": 113.159248,
+              "JSHeapUsedSize": 9399240
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 15.382227
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.091774
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 370.716682
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.224944
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 168.932201
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.31373
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.10118
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 4.960988
+              }
+            ]
+          }
+        },
+        {
+          "time": 1200.046599999774,
+          "mode": "play",
+          "hull": 125,
+          "maxHull": 125,
+          "kills": 4187,
+          "level": 41,
+          "credits": 3135,
+          "bosses": 4,
+          "phase": "endless",
+          "tier": 2,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 5,
+            "drone": 4,
+            "arc": 3
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 5
+          },
+          "evolved": {
+            "shield": "reactiveaegis"
+          },
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 38,
+            "shots": 6,
+            "hostile": 8,
+            "pickups": 1,
+            "particles": 0,
+            "metrics": 221
+          },
+          "memory": 7422367,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 3868,
+              "hit": 6985,
+              "explosion": 2327,
+              "scrap": 754,
+              "pickup": 2172,
+              "upgrade": 36,
+              "blade": 2427,
+              "missile": 850,
+              "enemyCharge": 1069,
+              "enemyFire": 882,
+              "hurt": 12,
+              "boss": 10,
+              "evolution": 3,
+              "shield": 10,
+              "fusion": 1,
+              "drone": 513,
+              "victory": 1,
+              "arc": 724
+            },
+            "musicStarts": 8
+          },
+          "wall": 1204.3561000000238,
+          "profile": {
+            "host": {
+              "load": [
+                11.28662109375,
+                24.59326171875,
+                38.55517578125
+              ],
+              "freeBytes": 65781760
+            },
+            "timers": {
+              "LayoutDuration": 11.823129,
+              "ScriptDuration": 74.668769,
+              "TaskDuration": 152.127047,
+              "JSHeapUsedSize": 6720612
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 21.890413
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.106647
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 477.218626
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.247384
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 218.868395
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.360328
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.123291
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 6.454365
+              }
+            ]
+          }
+        },
+        {
+          "time": 1500.1135999997825,
+          "mode": "play",
+          "hull": 125,
+          "maxHull": 125,
+          "kills": 5318,
+          "level": 47,
+          "credits": 4449,
+          "bosses": 4,
+          "phase": "endless",
+          "tier": 3,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 5,
+            "drone": 5,
+            "arc": 5
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 5,
+            "capacitor": 1,
+            "lock": 2
+          },
+          "evolved": {
+            "shield": "reactiveaegis"
+          },
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 37,
+            "shots": 6,
+            "hostile": 8,
+            "pickups": 4,
+            "particles": 7,
+            "metrics": 220
+          },
+          "memory": 8382890,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 4993,
+              "hit": 9397,
+              "explosion": 3051,
+              "scrap": 1100,
+              "pickup": 2960,
+              "upgrade": 42,
+              "blade": 3373,
+              "missile": 850,
+              "enemyCharge": 1383,
+              "enemyFire": 1194,
+              "hurt": 14,
+              "boss": 17,
+              "evolution": 3,
+              "shield": 18,
+              "fusion": 1,
+              "drone": 960,
+              "victory": 1,
+              "arc": 1867
+            },
+            "musicStarts": 9
+          },
+          "wall": 1504.8835,
+          "profile": {
+            "host": {
+              "load": [
+                5.22265625,
+                12.8955078125,
+                29.0341796875
+              ],
+              "freeBytes": 69976064
+            },
+            "timers": {
+              "LayoutDuration": 14.967209,
+              "ScriptDuration": 94.861467,
+              "TaskDuration": 192.72024,
+              "JSHeapUsedSize": 7679420
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 24.303077
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.11532
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 574.16467
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.258905
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 267.554389
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.38241
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.137081
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 7.66091
+              }
+            ]
+          }
+        },
+        {
+          "time": 1800.340999999802,
+          "mode": "play",
+          "hull": 125,
+          "maxHull": 125,
+          "kills": 6765,
+          "level": 54,
+          "credits": 6006,
+          "bosses": 5,
+          "phase": "endless",
+          "tier": 4,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 5,
+            "drone": 5,
+            "arc": 5
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 5,
+            "capacitor": 3,
+            "lock": 5,
+            "lens": 2
+          },
+          "evolved": {
+            "shield": "reactiveaegis",
+            "drone": "hunterswarm"
+          },
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 36,
+            "shots": 15,
+            "hostile": 19,
+            "pickups": 6,
+            "particles": 11,
+            "metrics": 219
+          },
+          "memory": 17133830,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 6116,
+              "hit": 12185,
+              "explosion": 3909,
+              "scrap": 1502,
+              "pickup": 3926,
+              "upgrade": 48,
+              "blade": 4427,
+              "missile": 850,
+              "enemyCharge": 1731,
+              "enemyFire": 1549,
+              "hurt": 30,
+              "boss": 23,
+              "evolution": 4,
+              "shield": 40,
+              "fusion": 1,
+              "drone": 1696,
+              "victory": 1,
+              "arc": 3314
+            },
+            "musicStarts": 11
+          },
+          "wall": 1805.4151000000238,
+          "profile": {
+            "host": {
+              "load": [
+                4.82958984375,
+                7.830078125,
+                21.88037109375
+              ],
+              "freeBytes": 94289920
+            },
+            "timers": {
+              "LayoutDuration": 18.986653,
+              "ScriptDuration": 120.918804,
+              "TaskDuration": 244.102766,
+              "JSHeapUsedSize": 16430728
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 26.910431
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.123903
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 685.246976
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.272803
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 322.823314
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.416943
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.15027
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 8.77021
+              }
+            ]
+          }
+        },
+        {
+          "time": 1860.0718999998096,
+          "mode": "play",
+          "hull": 74.53472056091204,
+          "maxHull": 125,
+          "kills": 7194,
+          "level": 56,
+          "credits": 6377,
+          "bosses": 5,
+          "phase": "endless",
+          "tier": 4,
+          "active": {
+            "cannon": 5,
+            "repairpod": 5,
+            "shield": 5,
+            "drone": 5,
+            "arc": 5
+          },
+          "passive": {
+            "cooler": 5,
+            "magnet": 5,
+            "armor": 5,
+            "capacitor": 5,
+            "lock": 5,
+            "lens": 4
+          },
+          "evolved": {
+            "shield": "reactiveaegis",
+            "drone": "hunterswarm"
+          },
+          "fused": {
+            "blastwheel": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 36,
+            "shots": 15,
+            "hostile": 22,
+            "pickups": 9,
+            "particles": 12,
+            "metrics": 256
+          },
+          "memory": 13095103,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 6339,
+              "hit": 12829,
+              "explosion": 4124,
+              "scrap": 1591,
+              "pickup": 4163,
+              "upgrade": 50,
+              "blade": 4685,
+              "missile": 850,
+              "enemyCharge": 1808,
+              "enemyFire": 1624,
+              "hurt": 41,
+              "boss": 25,
+              "evolution": 4,
+              "shield": 52,
+              "fusion": 1,
+              "drone": 1895,
+              "victory": 1,
+              "arc": 3646
+            },
+            "musicStarts": 11
+          },
+          "wall": 1865.209,
+          "profile": {
+            "host": {
+              "load": [
+                3.70703125,
+                7.02294921875,
+                20.62353515625
+              ],
+              "freeBytes": 71974912
+            },
+            "timers": {
+              "LayoutDuration": 19.746783,
+              "ScriptDuration": 126.278641,
+              "TaskDuration": 254.586567,
+              "JSHeapUsedSize": 12391824
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 59018,
+                "cpuTime": 27.441652
+              },
+              {
+                "type": "renderer",
+                "id": 59056,
+                "cpuTime": 0.125247
+              },
+              {
+                "type": "renderer",
+                "id": 59058,
+                "cpuTime": 708.342934
+              },
+              {
+                "type": "renderer",
+                "id": 59051,
+                "cpuTime": 0.275166
+              },
+              {
+                "type": "GPU",
+                "id": 59027,
+                "cpuTime": 333.285649
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 59029,
+                "cpuTime": 0.420134
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 59031,
+                "cpuTime": 0.152802
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 59072,
+                "cpuTime": 8.986488
+              }
+            ]
+          }
         }
       ],
-      "end": null,
+      "end": {
+        "time": 1860.0718999998096,
+        "mode": "play",
+        "hull": 74.53472056091204,
+        "maxHull": 125,
+        "kills": 7194,
+        "level": 56,
+        "credits": 6377,
+        "bosses": 5,
+        "phase": "endless",
+        "tier": 4,
+        "active": {
+          "cannon": 5,
+          "repairpod": 5,
+          "shield": 5,
+          "drone": 5,
+          "arc": 5
+        },
+        "passive": {
+          "cooler": 5,
+          "magnet": 5,
+          "armor": 5,
+          "capacitor": 5,
+          "lock": 5,
+          "lens": 4
+        },
+        "evolved": {
+          "shield": "reactiveaegis",
+          "drone": "hunterswarm"
+        },
+        "fused": {
+          "blastwheel": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 36,
+          "shots": 15,
+          "hostile": 22,
+          "pickups": 9,
+          "particles": 12,
+          "metrics": 256
+        },
+        "memory": 13095103,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "cannon": 6339,
+            "hit": 12829,
+            "explosion": 4124,
+            "scrap": 1591,
+            "pickup": 4163,
+            "upgrade": 50,
+            "blade": 4685,
+            "missile": 850,
+            "enemyCharge": 1808,
+            "enemyFire": 1624,
+            "hurt": 41,
+            "boss": 25,
+            "evolution": 4,
+            "shield": 52,
+            "fusion": 1,
+            "drone": 1895,
+            "victory": 1,
+            "arc": 3646
+          },
+          "musicStarts": 11
+        },
+        "wall": 1865.2128000000118,
+        "navigationOffset": 3265.099999964237,
+        "lastAlive": 1859.7385999998098,
+        "p50": 16.699999999953434,
+        "p95": 16.700000000186265,
+        "p99": 16.800000000046566,
+        "max": 216.60000000000582,
+        "frames": 111267,
+        "fps": 59.95014418702837,
+        "over50": 11,
+        "over100": 1,
+        "over250": 0
+      },
       "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
       "build": {
         "version": "0.7.0-round5.e3.r3",
@@ -9918,7 +12225,7 @@
     "final-pressure": {
       "scope": "Prepared isolated performance convoy",
       "requested": 3600,
-      "status": null,
+      "status": "PASS",
       "gate": {
         "time": 900,
         "mode": "r5Gate",
@@ -11167,9 +13474,214 @@
               }
             ]
           }
+        },
+        {
+          "time": 3600.134399991401,
+          "mode": "play",
+          "hull": 48256.02072087343,
+          "maxHull": 50000,
+          "kills": 48023,
+          "level": 85,
+          "credits": 7116,
+          "bosses": 12,
+          "phase": "endless",
+          "tier": 9,
+          "active": {
+            "missile": 5,
+            "blade": 5,
+            "repairpod": 5
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {
+            "r5Tune-eventhorizon": 5,
+            "r5Tune-thunderhive": 5
+          },
+          "entities": {
+            "enemies": 34,
+            "shots": 11,
+            "hostile": 12,
+            "pickups": 131,
+            "particles": 32,
+            "metrics": 260
+          },
+          "memory": 19690226,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 76,
+              "evolution": 1,
+              "fusion": 1,
+              "drone": 10411,
+              "cannon": 8517,
+              "hit": 36163,
+              "explosion": 16031,
+              "arc": 17267,
+              "prism": 3476,
+              "pickup": 4876,
+              "scrap": 1683,
+              "gravity": 1940,
+              "missile": 2398,
+              "blade": 5841,
+              "boss": 69,
+              "enemyFire": 1911,
+              "enemyCharge": 2633,
+              "shield": 260,
+              "victory": 1,
+              "hurt": 320
+            },
+            "musicStarts": 20
+          },
+          "wall": 3621.9468999999763,
+          "profile": {
+            "timers": {
+              "LayoutDuration": 38.454706,
+              "ScriptDuration": 330.346603,
+              "TaskDuration": 638.971829,
+              "JSHeapUsedSize": 19406512
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 54067,
+                "cpuTime": 34.079255
+              },
+              {
+                "type": "renderer",
+                "id": 54090,
+                "cpuTime": 0.226955
+              },
+              {
+                "type": "renderer",
+                "id": 54091,
+                "cpuTime": 1023.857595
+              },
+              {
+                "type": "renderer",
+                "id": 54088,
+                "cpuTime": 0.444374
+              },
+              {
+                "type": "GPU",
+                "id": 54084,
+                "cpuTime": 572.243056
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 54085,
+                "cpuTime": 0.934097
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 54086,
+                "cpuTime": 0.350455
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 54092,
+                "cpuTime": 15.90312
+              }
+            ]
+          }
         }
       ],
-      "end": null,
+      "end": {
+        "time": 3600.3009999913997,
+        "mode": "play",
+        "hull": 48256.170660873446,
+        "maxHull": 50000,
+        "kills": 48024,
+        "level": 85,
+        "credits": 7118,
+        "bosses": 12,
+        "phase": "endless",
+        "tier": 9,
+        "active": {
+          "missile": 5,
+          "blade": 5,
+          "repairpod": 5
+        },
+        "passive": {
+          "lens": 5,
+          "armor": 5,
+          "lock": 5,
+          "capacitor": 5,
+          "refraction": 5,
+          "singularity": 5
+        },
+        "evolved": {},
+        "fused": {
+          "ionbastion": true,
+          "thunderhive": true,
+          "eventhorizon": true
+        },
+        "upgrades": {
+          "r5Tune-eventhorizon": 5,
+          "r5Tune-thunderhive": 5
+        },
+        "entities": {
+          "enemies": 37,
+          "shots": 6,
+          "hostile": 7,
+          "pickups": 131,
+          "particles": 25,
+          "metrics": 260
+        },
+        "memory": 23557902,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "upgrade": 76,
+            "evolution": 1,
+            "fusion": 1,
+            "drone": 10411,
+            "cannon": 8518,
+            "hit": 36165,
+            "explosion": 16031,
+            "arc": 17268,
+            "prism": 3476,
+            "pickup": 4877,
+            "scrap": 1683,
+            "gravity": 1940,
+            "missile": 2398,
+            "blade": 5842,
+            "boss": 69,
+            "enemyFire": 1911,
+            "enemyCharge": 2634,
+            "shield": 260,
+            "victory": 1,
+            "hurt": 320
+          },
+          "musicStarts": 20
+        },
+        "wall": 3622.115199999988,
+        "lastAlive": 3600.0677999914014,
+        "p50": 16.699999999953434,
+        "p95": 16.799999999813735,
+        "p99": 16.800000000279397,
+        "max": 866.6999999999534,
+        "frames": 213954,
+        "fps": 59.25983782856293,
+        "over50": 325,
+        "over100": 69,
+        "over250": 6
+      },
       "source": "98942e7061c7ae24ae109b56e08f76c780bdbeb2f256c5eea087bb616e848a76",
       "build": {
         "version": "0.7.0-round5.e3",
@@ -11184,10 +13696,2968 @@
         "artCount": 169,
         "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
       },
-      "longSave": null,
+      "longSave": {
+        "pauseMs": 61,
+        "resumeMs": 394,
+        "time": 3600.413099991435,
+        "id": "1e5f94acd49368747cbeb0becfc7384a",
+        "bytes": 49891
+      },
       "fusionAttack": null,
       "weak": null,
       "preparedFrom": null,
+      "route": "ionbastion",
+      "seed": 92,
+      "browser": "158.0.8127.36",
+      "error": null
+    },
+    "isolated-fps": {
+      "scope": "Prepared isolated performance convoy",
+      "requested": 735,
+      "status": "PASS",
+      "gate": null,
+      "rows": [
+        {
+          "time": 675.05,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5601690,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.002599999964237213,
+          "profile": {
+            "host": {
+              "load": [
+                3.95361328125,
+                6.97119140625,
+                20.4462890625
+              ],
+              "freeBytes": 107511808
+            },
+            "timers": {
+              "LayoutDuration": 0,
+              "ScriptDuration": 0,
+              "TaskDuration": 0.002448,
+              "JSHeapUsedSize": 4710340
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.056305
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.051131
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 0.506926
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.136143
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 0.377888
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.168634
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.030528
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.073048
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.05,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5601690,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.005199999988079071,
+          "profile": {
+            "host": {
+              "load": [
+                3.95361328125,
+                6.97119140625,
+                20.4462890625
+              ],
+              "freeBytes": 106954752
+            },
+            "timers": {
+              "LayoutDuration": 0,
+              "ScriptDuration": 0,
+              "TaskDuration": 0.002806,
+              "JSHeapUsedSize": 4753828
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.058037
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.051131
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 0.507829
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.136143
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 0.378709
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.168634
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.030528
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.073063
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0666,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5601690,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.01030000001192093,
+          "profile": {
+            "host": {
+              "load": [
+                3.95361328125,
+                6.97119140625,
+                20.4462890625
+              ],
+              "freeBytes": 102121472
+            },
+            "timers": {
+              "LayoutDuration": 0.000282,
+              "ScriptDuration": 0.000716,
+              "TaskDuration": 0.00586,
+              "JSHeapUsedSize": 4972840
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.059048
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.051131
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 0.512044
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.136143
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 0.382543
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.168634
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.030528
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.073087
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0666,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5601690,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.012899999976158143,
+          "profile": {
+            "host": {
+              "load": [
+                3.95361328125,
+                6.97119140625,
+                20.4462890625
+              ],
+              "freeBytes": 107757568
+            },
+            "timers": {
+              "LayoutDuration": 0.000282,
+              "ScriptDuration": 0.000716,
+              "TaskDuration": 0.006248,
+              "JSHeapUsedSize": 5016360
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.05975
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.051131
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 0.512586
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.136143
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 0.382543
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.168634
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.030528
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.073087
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0666,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5601690,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.015599999964237212,
+          "profile": {
+            "host": {
+              "load": [
+                3.95361328125,
+                6.97119140625,
+                20.4462890625
+              ],
+              "freeBytes": 111280128
+            },
+            "timers": {
+              "LayoutDuration": 0.000282,
+              "ScriptDuration": 0.000716,
+              "TaskDuration": 0.00664,
+              "JSHeapUsedSize": 5059848
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.060495
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.051131
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 0.513292
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.136143
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 0.382543
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.168634
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.030528
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.073115
+              }
+            ]
+          }
+        },
+        {
+          "time": 735.0458999999485,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 701,
+          "level": 20,
+          "credits": 214,
+          "bosses": 3,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "repairpod": 2
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 19,
+            "shots": 43,
+            "hostile": 0,
+            "pickups": 140,
+            "particles": 29,
+            "metrics": 118
+          },
+          "memory": 12506645,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 11,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 3,
+              "hit": 628,
+              "arc": 320,
+              "cannon": 145,
+              "drone": 179,
+              "prism": 62,
+              "explosion": 257,
+              "enemyCharge": 22,
+              "gravity": 33,
+              "enemyFire": 8,
+              "scrap": 29,
+              "pickup": 59
+            },
+            "musicStarts": 1
+          },
+          "wall": 60.668,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 62406656
+            },
+            "timers": {
+              "LayoutDuration": 0.913382,
+              "ScriptDuration": 6.085164,
+              "TaskDuration": 11.329596,
+              "JSHeapUsedSize": 12044128
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63260,
+                "cpuTime": 1.67816
+              },
+              {
+                "type": "renderer",
+                "id": 63272,
+                "cpuTime": 0.053861
+              },
+              {
+                "type": "renderer",
+                "id": 63273,
+                "cpuTime": 19.855877
+              },
+              {
+                "type": "renderer",
+                "id": 63270,
+                "cpuTime": 0.167165
+              },
+              {
+                "type": "GPU",
+                "id": 63266,
+                "cpuTime": 12.960185
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63267,
+                "cpuTime": 0.175285
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63268,
+                "cpuTime": 0.032758
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63275,
+                "cpuTime": 0.289511
+              }
+            ]
+          }
+        }
+      ],
+      "end": {
+        "time": 735.0625999999485,
+        "mode": "play",
+        "hull": 50000,
+        "maxHull": 50000,
+        "kills": 702,
+        "level": 20,
+        "credits": 214,
+        "bosses": 3,
+        "phase": "standard",
+        "tier": 0,
+        "active": {
+          "repairpod": 2
+        },
+        "passive": {
+          "lens": 5,
+          "armor": 5,
+          "lock": 5,
+          "capacitor": 5,
+          "refraction": 5,
+          "singularity": 5
+        },
+        "evolved": {},
+        "fused": {
+          "ionbastion": true,
+          "thunderhive": true,
+          "eventhorizon": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 18,
+          "shots": 40,
+          "hostile": 0,
+          "pickups": 140,
+          "particles": 33,
+          "metrics": 118
+        },
+        "memory": 12506645,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "upgrade": 11,
+            "evolution": 1,
+            "fusion": 1,
+            "boss": 3,
+            "hit": 628,
+            "arc": 320,
+            "cannon": 145,
+            "drone": 179,
+            "prism": 62,
+            "explosion": 257,
+            "enemyCharge": 22,
+            "gravity": 33,
+            "enemyFire": 8,
+            "scrap": 29,
+            "pickup": 59
+          },
+          "musicStarts": 1
+        },
+        "wall": 60.6775,
+        "navigationOffset": 703.6000000238419,
+        "lastAlive": 734.7625999999481,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 33.400000000001455,
+        "frames": 3559,
+        "fps": 59.96872662079006,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
+      "build": {
+        "version": "0.7.0-round5.e3.r3",
+        "review": "R5",
+        "arm": "L7C2",
+        "curve": "E3",
+        "growth": "EG2",
+        "home": "cinematic",
+        "baseline": "b43f507",
+        "commit": "4519a805a89ebcd4d95dafcf0d94b3237c1885c8",
+        "dirty": false,
+        "artCount": 169,
+        "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
+      },
+      "longSave": null,
+      "fusionAttack": null,
+      "weak": false,
+      "preparedFrom": 675,
+      "route": "ionbastion",
+      "seed": 92,
+      "browser": "158.0.8127.36",
+      "error": null
+    },
+    "isolated-throttled": {
+      "scope": "Prepared isolated performance convoy",
+      "requested": 735,
+      "status": "PASS",
+      "gate": null,
+      "rows": [
+        {
+          "time": 675.0667,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 6943319,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.011300000011920929,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 85000192
+            },
+            "timers": {
+              "LayoutDuration": 0.000997,
+              "ScriptDuration": 0.003103,
+              "TaskDuration": 0.014404,
+              "JSHeapUsedSize": 6051940
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 0.830835
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.043866
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 0.43792
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.098696
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 0.32128
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.13156
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.032375
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.073485
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0667,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 6943319,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.017,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 94486528
+            },
+            "timers": {
+              "LayoutDuration": 0.000997,
+              "ScriptDuration": 0.003103,
+              "TaskDuration": 0.015661,
+              "JSHeapUsedSize": 6095516
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 0.83177
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.043866
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 0.442489
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.098696
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 0.322012
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.13156
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.032375
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.073485
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0834,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 6943319,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.02769999998807907,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 92061696
+            },
+            "timers": {
+              "LayoutDuration": 0.001988,
+              "ScriptDuration": 0.00581,
+              "TaskDuration": 0.024913,
+              "JSHeapUsedSize": 4775388
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 0.833679
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.043866
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 0.455551
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.098696
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 0.325325
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.13156
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.032375
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.073524
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0834,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 6943319,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.032100000023841856,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 91488256
+            },
+            "timers": {
+              "LayoutDuration": 0.001988,
+              "ScriptDuration": 0.00581,
+              "TaskDuration": 0.025432,
+              "JSHeapUsedSize": 4818976
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 0.834391
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.043866
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 0.45854
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.098696
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 0.325325
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.13156
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.032375
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.073524
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0834,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 6943319,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1
+          },
+          "wall": 0.03519999998807907,
+          "profile": {
+            "host": {
+              "load": [
+                4.443359375,
+                6.56982421875,
+                19.3046875
+              ],
+              "freeBytes": 90882048
+            },
+            "timers": {
+              "LayoutDuration": 0.001988,
+              "ScriptDuration": 0.00581,
+              "TaskDuration": 0.026176,
+              "JSHeapUsedSize": 4862524
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 0.836314
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.043866
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 0.462348
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.098696
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 0.326534
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.13156
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.032375
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.073537
+              }
+            ]
+          }
+        },
+        {
+          "time": 735.1530000000326,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 714,
+          "level": 19,
+          "credits": 119,
+          "bosses": 3,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 11,
+            "shots": 34,
+            "hostile": 0,
+            "pickups": 140,
+            "particles": 28,
+            "metrics": 115
+          },
+          "memory": 18537590,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 10,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 3,
+              "hit": 614,
+              "arc": 324,
+              "cannon": 146,
+              "drone": 178,
+              "prism": 62,
+              "explosion": 263,
+              "enemyCharge": 15,
+              "gravity": 33,
+              "enemyFire": 9,
+              "scrap": 21,
+              "pickup": 61
+            },
+            "musicStarts": 1
+          },
+          "wall": 60.65889999997616,
+          "profile": {
+            "host": {
+              "load": [
+                4.54052734375,
+                6.193359375,
+                18.2939453125
+              ],
+              "freeBytes": 133332992
+            },
+            "timers": {
+              "LayoutDuration": 2.149512,
+              "ScriptDuration": 13.772179,
+              "TaskDuration": 26.153421,
+              "JSHeapUsedSize": 17653420
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63382,
+                "cpuTime": 1.289747
+              },
+              {
+                "type": "renderer",
+                "id": 63394,
+                "cpuTime": 0.046037
+              },
+              {
+                "type": "renderer",
+                "id": 63395,
+                "cpuTime": 59.727183
+              },
+              {
+                "type": "renderer",
+                "id": 63392,
+                "cpuTime": 0.122974
+              },
+              {
+                "type": "GPU",
+                "id": 63388,
+                "cpuTime": 8.315295
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63389,
+                "cpuTime": 0.140052
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63390,
+                "cpuTime": 0.03443
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63396,
+                "cpuTime": 0.251176
+              }
+            ]
+          }
+        }
+      ],
+      "end": {
+        "time": 735.1530000000326,
+        "mode": "play",
+        "hull": 50000,
+        "maxHull": 50000,
+        "kills": 714,
+        "level": 19,
+        "credits": 119,
+        "bosses": 3,
+        "phase": "standard",
+        "tier": 0,
+        "active": {},
+        "passive": {
+          "lens": 5,
+          "armor": 5,
+          "lock": 5,
+          "capacitor": 5,
+          "refraction": 5,
+          "singularity": 5
+        },
+        "evolved": {},
+        "fused": {
+          "ionbastion": true,
+          "thunderhive": true,
+          "eventhorizon": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 11,
+          "shots": 34,
+          "hostile": 0,
+          "pickups": 140,
+          "particles": 28,
+          "metrics": 115
+        },
+        "memory": 18537590,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "upgrade": 10,
+            "evolution": 1,
+            "fusion": 1,
+            "boss": 3,
+            "hit": 614,
+            "arc": 324,
+            "cannon": 146,
+            "drone": 178,
+            "prism": 62,
+            "explosion": 263,
+            "enemyCharge": 15,
+            "gravity": 33,
+            "enemyFire": 9,
+            "scrap": 21,
+            "pickup": 61
+          },
+          "musicStarts": 1
+        },
+        "wall": 60.66610000002384,
+        "navigationOffset": 543.8000000119209,
+        "lastAlive": 734.8697000000323,
+        "p50": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 33.40000000000009,
+        "frames": 3567,
+        "fps": 59.93527595094951,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
+      "build": {
+        "version": "0.7.0-round5.e3.r3",
+        "review": "R5",
+        "arm": "L7C2",
+        "curve": "E3",
+        "growth": "EG2",
+        "home": "cinematic",
+        "baseline": "b43f507",
+        "commit": "4519a805a89ebcd4d95dafcf0d94b3237c1885c8",
+        "dirty": false,
+        "artCount": 169,
+        "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
+      },
+      "longSave": null,
+      "fusionAttack": null,
+      "weak": false,
+      "preparedFrom": 675,
+      "route": "ionbastion",
+      "seed": 92,
+      "browser": "158.0.8127.36",
+      "error": null
+    },
+    "cold-no-video": {
+      "scope": "Ordinary production new save",
+      "requested": 18,
+      "status": "PASS",
+      "gate": null,
+      "rows": [
+        {
+          "time": 10.458600000059608,
+          "mode": "play",
+          "hull": 100,
+          "maxHull": 100,
+          "kills": 22,
+          "level": 2,
+          "credits": 17,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "cannon": 1,
+            "blade": 1
+          },
+          "passive": {},
+          "evolved": {},
+          "fused": {},
+          "upgrades": {},
+          "entities": {
+            "enemies": 14,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 5,
+            "particles": 4,
+            "metrics": 2
+          },
+          "memory": 5859285,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 19,
+              "hit": 21,
+              "explosion": 21,
+              "scrap": 6,
+              "pickup": 15,
+              "upgrade": 1,
+              "blade": 4
+            },
+            "musicStarts": 1
+          },
+          "wall": 10.5375,
+          "profile": {
+            "host": {
+              "load": [
+                4.45703125,
+                6.12060546875,
+                18.12646484375
+              ],
+              "freeBytes": 76185600
+            },
+            "timers": {
+              "LayoutDuration": 0.228629,
+              "ScriptDuration": 0.554837,
+              "TaskDuration": 1.400801,
+              "JSHeapUsedSize": 4979900
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63504,
+                "cpuTime": 0.978037
+              },
+              {
+                "type": "renderer",
+                "id": 63516,
+                "cpuTime": 0.046442
+              },
+              {
+                "type": "renderer",
+                "id": 63517,
+                "cpuTime": 2.772598
+              },
+              {
+                "type": "renderer",
+                "id": 63514,
+                "cpuTime": 0.104793
+              },
+              {
+                "type": "GPU",
+                "id": 63510,
+                "cpuTime": 3.100593
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63511,
+                "cpuTime": 0.134169
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63512,
+                "cpuTime": 0.037741
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63518,
+                "cpuTime": 0.10859
+              }
+            ]
+          }
+        },
+        {
+          "time": 18.274900000059496,
+          "mode": "play",
+          "hull": 100,
+          "maxHull": 100,
+          "kills": 45,
+          "level": 3,
+          "credits": 24,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "cannon": 1,
+            "blade": 2
+          },
+          "passive": {},
+          "evolved": {},
+          "fused": {},
+          "upgrades": {},
+          "entities": {
+            "enemies": 17,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 10,
+            "particles": 2,
+            "metrics": 4
+          },
+          "memory": 6983673,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 33,
+              "hit": 41,
+              "explosion": 40,
+              "scrap": 8,
+              "pickup": 35,
+              "upgrade": 2,
+              "blade": 12
+            },
+            "musicStarts": 1
+          },
+          "wall": 18.56330000001192,
+          "profile": {
+            "host": {
+              "load": [
+                4.07275390625,
+                5.98388671875,
+                17.9375
+              ],
+              "freeBytes": 82755584
+            },
+            "timers": {
+              "LayoutDuration": 0.389464,
+              "ScriptDuration": 1.044751,
+              "TaskDuration": 2.599392,
+              "JSHeapUsedSize": 6095752
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63504,
+                "cpuTime": 1.04562
+              },
+              {
+                "type": "renderer",
+                "id": 63516,
+                "cpuTime": 0.046442
+              },
+              {
+                "type": "renderer",
+                "id": 63517,
+                "cpuTime": 4.839201
+              },
+              {
+                "type": "renderer",
+                "id": 63514,
+                "cpuTime": 0.105006
+              },
+              {
+                "type": "GPU",
+                "id": 63510,
+                "cpuTime": 5.309356
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63511,
+                "cpuTime": 0.134243
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63512,
+                "cpuTime": 0.037741
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63518,
+                "cpuTime": 0.139349
+              }
+            ]
+          }
+        }
+      ],
+      "end": {
+        "time": 18.274900000059496,
+        "mode": "play",
+        "hull": 100,
+        "maxHull": 100,
+        "kills": 45,
+        "level": 3,
+        "credits": 24,
+        "bosses": 0,
+        "phase": "standard",
+        "tier": 0,
+        "active": {
+          "cannon": 1,
+          "blade": 2
+        },
+        "passive": {},
+        "evolved": {},
+        "fused": {},
+        "upgrades": {},
+        "entities": {
+          "enemies": 17,
+          "shots": 1,
+          "hostile": 0,
+          "pickups": 10,
+          "particles": 2,
+          "metrics": 4
+        },
+        "memory": 6983673,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "cannon": 33,
+            "hit": 41,
+            "explosion": 40,
+            "scrap": 8,
+            "pickup": 35,
+            "upgrade": 2,
+            "blade": 12
+          },
+          "musicStarts": 1
+        },
+        "wall": 18.5665,
+        "navigationOffset": 572.8999999761581,
+        "lastAlive": 18.2082000000595,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 33.400000000000546,
+        "frames": 1083,
+        "fps": 59.94719333108233,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
+      "build": {
+        "version": "0.7.0-round5.e3.r3",
+        "review": "R5",
+        "arm": "L7C2",
+        "curve": "E3",
+        "growth": "EG2",
+        "home": "cinematic",
+        "baseline": "b43f507",
+        "commit": "4519a805a89ebcd4d95dafcf0d94b3237c1885c8",
+        "dirty": false,
+        "artCount": 169,
+        "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
+      },
+      "longSave": null,
+      "fusionAttack": null,
+      "weak": false,
+      "preparedFrom": 0,
+      "route": "ionbastion",
+      "seed": 92,
+      "browser": "158.0.8127.36",
+      "error": null
+    },
+    "cold-video": {
+      "scope": "Ordinary production new save",
+      "requested": 18,
+      "status": "PASS",
+      "gate": null,
+      "rows": [
+        {
+          "time": 10.124900000000004,
+          "mode": "play",
+          "hull": 100,
+          "maxHull": 100,
+          "kills": 24,
+          "level": 2,
+          "credits": 13,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "cannon": 1,
+            "blade": 1
+          },
+          "passive": {},
+          "evolved": {},
+          "fused": {},
+          "upgrades": {},
+          "entities": {
+            "enemies": 11,
+            "shots": 0,
+            "hostile": 0,
+            "pickups": 10,
+            "particles": 10,
+            "metrics": 2
+          },
+          "memory": 6772003,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 18,
+              "hit": 21,
+              "explosion": 20,
+              "scrap": 4,
+              "pickup": 15,
+              "upgrade": 1,
+              "blade": 5
+            },
+            "musicStarts": 1
+          },
+          "wall": 10.158100000023842,
+          "profile": {
+            "host": {
+              "load": [
+                4.92919921875,
+                6.10009765625,
+                17.83837890625
+              ],
+              "freeBytes": 62619648
+            },
+            "timers": {
+              "LayoutDuration": 0.207946,
+              "ScriptDuration": 0.50657,
+              "TaskDuration": 1.328222,
+              "JSHeapUsedSize": 5813456
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63592,
+                "cpuTime": 1.016907
+              },
+              {
+                "type": "renderer",
+                "id": 63603,
+                "cpuTime": 0.049322
+              },
+              {
+                "type": "renderer",
+                "id": 63604,
+                "cpuTime": 3.71765
+              },
+              {
+                "type": "renderer",
+                "id": 63601,
+                "cpuTime": 0.105531
+              },
+              {
+                "type": "GPU",
+                "id": 63597,
+                "cpuTime": 2.922781
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63598,
+                "cpuTime": 0.166752
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63599,
+                "cpuTime": 0.038908
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63605,
+                "cpuTime": 0.116586
+              }
+            ]
+          }
+        },
+        {
+          "time": 18.01590000002365,
+          "mode": "play",
+          "hull": 100,
+          "maxHull": 100,
+          "kills": 48,
+          "level": 3,
+          "credits": 27,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "cannon": 1,
+            "blade": 2
+          },
+          "passive": {},
+          "evolved": {},
+          "fused": {},
+          "upgrades": {},
+          "entities": {
+            "enemies": 14,
+            "shots": 0,
+            "hostile": 0,
+            "pickups": 9,
+            "particles": 4,
+            "metrics": 4
+          },
+          "memory": 6138149,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "cannon": 32,
+              "hit": 41,
+              "explosion": 37,
+              "scrap": 9,
+              "pickup": 37,
+              "upgrade": 2,
+              "blade": 11
+            },
+            "musicStarts": 1
+          },
+          "wall": 18.19869999998808,
+          "profile": {
+            "host": {
+              "load": [
+                4.4716796875,
+                5.96435546875,
+                17.65234375
+              ],
+              "freeBytes": 41041920
+            },
+            "timers": {
+              "LayoutDuration": 0.342859,
+              "ScriptDuration": 0.945429,
+              "TaskDuration": 2.425681,
+              "JSHeapUsedSize": 5299824
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 63592,
+                "cpuTime": 1.100148
+              },
+              {
+                "type": "renderer",
+                "id": 63603,
+                "cpuTime": 0.049322
+              },
+              {
+                "type": "renderer",
+                "id": 63604,
+                "cpuTime": 6.503263
+              },
+              {
+                "type": "renderer",
+                "id": 63601,
+                "cpuTime": 0.10646
+              },
+              {
+                "type": "GPU",
+                "id": 63597,
+                "cpuTime": 4.92911
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 63598,
+                "cpuTime": 0.166806
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 63599,
+                "cpuTime": 0.038908
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 63605,
+                "cpuTime": 0.14789
+              }
+            ]
+          }
+        }
+      ],
+      "end": {
+        "time": 18.065900000023646,
+        "mode": "play",
+        "hull": 100,
+        "maxHull": 100,
+        "kills": 48,
+        "level": 3,
+        "credits": 27,
+        "bosses": 0,
+        "phase": "standard",
+        "tier": 0,
+        "active": {
+          "cannon": 1,
+          "blade": 2
+        },
+        "passive": {},
+        "evolved": {},
+        "fused": {},
+        "upgrades": {},
+        "entities": {
+          "enemies": 14,
+          "shots": 0,
+          "hostile": 0,
+          "pickups": 8,
+          "particles": 4,
+          "metrics": 4
+        },
+        "memory": 6138149,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "cannon": 32,
+            "hit": 41,
+            "explosion": 37,
+            "scrap": 9,
+            "pickup": 38,
+            "upgrade": 2,
+            "blade": 11
+          },
+          "musicStarts": 1
+        },
+        "wall": 18.23880000001192,
+        "navigationOffset": 644.1999999880791,
+        "lastAlive": 17.815900000023657,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 33.399999999999636,
+        "frames": 1065,
+        "fps": 59.94630162277173,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
+      "build": {
+        "version": "0.7.0-round5.e3.r3",
+        "review": "R5",
+        "arm": "L7C2",
+        "curve": "E3",
+        "growth": "EG2",
+        "home": "cinematic",
+        "baseline": "b43f507",
+        "commit": "4519a805a89ebcd4d95dafcf0d94b3237c1885c8",
+        "dirty": false,
+        "artCount": 169,
+        "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
+      },
+      "longSave": null,
+      "fusionAttack": null,
+      "weak": false,
+      "preparedFrom": 0,
+      "route": "ionbastion",
+      "seed": 92,
+      "browser": "158.0.8127.36",
+      "error": null
+    },
+    "voice-burst": {
+      "scope": "Prepared isolated performance convoy",
+      "requested": 697,
+      "status": "PASS",
+      "gate": null,
+      "rows": [
+        {
+          "time": 675.0333,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5791198,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1,
+            "activeVoices": 18,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 4,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 0.002699999988079071,
+          "profile": {
+            "host": {
+              "load": [
+                7.986328125,
+                7.453125,
+                15.77685546875
+              ],
+              "freeBytes": 97255424
+            },
+            "timers": {
+              "LayoutDuration": 0,
+              "ScriptDuration": 0,
+              "TaskDuration": 0.002597,
+              "JSHeapUsedSize": 4925496
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 0.981988
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.045498
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 0.475834
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.125337
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 0.337681
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.151475
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030326
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.076543
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0333,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5791198,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1,
+            "activeVoices": 18,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 4,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 0.006800000011920929,
+          "profile": {
+            "host": {
+              "load": [
+                7.986328125,
+                7.453125,
+                15.77685546875
+              ],
+              "freeBytes": 98009088
+            },
+            "timers": {
+              "LayoutDuration": 0,
+              "ScriptDuration": 0,
+              "TaskDuration": 0.003311,
+              "JSHeapUsedSize": 4975264
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 0.983088
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.045498
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 0.476853
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.125337
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 0.337681
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.151475
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030326
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.076557
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0500000000001,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5791198,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1,
+            "activeVoices": 18,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 4,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 0.011399999976158141,
+          "profile": {
+            "host": {
+              "load": [
+                7.986328125,
+                7.453125,
+                15.77685546875
+              ],
+              "freeBytes": 102842368
+            },
+            "timers": {
+              "LayoutDuration": 0.00019,
+              "ScriptDuration": 0.000956,
+              "TaskDuration": 0.006116,
+              "JSHeapUsedSize": 5119900
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 0.984753
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.045498
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 0.480887
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.125337
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 0.341821
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.151475
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030326
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.076572
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0500000000001,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5791198,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1,
+            "activeVoices": 18,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 4,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 0.0155,
+          "profile": {
+            "host": {
+              "load": [
+                7.986328125,
+                7.453125,
+                15.77685546875
+              ],
+              "freeBytes": 102842368
+            },
+            "timers": {
+              "LayoutDuration": 0.00019,
+              "ScriptDuration": 0.000999,
+              "TaskDuration": 0.006662,
+              "JSHeapUsedSize": 5171012
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 0.985564
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.045498
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 0.481692
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.125337
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 0.341821
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.151475
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030326
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.076587
+              }
+            ]
+          }
+        },
+        {
+          "time": 675.0500000000001,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 0,
+          "level": 10,
+          "credits": 0,
+          "bosses": 0,
+          "phase": "standard",
+          "tier": 0,
+          "active": {},
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 2,
+            "shots": 1,
+            "hostile": 0,
+            "pickups": 0,
+            "particles": 0,
+            "metrics": 81
+          },
+          "memory": 5791198,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 1,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 1
+            },
+            "musicStarts": 1,
+            "activeVoices": 18,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 4,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 0.01819999998807907,
+          "profile": {
+            "host": {
+              "load": [
+                7.986328125,
+                7.453125,
+                15.77685546875
+              ],
+              "freeBytes": 102842368
+            },
+            "timers": {
+              "LayoutDuration": 0.00019,
+              "ScriptDuration": 0.000999,
+              "TaskDuration": 0.007081,
+              "JSHeapUsedSize": 5220508
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 0.986448
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.045498
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 0.482274
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.125337
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 0.341821
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.151475
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030326
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.076587
+              }
+            ]
+          }
+        },
+        {
+          "time": 697.3193000000532,
+          "mode": "play",
+          "hull": 50000,
+          "maxHull": 50000,
+          "kills": 233,
+          "level": 16,
+          "credits": 254,
+          "bosses": 2,
+          "phase": "standard",
+          "tier": 0,
+          "active": {
+            "repairpod": 1
+          },
+          "passive": {
+            "lens": 5,
+            "armor": 5,
+            "lock": 5,
+            "capacitor": 5,
+            "refraction": 5,
+            "singularity": 5
+          },
+          "evolved": {},
+          "fused": {
+            "ionbastion": true,
+            "thunderhive": true,
+            "eventhorizon": true
+          },
+          "upgrades": {},
+          "entities": {
+            "enemies": 26,
+            "shots": 10,
+            "hostile": 0,
+            "pickups": 140,
+            "particles": 23,
+            "metrics": 105
+          },
+          "memory": 6651454,
+          "sound": {
+            "context": "running",
+            "unlocked": true,
+            "muted": false,
+            "played": {
+              "upgrade": 7,
+              "evolution": 1,
+              "fusion": 1,
+              "boss": 3,
+              "hit": 237,
+              "arc": 126,
+              "cannon": 54,
+              "drone": 65,
+              "prism": 23,
+              "explosion": 90,
+              "enemyCharge": 17,
+              "gravity": 11,
+              "enemyFire": 11,
+              "scrap": 25,
+              "pickup": 49
+            },
+            "musicStarts": 1,
+            "activeVoices": 12,
+            "maxSfx": 18,
+            "maxTotalVoices": 19,
+            "voiceDrops": 69,
+            "limits": {
+              "voices": 24,
+              "sfx": 18,
+              "music": 8,
+              "schedulerMs": 80,
+              "lookahead": 0.16
+            }
+          },
+          "wall": 22.7385,
+          "profile": {
+            "host": {
+              "load": [
+                9.3671875,
+                7.7919921875,
+                15.65576171875
+              ],
+              "freeBytes": 77463552
+            },
+            "timers": {
+              "LayoutDuration": 0.379145,
+              "ScriptDuration": 2.131805,
+              "TaskDuration": 4.10854,
+              "JSHeapUsedSize": 6242780
+            },
+            "processes": [
+              {
+                "type": "browser",
+                "id": 64075,
+                "cpuTime": 1.266498
+              },
+              {
+                "type": "renderer",
+                "id": 64087,
+                "cpuTime": 0.046179
+              },
+              {
+                "type": "renderer",
+                "id": 64088,
+                "cpuTime": 7.718147
+              },
+              {
+                "type": "renderer",
+                "id": 64085,
+                "cpuTime": 0.129
+              },
+              {
+                "type": "GPU",
+                "id": 64081,
+                "cpuTime": 5.080274
+              },
+              {
+                "type": "network.mojom.NetworkService",
+                "id": 64082,
+                "cpuTime": 0.154493
+              },
+              {
+                "type": "storage.mojom.StorageService",
+                "id": 64083,
+                "cpuTime": 0.030865
+              },
+              {
+                "type": "audio.mojom.AudioService",
+                "id": 64089,
+                "cpuTime": 0.159881
+              }
+            ]
+          }
+        }
+      ],
+      "end": {
+        "time": 697.3526000000533,
+        "mode": "play",
+        "hull": 50000,
+        "maxHull": 50000,
+        "kills": 233,
+        "level": 16,
+        "credits": 254,
+        "bosses": 2,
+        "phase": "standard",
+        "tier": 0,
+        "active": {
+          "repairpod": 1
+        },
+        "passive": {
+          "lens": 5,
+          "armor": 5,
+          "lock": 5,
+          "capacitor": 5,
+          "refraction": 5,
+          "singularity": 5
+        },
+        "evolved": {},
+        "fused": {
+          "ionbastion": true,
+          "thunderhive": true,
+          "eventhorizon": true
+        },
+        "upgrades": {},
+        "entities": {
+          "enemies": 25,
+          "shots": 16,
+          "hostile": 0,
+          "pickups": 140,
+          "particles": 19,
+          "metrics": 105
+        },
+        "memory": 6651454,
+        "sound": {
+          "context": "running",
+          "unlocked": true,
+          "muted": false,
+          "played": {
+            "upgrade": 7,
+            "evolution": 1,
+            "fusion": 1,
+            "boss": 3,
+            "hit": 237,
+            "arc": 126,
+            "cannon": 54,
+            "drone": 66,
+            "prism": 23,
+            "explosion": 90,
+            "enemyCharge": 17,
+            "gravity": 11,
+            "enemyFire": 11,
+            "scrap": 25,
+            "pickup": 49
+          },
+          "musicStarts": 1,
+          "activeVoices": 15,
+          "maxSfx": 18,
+          "maxTotalVoices": 19,
+          "voiceDrops": 69,
+          "limits": {
+            "voices": 24,
+            "sfx": 18,
+            "music": 8,
+            "schedulerMs": 80,
+            "lookahead": 0.16
+          }
+        },
+        "wall": 22.76069999998808,
+        "navigationOffset": 704,
+        "lastAlive": 697.0860000000529,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 33.400000000001455,
+        "frames": 1313,
+        "fps": 59.95680187770273,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "source": "7d82323f79658840adae16beac041bd53eb122483df984b5efcc6cae8402a922",
+      "build": {
+        "version": "0.7.0-round5.e3.r3",
+        "review": "R5",
+        "arm": "L7C2",
+        "curve": "E3",
+        "growth": "EG2",
+        "home": "cinematic",
+        "baseline": "b43f507",
+        "commit": "4519a805a89ebcd4d95dafcf0d94b3237c1885c8",
+        "dirty": false,
+        "artCount": 169,
+        "parentSha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
+      },
+      "longSave": null,
+      "fusionAttack": null,
+      "weak": false,
+      "preparedFrom": 675,
       "route": "ionbastion",
       "seed": 92,
       "browser": "158.0.8127.36",
@@ -11434,6 +16904,20 @@
       "error": "Error: {\"error\":\"session not created\",\"message\":\"Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.\",\"stacktrace\":\"\"}"
     },
     "webkit-regression": {
+      "browser": "WebKit",
+      "version": "27.2",
+      "scope": "Production HTTP, WebKit and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",
+      "status": "PASS",
+      "error": null
+    },
+    "release-r3-edge": {
+      "browser": "Microsoft Edge",
+      "version": "158.0.4370.45",
+      "scope": "Production HTTP, Microsoft Edge and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",
+      "status": "PASS",
+      "error": null
+    },
+    "release-r3-webkit": {
       "browser": "WebKit",
       "version": "27.2",
       "scope": "Production HTTP, WebKit and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",
@@ -11874,134 +17358,134 @@
       "arm": "L7C2",
       "route": "thunderhive",
       "early": {
-        "n": 15,
+        "n": 60,
         "values": [
-          441.46,
-          5.92,
-          0.14,
+          419.96,
+          5.63,
+          0.12,
           0.0,
           0.0,
-          26,
+          31.0,
           0.0,
-          83.3,
-          0
+          82.05,
+          0.0
         ]
       },
       "middle": {
-        "n": 15,
+        "n": 60,
         "values": [
-          1221.68,
-          6.97,
-          0.09,
-          0.06,
+          1182.43,
+          6.71,
+          0.07,
+          0.07,
           0.0,
-          36,
-          0,
-          88.7,
-          0
+          36.0,
+          0.0,
+          91.5,
+          0.5
         ]
       },
       "late": {
-        "n": 15,
+        "n": 59,
         "values": [
-          3282.45,
+          3277.56,
           10.22,
           0.27,
-          0.35,
-          0.03,
+          0.31,
+          0.02,
           33,
           0.0,
           93.5,
-          1
+          1.0
         ]
       },
       "fusionBefore": {
-        "n": 15,
+        "n": 54,
         "values": [
-          1284.66,
-          5.57,
+          1283.85,
+          5.58,
           0.0,
           0.0,
           0.0,
-          36,
+          36.5,
           0.0,
-          79.1,
-          0
+          80.6,
+          0.0
         ]
       },
       "fusionAfter": {
-        "n": 15,
+        "n": 54,
         "values": [
-          3040.01,
-          11.67,
+          3055.14,
+          11.52,
           0.0,
           0.0,
           0.0,
-          27.5,
+          26.5,
           0.0,
-          75.3,
+          83.05,
           0.0
         ]
       },
       "evolutionBefore": {
-        "n": 15,
+        "n": 59,
         "values": [
-          404.76,
-          4.87,
-          0.14,
+          464.96,
+          5.03,
+          0.12,
           0.0,
           0.0,
-          35,
+          36.0,
           0.0,
-          90.4,
+          88.7,
           0.0
         ]
       },
       "evolutionAfter": {
-        "n": 15,
+        "n": 59,
         "values": [
-          809.2,
-          8.2,
-          0.13,
+          827.46,
+          7.66,
           0.0,
           0.0,
-          33.5,
           0.0,
-          90.4,
-          0.0
+          34.0,
+          0.0,
+          88.7,
+          0
         ]
       },
       "gaps": [
         1.35,
-        1.35
+        1.8
       ],
-      "bosses": 4
+      "bosses": 4.0
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "early": {
-        "n": 14,
+        "n": 60,
         "values": [
-          377.9,
-          5.17,
-          0.18,
+          379.94,
+          5.18,
+          0.19,
           0.08,
-          0.01,
+          0.0,
           31.25,
           0.0,
-          69.15,
+          61.3,
           0.0
         ]
       },
       "middle": {
-        "n": 14,
+        "n": 60,
         "values": [
-          642.23,
-          3.38,
-          0.05,
-          0.16,
-          0.0,
+          715.58,
+          3.77,
+          0.06,
+          0.17,
+          0.01,
           37.0,
           0.0,
           100.0,
@@ -12009,78 +17493,78 @@
         ]
       },
       "late": {
-        "n": 14,
+        "n": 60,
         "values": [
-          868.83,
-          2.11,
+          916.3,
+          2.28,
           0.0,
-          0.0,
+          0.02,
           0.01,
-          38.0,
+          37.0,
           0.0,
           100.0,
           1.0
         ]
       },
       "fusionBefore": {
-        "n": 12,
+        "n": 54,
         "values": [
-          1281.07,
-          7.15,
-          0.16,
-          0.19,
+          1356.24,
+          7.63,
+          0.15,
+          0.15,
           0.0,
-          34.75,
+          35.0,
           0.0,
-          73.5,
-          0.5
+          81.3,
+          1.0
         ]
       },
       "fusionAfter": {
-        "n": 12,
+        "n": 54,
         "values": [
-          522.14,
-          2.26,
+          506.05,
+          2.33,
           0.0,
-          0.16,
+          0.04,
           0.0,
           37.0,
           0.0,
-          88.55,
+          90.65,
           1.0
         ]
       },
       "evolutionBefore": {
-        "n": 14,
+        "n": 60,
         "values": [
-          483.22,
-          4.96,
-          0.14,
+          434.76,
+          4.4,
+          0.21,
           0.0,
           0.0,
-          37.0,
+          36.0,
           0.0,
-          74.95,
-          0.25
+          68.7,
+          0.0
         ]
       },
       "evolutionAfter": {
-        "n": 14,
+        "n": 60,
         "values": [
-          1100.22,
-          8.01,
-          0.14,
-          0.04,
-          0.02,
-          35.25,
+          1051.63,
+          8.46,
+          0.15,
+          0.01,
           0.0,
-          70.15,
+          31.0,
+          0.0,
+          70.45,
           0.0
         ]
       },
       "gaps": [
         1.35,
-        11.7
+        13.72
       ],
       "bosses": 4.0
     },
@@ -12088,100 +17572,100 @@
       "arm": "L7C2",
       "route": "ionbastion",
       "early": {
-        "n": 15,
+        "n": 60,
         "values": [
-          472.17,
+          471.39,
           6.0,
-          0.04,
+          0.06,
           0.0,
           0.02,
           25.0,
           0.0,
-          96.4,
-          1
+          87.8,
+          1.0
         ]
       },
       "middle": {
-        "n": 15,
+        "n": 60,
         "values": [
-          1007.78,
-          5.66,
+          1005.39,
+          5.65,
           0.06,
-          0.06,
+          0.0,
           0.03,
-          37,
-          0,
-          92.2,
-          1
+          36.0,
+          0.0,
+          84.1,
+          1.0
         ]
       },
       "late": {
-        "n": 15,
+        "n": 60,
         "values": [
-          1603.35,
-          4.85,
+          1592.89,
+          4.79,
           0.14,
-          0.18,
+          0.15,
           0.05,
-          37,
-          0,
-          100.0,
-          1
+          37.0,
+          0.0,
+          95.15,
+          1.0
         ]
       },
       "fusionBefore": {
-        "n": 15,
+        "n": 60,
         "values": [
-          1116.2,
-          5.08,
-          0.14,
+          1147.63,
+          5.31,
           0.0,
-          0.07,
-          37.0,
           0.0,
-          82.9,
+          0.05,
+          36.5,
+          0.0,
+          81.4,
           1.0
         ]
       },
       "fusionAfter": {
-        "n": 15,
+        "n": 60,
         "values": [
-          1072.76,
-          5.39,
+          1074.51,
+          5.26,
           0.0,
           0.0,
           0.02,
-          36.5,
+          37.0,
           0.0,
-          82.9,
+          79.35,
           1.0
         ]
       },
       "evolutionBefore": {
-        "n": 15,
+        "n": 60,
         "values": [
-          430.82,
-          5.62,
+          428.8,
+          5.59,
           0.0,
           0.0,
           0.02,
-          22.0,
+          22.25,
           0.0,
-          98.9,
+          97.75,
           1.0
         ]
       },
       "evolutionAfter": {
-        "n": 15,
+        "n": 60,
         "values": [
-          548.1,
-          6.62,
+          527.43,
+          6.48,
           0.0,
           0.0,
           0.02,
           29.0,
           0.0,
-          98.1,
+          96.1,
           1.0
         ]
       },
@@ -12189,114 +17673,114 @@
         1.35,
         2.7
       ],
-      "bosses": 3
+      "bosses": 3.0
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
       "early": {
-        "n": 15,
+        "n": 60,
         "values": [
-          659.83,
-          6.83,
-          0.15,
-          0.03,
+          607.94,
+          6.81,
+          0.16,
+          0.09,
           0.0,
-          18,
-          0,
-          75.4,
-          0
+          20.5,
+          0.0,
+          73.65,
+          0.0
         ]
       },
       "middle": {
-        "n": 15,
+        "n": 58,
         "values": [
-          2281.31,
-          11.43,
-          0.22,
-          0.18,
-          0.02,
-          24,
+          2098.8,
+          10.96,
+          0.16,
+          0.19,
+          0.01,
+          27.25,
           0.0,
-          88.5,
+          94.25,
           1.0
         ]
       },
       "late": {
-        "n": 15,
+        "n": 58,
         "values": [
-          3925.92,
-          11.2,
-          0.36,
-          0.41,
-          0.05,
-          29,
-          0,
-          88.4,
-          1.0
+          3874.01,
+          11.24,
+          0.44,
+          0.44,
+          0.04,
+          30.0,
+          0.0,
+          92.6,
+          0.0
         ]
       },
       "fusionBefore": {
-        "n": 12,
+        "n": 45,
         "values": [
-          2091.76,
-          10.67,
-          0.07,
+          2262.25,
+          10.74,
+          0.27,
+          0.14,
           0.0,
-          0.02,
-          23.0,
+          28.5,
           0.0,
-          81.8,
-          1.0
+          82.7,
+          0.0
         ]
       },
       "fusionAfter": {
-        "n": 12,
+        "n": 44,
         "values": [
-          2508.41,
-          11.27,
+          2799.51,
+          11.63,
           0.0,
+          0.2,
           0.0,
-          0.01,
-          20.0,
+          23.0,
           0.0,
-          82.9,
-          1.0
+          90.05,
+          0.5
         ]
       },
       "evolutionBefore": {
-        "n": 15,
+        "n": 59,
         "values": [
-          587.58,
-          6.2,
-          0.28,
+          642.74,
+          6.44,
+          0.29,
           0.0,
           0.0,
-          17.5,
+          25.5,
           0.0,
-          75.4,
+          74.9,
           0.0
         ]
       },
       "evolutionAfter": {
-        "n": 15,
+        "n": 59,
         "values": [
-          934.35,
-          8.3,
+          1045.57,
+          8.72,
           0.0,
+          0.02,
           0.0,
-          0.0,
-          14,
+          17,
           0.0,
           76.9,
-          1.0
+          0.0
         ]
       },
       "gaps": [
         1.35,
-        2.25
+        1.92
       ],
-      "bosses": 4
+      "bosses": 4.0
     }
   ],
   "repair": [
@@ -15960,28 +21444,28 @@
       "arm": "L7C2",
       "route": "eventhorizon",
       "seconds": 900,
-      "n": 24,
-      "credits": 1839.5
+      "n": 28,
+      "credits": 1833.5
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
       "seconds": 1200,
-      "n": 20,
-      "credits": 2207.0
+      "n": 24,
+      "credits": 2203.5
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
       "seconds": 1500,
-      "n": 13,
+      "n": 17,
       "credits": 2577
     },
     {
       "arm": "L7C2",
       "route": "eventhorizon",
       "seconds": 1800,
-      "n": 8,
+      "n": 10,
       "credits": 3011.5
     },
     {
@@ -16002,29 +21486,29 @@
       "arm": "L7C2",
       "route": "thunderhive",
       "seconds": 900,
-      "n": 18,
-      "credits": 1321.5
+      "n": 30,
+      "credits": 1405.0
     },
     {
       "arm": "L7C2",
       "route": "thunderhive",
       "seconds": 1200,
-      "n": 17,
-      "credits": 1722
+      "n": 27,
+      "credits": 1814
     },
     {
       "arm": "L7C2",
       "route": "thunderhive",
       "seconds": 1500,
-      "n": 15,
-      "credits": 2335
+      "n": 23,
+      "credits": 2367
     },
     {
       "arm": "L7C2",
       "route": "thunderhive",
       "seconds": 1800,
-      "n": 10,
-      "credits": 3057.0
+      "n": 15,
+      "credits": 3111
     },
     {
       "arm": "L7C2",
@@ -16044,46 +21528,54 @@
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 900,
-      "n": 11,
-      "credits": 3404
+      "n": 29,
+      "credits": 3195
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 1200,
-      "n": 11,
-      "credits": 4472
+      "n": 29,
+      "credits": 4404
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 1500,
-      "n": 11,
-      "credits": 5977
+      "n": 29,
+      "credits": 5738
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 1800,
-      "n": 11,
-      "credits": 7805
+      "n": 29,
+      "credits": 7509
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 2400,
-      "n": 10,
-      "credits": 12202.5
+      "n": 28,
+      "credits": 13004.0
     },
     {
       "arm": "L7C2",
       "route": "blastwheel",
       "seconds": 3600,
-      "n": 1,
-      "credits": 26754
+      "n": 4,
+      "credits": 27275.5
     }
   ],
   "media": [
+    {
+      "title": "最终固定包 · 爆裂刃环普通零改装 31 分钟原声完整记录",
+      "href": "../evidence/ordinary-30.mp4"
+    },
+    {
+      "title": "最终候选普通零改装局 · 完整页面、阶段选择与原声",
+      "href": "../evidence/ordinary-gate.mp4"
+    },
     {
       "title": "E3 预筛版 · 15 分钟前后原声实录",
       "href": "../evidence/preliminary-gate.webm"
@@ -16137,6 +21629,11 @@
       "sha256": "4b4e40b23b9bf094219d7cca664d44a733546f53ead41df923e29b2a95ec916d"
     },
     {
+      "title": "lostship-v070-round5-growth-preview.zip",
+      "href": "../packages/lostship-v070-round5-growth-preview.zip",
+      "sha256": "d4a8868b96f05dea8ed163d3c10e478d5b518457fc31f66cab2aae8a228f76fe"
+    },
+    {
       "title": "C0 第四阶段 L6 对照",
       "href": "../../quality-round4/packages/lostship-v070-round4-l6-cinematic.zip",
       "sha256": "a842eae61b70cb3692b29f48a4e9cc9790242549f14633e941d74518585fa624"
@@ -16168,6 +21665,18 @@
       "href": "../evidence/ordinary-r2-stage-900.png"
     },
     {
+      "title": "最终固定包 · 爆裂刃环普通零改装局 15:00",
+      "href": "../evidence/ordinary-blastwheel-stage-900.png"
+    },
+    {
+      "title": "爆裂刃环普通局保留原武装进入无尽",
+      "href": "../evidence/ordinary-blastwheel-entered-endless.png"
+    },
+    {
+      "title": "已开放强化位的候选 · 实际选卡界面，预装 QA 档",
+      "href": "../evidence/growth-access-actual.png"
+    },
+    {
       "title": "实际渲染固定镜头 · 瓦片边缘修正前",
       "href": "../evidence/tile-before.png"
     },
@@ -16178,6 +21687,10 @@
     {
       "title": "最终候选 · 普通档船体失守",
       "href": "../evidence/fast-standard-fail-actual-180.png"
+    },
+    {
+      "title": "60 分钟后保存并恢复 · 预装压力档",
+      "href": "../evidence/final-pressure-restored-3600.png"
     },
     {
       "title": "20 分钟 · 最终候选预装压力档",
@@ -16194,6 +21707,10 @@
     {
       "title": "40 分钟 · 最终候选预装压力档",
       "href": "../evidence/final-pressure-actual-2400.png"
+    },
+    {
+      "title": "60 分钟 · 最终候选预装压力档",
+      "href": "../evidence/final-pressure-actual-3600.png"
     },
     {
       "title": "雷暴蜂群 · 普通档实际取得",

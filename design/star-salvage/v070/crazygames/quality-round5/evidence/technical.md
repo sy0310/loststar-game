@@ -11,10 +11,14 @@
 | 失守与重开 | 在最终规则普通入口零改装开局，原生时钟通过固定站位的弱策略打到失守。正常 UI 结算，独立于通过样本。 |
 | 固定 ZIP | 两套最终首页使用相同战斗、存档、数值及素材索引字节。构建清单记录版本、被用作基线的不可变 ZIP、源文件哈希。正式 ZIP 的 QA 开关关闭。 |
 | 背景 | `r2` 渲染修正覆盖奇数高度瓦片的半像素接缝。实际浏览器固定镜头的接缝邻域亮度差从 4.60 降至 1.90。源码逐字节反向比对确认差异限于背景的缩放步长。 |
+| 高等级修复 | 36 个实际命中和修复的受控组合。最高维修舱与 3 级永久装甲试验中，L7C2 20 秒恢复 18 点，L7D 恢复 14.4 点。防弹频次、实际生命变化和各等级均有原始记录。 |
+| CI | 固定候选归档提交的 Draft PR 工作流五个作业全部通过。后续证据和选位实验按同一 Draft 的检查提交记录。 |
 | 设备与人工 | 真实手机和真实低配置设备 BLOCKED。人工听感、主创签收、两位独立评审、十人盲测待安排。 |
 
-[最终固定包 Chrome 验证](chrome-r3.json) · [Edge 普通入口](edge-smoke.json) · [WebKit 普通入口](webkit-regression.json) · [Safari WebDriver 返回](safari-regression.json) · [六把预约武器及旧档](starter-regression.json) · [边界与纪录核心检查](core-checks.json)
+[最终固定包 Chrome 验证](chrome-r3.json) · [Edge 普通入口](release-r3-edge.json) · [WebKit 普通入口](release-r3-webkit.json) · [Safari WebDriver 返回](safari-regression.json) · [六把预约武器及旧档](starter-regression.json) · [边界与纪录核心检查](core-checks.json)
 
 [背景实机像素测量](background-tile-joint.json) · [渲染改动等价性](visual-only.json) · [榜单显示改动等价性](board-display-equivalence.json) · [包内文件和 SHA-256](../packages/index.json)
 
-录像中的模式状态以实际游戏钟为准。Canvas 原声录像采集实际战斗图层。阶段选择、完整 HUD 和个人纪录使用同次浏览器运行的页面截图独立核对。
+录像中的模式状态以实际游戏钟为准。完整长局保留 Canvas 与游戏混音。15 分钟阶段短片采集同一普通对局的完整浏览器页面与游戏混音，包含选择按钮、继续后的 HUD 和实际战斗。
+
+[完整页面原声阶段实录](ordinary-gate.mp4) · [31 分钟原声长局](ordinary-30.mp4) · [音视频轨与 SHA-256](media-verification.json) · [真实 25 分钟武器攻击数据](late-weapon-previews.json) · [防御组合数据](defense-proof.json) · [固定候选的 CI 结果](ci-candidate.json)

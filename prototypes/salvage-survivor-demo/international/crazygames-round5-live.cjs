@@ -94,7 +94,8 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
         pickups:g.pickups.length,particles:g.particles.length,metrics:g.metrics.events.length},
       memory:performance.memory?.usedJSHeapSize || null,
       sound:{context:a.contextState,unlocked:a.unlocked,muted:a.settings.muted,played:a.played,
-        musicStarts:a.externalMusic?.mediaStarts}, wall:(performance.now()-began)/1000};
+        musicStarts:a.externalMusic?.mediaStarts,activeVoices:a.activeVoices,maxSfx:a.maxSfx,
+        maxTotalVoices:a.maxTotalVoices,voiceDrops:a.voiceDrops,limits:a.limits}, wall:(performance.now()-began)/1000};
     if (!full) return row;
     cancelAnimationFrame(window.r5LiveRaf);
     clearInterval(window.r5LivePilot);
@@ -273,7 +274,7 @@ async function main(){
     }
     report.after=await page.evaluate(()=>({profile:SurvivorDemo.profile(),result:SurvivorDemo.store()?.lastResult}));
     if (gateCapture) report.gateCapture=await gateCapture;
-    const completed=smoke ? report.end.time>=cap && report.end.mode==="play"
+    const completed=smoke ? report.end.time>=cap && ["play","upgrade"].includes(report.end.mode)
       : weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
       : goalFusion ? report.end.fused[goalFusion]&&report.fusionAttack?.damage>0
       : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
