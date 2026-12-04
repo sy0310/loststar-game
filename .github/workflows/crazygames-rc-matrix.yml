@@ -1,0 +1,57 @@
+name: CrazyGames RC model evidence
+on:
+  push:
+    branches: ['codex/crazygames-v070-relaunch']
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc/experiments/*.json'
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.8.2'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Replay changed cohort on the pinned fifth-stage package
+        env:
+          RC_SHARD: ${{ matrix.shard }}
+          RC_PREVIOUS: ${{ github.event.before }}
+          RC_WORKERS: 4
+        run: |
+          set -euo pipefail
+          experiment_root=design/star-salvage/v070/crazygames
+          mkdir -p rc-results
+          unzip -q "$experiment_root/quality-round5/packages/lostship-v070-round5-candidate-cinematic.zip" -d rc-input
+          git diff --name-only --diff-filter=AM "$RC_PREVIOUS" HEAD -- "$experiment_root/quality-rc/experiments" |
+          while IFS= read -r plan; do
+            case "$plan" in *.json) ;; *) continue ;; esac
+            name="$(basename "$plan" .json)"
+            python3 - "$plan" rc-results/plan.json "$RC_SHARD" <<'PY'
+          import json, sys
+          plan, output, shard = sys.argv[1:]
+          with open(plan) as source:
+              jobs = json.load(source)[int(shard)::16]
+          with open(output, 'w') as destination:
+              json.dump(jobs, destination)
+          PY
+            node prototypes/salvage-survivor-demo/international/crazygames-rc-model.cjs rc-input rc-results/plan.json "rc-results/$name"
+            rm rc-results/plan.json
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc-model-${{ matrix.shard }}
+          path: rc-results/
+          if-no-files-found: error
+          retention-days: 14

@@ -102,6 +102,7 @@ function measure(g) {
 
 async function run(q, job, cap, hooks = {}) {
   const g = q.startModel(job.seed, job.starter ? { launchPlan:{weapon:job.starter} } : {});
+  hooks.prepare?.(q,g);
   const random = pickerRng(job.seed);
   const route = routes.find(({id})=>id===job.route);
   const decisions = [];

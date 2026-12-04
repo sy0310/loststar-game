@@ -133,4 +133,5 @@ async function main() {
   await new Promise(resolve=>log.end(resolve));
   assert.equal(done,jobs.length);
 }
-(isMainThread?main():worker()).catch(error=>{console.error(error);process.exitCode=1;});
+module.exports={auditDamage,hooksFor};
+if (require.main===module) (isMainThread?main():worker()).catch(error=>{console.error(error);process.exitCode=1;});

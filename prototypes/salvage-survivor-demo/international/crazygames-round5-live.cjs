@@ -16,6 +16,7 @@ const prepared=kind==="prepared";
 const goalFusion=process.env.R5_FUSION_EVIDENCE==="1" && !prepared ? routeName : null;
 const weak=process.env.R5_WEAK_PILOT==="1" && !prepared;
 const smoke=process.env.R5_SMOKE_ONLY==="1" && !prepared && cap<=90;
+const growthAware=process.env.RC_GROWTH_PILOT==="1";
 const preparedFrom=Number(process.env.R5_PREPARED_FROM || 0);
 const throttle=Number(process.env.R5_CPU_THROTTLE || 1);
 assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<900 && (!preparedFrom || prepared));
@@ -25,9 +26,9 @@ const arsenal=["cannon","drone","arc","missile","blade","prism","gravity"];
 const affinity=Object.fromEntries(routes.flatMap(({actives,passives})=>actives.map((id,i)=>[passives[i],id])));
 const script=[choose,pressure,routeScore,steer,aware,defense,select].map(f=>f.toString()).join("\n");
 
-function setup({script,route,viewport,arsenal,affinity,inputDirections,recording,weak}) {
+function setup({script,route,viewport,arsenal,affinity,inputDirections,recording,weak,growthAware}) {
   const pilot=new Function("weapons","affinity",script+"\nreturn {move:aware,card:select}")(arsenal,affinity);
-  const events=[], frames=[], gaps=[], tasks=[];
+  const events=[], frames=[], gaps=[], tasks=[], growthDecisions=[];
   let aim=-1, nextAt=0, keys=[], lastStamp, previousMode, lastAlive=0;
   const began=performance.now();
   let observeTasks;
@@ -74,9 +75,16 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
         focus.value=route.actives[0];
         focus.dispatchEvent(new Event("change",{bubbles:true}));
       }else{
-        const index=weak ? 0 : pilot.card("dynamic",g,"mixed",()=>0,route);
+        const specialty=growthAware && g.p.hp/g.p.maxhp>=.38 && g.presented.findIndex(card=>card.id==="r5Tune-"+route.id);
+        const growth=growthAware && g.p.hp/g.p.maxhp>=.38 && g.presented.findIndex(card=>card.kind==="r5Growth");
+        const index=weak ? 0 : specialty!==false && specialty>=0 ? specialty : growth!==false && growth>=0 ? growth
+          : pilot.card("dynamic",g,"mixed",()=>0,route);
         const card=document.querySelector('[data-pick="'+index+'"]');
-        if(card && !card.disabled) card.click();
+        if(card && !card.disabled) {
+          const candidates=g.presented.filter(option=>option.kind==="r5Growth").map(option=>option.id);
+          if(candidates.length) growthDecisions.push({time:g.time,level:g.level,candidates,chosen:g.presented[index].id});
+          card.click();
+        }
       }
     } else if(g.mode==="play" && g.time>=nextAt){
       aim=weak ? 8 : pilot.move(g,aim,true,{...viewport,hudTop:105});
@@ -103,7 +111,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
     input([]);
     const sorted=[...frames].sort((a,b)=>a-b), p=n=>sorted[Math.floor((sorted.length-1)*n)];
     const during=gaps.map(item=>({...item,near:events.filter(e=>Math.abs(e[2]/1000-item.wall)<.18)}));
-    return {...row,events,gaps:during,tasks,navigationOffset:began,lastAlive,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),
+    return {...row,events,gaps:during,tasks,growthDecisions,navigationOffset:began,lastAlive,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),
       frames:frames.length,fps:1000/(frames.reduce((a,b)=>a+b,0)/frames.length),
       over50:gaps.length,over100:gaps.filter(x=>x.gap>100).length,over250:gaps.filter(x=>x.gap>250).length};
   };
@@ -137,7 +145,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
 async function main(){
   fs.mkdirSync(out);
   const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
-    clockRate:1,requested:cap,prepared,preparedFrom,weak,smoke,viewport,seed,route:routeName,goalFusion,throttle,rows:[],errors:[],
+    clockRate:1,requested:cap,prepared,preparedFrom,weak,smoke,viewport,seed,route:routeName,goalFusion,growthAware,throttle,rows:[],errors:[],
     host:{model:os.cpus()[0]?.model,logicalCpus:os.cpus().length,memoryBytes:os.totalmem()}};
   const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
@@ -203,7 +211,13 @@ async function main(){
         .includes(item.name)).map(item=>[item.name,item.value])),
         processes:cpu.processInfo.map(item=>({type:item.type,id:item.id,cpuTime:item.cpuTime}))};
     }
-    await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording,weak});
+    await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording,weak,growthAware});
+    async function flushFilm(){
+      if(!sink) return;
+      await page.evaluate(()=>r5StopFilm());
+      await new Promise((resolve,reject)=>sink.end(e=>e?reject(e):resolve()));
+      sink=null;
+    }
     const gateCapture=process.env.R5_GATE_CAPTURE==="1" ?
       require("./crazygames-round5-gate-film.cjs").captureGate(page,path.join(out,"gate-film"))
         .catch(error=>({status:"FAIL",error:String(error)})) : null;
@@ -233,7 +247,7 @@ async function main(){
       if (goalFusion && row.fused[goalFusion]) {
         await page.waitForFunction(id=>{
           const g=SurvivorDemo.state();
-          return g.mode==="results" || (g.metrics.shots[id] > 0 && g.metrics.damage[id] > 0);
+          return g.mode==="results" || g.metrics.damage[id] > 0;
         },goalFusion,{timeout:30000,polling:200});
         const attack=await page.evaluate(id=>{
           const {time,metrics}=SurvivorDemo.state();
@@ -247,6 +261,7 @@ async function main(){
     }
     report.end=await page.evaluate(()=>r5LiveRead(true));
     if (prepared && report.end.time>=3600 && report.end.mode==="play") {
+      await flushFilm();
       const t=Date.now();
       await page.keyboard.press("p");
       await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="pause" && !SurvivorDemo.saving());
@@ -280,10 +295,7 @@ async function main(){
       : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
     report.status=completed&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
     save();
-    if (sink){
-      await page.evaluate(()=>r5StopFilm());
-      await new Promise((resolve,reject)=>sink.end(e=>e?reject(e):resolve()));
-    }
+    await flushFilm();
     assert.equal(report.status,"PASS");
   }catch(error){report.status="FAIL";report.error=String(error);save();throw error;}
   finally{await browser.close();}

@@ -296,6 +296,15 @@ jobs:
         run: |
           python3 design/star-salvage/v0610/test-materials/art/verify.py
           node prototypes/salvage-survivor-demo/tests/verify-v0610-evidence.cjs
+      - name: Verify CrazyGames RC frozen packages and late-rule contracts
+        if: hashFiles('design/star-salvage/v070/crazygames/quality-rc/packages/SHA256SUMS') != ''
+        run: |
+          task_rc_root=design/star-salvage/v070/crazygames
+          python3 "$task_rc_root/quality-rc/package.py" --verify
+          task_rc_test="$(mktemp -d)"
+          unzip -q "$task_rc_root/quality-rc/packages/lostship-v070-rc1.zip" -d "$task_rc_test/rc"
+          unzip -q "$task_rc_root/quality-round5/packages/lostship-v070-round5-candidate-cinematic.zip" -d "$task_rc_test/base"
+          node prototypes/salvage-survivor-demo/international/crazygames-rc-test.cjs "$task_rc_test/rc" "$task_rc_test/base" "$task_rc_test/core.json"
       - name: Use Ubuntu archive for browser dependencies
         run: |
           sudo python3 - <<'PY'
