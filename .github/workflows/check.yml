@@ -305,6 +305,10 @@ jobs:
           unzip -q "$task_rc_root/quality-rc/packages/lostship-v070-rc1.zip" -d "$task_rc_test/rc"
           unzip -q "$task_rc_root/quality-round5/packages/lostship-v070-round5-candidate-cinematic.zip" -d "$task_rc_test/base"
           node prototypes/salvage-survivor-demo/international/crazygames-rc-test.cjs "$task_rc_test/rc" "$task_rc_test/base" "$task_rc_test/core.json"
+          task_rc2_contract=prototypes/salvage-survivor-demo/international/crazygames-rc2-contract.cjs
+          if test -f "$task_rc2_contract"; then
+            node "$task_rc2_contract" "$task_rc_test/rc" "$task_rc_test/rc2-contract.json"
+          fi
       - name: Use Ubuntu archive for browser dependencies
         run: |
           sudo python3 - <<'PY'
