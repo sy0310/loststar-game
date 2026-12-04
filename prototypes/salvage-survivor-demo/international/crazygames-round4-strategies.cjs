@@ -35,7 +35,7 @@ function select(strategy, g, policy, random, route) {
   return index;
 }
 
-function aware(g, previous, collect, view) {
+function aware(g, previous, collect, view, forecast) {
   if (g.time < 300) return steer(g,previous,collect,view);
   const p = g.p;
   const health = p.hp/p.maxhp;
@@ -45,7 +45,8 @@ function aware(g, previous, collect, view) {
     Math.abs(enemy.x-p.x)<330 && Math.abs(enemy.y-p.y)<330);
   const shots = g.enemyShots.filter(shot=>shot.t>0 && local(shot));
   const areas = g.hazards.filter(local);
-  const samples = [.18,.36,.59];
+  const samples = forecast?.samples || [.18,.36,.59];
+  const shipSpeed = forecast ? forecast.shipSpeed : p.speed;
   let heal, scrap, opponent;
   let healD=240, scrapD=110, oppD=Infinity;
   for (const item of g.pickups) {
@@ -62,17 +63,20 @@ function aware(g, previous, collect, view) {
   const threats = enemies.map(enemy => {
     const heading=enemy.charge>0 ? enemy.chargeAngle : Math.atan2(p.y-enemy.y,p.x-enemy.x);
     const speed=enemy.charge>0?350:(enemy.speed||0)*(enemy.recovery>0?.52:1.12);
-    return {vx:Math.cos(heading)*speed,vy:Math.sin(heading)*speed,enemy};
+    return {vx:Math.cos(heading)*speed,vy:Math.sin(heading)*speed,enemy,
+      positions:forecast?.enemy(enemy)};
   });
   let best=Infinity, direction=0;
   for (let i=0;i<9;i++) {
     const heading=i*Math.PI/4;
-    const vx=i===8?0:Math.cos(heading)*p.speed, vy=i===8?0:Math.sin(heading)*p.speed;
+    const vx=i===8?0:Math.cos(heading)*shipSpeed, vy=i===8?0:Math.sin(heading)*shipSpeed;
     let risk=0;
-    for (const dt of samples) {
+    for (const [sample,dt] of samples.entries()) {
       const x=p.x+vx*dt,y=p.y+vy*dt;
-      for (const {enemy,vx:evx,vy:evy} of threats) {
-        const gap=Math.hypot(x-enemy.x-evx*dt,y-enemy.y-evy*dt)-enemy.radius;
+      for (const {enemy,vx:evx,vy:evy,positions} of threats) {
+        const gap=positions
+          ? Math.hypot(x-positions[sample].x,y-positions[sample].y)-enemy.radius
+          : Math.hypot(x-enemy.x-evx*dt,y-enemy.y-evy*dt)-enemy.radius;
         if (gap<19) risk+=2500+(19-gap)*28;
         else risk+=55*(40/Math.max(19,gap))**2;
       }

@@ -4,6 +4,7 @@ on:
     branches: ['codex/crazygames-v070-relaunch']
     paths:
       - 'design/star-salvage/v070/crazygames/quality-rc/experiments/*.json'
+      - 'design/star-salvage/v070/crazygames/quality-rc2/experiments/*.json'
 permissions:
   contents: read
 jobs:
@@ -32,8 +33,7 @@ jobs:
           set -euo pipefail
           experiment_root=design/star-salvage/v070/crazygames
           mkdir -p rc-results
-          unzip -q "$experiment_root/quality-round5/packages/lostship-v070-round5-candidate-cinematic.zip" -d rc-input
-          git diff --name-only --diff-filter=AM "$RC_PREVIOUS" HEAD -- "$experiment_root/quality-rc/experiments" |
+          git diff --name-only --diff-filter=AM "$RC_PREVIOUS" HEAD -- "$experiment_root/quality-rc/experiments" "$experiment_root/quality-rc2/experiments" |
           while IFS= read -r plan; do
             case "$plan" in *.json) ;; *) continue ;; esac
             name="$(basename "$plan" .json)"
@@ -45,7 +45,22 @@ jobs:
           with open(output, 'w') as destination:
               json.dump(jobs, destination)
           PY
-            node prototypes/salvage-survivor-demo/international/crazygames-rc-model.cjs rc-input rc-results/plan.json "rc-results/$name"
+            case "$plan" in
+              */quality-rc2/*)
+                if ! test -d rc2-input; then
+                  mkdir rc2-input
+                  unzip -q "$experiment_root/quality-rc/packages/lostship-v070-rc1.zip" -d rc2-input/EG2R
+                  unzip -q "$experiment_root/quality-rc/packages/lostship-v070-rc1-backup-eg2.zip" -d rc2-input/EG2
+                fi
+                node prototypes/salvage-survivor-demo/international/crazygames-rc2-model.cjs rc2-input rc-results/plan.json "rc-results/$name"
+                ;;
+              *)
+                if ! test -d rc-input; then
+                  unzip -q "$experiment_root/quality-round5/packages/lostship-v070-round5-candidate-cinematic.zip" -d rc-input
+                fi
+                node prototypes/salvage-survivor-demo/international/crazygames-rc-model.cjs rc-input rc-results/plan.json "rc-results/$name"
+                ;;
+            esac
             rm rc-results/plan.json
           done
       - uses: actions/upload-artifact@v4
