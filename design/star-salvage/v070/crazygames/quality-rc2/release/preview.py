@@ -1,10 +1,10 @@
 """Render two validated storefront previews from documented native gameplay exposures."""
+from argparse import ArgumentParser
 from pathlib import Path
 from hashlib import sha256
 import json
 import re
 import subprocess
-import sys
 
 HERE=Path(__file__).resolve().parent
 RATIO={'landscape':(1920,1080),'portrait':(1080,1620)}
@@ -40,10 +40,8 @@ def verify_intro(cover, output, geometry):
     return similarity
 
 
-def render(root, ratio, cuts, prefix):
+def render(root, ratio, cuts, cover, output):
     width,height=RATIO[ratio]
-    cover=HERE/f'battle-cover-{ratio}.png'
-    output=HERE/f'{prefix}battle-preview-{ratio}.mp4'
     geometry=f'scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height}'
     common='setsar=1,format=yuv420p,fps=30,setpts=PTS-STARTPTS'
     args=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-t',str(INTRO),'-i',str(cover)]
@@ -64,7 +62,7 @@ def render(root, ratio, cuts, prefix):
                 coverSha256=digest(cover),firstFrameSSIM=verify_intro(cover,output,geometry),**result)
 
 
-def main(root,t1=False):
+def main(root,t1=False,primary_dir=None):
     cuts=list(T1_CUTS if t1 else CUTS)
     prefix='t1-' if t1 else ''
     if t1:
@@ -80,9 +78,35 @@ def main(root,t1=False):
         shots.append(dict(original=name,scene=scene,start=offset,seconds=duration,sourceSha256=digest(root/name),
                           runtime=evidence['source']))
     assert len({shot['runtime'] for shot in shots})==1
-    info=dict(coverSeconds=INTRO,playbackSpeed=1,sources=shots,outputs=[render(root,ratio,cuts,prefix) for ratio in RATIO])
-    (HERE/(prefix+'previews.json')).write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
+    if t1:
+        package=json.loads((HERE.parent/'packages/index.json').read_text())[0]
+        build={key:value for key,value in package['build'].items() if key!='files'}
+        assert build['home']=='cinematic' and ordinary['build']==build
+        assert package['build']['files']['src/game.js']==shots[0]['runtime']
+    if primary_dir:
+        assert t1
+        output_dir=primary_dir
+        outputs=[render(root,ratio,cuts,output_dir/f'cover-{ratio}.png',
+                        output_dir/f'preview-{ratio}.mp4') for ratio in RATIO]
+        assert all(item['firstFrameSSIM']>.996 for item in outputs)
+        manifest='previews.json'
+    else:
+        output_dir=HERE
+        outputs=[render(root,ratio,cuts,HERE/f'battle-cover-{ratio}.png',
+                        HERE/f'{prefix}battle-preview-{ratio}.mp4') for ratio in RATIO]
+        manifest=prefix+'previews.json'
+    info=dict(coverSeconds=INTRO,playbackSpeed=1,sources=shots,outputs=outputs)
+    if primary_dir:
+        info.update(build=package['build']['version'],gamePackageSha256=package['sha256'])
+    (output_dir/manifest).write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),'--t1' in sys.argv[2:])
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('recordings',type=Path)
+    parser.add_argument('--t1',action='store_true')
+    parser.add_argument('--primary-dir',type=Path,help='Directory holding the original cover set')
+    args=parser.parse_args()
+    if args.primary_dir and not args.t1:
+        parser.error('--primary-dir requires --t1')
+    main(args.recordings,args.t1,args.primary_dir)

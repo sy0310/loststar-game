@@ -1,12 +1,14 @@
 # CrazyGames v0.7.0 · 阶段执行与验收
 
-2026-12-03 本地 G0／G1 切片已交付 Draft PR #6。原始送审包和概念原图已恢复并校验，三个横屏主舰档位与雷暴蜂群实机对照进入主创审核。下方各历史阶段的记录保留采集当时的状态。[最新交付](art-direction/DELIVERY.md) · [实机审核页](art-direction/review/index.html)
+2026-12-04 冻结 `0.7.0-rc2` 电影版，供桌面真人验收及 Basic Launch 准备。[当前交接](quality-rc2/basic-launch/README.md) · [电影版试玩与审核](quality-rc2/README.md)
+
+2026-12-03 本地 G0／G1 切片已交付 Draft PR #6。原始送审包和概念原图已恢复并校验，三个横屏主舰档位与雷暴蜂群实机对照进入主创审核。下方各历史阶段的记录保留采集当时的状态。[第一阶段交付](art-direction/DELIVERY.md) · [实机审核页](art-direction/review/index.html)
 
 四张设计板实机复查已更新独立候选，包含四融合、18 名敌方／访客、五段场景和完整界面原声。[完整候选与逐项对照](art-direction/FULL_ART_DELIVERY.md)
 
 第二阶段的两套首页、五个重制星域、分层 Boss 与成长实验已整理至独立候选。[第二阶段交付与对照](quality-round2/README.md)。
 
-这是实验分支，不是可提审版本。基线 PR #5 保留，微信/TapTap/主分支均不动。
+下方为早期实验记录，状态按采集时的证据保留。
 
 | 阶段 | 2026-12-03 实际结果 | 下一验收门 |
 |---|---|---|
@@ -71,7 +73,7 @@ A/B/C 使用同一评审表；每维0–5分，由至少两名独立评审基于
 - 只在正式门槛通过后按平台规则重提。Basic Launch 不启用广告；Full Launch 另接 SDK。不得承诺审核通过。
 
 
-## 2026-12-03 品质实施进展 · Q1/Q2（最新）
+## 2026-12-03 品质实施进展 · Q1/Q2（历史）
 
 **不是正式候选，不提交平台。** Q1 与 Q2 仅作用于 CrazyGames 原版解包后的实验副本。既有正式源码、微信、TapTap、原素材、平衡数据和存档规则未修改。真实截图来源：v0611/crazygames/after-desktop.jpg、v0611/after/wanderer-30s.png、wanderer-first-upgrade.png、result-affordable.png；后三项是历史移动版基线，不冒充新桌面实录。
 
