@@ -1,0 +1,255 @@
+/* Native Chromium, real RAF and audio. Prepared fixtures run in their own context. */
+const fs=require("node:fs");
+const path=require("node:path");
+const assert=require("node:assert/strict");
+const {createHash}=require("node:crypto");
+const {chromium}=require("@playwright/test");
+const {steer,inputDirections}=require("../tests/capture-v065.cjs");
+const {choose,pressure,routeScore,routes}=require("./crazygames-round2-growth-probe.cjs");
+const {aware,defense,select}=require("./crazygames-round4-strategies.cjs");
+const [url,out,routeName="ionbastion",seedText="92",capText="1200",kind="ordinary",recording="no"]=process.argv.slice(2);
+const route=routes.find(r=>r.id===routeName);
+const cap=Number(capText), seed=Number(seedText);
+assert(url && out && route && ["ordinary","prepared"].includes(kind));
+const prepared=kind==="prepared";
+const viewport=prepared?{width:1920,height:1080}:{width:1280,height:720};
+const arsenal=["cannon","drone","arc","missile","blade","prism","gravity"];
+const affinity=Object.fromEntries(routes.flatMap(({actives,passives})=>actives.map((id,i)=>[passives[i],id])));
+const script=[choose,pressure,routeScore,steer,aware,defense,select].map(f=>f.toString()).join("\n");
+
+function setup({script,route,viewport,arsenal,affinity,inputDirections,recording}) {
+  const pilot=new Function("weapons","affinity",script+"\nreturn {move:aware,card:select}")(arsenal,affinity);
+  const events=[], frames=[], gaps=[], tasks=[];
+  let aim=-1, nextAt=0, keys=[], lastStamp, previousMode, lastAlive=0;
+  const began=performance.now();
+  let observeTasks;
+  if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
+    observeTasks=new PerformanceObserver(list=>{
+      tasks.push(...list.getEntries().map(v=>[v.startTime,v.duration]));
+    });
+    observeTasks.observe({type:"longtask"});
+  }
+  function frame(stamp){
+    const mode=window.r5LiveMode, time=window.r5LiveTime;
+    if (lastStamp!==undefined && mode==="play") {
+      const gap=stamp-lastStamp;
+      frames.push(gap);
+      if (gap>50) gaps.push({wall:(stamp-began)/1000,time,gap});
+    }
+    lastStamp=stamp;
+    window.r5LiveRaf=requestAnimationFrame(frame);
+  }
+  window.r5LiveRaf=requestAnimationFrame(frame);
+  function input(next){
+    for(const key of keys.filter(key=>!next.includes(key)))
+      window.dispatchEvent(new KeyboardEvent("keyup",{key,bubbles:true}));
+    for(const key of next)
+      window.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true}));
+    keys=next;
+  }
+  window.r5LivePilot=setInterval(()=>{
+    const g=window.SurvivorQA?.state() || SurvivorDemo.state();
+    if (!g) return;
+    window.r5LiveMode=g.mode;
+    window.r5LiveTime=g.time;
+    if (g.mode!==previousMode) {
+      events.push([g.time,g.mode,performance.now()-began]);
+      previousMode=g.mode;
+    }
+    if (g.mode==="results") {
+      input([]);clearInterval(window.r5LivePilot);
+      return;
+    }
+    if(g.mode==="upgrade") {
+      const focus=document.querySelector("[data-growth-route]");
+      if(g.level>=3 && !g.round2Focus && focus && [...focus.options].some(o=>o.value===route.actives[0])){
+        focus.value=route.actives[0];
+        focus.dispatchEvent(new Event("change",{bubbles:true}));
+      }else{
+        const index=pilot.card("dynamic",g,"mixed",()=>0,route);
+        const card=document.querySelector('[data-pick="'+index+'"]');
+        if(card && !card.disabled) card.click();
+      }
+    } else if(g.mode==="play" && g.time>=nextAt){
+      aim=pilot.move(g,aim,true,{...viewport,hudTop:105});
+      input(inputDirections[aim]||[]);
+      nextAt=g.time+.35;
+      lastAlive=g.time;
+    }
+  },125);
+  window.r5LiveRead=full=>{
+    const g=window.SurvivorQA?.state() || SurvivorDemo.state(), a=SurvivorAudio.inspect();
+    const row={time:g.time,mode:g.mode,hull:g.p.hp,maxHull:g.p.maxhp,kills:g.kills,level:g.level,
+      credits:g.credits,bosses:g.metrics.killed.boss || 0,phase:g.r5.phase,tier:g.r5.tier,
+      active:g.active,passive:g.passive,evolved:g.evolved,fused:g.fused,upgrades:g.r5.upgrades,
+      entities:{enemies:g.enemy.length,shots:g.shots.length,hostile:g.enemyShots.length,
+        pickups:g.pickups.length,particles:g.particles.length,metrics:g.metrics.events.length},
+      memory:performance.memory?.usedJSHeapSize || null,
+      sound:{context:a.contextState,unlocked:a.unlocked,muted:a.settings.muted,played:a.played,
+        musicStarts:a.externalMusic?.mediaStarts}, wall:(performance.now()-began)/1000};
+    if (!full) return row;
+    cancelAnimationFrame(window.r5LiveRaf);
+    clearInterval(window.r5LivePilot);
+    observeTasks?.disconnect();
+    input([]);
+    const sorted=[...frames].sort((a,b)=>a-b), p=n=>sorted[Math.floor((sorted.length-1)*n)];
+    const during=gaps.map(item=>({...item,near:events.filter(e=>Math.abs(e[2]/1000-item.wall)<.18)}));
+    return {...row,events,gaps:during,tasks,lastAlive,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),
+      frames:frames.length,fps:1000/(frames.reduce((a,b)=>a+b,0)/frames.length),
+      over50:gaps.length,over100:gaps.filter(x=>x.gap>100).length,over250:gaps.filter(x=>x.gap>250).length};
+  };
+  if (recording!=="no"){
+    const canvas=document.querySelector("#game");
+    const video=canvas.captureStream(20).getVideoTracks()[0];
+    const audio=SurvivorAudio.recordingStream().getAudioTracks()[0];
+    const recorder=new MediaRecorder(new MediaStream([video,audio]),{
+      mimeType:"video/webm;codecs=vp8,opus",videoBitsPerSecond:330000,audioBitsPerSecond:64000});
+    let pending=Promise.resolve();
+    recorder.ondataavailable=e=>{
+      if (!e.data.size) return;
+      pending=pending.then(async()=>{
+        const reader=new FileReader();
+        const base64=await new Promise((resolve,reject)=>{
+          reader.onload=()=>resolve(reader.result.slice(reader.result.indexOf(";base64,")+8));
+          reader.onerror=reject;
+          reader.readAsDataURL(e.data);
+        });
+        await window.r5Write(base64);
+      });
+    };
+    window.r5StopFilm=()=>new Promise((resolve,reject)=>{
+      recorder.onstop=()=>pending.then(resolve,reject);
+      recorder.stop();
+    });
+    recorder.start(1200);
+  }
+}
+
+async function main(){
+  fs.mkdirSync(out);
+  const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
+    clockRate:1,requested:cap,prepared,viewport,seed,route:routeName,rows:[],errors:[]};
+  const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
+  const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
+    args:["--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding","--disable-background-timer-throttling"]});
+  let sink;
+  try {
+    const context=await browser.newContext({viewport,deviceScaleFactor:1});
+    await context.addInitScript(seed=>{
+      const native=crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues=values=>{
+        if(values instanceof Uint32Array && values.length===1){ values[0]=seed; return values; }
+        return native(values);
+      };
+    },seed);
+    const page=await context.newPage();
+    page.on("pageerror",error=>report.errors.push(error.message));
+    const src=await context.request.get(new URL("src/game.js",url).href);
+    assert(src.ok());
+    report.source=createHash("sha256").update(await src.body()).digest("hex");
+    if(prepared) await page.route("**/src/game.js",async request=>{
+      const response=await request.fetch();
+      const body=await response.text();
+      await request.fulfill({response,body:body.replace("const QA = false;","const QA = true;")});
+    });
+    if (recording!=="no"){
+      sink=fs.createWriteStream(path.join(out,"combat.webm"),{flags:"wx"});
+      await page.exposeFunction("r5Write",chunk=>new Promise((resolve,reject)=>
+        sink.write(Buffer.from(chunk,"base64"),e=>e?reject(e):resolve())));
+    }
+    await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
+    await page.waitForFunction(()=>window.SurvivorDemo?.ready(),null,{timeout:120000});
+    report.build=await page.evaluate(()=>SurvivorBuild);
+    report.browser=browser.version();
+    await page.locator("#startBtn").click();
+    await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="play" && !SurvivorDemo.saving(),null,{timeout:120000});
+    if (prepared) await page.evaluate(async routes=>{
+      const q=SurvivorQA;
+      const game=q.state();
+      game.persisted=false;
+      game.active={};
+      for (const r of routes) {
+        for (let i=0;i<2;i++) {
+          for(let rank=1;rank<=5;rank++) { q.pick(r.actives[i]);q.pick(r.passives[i]); }
+          if(!q.reward(true)||!q.pick(r.evolutions[i])) throw Error("Prepared evolution failed");
+        }
+        if(!q.reward(true)||!q.pick(r.id)) throw Error("Prepared fusion failed");
+      }
+      // The endurance fixture has surplus hull so renderer/load limits are observable at minute 60.
+      game.p.maxhp=50000;game.p.hp=50000;
+      game.persisted=true;
+      if(!await q.save()) throw Error("Prepared test save failed");
+    },[routes[3],routes[0],routes[2]]);
+    const pageProfile=await context.newCDPSession(page);
+    await pageProfile.send("Performance.enable");
+    const browserProfile=await browser.newBrowserCDPSession();
+    async function profile(){
+      const {metrics}=await pageProfile.send("Performance.getMetrics");
+      const cpu=await browserProfile.send("SystemInfo.getProcessInfo").catch(()=>({processInfo:[]}));
+      return {timers:Object.fromEntries(metrics.filter(item=>["TaskDuration","ScriptDuration","LayoutDuration","JSHeapUsedSize"]
+        .includes(item.name)).map(item=>[item.name,item.value])),
+        processes:cpu.processInfo.map(item=>({type:item.type,id:item.id,cpuTime:item.cpuTime}))};
+    }
+    await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording});
+    let gate=false;
+    for(const target of [10,60,180,300,600,900,1200,1500,1800,2400,3600,cap].filter((n,i,a)=>n<=cap&&a.indexOf(n)===i)){
+      await page.waitForFunction(({target,gate})=>{
+        const g=window.SurvivorQA?.state() || SurvivorDemo.state();
+        return g.time>=target || g.mode==="results" || !gate&&g.mode==="r5Gate";
+      },{target,gate},{polling:500,timeout:480000});
+      let row=await page.evaluate(()=>r5LiveRead(false));
+      if (!gate && row.mode==="r5Gate") {
+        report.gate=row;save();
+        await page.screenshot({path:path.join(out,"stage-900.png"),timeout:15000});
+        await page.locator("#r5Continue").click();
+        await page.waitForFunction(()=>SurvivorDemo.state()?.r5?.phase==="endless" && !SurvivorDemo.saving());
+        gate=true;
+        row=await page.evaluate(()=>r5LiveRead(false));
+        await page.screenshot({path:path.join(out,"entered-endless.png"),timeout:15000});
+      }
+      row.profile=await profile();
+      report.rows.push(row);save();
+      console.log(kind,target,row.mode,row.time.toFixed(1),row.hull,Object.keys(row.fused));
+      if ([1200,1500,1800,2400,3600].includes(target)||row.mode==="results")
+        await page.screenshot({path:path.join(out,"actual-"+target+".png"),timeout:12000}).catch(()=>{});
+      if(row.mode==="results")break;
+    }
+    report.end=await page.evaluate(()=>r5LiveRead(true));
+    if (prepared && report.end.time>=3600 && report.end.mode==="play") {
+      const t=Date.now();
+      await page.keyboard.press("p");
+      await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="pause" && !SurvivorDemo.saving());
+      const stored=await page.evaluate(()=>SurvivorDemo.store().active);
+      const pauseMs=Date.now()-t;
+      const resume=Date.now();
+      await page.reload({waitUntil:"domcontentloaded"});
+      await page.waitForFunction(()=>window.SurvivorDemo?.ready());
+      await page.locator("#continueBtn").click();
+      await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="play" && !SurvivorDemo.saving());
+      const after=await page.evaluate(()=>({time:SurvivorDemo.state().time,phase:SurvivorDemo.state().r5.phase,
+        id:SurvivorDemo.store().active?.id}));
+      assert.equal(after.id,stored.id);
+      assert.equal(after.phase,"endless");
+      assert(after.time>=3600 && stored.snapshot.game.time>=3600);
+      report.longSave={pauseMs,resumeMs:Date.now()-resume,time:after.time,id:after.id,
+        bytes:Buffer.byteLength(JSON.stringify(stored.snapshot))};
+      await page.screenshot({path:path.join(out,"restored-3600.png"),timeout:15000});
+    }
+    if(report.end.mode==="play" || report.end.mode==="upgrade") {
+      if(report.end.mode==="upgrade") await page.locator("#upgradeList [data-pick]").first().click();
+      await page.keyboard.press("p");
+      await page.locator("#leaveBtn").evaluate(button=>{button.click();button.click();});
+      await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="results" && !SurvivorDemo.saving());
+    }
+    report.after=await page.evaluate(()=>({profile:SurvivorDemo.profile(),result:SurvivorDemo.store()?.lastResult}));
+    report.status=report.end.time>=cap&&gate&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
+    save();
+    if (sink){
+      await page.evaluate(()=>r5StopFilm());
+      await new Promise((resolve,reject)=>sink.end(e=>e?reject(e):resolve()));
+    }
+    assert.equal(report.status,"PASS");
+  }catch(error){report.status="FAIL";report.error=String(error);save();throw error;}
+  finally{await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

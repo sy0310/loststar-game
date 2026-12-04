@@ -62,6 +62,12 @@ async function createModel(sourceFiles = {}, { width = 390, height = 844, native
     document: {
       getElementById: element,
       querySelector: element,
+      createElement: tag => {
+        const id=Symbol(tag);
+        const pageElement=element(id);
+        elements.delete(id);
+        return pageElement;
+      },
       addEventListener() {},
       hidden: false,
     },

@@ -1,0 +1,171 @@
+/* Real Chromium storage regression. The test fixture is injected in one isolated context. */
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const {chromium}=require("@playwright/test");
+const {ruleset}=require("./crazygames-round5-board.cjs");
+const [url,out]=process.argv.slice(2);
+assert(url&&out);
+const observe=()=>({run:SurvivorDemo.store().active?.id,profile:SurvivorDemo.profile(),
+  g:SurvivorDemo.state(),lastResult:SurvivorDemo.store().lastResult});
+const wait=(page,condition,arg)=>page.waitForFunction(condition,arg,{timeout:25000,polling:100});
+const fixture=`
+  window.R5BoundaryFixture = {
+    prepare(time, hull, credits) {
+      g.time=time;
+      g.p.hp=hull;
+      g.p.inv=0;
+      g.credits=credits;
+      g.enemy=[];
+      g.shots=[];
+      g.enemyShots=[];
+      g.hazards=[];
+      g.spawnTime=20;
+      g.milestoneSeen=B.showcase.milestones.map(m=>m.type+":"+m.at);
+      lastFrame=performance.now();
+    },
+    snapshot:captureSnapshot,
+    check:validateSnapshot,
+    update,
+    damage:damageShip,
+    continue:r5Continue,
+    giveUpgrade:()=>levelUp(),
+    collision:()=>{const target=spawnEnemy("skimmer"); target.x=g.p.x; target.y=g.p.y; target.speed=0;},
+  };
+`;
+
+async function main(){
+  fs.mkdirSync(out);
+  const result={scope:"Production HTTP, Chrome and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",cases:[]};
+  const errors=[];
+  const browser=await chromium.launch({channel:"chrome",args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"],ignoreDefaultArgs:["--mute-audio"]});
+  const snap=()=>fs.writeFileSync(path.join(out,"browser.json"),JSON.stringify(result,null,2)+"\n");
+  try {
+    const normal=await browser.newContext({viewport:{width:1280,height:720}});
+    const clean=await normal.newPage();
+    clean.on("pageerror",e=>errors.push(e.message));
+    await clean.goto(url,{waitUntil:"domcontentloaded"});
+    await wait(clean,()=>window.SurvivorDemo?.ready());
+    assert.equal(await clean.evaluate(()=>!!window.SurvivorQA || !!window.R5BoundaryFixture),false);
+    await clean.locator("#r5Records").click();
+    await clean.locator("#r5NoRecord").waitFor();
+    await clean.locator("#r5BoardBack").click();
+    await clean.locator("#startBtn").click();
+    await wait(clean,()=>window.SurvivorDemo.state()?.mode==="upgrade");
+    const first=await clean.evaluate(observe);
+    assert(first.g.time<60 && first.g.kills>0);
+    result.cases.push({case:"ordinary new save and first card with an empty local board",time:first.g.time,kills:first.g.kills});
+    await normal.close();
+
+    const context=await browser.newContext({viewport:{width:1280,height:720}});
+    const page=await context.newPage();
+    page.on("pageerror",e=>errors.push(e.message));
+    const route = async request=>{
+      const response=await request.fetch();
+      const source=await response.text();
+      assert(source.includes("  if (QA)\n    window.SurvivorQA"));
+      await request.fulfill({response,body:source.replace("  if (QA)\n    window.SurvivorQA",fixture+"  if (QA)\n    window.SurvivorQA")});
+    };
+    await page.route("**/src/game.js",route);
+    const open=()=>page.goto(url,{waitUntil:"domcontentloaded"});
+    const ready=()=>wait(page,()=>window.SurvivorDemo?.ready() && !SurvivorDemo.saving());
+    const mode=x=>wait(page,m=>SurvivorDemo.state()?.mode===m && !SurvivorDemo.saving(),x);
+    const begin=async()=>{await page.locator("#startBtn").click();await mode("play");};
+    await open();
+    await ready();
+    await begin();
+    await page.evaluate(()=>{
+      R5BoundaryFixture.prepare(899.99,64,27);
+      R5BoundaryFixture.giveUpgrade();
+    });
+    await mode("upgrade");
+    const beforeChoice=await page.evaluate(observe);
+    await page.reload({waitUntil:"domcontentloaded"}); await ready();
+    await page.locator("#continueBtn").click();
+    await mode("upgrade");
+    assert.deepEqual((await page.evaluate(observe)).g.presented,beforeChoice.g.presented);
+    await page.locator("#upgradeList [data-pick]").first().click();
+    await mode("r5Gate");
+    const gate=await page.evaluate(observe);
+    assert.equal(gate.g.time,900);
+    assert.equal(gate.g.p.hp,64);
+    assert.equal(gate.profile.credits,0);
+    assert.equal(gate.g.credits,27);
+    assert.equal(gate.profile.voyages.entries.length,1);
+    const layouts=[];
+    for (const [width,height] of [[821,462],[907,510],[1280,720],[1920,1080],[390,844]]) {
+      await page.setViewportSize({width,height});
+      const box=await page.locator("#r5Gate").boundingBox();
+      assert(box.x>=-1 && box.y>=-1 && box.x+box.width<=width+1 && box.y+box.height<=height+1,JSON.stringify({width,height,box}));
+      layouts.push({width,height,gate:box});
+      if (width===1280 || width===821) await page.screenshot({path:path.join(out,"gate-"+width+".png")});
+    }
+    await page.setViewportSize({width:1280,height:720});
+    result.cases.push({case:"gate fits the five requested viewports",layouts});
+    await page.reload({waitUntil:"domcontentloaded"}); await ready();
+    await page.locator("#continueBtn").click();
+    await mode("r5Gate");
+    assert.equal((await page.evaluate(observe)).run,gate.run);
+    await page.locator("#r5Continue").evaluate(button=>{button.click();button.click();});
+    await mode("play");
+    const endless=await page.evaluate(observe);
+    assert.equal(endless.run,gate.run);
+    assert.equal(endless.g.r5.phase,"endless");
+    assert.equal(endless.g.p.hp,gate.g.p.hp);
+    assert.deepEqual(endless.g.active,gate.g.active);
+    assert.equal(endless.profile.credits,0);
+    await page.screenshot({path:path.join(out,"entered-fixture.png")});
+    await page.keyboard.press("p"); await mode("pause");
+    await page.reload({waitUntil:"domcontentloaded"}); await ready();
+    await page.locator("#continueBtn").click(); await mode("play");
+    await page.evaluate(()=>{
+      R5BoundaryFixture.prepare(1199.99,64,27);
+    });
+    await wait(page,()=>SurvivorDemo.state().time>=1200.05);
+    const later=await page.evaluate(observe);
+    assert(later.g.r5.tier>=2);
+    await page.keyboard.press("p"); await mode("pause");
+    await page.locator("#leaveBtn").evaluate(button=>{button.click();button.click();});
+    await mode("results");
+    let settled=await page.evaluate(observe);
+    assert.equal(settled.profile.credits,27);
+    assert.equal(settled.profile.runs,1);
+    assert.deepEqual(settled.profile.voyages.entries.map(row=>row.mode).sort(),["endless","standard"]);
+    assert.equal(settled.lastResult.voyage.standard.time,900);
+    result.cases.push({case:"persisted 899.99 choice, 900 gate, continuation and post-20-minute return",laps:1,
+      sameRun:gate.run===endless.run,credits:settled.profile.credits,threat:later.g.r5.tier});
+    await page.locator("#r5ResultRecords").click();
+    await page.locator("#r5BoardMode").selectOption("endless");
+    await wait(page,()=>document.querySelectorAll("#r5Scores tr").length===1);
+    await page.screenshot({path:path.join(out,"records-fixture.png")});
+    await page.locator("#r5BoardBack").click();
+    await page.locator("#menuBtn").click();
+
+    await begin();
+    await page.evaluate(()=>{R5BoundaryFixture.prepare(899.99,1,0);R5BoundaryFixture.collision();R5BoundaryFixture.update(.02);});
+    await mode("results");
+    settled=await page.evaluate(observe);
+    assert.equal(settled.lastResult.voyage.standard.complete,false);
+    assert.equal(settled.lastResult.voyage.endless,null);
+    assert.equal(settled.lastResult.time,900);
+    result.cases.push({case:"lethal hit on the terminal tick takes precedence",second:settled.lastResult.time});
+
+    await page.locator("#menuBtn").click();
+    await begin();
+    await page.evaluate(()=>{R5BoundaryFixture.prepare(899.99,80,11);R5BoundaryFixture.update(.02);});
+    await mode("r5Gate");
+    await page.locator("#r5Return").evaluate(button=>{button.click();button.click();});
+    await mode("results");
+    settled=await page.evaluate(observe);
+    assert.equal(settled.profile.credits,38);
+    assert.equal(settled.profile.runs,3);
+    assert(settled.lastResult.voyage.standard.complete);
+    assert.equal(settled.lastResult.voyage.endless,null);
+    assert.deepEqual(errors,[]);
+    result.cases.push({case:"safe return settles exactly once",credits:settled.profile.credits});
+    result.status="PASS";snap();
+  } catch(error){result.status="FAIL";result.error=String(error);result.errors=errors;snap();throw error;}
+  finally{await browser.close();}
+}
+
+main().catch(error=>{console.error(error);process.exitCode=1;});

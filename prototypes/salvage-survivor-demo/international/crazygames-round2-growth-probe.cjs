@@ -114,7 +114,12 @@ async function run(q, job, cap, hooks = {}) {
   let lastHitAt=0, lastDamage=0, largestDamageGap=0;
   let fusionWindow=null;
   let eligibleLoot=0, missedEligibleLoot=0;
-  while (g.time < cap-1e-6 && ["play","upgrade"].includes(g.mode)) {
+  const checkpoints=hooks.checkpoints || thresholds;
+  while (g.time < cap-1e-6 && (["play","upgrade"].includes(g.mode) || hooks.gate && g.mode==="r5Gate")) {
+    if (g.mode==="r5Gate") {
+      await hooks.gate(q,g);
+      continue;
+    }
     for (const data of routes) {
       const state=progress[data.id];
       data.actives.forEach((id,i)=>{
@@ -159,7 +164,14 @@ async function run(q, job, cap, hooks = {}) {
       if (!q.select(selection)) throw Error("Legal selection rejected: "+JSON.stringify({job,selection,chosen}));
       continue;
     }
-    if (job.policy === "first" || job.policy==="random") {
+    if (hooks.input) {
+      if (g.time >= aimAt) {
+        const input=hooks.input(g,direction,{...viewport,hudTop:105});
+        direction=input.direction;
+        g.keys=input.keys;
+        aimAt=g.time+input.interval;
+      }
+    } else if (job.policy === "first" || job.policy==="random") {
       const d = Math.floor(g.time / 1.3) % compass.length;
       g.keys = {[compass[d]]:true};
     } else if (g.time >= aimAt) {
@@ -182,8 +194,8 @@ async function run(q, job, cap, hooks = {}) {
     }
     if (fusionWindow && !fusionWindow.after && g.time-fusionWindow.started>=10)
       fusionWindow.after={ kills:g.kills-fusionWindow.kills,damage:{...g.metrics.damage},enemies:g.enemy.length };
-    while (cursor<thresholds.length && g.time>=thresholds[cursor]-1e-6) {
-      const t=thresholds[cursor++];
+    while (cursor<checkpoints.length && g.time>=checkpoints[cursor]-1e-6) {
+      const t=checkpoints[cursor++];
       milestones[t]=measure(g);
       builds[t]={active:{...g.active},passive:{...g.passive},evolved:{...g.evolved},fused:{...g.fused}};
     }
