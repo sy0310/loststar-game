@@ -53,7 +53,8 @@ def archive(root,name,brief=False):
     output.with_suffix('.json').write_text(json.dumps(data,indent=2)+'\n')
     for image in ('stage-900.png','entered-endless.png','actual-1800.png'):
         if (parent/image).is_file():
-            shutil.copy2(parent/image,MEDIA/f'{name}-{image}')
+            label=f"ended-{int(done['time'])}.png" if image=='actual-1800.png' and done['time']<1800 else image
+            shutil.copy2(parent/image,MEDIA/f'{name}-{label}')
 
 
 if __name__=='__main__':
