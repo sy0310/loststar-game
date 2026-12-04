@@ -74,9 +74,20 @@ async function main(){
     assert.equal(g.time,900);
     assert.deepEqual(g.fused,{ionbastion:true});
     assert(!await q.r5Continue());
-    if(g.rules.r5Growth==="EG2") {
+    if(g.rules.r5Growth==="EG2B") {
+      q.level();
+      assert.equal(g.level,27);
+      assert.equal(g.presented.length,3);
+      assert.equal(g.presented.filter(card=>card.kind==="r5Growth").length,1);
+      const slot=g.presented.findIndex(card=>card.kind==="r5Growth");
+      const id=g.presented[slot].id;
+      assert(q.select(slot));
+      assert.equal(g.r5.upgrades[id],1);
+      assert(q.validate(q.snapshot()));
+    }
+    if(["EG2","EG2B"].includes(g.rules.r5Growth)) {
       assert(q.options().some(card=>card.id==="r5Tune-ionbastion"));
-      for(let n=1;n<=5;n++) assert(q.pick("r5Tune-ionbastion"));
+      for(let n=(g.r5.upgrades["r5Tune-ionbastion"]||0)+1;n<=5;n++) assert(q.pick("r5Tune-ionbastion"));
       assert(!q.options().some(card=>card.id==="r5Tune-ionbastion"));
       assert.equal(g.r5.upgrades["r5Tune-ionbastion"],5);
     }

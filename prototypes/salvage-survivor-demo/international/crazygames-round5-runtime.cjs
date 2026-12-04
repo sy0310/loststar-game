@@ -3,7 +3,7 @@ const {swap}=require("./crazygames-round3-rules.cjs");
 const {ruleset}=require("./crazygames-round5-board.cjs");
 
 const curves=["standard","E1","E2","E3"];
-const growths=["EG0","EG1","EG2"];
+const growths=["EG0","EG1","EG2","EG1B","EG2B"];
 const runtime=`
   const r5Curves = ${JSON.stringify(curves)};
   const r5Growths = ${JSON.stringify(growths)};
@@ -195,10 +195,18 @@ const runtime=`
         !(game.level>=23 && (Object.keys(game.fused).length || Object.values(game.active).filter(rank=>rank===5).length>=2))) return [];
     const options=Object.keys(r5Options);
     if (!game.active.repairpod) options.splice(options.indexOf("r5Repair"),1);
-    if (game.rules.r5Growth==="EG2")
+    if (["EG2","EG2B"].includes(game.rules.r5Growth))
       Object.keys(game.fused).forEach(id=>options.unshift("r5Tune-"+id));
     return options.filter(id=>(game.r5.upgrades[id] || 0)<5)
       .map(id=>({kind:"r5Growth",id,level:(game.r5.upgrades[id] || 0)+1}));
+  }
+  function r5ScheduledGrowth(options,slot) {
+    if (slot!==2 || g.level%3!==0 || !["EG1B","EG2B"].includes(g.rules.r5Growth)) return null;
+    const cards=options.filter(option=>option.kind==="r5Growth");
+    const preferSpecialty=g.level%6===0;
+    const preferred=cards.filter(card=>card.id.startsWith("r5Tune-")===preferSpecialty);
+    const choices=preferred.length ? preferred : cards;
+    return choices.length ? choices[Math.floor(g.level/3)%choices.length] : null;
   }
   function r5Card(option,index) {
     const [zh,en,label,desc,factor,icon]=r5Spec(option.id);
@@ -330,6 +338,10 @@ function voyage(source, curve, growth) {
     }
     g.bossRewards.ids.push(enemy.id);`);
   edit('    return options;\n  }\n  function validEliteLoot','    return options.concat(r5GrowthOptions(game));\n  }\n  function validEliteLoot');
+  edit('        const round2Fire = recommendation?.kind',
+    `        const scheduled=r5ScheduledGrowth(available,picks.length);
+        if (scheduled) { add(scheduled); break; }
+        const round2Fire = recommendation?.kind`);
   edit('    for (const id of ["repair", "reserveShield", "salvage"])\n      add({ id, kind: "bonus", level: 0 });',
     '    for (const option of r5GrowthOptions(g)) add(option);\n    for (const id of ["repair", "reserveShield", "salvage"])\n      add({ id, kind: "bonus", level: 0 });');
   edit('      .map((option, index) => {\n        if (option.kind === "cache")',

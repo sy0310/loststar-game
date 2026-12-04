@@ -10,6 +10,9 @@ const arms = {
   L7B:{defense:true,recipe:true,mixed:true,pace:.35},
   L7C:{defense:true,recipe:true,mixed:true,pace:.35,hive:true},
   L7C2:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,hiveCache:true},
+  L7O1:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,hiveCache:true,openingCache:true},
+  L7O2:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,hiveCache:true,openingCache:true,openingRank:true},
+  L7O3:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,hiveCache:true,focusedCache:true},
   L7D:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,sustain:true},
   L7P:{defense:true,recipe:true,mixed:true,pace:.35,hive:true,pressure:true},
 };
@@ -98,6 +101,39 @@ const runtime = `
         Object.keys(g.passive).length>=runRules().passiveSlots)) return null;
     return partner;
   }
+  function r5OpeningPair() {
+    if (g.time>=270 || g.round2Focus || Object.keys(g.evolved).length || Object.keys(g.fused).length)
+      return null;
+    const pairs=EVO.filter(([weapon,support])=>weapon!=="shield" && (g.active[weapon] || 0)>=3 &&
+      (g.active[weapon]<activeMaximum() || (g.passive[support]||0)<passiveMaximum()));
+    return pairs.sort((a,b)=>{
+      const score=([weapon,support])=>(g.active[weapon] || 0)*2+(g.passive[support] || 0);
+      return score(b)-score(a);
+    })[0] || null;
+  }
+  function r5OpeningCache() {
+    if (r5Balance()?.focusedCache && g.time<247 && g.round2Focus && !Object.keys(g.evolved).length) {
+      const pair=EVO.find(([weapon])=>weapon===g.round2Focus && g.active[weapon]===activeMaximum());
+      const support=pair?.[1];
+      if (support && (g.passive[support]||0)<passiveMaximum() &&
+          (g.passive[support] || Object.keys(g.passive).length<runRules().passiveSlots)) return support;
+    }
+    if (!r5Balance()?.openingCache) return null;
+    const pair=r5OpeningPair();
+    if (!pair) return null;
+    const [weapon,support]=pair;
+    if (g.active[weapon]<activeMaximum()) return weapon;
+    if (g.passive[support] || Object.keys(g.passive).length<runRules().passiveSlots) return support;
+    return null;
+  }
+  function r5OpeningOffer(candidates,slot) {
+    if (!r5Balance()?.openingRank || slot!==2 || g.time<45 || g.p.hp/g.p.maxhp<.48) return null;
+    const pair=r5OpeningPair();
+    if (!pair) return null;
+    const [weapon,support]=pair;
+    const wanted=g.active[weapon]<activeMaximum() ? weapon : support;
+    return candidates.find(card=>card.id===wanted) || null;
+  }
 `;
 
 function standard(source, arm) {
@@ -110,14 +146,15 @@ function standard(source, arm) {
     '    const repairThreshold = r5Balance() ? .39 : lateRule("recommend") ? .60 : .35;');
   edit('        const recommendation = defense || round2Offer(ordinary, candidates, picks, picks.length);',
     `        const advice = g.time >= 300 && picks.length === 2 && r5Balance() ? r5Advice(candidates) : null;
-        const recommendation = defense || advice || round2Offer(ordinary, candidates, picks, picks.length);`);
+        const recommendation = defense || advice || r5OpeningOffer(candidates,picks.length) ||
+          round2Offer(ordinary, candidates, picks, picks.length);`);
   edit('        add(defense ? {...defense, defenseRecommended:true}',
     '        const advisedDefense = advice && ["repairpod","shield","armor"].includes(advice.id);\n        add(defense || advisedDefense ? {...(defense || advice), defenseRecommended:true}');
   edit('game.time < secondAt + 20','game.time < secondAt + r5HiveDelay(game, route)');
   edit('    const matching = round3EligibleSupport();',
-    '    const hivePartner=r5HiveCache();\n    const matching = hivePartner || round3EligibleSupport();');
+    '    const shipPreference=r5HiveCache() || r5OpeningCache();\n    const matching = shipPreference || round3EligibleSupport();');
   edit('const matchingIndex = matching === null ? -1 : eligible.findIndex(option => option.id === matching);',
-    'const matchingIndex = matching === null || hivePartner && count>=2 ? -1 : eligible.findIndex(option => option.id === matching);');
+    'const matchingIndex = matching === null || shipPreference && count>=2 ? -1 : eligible.findIndex(option => option.id === matching);');
   edit('    const repaired = option.id === "repair" ? upgradeRepairAmount() : 0;',
     `    const repaired = option.id === "repair" ? upgradeRepairAmount() : 0;
     if (r5Balance()) {

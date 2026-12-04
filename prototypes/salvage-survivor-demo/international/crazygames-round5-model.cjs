@@ -33,6 +33,11 @@ function hooksFor(job) {
   const mixed = controllers({strategy:"dynamic"}).choose;
   const hooks = {
     choose(g,policy,random,route) {
+      if (job.growthAware && g.r5?.phase==="endless" && g.p.hp/g.p.maxhp>=.38) {
+        const current=g.presented.findIndex(card=>card.id===`r5Tune-${route.id}`);
+        const general=g.presented.findIndex(card=>card.kind==="r5Growth");
+        if (current>=0 || general>=0) return current>=0 ? current : general;
+      }
       if (job.card==="random") return choose(g,"random",random,null);
       if (job.card==="firepower") return choose(g,"firepower",random,null);
       if (job.card==="ordinary") {

@@ -16,7 +16,9 @@ const prepared=kind==="prepared";
 const goalFusion=process.env.R5_FUSION_EVIDENCE==="1" && !prepared ? routeName : null;
 const weak=process.env.R5_WEAK_PILOT==="1" && !prepared;
 const preparedFrom=Number(process.env.R5_PREPARED_FROM || 0);
+const throttle=Number(process.env.R5_CPU_THROTTLE || 1);
 assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<900 && (!preparedFrom || prepared));
+assert(Number.isFinite(throttle) && throttle>=1 && throttle<=8);
 const viewport=prepared?{width:1920,height:1080}:goalFusion?{width:907,height:510}:{width:1280,height:720};
 const arsenal=["cannon","drone","arc","missile","blade","prism","gravity"];
 const affinity=Object.fromEntries(routes.flatMap(({actives,passives})=>actives.map((id,i)=>[passives[i],id])));
@@ -133,7 +135,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
 async function main(){
   fs.mkdirSync(out);
   const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
-    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,rows:[],errors:[],
+    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,throttle,rows:[],errors:[],
     host:{model:os.cpus()[0]?.model,logicalCpus:os.cpus().length,memoryBytes:os.totalmem()}};
   const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
@@ -189,6 +191,7 @@ async function main(){
     },{routes:[routes[3],routes[0],routes[2]],preparedFrom});
     const pageProfile=await context.newCDPSession(page);
     await pageProfile.send("Performance.enable");
+    if (throttle>1) await pageProfile.send("Emulation.setCPUThrottlingRate",{rate:throttle});
     const browserProfile=await browser.newBrowserCDPSession();
     async function profile(){
       const {metrics}=await pageProfile.send("Performance.getMetrics");
