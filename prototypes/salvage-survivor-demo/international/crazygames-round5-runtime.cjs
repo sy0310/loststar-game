@@ -363,6 +363,10 @@ function voyage(source, curve, growth) {
         ctx.scale(Math.abs(column%2) ? -1 : 1,Math.abs(row%2) ? -1 : 1);
         art.draw(ctx,id,0,0,{scale:size.scale,alpha});
         ctx.restore();`);
+  edit('    // Tiling uses an integer destination period in both directions so there is no fractional seam.\n    const scale = Math.ceil(Math.max(VW / width, VH / height) * 40) / 40;',
+    `    // The 640 × 360 art uses centered anchors. Both scaled dimensions must be even,
+    // so rounded centers meet at whole-pixel edges on either side of a mirrored tile.
+    const scale = Math.ceil(Math.max(VW / width, VH / height) * 20) / 20;`);
   edit('    const index = Math.min(worldScenes.length - 1, Math.floor(second / 180));',
     `    const index = r5Open() ? (r5StageIndex(second)+4)%worldScenes.length
       : Math.min(worldScenes.length - 1, Math.floor(second / 180));`);

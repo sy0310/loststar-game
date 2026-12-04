@@ -2,13 +2,13 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const {chromium}=require("@playwright/test");
+const {chromium,webkit}=require("@playwright/test");
 const {ruleset}=require("./crazygames-round5-board.cjs");
 const [url,out]=process.argv.slice(2);
 assert(url&&out);
 const observe=()=>({run:SurvivorDemo.store().active?.id,profile:SurvivorDemo.profile(),
   g:SurvivorDemo.state(),lastResult:SurvivorDemo.store().lastResult});
-const wait=(page,condition,arg)=>page.waitForFunction(condition,arg,{timeout:25000,polling:100});
+const wait=(page,condition,arg)=>page.waitForFunction(condition,arg,{timeout:60000,polling:100});
 const fixture=`
   window.R5BoundaryFixture = {
     prepare(time, hull, credits) {
@@ -38,7 +38,13 @@ async function main(){
   fs.mkdirSync(out);
   const result={scope:"Production HTTP, Chrome and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",cases:[]};
   const errors=[];
-  const browser=await chromium.launch({channel:"chrome",args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"],ignoreDefaultArgs:["--mute-audio"]});
+  const executablePath=process.env.R5_EDGE_BINARY;
+  const engine=process.env.R5_WEBKIT ? "WebKit" : executablePath ? "Microsoft Edge" : "Google Chrome";
+  const browser=engine==="WebKit" ? await webkit.launch() : await chromium.launch({...(executablePath ? {executablePath} : {channel:"chrome"}),
+    args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"],ignoreDefaultArgs:["--mute-audio"]});
+  result.browser=engine;
+  result.version=browser.version();
+  result.scope=result.scope.replace("Chrome",result.browser);
   const snap=()=>fs.writeFileSync(path.join(out,"browser.json"),JSON.stringify(result,null,2)+"\n");
   try {
     const normal=await browser.newContext({viewport:{width:1280,height:720}});
@@ -55,6 +61,34 @@ async function main(){
     const first=await clean.evaluate(observe);
     assert(first.g.time<60 && first.g.kills>0);
     result.cases.push({case:"ordinary new save and first card with an empty local board",time:first.g.time,kills:first.g.kills});
+    if (process.env.R5_BROWSER_SMOKE) {
+      const playing=()=>wait(clean,()=>SurvivorDemo.state()?.mode==="play" && !SurvivorDemo.saving());
+      await clean.locator("#upgradeList [data-pick]").first().click();
+      await playing();
+      await clean.locator("#pauseBtn").click();
+      await wait(clean,()=>SurvivorDemo.state()?.mode==="pause" && !SurvivorDemo.saving());
+      const paused=(await clean.evaluate(observe)).g.time;
+      await clean.reload({waitUntil:"domcontentloaded"});
+      await wait(clean,()=>SurvivorDemo.ready());
+      await clean.locator("#continueBtn").click();
+      await playing();
+      const resumed=await clean.evaluate(observe);
+      assert.equal(resumed.run,first.run);
+      assert(resumed.g.time>=paused && resumed.g.time<paused+4);
+      await clean.screenshot({path:path.join(out,"ordinary-restored.png")});
+      result.cases.push({case:"ordinary card selection, pause, reload and continue",paused,restored:resumed.g.time});
+      await clean.locator("#pauseBtn").click();
+      await wait(clean,()=>SurvivorDemo.state()?.mode==="pause" && !SurvivorDemo.saving());
+      await clean.locator("#leaveBtn").click();
+      await wait(clean,()=>SurvivorDemo.state()?.mode==="results" && !SurvivorDemo.saving());
+      await clean.locator("#menuBtn").click();
+      await clean.locator("#startBtn").click();
+      await playing();
+      assert.notEqual((await clean.evaluate(observe)).run,first.run);
+      result.cases.push({case:"settle and restart through the normal menu"});
+      assert.deepEqual(errors,[]);
+      result.status="PASS";snap();return;
+    }
     await normal.close();
 
     const context=await browser.newContext({viewport:{width:1280,height:720}});

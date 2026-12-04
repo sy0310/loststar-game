@@ -12,12 +12,16 @@ const route=routes.find(r=>r.id===routeName);
 const cap=Number(capText), seed=Number(seedText);
 assert(url && out && route && ["ordinary","prepared"].includes(kind));
 const prepared=kind==="prepared";
-const viewport=prepared?{width:1920,height:1080}:{width:1280,height:720};
+const goalFusion=process.env.R5_FUSION_EVIDENCE==="1" && !prepared ? routeName : null;
+const weak=process.env.R5_WEAK_PILOT==="1" && !prepared;
+const preparedFrom=Number(process.env.R5_PREPARED_FROM || 0);
+assert(Number.isFinite(preparedFrom) && preparedFrom>=0 && preparedFrom<900 && (!preparedFrom || prepared));
+const viewport=prepared?{width:1920,height:1080}:goalFusion?{width:907,height:510}:{width:1280,height:720};
 const arsenal=["cannon","drone","arc","missile","blade","prism","gravity"];
 const affinity=Object.fromEntries(routes.flatMap(({actives,passives})=>actives.map((id,i)=>[passives[i],id])));
 const script=[choose,pressure,routeScore,steer,aware,defense,select].map(f=>f.toString()).join("\n");
 
-function setup({script,route,viewport,arsenal,affinity,inputDirections,recording}) {
+function setup({script,route,viewport,arsenal,affinity,inputDirections,recording,weak}) {
   const pilot=new Function("weapons","affinity",script+"\nreturn {move:aware,card:select}")(arsenal,affinity);
   const events=[], frames=[], gaps=[], tasks=[];
   let aim=-1, nextAt=0, keys=[], lastStamp, previousMode, lastAlive=0;
@@ -66,12 +70,12 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
         focus.value=route.actives[0];
         focus.dispatchEvent(new Event("change",{bubbles:true}));
       }else{
-        const index=pilot.card("dynamic",g,"mixed",()=>0,route);
+        const index=weak ? 0 : pilot.card("dynamic",g,"mixed",()=>0,route);
         const card=document.querySelector('[data-pick="'+index+'"]');
         if(card && !card.disabled) card.click();
       }
     } else if(g.mode==="play" && g.time>=nextAt){
-      aim=pilot.move(g,aim,true,{...viewport,hudTop:105});
+      aim=weak ? 8 : pilot.move(g,aim,true,{...viewport,hudTop:105});
       input(inputDirections[aim]||[]);
       nextAt=g.time+.35;
       lastAlive=g.time;
@@ -128,7 +132,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
 async function main(){
   fs.mkdirSync(out);
   const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
-    clockRate:1,requested:cap,prepared,viewport,seed,route:routeName,rows:[],errors:[]};
+    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,rows:[],errors:[]};
   const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
     args:["--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding","--disable-background-timer-throttling"]});
@@ -163,7 +167,7 @@ async function main(){
     report.browser=browser.version();
     await page.locator("#startBtn").click();
     await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="play" && !SurvivorDemo.saving(),null,{timeout:120000});
-    if (prepared) await page.evaluate(async routes=>{
+    if (prepared) await page.evaluate(async ({routes,preparedFrom})=>{
       const q=SurvivorQA;
       const game=q.state();
       game.persisted=false;
@@ -177,9 +181,10 @@ async function main(){
       }
       // The endurance fixture has surplus hull so renderer/load limits are observable at minute 60.
       game.p.maxhp=50000;game.p.hp=50000;
+      if (preparedFrom) game.time=preparedFrom;
       game.persisted=true;
       if(!await q.save()) throw Error("Prepared test save failed");
-    },[routes[3],routes[0],routes[2]]);
+    },{routes:[routes[3],routes[0],routes[2]],preparedFrom});
     const pageProfile=await context.newCDPSession(page);
     await pageProfile.send("Performance.enable");
     const browserProfile=await browser.newBrowserCDPSession();
@@ -190,13 +195,14 @@ async function main(){
         .includes(item.name)).map(item=>[item.name,item.value])),
         processes:cpu.processInfo.map(item=>({type:item.type,id:item.id,cpuTime:item.cpuTime}))};
     }
-    await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording});
+    await page.evaluate(setup,{script,route,viewport,arsenal,affinity,inputDirections,recording,weak});
     let gate=false;
-    for(const target of [10,60,180,300,600,900,1200,1500,1800,2400,3600,cap].filter((n,i,a)=>n<=cap&&a.indexOf(n)===i)){
-      await page.waitForFunction(({target,gate})=>{
+    const milestones=[10,60,180,300,600,900,1200,1500,1800,2100,2400,2700,3000,3300,3600,cap];
+    for(const target of milestones.filter((n,i,a)=>n<=cap&&a.indexOf(n)===i).sort((a,b)=>a-b)){
+      await page.waitForFunction(({target,gate,goalFusion})=>{
         const g=window.SurvivorQA?.state() || SurvivorDemo.state();
-        return g.time>=target || g.mode==="results" || !gate&&g.mode==="r5Gate";
-      },{target,gate},{polling:500,timeout:480000});
+        return g.time>=target || g.mode==="results" || !gate&&g.mode==="r5Gate" || !!(goalFusion&&g.fused[goalFusion]);
+      },{target,gate,goalFusion},{polling:500,timeout:1200000});
       let row=await page.evaluate(()=>r5LiveRead(false));
       if (!gate && row.mode==="r5Gate") {
         report.gate=row;save();
@@ -212,6 +218,19 @@ async function main(){
       console.log(kind,target,row.mode,row.time.toFixed(1),row.hull,Object.keys(row.fused));
       if ([1200,1500,1800,2400,3600].includes(target)||row.mode==="results")
         await page.screenshot({path:path.join(out,"actual-"+target+".png"),timeout:12000}).catch(()=>{});
+      if (goalFusion && row.fused[goalFusion]) {
+        await page.waitForFunction(id=>{
+          const g=SurvivorDemo.state();
+          return g.mode==="results" || (g.metrics.shots[id] > 0 && g.metrics.damage[id] > 0);
+        },goalFusion,{timeout:30000,polling:200});
+        const attack=await page.evaluate(id=>{
+          const {time,metrics}=SurvivorDemo.state();
+          return {time,shots:metrics.shots[id] || 0,damage:metrics.damage[id] || 0};
+        },goalFusion);
+        report.fusionAttack=attack;
+        await page.screenshot({path:path.join(out,"earned-"+goalFusion+".png"),timeout:15000});
+        break;
+      }
       if(row.mode==="results")break;
     }
     report.end=await page.evaluate(()=>r5LiveRead(true));
@@ -242,7 +261,10 @@ async function main(){
       await page.waitForFunction(()=>SurvivorDemo.state()?.mode==="results" && !SurvivorDemo.saving());
     }
     report.after=await page.evaluate(()=>({profile:SurvivorDemo.profile(),result:SurvivorDemo.store()?.lastResult}));
-    report.status=report.end.time>=cap&&gate&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
+    const completed=weak ? report.end.mode==="results"&&!gate&&report.end.hull<=0
+      : goalFusion ? report.end.fused[goalFusion]&&report.fusionAttack?.damage>0
+      : report.end.time>=cap&&(gate || preparedFrom>0&&cap<900);
+    report.status=completed&&report.end.sound.context==="running"&&!report.end.sound.muted&&!report.errors.length?"PASS":"FAIL";
     save();
     if (sink){
       await page.evaluate(()=>r5StopFilm());
