@@ -35,7 +35,7 @@ function markup(html) {
         </div>
         <p class="r5-figures">${label("最佳","Best")} <b id="r5Best"></b></p>
         <div class="r5-score-wrap"><table>
-          <thead><tr><th>${label("航时","Time")}</th><th>${label("击落","Kills")}</th><th>${label("等级","Level")}</th><th>Boss</th><th>${label("威胁","Threat")}</th><th>${label("融合","Fusion")}</th><th>${label("装配","Loadout")}</th></tr></thead>
+          <thead><tr><th>${label("航时","Time")}</th><th>${label("击落","Kills")}</th><th>${label("等级","Level")}</th><th>Boss</th><th>${label("威胁","Threat")}</th><th>${label("融合","Fusion")}</th><th>${label("装配","Loadout")}</th><th>${label("结果 · 日期 · 起始","Result · Date · Starter")}</th></tr></thead>
           <tbody id="r5Scores"></tbody></table></div>
         <p id="r5NoRecord" class="small">${label("完成一局后，这里会记录实际航行成绩。","Your completed voyages will appear here.")}</p>
         <button id="r5BoardBack" class="primary">${label("返回","Back")}</button>

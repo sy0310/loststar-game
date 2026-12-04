@@ -1,6 +1,7 @@
 /* Native Chromium, real RAF and audio. Prepared fixtures run in their own context. */
 const fs=require("node:fs");
 const path=require("node:path");
+const os=require("node:os");
 const assert=require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const {chromium}=require("@playwright/test");
@@ -98,7 +99,7 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
     input([]);
     const sorted=[...frames].sort((a,b)=>a-b), p=n=>sorted[Math.floor((sorted.length-1)*n)];
     const during=gaps.map(item=>({...item,near:events.filter(e=>Math.abs(e[2]/1000-item.wall)<.18)}));
-    return {...row,events,gaps:during,tasks,lastAlive,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),
+    return {...row,events,gaps:during,tasks,navigationOffset:began,lastAlive,p50:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1),
       frames:frames.length,fps:1000/(frames.reduce((a,b)=>a+b,0)/frames.length),
       over50:gaps.length,over100:gaps.filter(x=>x.gap>100).length,over250:gaps.filter(x=>x.gap>250).length};
   };
@@ -132,7 +133,8 @@ function setup({script,route,viewport,arsenal,affinity,inputDirections,recording
 async function main(){
   fs.mkdirSync(out);
   const report={scope:prepared?"Prepared isolated performance convoy":"Ordinary production new save",
-    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,rows:[],errors:[]};
+    clockRate:1,requested:cap,prepared,preparedFrom,weak,viewport,seed,route:routeName,goalFusion,rows:[],errors:[],
+    host:{model:os.cpus()[0]?.model,logicalCpus:os.cpus().length,memoryBytes:os.totalmem()}};
   const save=()=>fs.writeFileSync(path.join(out,"live.json"),JSON.stringify(report,null,2)+"\n");
   const browser=await chromium.launch({channel:"chrome",ignoreDefaultArgs:["--mute-audio"],
     args:["--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding","--disable-background-timer-throttling"]});
@@ -191,7 +193,8 @@ async function main(){
     async function profile(){
       const {metrics}=await pageProfile.send("Performance.getMetrics");
       const cpu=await browserProfile.send("SystemInfo.getProcessInfo").catch(()=>({processInfo:[]}));
-      return {timers:Object.fromEntries(metrics.filter(item=>["TaskDuration","ScriptDuration","LayoutDuration","JSHeapUsedSize"]
+      return {host:{load:os.loadavg(),freeBytes:os.freemem()},
+        timers:Object.fromEntries(metrics.filter(item=>["TaskDuration","ScriptDuration","LayoutDuration","JSHeapUsedSize"]
         .includes(item.name)).map(item=>[item.name,item.value])),
         processes:cpu.processInfo.map(item=>({type:item.type,id:item.id,cpuTime:item.cpuTime}))};
     }

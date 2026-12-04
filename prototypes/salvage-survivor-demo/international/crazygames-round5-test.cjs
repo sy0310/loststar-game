@@ -171,6 +171,9 @@ async function main(){
     await page.locator("#r5ResultRecords").click();
     await page.locator("#r5BoardMode").selectOption("endless");
     await wait(page,()=>document.querySelectorAll("#r5Scores tr").length===1);
+    const receipt=page.locator("#r5Scores tr[data-latest] td:last-child");
+    assert.match(await receipt.innerText(),/Returned|主动返航/);
+    assert.match(await receipt.innerText(),/Latest voyage|最近一局/);
     await page.screenshot({path:path.join(out,"records-fixture.png")});
     await page.locator("#r5BoardBack").click();
     await page.locator("#menuBtn").click();

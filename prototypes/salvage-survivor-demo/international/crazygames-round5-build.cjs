@@ -26,7 +26,7 @@ assert.equal(game.split("const QA = false;").length,2);
 write("src/game.js",game);
 write("src/persistence.js",persistence(read("src/persistence.js")));
 write("src/round5.css",fs.readFileSync(path.join(__dirname,"crazygames-round5.css"),"utf8"));
-const identity={version:"0.7.0-round5."+curve.toLowerCase()+".r2",review:"R5",arm,curve,growth,home,
+const identity={version:"0.7.0-round5."+curve.toLowerCase()+".r3",review:"R5",arm,curve,growth,home,
   baseline:"b43f507",commit:git(["rev-parse","HEAD"]),dirty:Boolean(git(["status","--short","--","prototypes/salvage-survivor-demo"])),
   artCount:169,parentSha256:sha};
 let html=markup(read("index.html"));

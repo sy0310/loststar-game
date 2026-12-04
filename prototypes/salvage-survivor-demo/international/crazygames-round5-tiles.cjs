@@ -13,7 +13,8 @@ const hook=`
     const width=canvas.width,height=canvas.height;
     const pixels=ctx.getImageData(0,0,width,height).data;
     const scores=[];
-    for(let row=Math.ceil(height*.82);row<height-2;row++){
+    // At this camera the far tile joint falls at row 473 or 477 for the two quantization steps.
+    for(let row=468;row<=482;row++){
       let contrast=0;
       for(let x=width*.35|0;x<(width*.78|0);x++){
         for(let c=0;c<3;c++){

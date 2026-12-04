@@ -232,16 +232,29 @@ const runtime=`
     table.replaceChildren();
     for (const result of rows) {
       const row=document.createElement("tr");
+      const latest=storeView?.lastResult?.id===result.id;
+      if (latest) row.dataset.latest="true";
       const labels=result.fusions.map(key=>NAMES[key]);
       const detail=Object.entries(result.active || {}).map(([id,n])=>(NAMES[id] || id)+" "+n)
         .concat(Object.entries(result.passive || {}).map(([id,n])=>(NAMES[id] || id)+" "+n),
-          result.evolutions.map(id=>NAMES[id] || id), labels);
+          result.evolutions.map(id=>NAMES[id] || id), labels,
+          Object.entries(result.upgrades || {}).map(([id,n])=>{
+            const generic=r5Options[id];
+            const fusion=id.slice(7);
+            const name=generic ? r5Text(generic[0],generic[1]) : (NAMES[fusion] || fusion)+r5Text("校准"," tuning");
+            return name+" "+n;
+          }));
       for (const text of [fmt(result.time), result.kills, result.level, result.bosses, result.threat,labels.join(" + ") || "—",detail.join(" · ")]) {
         const cell=document.createElement("td");
         cell.textContent=text; row.append(cell);
       }
-      row.title=(result.date ? new Date(result.date).toLocaleDateString() : "—")+" · "+
-        (NAMES[result.starter] || result.starter)+" · "+result.reason;
+      const receipt=document.createElement("td");
+      const state=result.mode==="standard" && result.complete ? r5Text("标准达成","Standard cleared")
+        : result.reason==="returned" ? r5Text("主动返航","Returned") : r5Text("船体失守","Ship lost");
+      const date=result.date ? new Date(result.date).toLocaleDateString(document.documentElement.lang) : "—";
+      const starter=result.starter==="unknown" ? "—" : (NAMES[result.starter] || result.starter);
+      receipt.textContent=[state,date,starter,...(latest?[r5Text("最近一局","Latest voyage")]:[])].join(" · ");
+      row.append(receipt);
       table.append(row);
     }
     $("r5Best").textContent=rows.length ? fmt(rows[0].time) : "—";
