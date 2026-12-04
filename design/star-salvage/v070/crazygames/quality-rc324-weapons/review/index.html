@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.2.4 主武器审核</title>
+<style>
+:root { color-scheme:dark; font: 16px/1.55 system-ui,sans-serif; background:#101725; color:#eff5ff }
+* { box-sizing:border-box }
+main { max-width:1160px; margin:auto; padding:clamp(14px,3vw,40px) }
+h1,h2,h3 { line-height:1.25; margin-top:0 }
+h1 { font-size:clamp(1.7rem,4vw,2.7rem) }
+header { border-top:3px solid #77cadb; padding-top:1.1rem }
+a { color:#a7e7f3; text-underline-offset:.22em }
+section { border-top:1px solid #48617c; margin-top:2rem; padding-top:1.35rem }
+nav,.actions,.sizes { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center }
+.grid,.ui-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem }
+.ui-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin:.75rem 0 1.1rem }
+article { background:#18243a; border:1px solid #395572; padding:1rem; min-width:0 }
+img,video { max-width:100%; display:block; height:auto }
+img { image-rendering:pixelated }
+.full { width:100%; margin: .8rem 0 }
+.preview { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; padding:.7rem; background:#0f1727 }
+.preview a { display:grid; place-items:center; background:#222c42; min-width:3.1rem; min-height:3.1rem }
+.preview img { max-width:none }
+.preview a:first-child { width:clamp(112px,24vw,180px); height:clamp(112px,24vw,180px) }
+.preview a:first-child img { width:min(144px,23vw) }
+label { display:block; margin-top:.9rem }
+textarea { display:block; width:100%; margin-top:.4rem; min-height:5rem }
+textarea,select,button { font:inherit; background:#0d1625; color:inherit; border:1px solid #6784a4; border-radius:.2rem; padding:.4rem }
+button { cursor:pointer }
+summary { cursor:pointer; color:#a7e7f3 }
+.small { color:#b9cbdc; font-size:.91rem }
+:focus-visible { outline:2px solid #e3c185; outline-offset:3px }
+@media(max-width:680px) { .grid,.ui-grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>RC3.2.4 第二批主武器审核</h1>
+  <p>每件武器按图标、游戏造型和实际动作独立签收。所有战斗画面取自真实运行包。实战对照为同种子、同布置的隔离 QA。</p>
+  <nav aria-label="审核入口">
+    <a href="#missile">W04 震荡导弹</a><a href="#blade">W05 旋刃护卫</a><a href="#shield">W06 离子护盾</a><a href="#six">六武器同屏</a>
+    <a href="../packages/lostship-v070-rc3.2.4-a.zip">固定 ZIP A</a><a href="../packages/lostship-v070-rc3.2.4-b.zip">固定 ZIP B</a><a href="../packages/SHA256SUMS">SHA-256</a>
+  </nav>
+  <p class="small">造型 A/B 指不同设计。评级 A 可正式使用，B 需局部精修，C 需重做造型或材质，D 需更换方向。建议先看整机尺度，再打开原图检查像素边缘。</p>
+  <div class="actions"><button type="button" id="export">导出逐武器意见</button><output id="status" aria-live="polite"></output></div>
+</header>
+<div id="weapons"></div>
+<section id="six">
+  <h2>六武器同屏</h2>
+  <p class="small">W01–W03 使用已签收的 B/B/A。混装场景保留六个武器槽，第二行是 38 敌初始化的同屏 QA 布置。</p>
+  <a href="boards/six-weapons.png"><img class="full" src="boards/six-weapons.png" alt="原版、A、B 六武器发射与密集敌潮实机对比"></a>
+  <p><a href="screens/a-ordinary-fight.png">A 普通新档战斗</a> · <a href="screens/b-ordinary-fight.png">B 普通新档取得三件新武器</a> · <a href="../README.md">测试记录与素材清单</a></p>
+</section>
+</main>
+<script>
+"use strict";
+const variants=["a","b"];
+const forms=[
+  {id:"missile",number:"W04",name:"震荡导弹",frame:"missile-0",labels:["单喷口楔形弹体","双喷口重甲弹体"],review:"观察弹体方向、推进喷口和落点，比较普通主炮的直射弹与导弹轮廓。"},
+  {id:"blade",number:"W05",name:"旋刃护卫",frame:"blade-0",labels:["三刃圆形轮毂","双刃菱形轮毂"],review:"观察高速绕舰时的刃数与轮毂辨识度，以及真实接触时的反馈。"},
+  {id:"shield",number:"W06",name:"离子护盾",frame:"shield-0",labels:["六段边界与低矮发射器","四道护弧与 X 型发射器"],review:"先看屏障内部船体和敌人的可读性，再看实测格挡与重新回充。护盾通过图鉴查看 Lv1 预览。"}
+];
+const native=[16,24,32,64,96,128];
+const surfaces=[
+  ["cards","升级选卡"],["hud","实战 HUD"],["pause","暂停装备"],["collection","图鉴网格"],["detail-","图鉴详情"],
+  ["launch-","起始武器"],["recipe-","已知配方"],["results","结算装备"]
+];
+const screenshots=(key,tag)=>surfaces.filter(([where])=>where!=="launch-"||key!=="shield").map(([where,label])=>
+  `<a href="screens/${tag}-${where.endsWith("-")?where+key:where}.png">${label}</a>`).join("");
+const readState=()=>Object.fromEntries(forms.map(form=>[form.number,Object.fromEntries(variants.map(tag=>{
+  const name=form.id+"-"+tag;
+  return [tag.toUpperCase(),{grade:document.getElementById(name+"-grade").value,notes:document.getElementById(name+"-notes").value.trim()}];
+}))]));
+document.getElementById("weapons").innerHTML=forms.map(form=>`
+  <section id="${form.id}">
+    <h2>${form.number} ${form.name}</h2><p>${form.review}</p>
+    <div class="grid">${variants.map((tag,index)=>{
+      const name=form.id+"-"+tag;
+      const base="art/"+form.id+"/"+tag;
+      return `<article><h3>${tag.toUpperCase()} · ${form.labels[index]}</h3>
+        <div class="preview">
+          <a href="${base}/128.png"><img src="${base}/128.png" alt="128px 透明展示原图"></a>
+          ${[16,24,32].map(size=>`<a href="${base}/${size}.png"><img src="${base}/${size}.png" alt="${size}px 游戏识别图" width="${size}" height="${size}"></a>`).join("")}
+        </div>
+        <p class="sizes">${native.map(size=>`<a href="${base}/${size}.png">${size}px</a>`).join("")}</p>
+        <p class="sizes"><a href="../art/native/${tag}/${form.frame}.png">透明战斗精灵</a><a href="../sources/${name}.png">设计源图</a><a href="../art/previews/${tag}/starter-${form.id}.mp4">实际 Lv1 预览</a></p>
+        <label for="${name}-grade">造型 ${tag.toUpperCase()} 评级</label>
+        <select id="${name}-grade" data-field><option value="">待审核</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+        <label for="${name}-notes">修改意见</label>
+        <textarea id="${name}-notes" data-field></textarea>
+      </article>`;
+    }).join("")}</div>
+    <a href="boards/${form.id}.png"><img class="full" src="boards/${form.id}.png" alt="${form.name} 透明图标、战斗精灵、原版与新造型实机对照"></a>
+    <details><summary>实机动作与界面原图</summary>
+      <video class="full" src="motion/${form.id}.mp4" poster="boards/${form.id}.png" controls playsinline preload="metadata"></video>
+      <nav class="sizes"><a href="motion/${form.id}.gif">实机 GIF</a><a href="motion/${form.id}.mp4">实机 MP4</a><a href="art/old/${form.id}.png">旧版原图</a></nav>
+      <div class="ui-grid">${["old",...variants].map((tag,index)=>`<article><h3>${["RC3.2.3","造型 A","造型 B"][index]}</h3><nav class="sizes">${screenshots(form.id,tag)}</nav></article>`).join("")}</div>
+    </details>
+  </section>`).join("");
+const key="lostship-rc324-weapon-review";
+try {
+  for (const [name,value] of Object.entries(JSON.parse(localStorage.getItem(key)||"{}"))) {
+    const field=document.getElementById(name);
+    if (field?.matches("[data-field]")) field.value=value;
+  }
+} catch {}
+document.addEventListener("input",event=>{
+  if (!event.target.matches("[data-field]")) return;
+  try {
+    localStorage.setItem(key,JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-field]")].map(field=>[field.id,field.value]))));
+  } catch {}
+});
+document.getElementById("export").onclick=()=>{
+  const blob=new Blob([JSON.stringify({build:"RC3.2.4",weapons:readState()},null,2)+"\n"],{type:"application/json"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="lostship-rc324-review.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.getElementById("status").textContent="审核意见已导出";
+};
+</script>
+</body>
+</html>
