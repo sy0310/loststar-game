@@ -1,0 +1,113 @@
+.rc3-ui [hidden] { display:none !important; }
+.rc3-ui .rc3-icon { object-fit:contain; image-rendering:pixelated; flex:none; }
+.rc3-ui .rc3-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.rc3-ui #pause { width:min(96%, 1240px); max-height:94%; overflow:auto; padding:clamp(9px,2vh,25px); }
+.rc3-pause-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 4px 8px; }
+.rc3-pause-head h2 { margin:0; order:-1; }
+.rc3-pause-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(235px,.55fr); gap:10px; align-items:start; }
+.rc3-pause-data { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; }
+.rc3-pane { min-width:0; padding:9px; text-align:left; }
+.rc3-pane h3 { margin:0 0 8px; font-size:1rem; }
+#rc3PauseStats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 11px; margin:0; }
+#rc3PauseStats div { min-width:0; padding:3px 0; border-bottom:1px solid #545677; }
+#rc3PauseStats dt, #rc3PauseDetail p, #rc3PauseName { font-size:11px; line-height:1.4; }
+#rc3PauseStats dd { margin:2px 0 0; font-size:15px; font-variant-numeric:tabular-nums; }
+.rc3-pause-actions { display:grid; gap:8px; }
+.rc3-ui #pause .audio-settings { width:auto; max-width:none; margin:0; padding:5px 0; border:0; background:none; }
+.rc3-ui #pause .audio-settings label { grid-template-columns:58px minmax(40px,1fr) 35px; }
+.rc3-ui #pause button:is(#resumeBtn,#leaveBtn) { width:100%; margin:0; min-height:37px; }
+.rc3-ui #pause #leaveBtn { color:#ffd2b5; border-color:#a5767e; }
+.rc3-ui #pause .small { margin:0; line-height:1.35; }
+.rc3-kit { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:5px; }
+.rc3-kit:empty { display:none; }
+.rc3-ui .rc3-slot { position:relative; display:inline-grid; place-items:center; width:30px; height:30px; flex:none; margin:0; padding:0; vertical-align:middle; background:#171934; border:1px solid #484a75; border-radius:0; }
+.rc3-ui button.rc3-slot { width:37px; height:37px; min-height:0; padding:0; }
+.rc3-slot small { position:absolute; right:0; bottom:0; color:#f9f6ff; background:#0a0b2b; padding:0 1px; font:700 10px/1.1 monospace; }
+.rc3-ui .rc3-unknown { background:#080911; border-color:#282638; }
+.rc3-recipe { display:inline-flex; min-width:0; gap:1px; align-items:center; }
+.rc3-wire { display:inline-block; width:8px; height:2px; background:#677f9a; }
+.rc3-recipe[data-state="ready"] .rc3-wire { background:#9af5e5; box-shadow:0 0 2px #9af5e5; }
+.rc3-recipe[data-state="resonance"] .rc3-wire { background:#7a85d7; }
+.rc3-recipe[data-state="offer"] .rc3-wire { background:#ffc276; }
+.rc3-ui #r3Archive { width:min(96%,1160px); max-height:94%; overflow:auto; }
+#rc3ArchiveTabs { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+#rc3ArchiveTabs button { min-height:34px; margin:0; padding:3px 7px; font-size:12px; }
+#rc3ArchiveTabs button[aria-pressed="true"] { color:#9df6eb; outline:1px solid #9df6eb; }
+.rc3-ui #r3Archive ul { list-style:none; padding:0; margin:9px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.rc3-vault { display:flex; gap:6px; min-width:0; min-height:84px; align-items:center; padding:6px; text-align:left; }
+.rc3-vault > div { min-width:0; }
+.rc3-vault strong { font-size:14px; }
+.rc3-vault p { font-size:11px; line-height:1.3; margin:3px 0; }
+.rc3-vault .rc3-icon { flex:none; }
+.rc3-vault > .rc3-icon { width:52px; height:52px; }
+.rc3-vault .rc3-slot { width:24px; height:24px; }
+.rc3-vault .rc3-slot .rc3-icon { width:20px; height:20px; }
+.rc3-socket { width:42px; height:39px; margin:auto; background:#090c19; clip-path:polygon(8px 0, calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px), calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px), 0 8px); }
+.rc3-preview summary { cursor:pointer; font-size:11px; }
+.rc3-preview video { width:100%; max-height:120px; }
+.rc3-preview small { display:block; }
+#rc3Discovery { position:absolute; z-index:6; right:16px; top:86px; max-width:calc(100% - 32px); display:flex; gap:8px; align-items:center; padding:6px 12px; pointer-events:none; background:#17162f; color:#fdf0c1; }
+#rc3Discovery small,#rc3Discovery strong { display:block; margin:2px 0; }
+.rc3-level { grid-area:meters; display:flex; gap:3px; align-items:center; }
+.rc3-level i { width:12px; height:7px; border:1px solid #60708d; clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px); }
+.rc3-level i[data-rank="held"] { background:#708dba; }
+.rc3-level i[data-rank="next"] { background:#81fde5; box-shadow:inset 0 0 0 1px #d3fff8; }
+body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) {
+  grid-template:"type type" auto "icon icon" minmax(64px,1fr) "heading heading" auto "detail detail" auto
+    "description description" auto "recipe recipe" auto "meters rank" auto "hint key" auto / minmax(0,1fr) auto;
+}
+body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) > .rc3-recipe { grid-area:recipe; }
+body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) .tag { grid-area:hint; }
+body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) p { grid-area:description; }
+body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill .rank { justify-self:end; }
+.rc3-ui .r5-panel details { text-align:left; }
+.rc3-ui #r5GateNumbers { display:flex; justify-content:space-around; align-items:center; gap:6px; }
+.rc3-ui :is(#rc3GateDiscoveries,#r2ResultRoute) { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.rc3-ui #r5GateBuild { justify-content:center; display:flex; gap:4px; margin-bottom:2px; }
+.rc3-ui .r5-score-wrap td:first-child { white-space:nowrap; }
+.rc3-ui .r5-score-wrap td:nth-child(6) .rc3-icon { vertical-align:middle; }
+@media (min-width:800px) and (max-width:985px) {
+  .rc3-pause-data { grid-template-columns:1fr; }
+  #rc3PauseStats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:799px) {
+  .rc3-pause-grid, .rc3-pause-data { display:grid; grid-template-columns:1fr; }
+  .rc3-pause-actions { order:-1; }
+  .rc3-ui #r3Archive ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rc3-vault { align-items:flex-start; flex-direction:column; }
+  body.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) {
+    grid-template:"icon type type" auto "icon heading heading" auto "icon detail detail" auto
+      "icon description description" auto "recipe recipe rank" auto "meters hint key" auto / 59px minmax(0,1fr) auto;
+    min-height:112px;
+  }
+  .rc3-ui .r5-score-wrap { overflow:visible; max-height:none; }
+  .rc3-ui .r5-score-wrap table { min-width:0; }
+  .rc3-ui .r5-score-wrap :is(table,tbody,tr,td) { display:block; width:100%; }
+  .rc3-ui .r5-score-wrap thead { display:none; }
+  .rc3-ui .r5-score-wrap tr { margin:5px 0; padding:5px; border:1px solid #52708b; }
+  .rc3-ui .r5-score-wrap td:nth-child(-n+5) { display:inline-block; width:auto; }
+  .rc3-ui .r5-score-wrap td:nth-child(2)::before { content:"× "; }
+  .rc3-ui .r5-score-wrap td:nth-child(3)::before { content:"Lv "; }
+  .rc3-ui .r5-score-wrap td:nth-child(4)::before { content:"Boss "; }
+  .rc3-ui .r5-score-wrap td:nth-child(5)::before { content:"T"; }
+}
+
+.rc3-dock-grid { display:grid; grid-template-columns:minmax(160px,.75fr) minmax(0,1.35fr); gap:10px; width:100%; }
+.rc3-dock-ship { margin:0; overflow:hidden; min-width:0; display:grid; place-items:center; min-height:146px; }
+.rc3-dock-ship img { width:min(93%,280px); max-height:195px; object-fit:contain; image-rendering:pixelated; }
+.rc3-ui #rc3LaunchDefault { display:flex; align-items:center; gap:6px; justify-content:center; font-size:12px; }
+.rc3-ui .launch-card small { font-size:10px; color:#b7cde4; }
+.rc3-ui #r5Gate { width:min(96%,800px); }
+.rc3-gate-stripes { display:block; width:90px; height:5px; margin:5px auto; background:repeating-linear-gradient(120deg,#f1b878 0 8px,transparent 8px 12px); }
+.rc3-ui #r5GateTitle { color:#ffd8a3; font-size:clamp(26px,4.7vh,54px); }
+.rc3-ui #r5GateNumbers strong { font-size:1.35em; }
+.rc3-ui #r2ResultRoute > span { display:inline-flex; gap:4px; align-items:center; }
+body.rc3-ui.cg-full-art.cg-round2-ui #upgrade #rerollBtn { width:fit-content; min-width:160px; min-height:31px; padding:3px 15px; }
+.rc3-ui #r3CardPreviews { max-height:min(36vh,260px); overflow:auto; }
+@media (max-width:799px) {
+  .rc3-dock-grid { grid-template-columns:1fr; }
+  .rc3-dock-ship { min-height:90px; }
+  .rc3-dock-ship img { max-height:112px; }
+}
+.rc3-motion { display:flex; align-items:center; gap:5px; min-height:24px; font-size:12px; }
+.rc3-motion input { accent-color:#87dddf; width:16px; height:16px; margin:0; }

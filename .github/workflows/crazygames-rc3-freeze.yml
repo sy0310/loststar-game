@@ -1,0 +1,45 @@
+name: CrazyGames RC3 frozen bundles
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3-ui/**'
+      - 'prototypes/salvage-survivor-demo/international/crazygames-rc3-*.cjs'
+      - 'prototypes/salvage-survivor-demo/international/rc3/**'
+      - '.github/workflows/crazygames-rc3-freeze.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3-ui/**'
+      - 'prototypes/salvage-survivor-demo/international/crazygames-rc3-*.cjs'
+      - 'prototypes/salvage-survivor-demo/international/rc3/**'
+      - '.github/workflows/crazygames-rc3-freeze.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify frozen RC2 parent and all RC3 variants
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc3-ui
+          python3 "$root/package.py" --verify
+          for file in prototypes/salvage-survivor-demo/international/crazygames-rc3-*.cjs; do
+            node --check "$file"
+          done
+          scratch=$(mktemp -d)
+          variant=$(git show HEAD:"$root/packages/index.json" | jq -r '.[] | select(.variant=="combined") | .build.commit')
+          git worktree add --detach "$scratch/source" "$variant"
+          for theme in visual-a visual-b discovery combined; do
+            node "$scratch/source/prototypes/salvage-survivor-demo/international/crazygames-rc3-build.cjs" "$scratch/$theme" "$theme"
+            suffix="-$theme"
+            if [ "$theme" = combined ]; then suffix=''; fi
+            unzip -q "$root/packages/lostship-v070-rc3$suffix.zip" -d "$scratch/archive-$theme"
+            diff -qr "$scratch/$theme" "$scratch/archive-$theme"
+            node --check "$scratch/$theme/src/game.js"
+          done
