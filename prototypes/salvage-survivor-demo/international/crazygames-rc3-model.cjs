@@ -87,10 +87,10 @@ async function work(roots,jobs) {
 }
 async function main() {
   const [phase,baseline,visual,current,out,parallel="5"]=process.argv.slice(2);
-  assert(["parity","diagnosis","holdout","refinement"].includes(phase) && baseline && visual && current && out);
-  const seeds=phase==="holdout"?holdout:phase==="parity"?diagnosis.slice(0,4):diagnosis;
+  assert(["parity","diagnosis","holdout","refinement","confirm"].includes(phase) && baseline && visual && current && out);
+  const seeds=["holdout","confirm"].includes(phase)?holdout:phase==="parity"?diagnosis.slice(0,4):diagnosis;
   assert.equal(new Set([...diagnosis,...holdout]).size,42);
-  const oldArms=phase==="parity"?["rc2","visual"]:phase==="refinement"?["rc3Initial","rc3"]:["rc2","rc3"];
+  const oldArms=phase==="parity"?["rc2","visual"]:phase==="refinement"?["rc3Initial","rc3"]:phase==="confirm"?["rc3"]:["rc2","rc3"];
   const jobs=seeds.flatMap(seed=>policies.flatMap(policy=>oldArms.map(arm=>({seed,policy,arm,cap:phase==="parity"?960:1200}))));
   fs.writeFileSync(out,"",{flag:"wx"});
   const groups=Array.from({length:Number(parallel)},()=>[]);

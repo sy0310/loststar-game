@@ -29,57 +29,8 @@ function applyDiscovery(source) {
     ['        r5Contact: "T1",','        r5Contact: "T1",\n        rc3Draft: 1,'],
     ['    const version=phase==="endless" && rules.r5Contact==="T1" ? "r5.2" : "r5.1";',
      '    const version=rules.rc3Draft===1 ? "r5.3" : phase==="endless" && rules.r5Contact==="T1" ? "r5.2" : "r5.1";'],
-    ['    const focus = game.round2Focus || game.buildFocus;\n    return FUSION.find',
-     `    if (runRules(game).rc3Draft===1) {
-      const score = weapon => {
-        const [,part]=EVO.find(([id])=>weapon===id);
-        const rank=game.active[weapon] || 0;
-        return game.evolved[weapon] ? 15 : rank ? rank + (game.passive[part] || 0) : 0;
-      };
-      const routes=FUSION.filter(([a,b,id])=>!game.fused[id] && score(a)+score(b)>0);
-      return routes.sort(([a,b],[c,d])=>score(c)+score(d)-score(a)-score(b))[0];
-    }
-    const focus = game.round2Focus || game.buildFocus;
-    return FUSION.find`],
-    ['  function round2Recipe(ordinary, candidates, game = g) {',
-     `  function rc3NaturalOffer(candidates, game) {
-    const matching = EVO.filter(([weapon])=>game.active[weapon]>=2 && !game.evolved[weapon]);
-    // A single normal offer can complete an established branch's available equipment pool.
-    const missing=FUSION.flatMap(([a,b,id])=>game.fused[id] ? [] :
-      game.evolved[a] && !game.active[b] ? [b] : game.evolved[b] && !game.active[a] ? [a] : []);
-    if (game.level%3===0) {
-      const complement=candidates.find(option=>option.kind==="active" && missing.includes(option.id));
-      if (complement) return complement;
-    }
-    let best=null, points=0;
-    for (const [weapon,part] of matching) {
-      const level=game.active[weapon], support=game.passive[part] || 0;
-      for (const option of candidates) {
-        const score=option.id===weapon ? 2+level+support
-          : option.id===part && (support || level>=3) ? level+support+(support<level ? 2 : 0) : 0;
-        if (score>points) { best=option; points=score; }
-      }
-    }
-    return best;
-  }
-  function round2Recipe(ordinary, candidates, game = g) {
-    if (runRules(game).rc3Draft===1) return rc3NaturalOffer(candidates,game);`],
     ['    return (runRules().round2Growth === "P4" || round3("target")) && g.mode === "upgrade" &&',
      '    return runRules().rc3Draft!==1 && (runRules().round2Growth === "P4" || round3("target")) && g.mode === "upgrade" &&'],
-    ['        const weights = candidates.map((option) =>\n          option.id === focus || option.id === pair?.[1]',
-     `        const weights = candidates.map((option) =>
-          runRules().rc3Draft===1 ? rc3DraftWeight(option,g) : option.id === focus || option.id === pair?.[1]`],
-    ['  function round2RouteCanSelect(id) {',
-     `  function rc3DraftWeight(option,game) {
-    if (option.kind==="active") return game.active[option.id] ? 1.6 : 1;
-    const recipe=EVO.find(([,part])=>part===option.id);
-    return game.passive[option.id] || recipe && game.active[recipe[0]]>=2 && !game.evolved[recipe[0]] ? 1.6 : 1;
-  }
-  function round2RouteCanSelect(id) {`],
-    ['    if (option.kind === "active" &&\n        ((!runRules().round2Growth',
-     '    if (runRules().rc3Draft!==1 && option.kind === "active" &&\n        ((!runRules().round2Growth'],
-    ['    if (option.kind === "passive") {\n      const pair = EVO.find(([, passive]) => passive === option.id);',
-     '    if (runRules().rc3Draft!==1 && option.kind === "passive") {\n      const pair = EVO.find(([, passive]) => passive === option.id);'],
     ['      (rules.r5Contact !== undefined &&',
      '      (rules.rc3Draft !== undefined && (rules.rc3Draft!==1 || rules.r5Contact!=="T1" || game.round2Focus!==undefined)) ||\n      (rules.r5Contact !== undefined &&'],
   ];
@@ -200,7 +151,7 @@ function applyVisual(source) {
     const launchData=rc3Data(null);
     $("launchRoute").innerHTML=(window.SurvivorRC3?.recipe(selectedLaunch,launchData) || "")+
       (window.SurvivorRC3?.starterPreview(selectedLaunch,launchData) || "");
-    if ($("rc3LaunchDefault")) $("rc3LaunchDefault").insertAdjacentHTML("beforeend",
+    if (window.SurvivorRC3 && $("rc3LaunchDefault")) $("rc3LaunchDefault").insertAdjacentHTML("beforeend",
       window.SurvivorRC3?.starterPreview("cannon",launchData) || "");
 `);
   source=section(source,'    const archive = discoveredWeapons();\n    const remaining = FUSION.filter', '    $("r3ResultArchive").disabled',
