@@ -5,6 +5,9 @@ const path = require("node:path");
 const {chromium,webkit} = require("@playwright/test");
 const [old,a,b,output,job="capture",engine="chrome"] = process.argv.slice(2);
 const addresses = {old,a,b};
+const builds = Object.keys(addresses).filter(tag=>addresses[tag]);
+const candidates = builds.slice(1);
+const repairDamage = Number(process.env.RC327_REPAIR_DAMAGE || 10);
 const ids = ["prism","gravity","repairpod"];
 const starters = ids.slice(0,2);
 const sizes = [[821,462],[907,510],[1280,720],[1920,1080],[390,844]];
@@ -62,8 +65,8 @@ async function open(browser,tag,{size=[1280,720],fixture=true,seed=601,measure=f
           if(enemy) Object.assign(enemy,{x:p.x+dx,y:p.y+dy,hp:1000,maxhp:1000,speed:0,fire:999});
         }
       },
-      thirdState() {return {time:g.time,hp:g.p.hp,repaired:g.metrics.repaired||0,damage:{...g.metrics.damage},
-        active:g.active,wells:g.wells.map(row=>[row.x,row.y,row.radius,row.t]),shots:g.shots.map(row=>[row.source,row.x,row.y,row.vx,row.vy]),
+      thirdState() {return {time:g.time,hp:g.p.hp,repaired:g.metrics.repaired||0,damage:{...g.metrics.damage},fired:{...g.metrics.shots},
+        active:g.active,wells:g.wells.map(row=>[row.x,row.y,row.radius,row.t,row.clock]),shots:g.shots.map(row=>[row.source,row.x,row.y,row.vx,row.vy]),
         targets:g.enemy.map(enemy=>[enemy.x,enemy.y,enemy.hp])};},
       paintThird() {updateHud(true);render();},`);
     if(measure) body=body.replace("    render();\n    raf = requestAnimationFrame(loop);",`
@@ -95,22 +98,25 @@ async function capture(browser,tag,key,film) {
     }
     await page.evaluate(key=>SurvivorQA.setUpThird(key),key);
     await still(page,tag+"-"+key+"-idle");
-    const result=await page.evaluate(async ({key,film})=>{
+    const result=await page.evaluate(async ({key,film,repairDamage})=>{
       const q=SurvivorQA;
       if(key!=="repairpod") q.targetsThird(key);
       const source=document.querySelector("#game");
-      const width=key==="repairpod"?220:420,height=key==="repairpod"?160:250;
+      const width=key==="repairpod"?220:420,height=key==="repairpod"?160:key==="gravity"?288:250;
       const canvas=Object.assign(document.createElement("canvas"),{width,height});
       const cx=canvas.getContext("2d");
       const left=Math.round(source.width/2)-(key==="repairpod"?110:80);
-      const top=Math.round(source.height*.51)-Math.floor(height/2);
+      const top=Math.round(source.height*.51)-Math.floor(height/2)+(key==="gravity"?55:0);
       cx.imageSmoothingEnabled=false;
       const evidence={firstShot:null,firstWell:null,beforeDamage:null,afterDamage:null,peakRepair:null};
-      const frames=film?192:38;
+      const frames=film?192:key==="shield"?19:38;
+      const sequence=[];
+      let previous=q.thirdState();
+      let pull=null;
       for(let frame=0;frame<frames;frame++) {
-        if(frame===16&&(key==="repairpod"||key==="mix1"||key==="mix2")) {
+        if(frame===16&&["repairpod","mix1","mix2","shield"].includes(key)) {
           evidence.beforeDamage=q.thirdState().hp;
-          q.forceDamage(10);
+          q.forceDamage(key==="repairpod"?repairDamage:10);
           evidence.afterDamage=q.thirdState().hp;
         }
         q.step(1/24);
@@ -118,14 +124,31 @@ async function capture(browser,tag,key,film) {
         if(!evidence.firstShot && s.shots.some(shot=>shot[0]==="prism")) evidence.firstShot=s.shots.find(shot=>shot[0]==="prism");
         if(!evidence.firstWell && s.wells.length) evidence.firstWell=s.wells[0];
         if(s.repaired>0) evidence.peakRepair=s.repaired;
+        if (key==="prism" && (s.fired.prism!==previous.fired.prism || s.damage.prism!==previous.damage.prism))
+          sequence.push({frame,fired:s.fired.prism||0,damage:s.damage.prism||0});
+        if (key==="gravity" && s.wells.length) {
+          const well=s.wells[0];
+          const distances=s.targets.map(([x,y])=>Math.hypot(x-well[0],y-well[1]));
+          if (!pull) {
+            const index=distances.findIndex(distance=>distance>1&&distance<well[2]);
+            if(index>=0) pull={index,start:distances[index],closest:distances[index]};
+          }
+          const distance=pull?distances[pull.index]:null;
+          if(pull) pull.closest=Math.min(pull.closest,distance);
+          if (well[4]===.3 || s.damage.gravity!==previous.damage.gravity)
+            sequence.push({frame,damage:s.damage.gravity||0,clock:well[4],distance});
+        }
+        if (key==="repairpod" && (s.repaired!==previous.repaired || s.hp!==previous.hp))
+          sequence.push({frame,hp:s.hp,repaired:s.repaired});
+        previous=s;
         if(film) {
           q.paintThird();
           cx.drawImage(source,left,top,width,height,0,0,width,height);
           await writeThirdFrame(frame,canvas.toDataURL("image/png").split(",")[1]);
         }
       }
-      return {events:evidence,after:q.thirdState()};
-    },{key,film});
+      return {events:evidence,after:q.thirdState(),sequence,pull};
+    },{key,film,repairDamage});
     if(key==="prism") assert(result.events.firstShot && result.after.damage.prism>0);
     if(key==="gravity") assert(result.events.firstWell && result.after.damage.gravity>0);
     if(key==="repairpod") assert(result.events.beforeDamage>result.events.afterDamage && result.after.repaired>0);
@@ -314,25 +337,31 @@ async function main(){
     const tag=process.env.RC327_VARIANT||"a";
     if(job==="capture") {
       report.samples={};
-      for(const which of ["old","a","b"]) for(const id of [...ids,"mix1","mix2","dense","approved"]) {
+      for(const which of builds) for(const id of [...ids,"mix1","mix2","dense","approved"]) {
         console.log(which,id);
         report.samples[which+"-"+id]=await capture(browser,which,id,ids.includes(id));
       }
+    } else if(job==="locked") {
+      report.samples={};
+      for(const key of ["cannon","drone","arc","missile","blade","shield","approved"]) {
+        const base=await capture(browser,"old",key,false);
+        for(const which of candidates) assert.deepEqual(await capture(browser,which,key,false),base);
+        report.samples[key]=base;
+      }
     } else if(job==="parity") {
       const baseline=await model(browser,"old");
-      assert.deepEqual(await model(browser,"a"),baseline);
-      assert.deepEqual(await model(browser,"b"),baseline);
+      for(const which of candidates) assert.deepEqual(await model(browser,which),baseline);
       report.identical=baseline.map(({seed,key,live})=>({seed,key,live}));
     } else if(job==="ui") {
       report.layouts=[];
-      for(const which of engine==="chrome"?["a","b"]:[tag]) for(const size of engine==="chrome"?sizes:[sizes[0]]) {
+      for(const which of engine==="chrome"?candidates:[tag]) for(const size of engine==="chrome"?sizes:[sizes[0]]) {
         report.layouts.push(await ui(browser,which,size));
       }
       if(engine==="chrome") report.oldSave=await oldSave(browser);
     } else if(job==="natural") report.play=await natural(browser,tag,Number(process.env.RC327_SEED||601));
     else if(job==="perf") {
       report.runs=[];
-      for(const which of ["old","a","b","old"]) report.runs.push(await performance(browser,which));
+      for(const which of [...builds,"old"]) report.runs.push(await performance(browser,which));
     } else throw Error(job);
     const suffix=job==="natural"?"-"+tag:"";
     await fs.writeFile(path.join(output,job+"-"+engine+suffix+".json"),JSON.stringify(report,null,2)+"\n");
