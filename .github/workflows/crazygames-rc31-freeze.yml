@@ -1,0 +1,38 @@
+name: CrazyGames RC3.1 review bundle
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc31-ui/**'
+      - 'prototypes/salvage-survivor-demo/international/crazygames-rc31-*.cjs'
+      - 'prototypes/salvage-survivor-demo/international/rc3/**'
+      - '.github/workflows/crazygames-rc31-freeze.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc31-ui/**'
+      - 'prototypes/salvage-survivor-demo/international/crazygames-rc31-*.cjs'
+      - 'prototypes/salvage-survivor-demo/international/rc3/**'
+      - '.github/workflows/crazygames-rc31-freeze.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify RC3.1 and unchanged gameplay and assets
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc31-ui
+          suite=prototypes/salvage-survivor-demo/international
+          commit=$(jq -r .build.commit "$root/packages/identity.json")
+          scratch=$(mktemp -d)
+          git worktree add --detach "$scratch/source" "$commit"
+          python3 "$root/package.py" --verify --rebuild "$scratch/source"
+          node --check "$suite/crazygames-rc31-build.cjs"
+          node --check "$suite/crazygames-rc31-browser.cjs"
+          unzip -p "$root/packages/lostship-v070-rc3.1.zip" src/rc3-ui.js | node --check

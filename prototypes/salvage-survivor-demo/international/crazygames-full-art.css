@@ -1,0 +1,112 @@
+/* Four-board review presentation. Normal controls and accessibility stay in the DOM. */
+body.cg-full-art {
+  --frame: #7460ab;
+  --light-cyan: #9aeeff;
+  --foil: #fff0d7;
+  --panel-art: #14142bd9;
+}
+body.cg-full-art #start > h1 {
+  color: var(--foil);
+  letter-spacing: -.035em;
+}
+body.cg-full-art #start > .intro-art {
+  background:
+    radial-gradient(ellipse at 54% 45%, #6b4ca344, #16142d30 52%, #100e23d6),
+    url('../assets/a01/deep_space@2x.png') center / cover;
+}
+body.cg-full-art .cg-fusion-tile {
+  border-left: 2px solid #9c77dd;
+  color: #f5eaff;
+  background: linear-gradient(110deg, #382f5b, #171d35);
+}
+body.cg-full-art .cg-fusion-tile:nth-child(1) {border-left-color:#72dbf0}
+body.cg-full-art .cg-fusion-tile:nth-child(2) {border-left-color:#ffb86d}
+body.cg-full-art .cg-fusion-tile:nth-child(3) {border-left-color:#e28afb}
+body.cg-full-art .cg-fusion-tile:nth-child(4) {border-left-color:#8bafff}
+body.cg-full-art #hud .ship-health,
+body.cg-full-art #hud .run-clock,
+body.cg-full-art #hud .kill-count,
+body.cg-full-art #hud #xpWrap {
+  background: linear-gradient(145deg,#242340ef,var(--panel-art));
+  border: 1px solid #665f87;
+}
+body.cg-full-art #hud .mini-label { color:#cfc2ea }
+body.cg-full-art #hud strong { color:#fff5e6; font-variant-numeric:tabular-nums }
+body.cg-full-art #hud .ship-health.low { background:#42172b; border-color:#fc8198 }
+body.cg-full-art #hpFill {
+  background: repeating-linear-gradient(115deg,transparent 0 9px,#3517319a 10px 12px),
+    linear-gradient(90deg,#d45eb5,#ffa0bf);
+}
+body.cg-full-art #xpFill {
+  background: repeating-linear-gradient(115deg,transparent 0 9px,#19304a98 10px 12px),
+    linear-gradient(90deg,#5188df,#a5f1ff);
+}
+body.cg-full-art #cgShieldStatus {
+  margin-top:4px;
+  color:#b8a5de;
+  border-left:2px solid #7962a3;
+  padding:0 4px;
+  font-size:10px;
+  line-height:1.25;
+}
+body.cg-full-art #cgShieldStatus.charged {color:#b9f5ff;border-color:#73def6}
+body.cg-full-art #loadout .slot {border-color:#77739b;background:#161b32e0}
+body.cg-full-art #loadout .slot.evo {border-color:#ffbe76}
+body.cg-full-art #loadout .slot.fused {border-color:#c38cf4}
+body.cg-full-art #loadout .slot:not(.empty) img {image-rendering:pixelated}
+body.cg-full-art #bossBar {border-color:#cc7d88;background:#24182ced}
+body.cg-full-art #upgrade {border-color:var(--frame)}
+body.cg-full-art #upgradeList .skill {
+  border-color:#768cad;
+  border-top:3px solid #91bed9;
+  background:linear-gradient(154deg,#262b4b,#14192a);
+}
+body.cg-full-art #upgradeList .skill.evolution {
+  border-color:#ffc174;
+  background:linear-gradient(154deg,#523850,#241e32);
+}
+body.cg-full-art #upgradeList .skill.fusion {
+  border-color:#cb95ff;
+  background:linear-gradient(154deg,#51356f,#241937);
+}
+body.cg-full-art #upgradeList .skill .ico {
+  border:0;
+  background:transparent;
+}
+body.cg-full-art #upgradeList .skill .ico img {
+  image-rendering:pixelated;
+  filter:drop-shadow(0 3px #050818);
+}
+body.cg-full-art #upgradeList .skill .type-label {color:#a7d4ef}
+body.cg-full-art #upgradeList .skill.evolution .type-label {color:#ffdcb1}
+body.cg-full-art #upgradeList .skill.fusion .type-label {color:#e4c2fd}
+body.cg-full-art #upgrade .reroll-button {border-color:#8d7db7;background:#28223e}
+body.cg-full-art .cg-result-banner {
+  display:grid;
+  align-content:center;
+  min-height:76px;
+  padding:10px 27% 10px 10px;
+  text-align:left;
+  border-bottom:1px solid var(--frame);
+  background: url('../assets/a01/hangar@2x.png') right 9px center / auto 90% no-repeat,
+    linear-gradient(110deg,#322644,#18192f);
+}
+body.cg-full-art #results .result-grid > div {
+  background:linear-gradient(140deg,#2b2444,#1d1e37);
+  border-color:#6e5b9c;
+}
+body.cg-full-art #results .result-grid b {color:var(--foil)}
+@media (min-width:800px) and (min-aspect-ratio:5/4) {
+  body.cg-full-art #start {
+    background: linear-gradient(110deg,#1011279a,#141327e8 72%),
+      url('../assets/a01/deep_space@2x.png') center / cover;
+  }
+  body.cg-full-art #start > h1 {font-style:oblique 9deg}
+  body.cg-full-art #upgradeList .skill .ico img {width:48px;height:48px}
+  body.cg-full-art #hud {width:min(49%,410px)}
+  body.cg-full-art #results .cg-result-banner {min-height:101px;padding-left:18px}
+  body.cg-full-art #results .actions {grid-template-columns: 2fr 1fr}
+}
+@media (max-height:540px) {
+  body.cg-full-art #results .cg-result-banner {min-height:66px}
+}

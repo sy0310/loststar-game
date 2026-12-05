@@ -1,0 +1,324 @@
+/* Mechanical A plates and original sprites, with independent layout for the live HUD. */
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud {
+  display:grid;
+  grid-template-areas:"hull alerts telemetry";
+  grid-template-columns:clamp(170px,24vw,246px) minmax(0,1fr) auto;
+  align-items:start;
+  column-gap:clamp(6px,1vw,16px);
+  width:calc(100% - 22px);
+  max-width:none;
+  pointer-events:none;
+}
+.rc31 #hud > div { min-width:0; }
+.rc31 .rc31-hull { grid-area:hull; }
+.rc31 .rc31-alerts {
+  grid-area:alerts;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .rc31-telemetry {
+  grid-area:telemetry;
+  display:flex;
+  align-items:stretch;
+  gap:5px;
+  margin:0;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .run-clock { min-width:75px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .kill-count { min-width:55px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #pauseBtn { pointer-events:auto; position:static; flex:none; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud :is(#xpWrap,#loadout) {
+  width:100%;
+  max-width:100%;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .slot-row {
+  display:grid;
+  grid-template-columns:minmax(29px,auto) repeat(6,minmax(0,1fr));
+  gap:2px;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .slot-label { width:auto; margin-inline-end:2px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot {
+  width:100%;
+  min-width:0;
+  height:24px;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot small {
+  position:absolute;
+  inset:auto 0 0 auto;
+  font-size:8px;
+  min-width:0;
+  line-height:1;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot.maxed small {
+  width:9px;
+  overflow:hidden;
+  text-align:start;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud :is(#r5Threat,#bossBar,#encounterNotice) {
+  position:static;
+  inset:auto;
+  translate:none;
+  transform:none;
+  width:min(100%,480px);
+  max-width:none;
+  margin:0;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  pointer-events:none;
+}
+.rc31 #bossBar .boss-heading { display:flex; flex-wrap:wrap; gap:1px 5px; }
+.rc31 #bossHealth { margin-inline-start:auto; }
+.rc31 #r5Threat { line-height:1.25; text-align:center; }
+
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui :is(#pause,#r3Archive,#results,#r5Gate,#upgrade):not([hidden]) {
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  translate:none;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:7px;
+  place-items:stretch;
+  place-content:stretch;
+  width:min(var(--panel-width,850px),calc(100% - 20px));
+  height:min(var(--panel-height,545px),calc(100% - 18px));
+  max-height:none;
+  overflow:hidden;
+  padding:clamp(8px,2vh,19px) clamp(11px,2vw,22px);
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #results { --panel-width:720px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #r5Gate { --panel-width:655px; --panel-height:390px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgrade { --panel-width:1160px; --panel-height:595px; }
+.rc31 #upgrade .rc31-upgrade-head { text-align:center; }
+.rc31 #upgrade .rc31-actions { display:grid; justify-items:center; gap:3px; }
+.rc31 #upgrade .rc31-actions .build-footer { margin:0; }
+.rc31 #upgrade .rc31-scroll #r3CardPreviews { max-height:none; overflow:visible; }
+body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill:not(.loot-cache) > .rc31-recipes { grid-area:recipe; }
+.rc31 .rc31-scroll {
+  min-height:0;
+  min-width:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#6992a8 #101826;
+  padding:3px 6px 6px;
+  text-align:start;
+}
+.rc31 .rc31-scroll:focus-visible { outline-offset:-2px; }
+.rc31 .rc31-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  justify-content:center;
+  padding:6px 0 1px;
+  border-top:1px solid #375265;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui .rc31-actions :is(button,.actions,.r3-action-row,.r5-actions) { margin:0; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui .rc31-actions button {
+  min-height:38px;
+  height:auto;
+  padding:5px 11px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.rc31 .rc31-actions > :is(.actions,.r3-action-row,.r5-actions) {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
+  width:100%;
+}
+.rc31 #pause .rc3-pause-head { position:relative; text-align:start; padding-inline-end:95px; }
+.rc31 #pause .rc3-pause-head :is(.language-toggle,[data-language-toggle]) {
+  position:absolute;
+  inset:4px 0 auto auto;
+  margin:0;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #pause .rc31-actions button { width:auto; flex:1 1 0; }
+.rc31 #pause .rc3-pause-grid { grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr); margin:0; }
+.rc31 .rc3-pause-actions { align-self:start; }
+.rc31 .rc3-pause-kit h4 { font-size:11px; font-weight:500; margin:7px 0 3px; color:#a4c6d5; }
+.rc31 #pause :is(#rc3PauseActive,#rc3PausePassive) {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:4px;
+}
+.rc31 #pause .rc3-kit .rc3-slot {
+  width:100%;
+  min-width:0;
+  max-width:56px;
+  height:36px;
+  background:#182637;
+}
+.rc31 #pause .rc3-kit .rc31-free {
+  border-image:var(--socket) 17 / 8px stretch;
+  background:
+    repeating-linear-gradient(90deg,#314250 0 2px,transparent 2px 4px) center/19px 3px no-repeat,
+    linear-gradient(145deg,#060a14,#141c2b);
+}
+.rc31 .rc31-touch,.rc31 #rc31TouchFlightHint { display:none; }
+.rc31 .rc3-slot small {
+  min-width:12px;
+  text-align:center;
+  border:1px solid #678297;
+  line-height:1;
+}
+.rc31 .rc31-recipes,.rc31-resonance { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.rc31 .rc31-resonance small { font-size:10px; color:#b7efff; }
+.rc31 [data-chain="fusion"]:is([data-state="ready"],[data-state="offer"]) .rc3-wire {
+  background:repeating-linear-gradient(90deg,#eedaff 0 3px,#8b69be 3px 5px);
+  animation:rc31-charge 340ms steps(5,end) 2 alternate both;
+}
+@keyframes rc31-charge { from { clip-path:inset(0 75% 0 0); } to { clip-path:inset(0); } }
+.rc31 [data-tier="evo"] { outline:1px solid #83c6db; outline-offset:-2px; }
+.rc31 [data-tier="fusion"] { border-image-source:var(--elite) !important; }
+
+body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgradeList [data-armament] .ico::after {
+  inset:4px 12px;
+  border-image:var(--plate) 17 / 10px stretch;
+  background:var(--armament-art) center 45% / min(140%,240px) auto no-repeat;
+  opacity:.34;
+}
+body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgradeList [data-armament="fusion"] .ico::after {
+  border-image-source:var(--elite);
+  background-color:#44226d;
+  background-blend-mode:screen;
+}
+.rc31 .rc31-archive-head { min-width:0; }
+.rc31 #r3Archive .rc31-scroll ul:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(76px,1fr));
+  gap:5px;
+  margin:0;
+  padding:0;
+  max-height:none;
+  overflow:visible;
+}
+.rc31 #r3Archive .rc3-vault { display:grid; min-height:63px; padding:0; text-align:center; }
+.rc31 #r3Archive .rc3-vault.rc3-unknown { place-items:center; }
+.rc31 #r3Archive .rc31-archive-item {
+  display:grid;
+  align-content:start;
+  justify-items:center;
+  padding:4px 2px;
+  gap:2px;
+  width:100%;
+  min-width:0;
+  min-height:60px;
+  background:transparent;
+  color:#f0edfc;
+  font:inherit;
+  font-size:11px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.rc31 #r3Archive .rc31-archive-item[aria-pressed="true"] { background:#214456; }
+.rc31 #r3Archive .rc31-archive-item img { width:32px;height:32px; }
+.rc31 #rc31ArchiveDetail { margin-top:8px; padding:10px; border-image:var(--plate) 17 / 10px stretch; background:#0d1726; }
+.rc31 #rc31ArchiveDetail .rc31-archive-entry { display:flex; gap:10px; align-items:flex-start; }
+.rc31 #rc31ArchiveDetail h3 { margin:0; }
+.rc31 #rc31ArchiveDetail video { width:min(100%,400px); }
+
+.rc31 :is(#musicVolume,#sfxVolume) {
+  appearance:none;
+  width:100%;
+  height:24px;
+  background:transparent;
+  cursor:ew-resize;
+}
+.rc31 :is(#musicVolume,#sfxVolume)::-webkit-slider-runnable-track {
+  height:8px;
+  border:1px solid #526b83;
+  background:repeating-linear-gradient(90deg,#243b52 0 5px,#4e6985 6px 7px);
+}
+.rc31 :is(#musicVolume,#sfxVolume)::-moz-range-track {
+  height:8px;
+  border:1px solid #526b83;
+  background:repeating-linear-gradient(90deg,#243b52 0 5px,#4e6985 6px 7px);
+}
+.rc31 :is(#musicVolume,#sfxVolume)::-webkit-slider-thumb {
+  appearance:none;
+  width:16px;
+  height:18px;
+  margin-top:-6px;
+  border:2px solid #90c6db;
+  background:repeating-linear-gradient(90deg,#598a9e 0 2px,#1e354e 2px 4px);
+}
+.rc31 :is(#musicVolume,#sfxVolume)::-moz-range-thumb {
+  width:13px;
+  height:15px;
+  border:2px solid #90c6db;
+  background:repeating-linear-gradient(90deg,#598a9e 0 2px,#1e354e 2px 4px);
+}
+.rc31 #rc3Motion { accent-color:#79c1d8; min-width:16px; min-height:16px; }
+.rc31 .r5-filters select { border:1px solid #638299; border-radius:1px; background-color:#162234; }
+
+.rc31 #rc3Discovery .rc31-assembly { position:relative; overflow:hidden; }
+.rc31 .rc31-assembly::before,.rc31 .rc31-assembly::after {
+  content:"";
+  position:absolute;
+  inset:0 50% 0 0;
+  border-image:var(--elite) 17 / 10px stretch;
+  background:linear-gradient(157deg,#426c88,#131928 52%);
+  animation:rc31-assemble 440ms steps(7,end) both;
+}
+.rc31 .rc31-assembly::after { inset:0 0 0 50%; --slide:100%; }
+@keyframes rc31-assemble { 0%,18% { transform:translateX(0); } 100% { transform:translateX(var(--slide,-100%)); } }
+.rc31 #r5Gate .rc31-breakthrough {
+  position:relative;
+  min-height:60px;
+  padding:5px 80px 5px 9px;
+  border-image:var(--elite) 17 / 12px stretch;
+  background:linear-gradient(110deg,#193b51,#213354 64%,#302642);
+}
+.rc31 .rc31-breakthrough img { position:absolute; right:8px; top:50%; width:72px; height:72px; transform:translateY(-50%); }
+.rc31 #r5Gate #r5GateTitle { margin:3px 0 1px; }
+.rc31 #r5Gate .rc31-scroll { text-align:center; }
+.rc31 #r5Gate #r5GateNumbers strong { font-size:clamp(24px,6vh,40px); color:#e2fbff; }
+@media (pointer:coarse) {
+  .rc31 #footHint { display:none; }
+  .rc31 #footHint:not([hidden]) + #rc31TouchFlightHint {
+    display:block;
+    position:absolute;
+    inset:auto 0 calc(var(--safe-bottom) + 26px);
+    z-index:3;
+    pointer-events:none;
+    text-align:center;
+    color:#b9adc9;
+    font-size:11px;
+    text-shadow:0 1px #101020;
+  }
+}
+@media (pointer:coarse), (max-width:799px), (max-aspect-ratio:5/4) {
+  .rc31 .rc31-keyboard { display:none; }
+  .rc31 .rc31-touch { display:inline; }
+}
+@media (max-width:650px), (max-aspect-ratio:5/4) {
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud {
+    grid-template-areas:"hull telemetry" "alerts alerts";
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 3px;
+  }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #pause .rc31-actions button { width:auto; flex:1 1 0; }
+.rc31 #pause .rc3-pause-grid { grid-template-columns:minmax(0,1fr); }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .run-clock { min-width:49px; }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .kill-count { min-width:33px; }
+  .rc31 #r3Archive #rc3ArchiveTabs { gap:3px; flex-wrap:wrap; }
+  .rc31 #r3Archive #rc3ArchiveTabs button { white-space:normal; padding:4px; }
+}
+@media (max-height:530px) {
+  .rc31 #pause .rc3-pause-head h2,.rc31 #r3Archive h2,.rc31 #results h2 { font-size:22px; }
+  .rc31 #r5Gate .rc31-breakthrough { min-height:48px; }
+  body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgradeList .skill .ico img { width:62px; height:62px; }
+  body.rc31.rc3-ui.cg-full-art.cg-round2-ui #upgrade .rc31-upgrade-head .up-title { font-size:25px; margin-block:2px; }
+  .rc31 #upgrade .rc31-upgrade-head .subline { margin-block:2px; }
+  .rc31 .rc31-breakthrough img { width:52px; height:52px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rc31 .rc31-assembly::before,.rc31 .rc31-assembly::after { display:none; }
+  .rc31 [data-chain="fusion"] .rc3-wire { animation:none !important; }
+}
+.rc31.rc3-still .rc31-assembly::before,.rc31.rc3-still .rc31-assembly::after { display:none; }
+.rc31.rc3-still [data-chain="fusion"] .rc3-wire { animation:none !important; }

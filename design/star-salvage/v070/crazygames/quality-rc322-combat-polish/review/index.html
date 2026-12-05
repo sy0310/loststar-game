@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 RC3.2.2 · 三项精修复审</title>
+<style>
+:root{color-scheme:dark;color:#eef5fb;background:#0d1524;font:16px/1.6 system-ui,sans-serif}
+body{max-width:1120px;margin:24px auto;padding:0 14px}header,section{background:#172136;border:1px solid #48617b;padding:16px;margin:0 0 15px}
+h1,h2,p{margin:0 0 9px}a{color:#9de9fa}img{display:block;width:100%;height:auto}form{display:grid;gap:8px;margin-top:10px}label{display:grid}
+select,textarea,button{font:inherit;color:inherit;background:#151d2d;border:1px solid #638399;padding:5px 9px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}:focus-visible{outline:2px solid #a9eff8;outline-offset:2px}
+</style>
+<header><h1>RC3.2.2 三项局部精修</h1><p>复审范围为 W03 实战造型、三武器协调性和 UI 与实战对应。</p>
+<div class="actions"><a href="http://127.0.0.1:45994/">本地试玩</a><a href="../packages/lostship-v070-rc3.2.2-bba.zip">固定 ZIP</a>
+<a href="../packages/SHA256SUMS">SHA-256</a><a href="../README.md">验收记录</a><button id="export" type="button">导出复审记录</button></div>
+</header>
+<main></main>
+<script>
+const key="lostship-rc322-polish";
+let inputs={};
+try{inputs=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch{}
+for(const [id,name,board] of [["w03","W03 实战造型","01-w03-coil"],
+                             ["mix","三武器综合美术协调性","02-combined"],["ui","UI 与实战对应","03-ui-parity"]]){
+  const section=document.createElement("section");
+  section.innerHTML='<h2>'+name+'</h2><a href="boards/'+board+'.png"><img src="boards/'+board+'.png" alt="'+name+'对照"></a>'+
+     (id==="w03"?'<p><a href="motion/arc.gif">实机 GIF</a> · <a href="motion/arc-original.webm">原始实录</a></p>':'')+
+     '<form><label>复审评级<select></select></label><label>意见<textarea rows="2"></textarea></label></form>';
+  const select=section.querySelector("select"),note=section.querySelector("textarea");
+  for(const option of ["待复审","A 通过","B 局部精修","C 返工","D 更换方向"])select.add(new Option(option));
+  select.value=inputs[id]?.grade||"待复审";
+  note.value=inputs[id]?.note||"";
+  const save=()=>{inputs[id]={item:name,grade:select.value,note:note.value};
+    try{localStorage.setItem(key,JSON.stringify(inputs));}catch{}};
+  select.onchange=save;note.oninput=save;
+  document.querySelector("main").append(section);
+}
+document.getElementById("export").onclick=()=>{
+  const file=new Blob([JSON.stringify({candidate:"RC3.2.2",inputs},null,2)],{type:"application/json"});
+  const anchor=document.createElement("a");anchor.href=URL.createObjectURL(file);
+  anchor.download="lostship-rc322-review.json";anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
+};
+</script>

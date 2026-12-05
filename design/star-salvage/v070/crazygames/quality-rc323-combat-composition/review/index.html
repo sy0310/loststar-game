@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 RC3.2.3 · 综合实战复审</title>
+<style>
+:root{color-scheme:dark;color:#eef5fb;background:#0d1524;font:16px/1.6 system-ui,sans-serif}
+body{max-width:1120px;margin:24px auto;padding:0 14px}header,section{background:#172136;border:1px solid #48617b;padding:16px;margin:0 0 15px}
+h1,h2,p{margin:0 0 9px}a{color:#9de9fa}img,video{display:block;width:100%;height:auto}
+label{display:grid;gap:4px}form{display:grid;gap:8px}
+select,textarea,button{font:inherit;color:inherit;background:#151d2d;border:1px solid #638399;padding:5px 9px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}:focus-visible{outline:2px solid #a9eff8;outline-offset:2px}
+</style>
+<header><h1>RC3.2.3 · 三武器综合协调性</h1><p>左为已签收基线，右为综合构图候选。实战画面均来自固定包。</p>
+<div class="actions"><a href="http://127.0.0.1:46004/">本地试玩</a>
+<a href="../packages/lostship-v070-rc3.2.3-bba.zip">固定 ZIP</a><a href="../packages/SHA256SUMS">SHA-256</a>
+<a href="../README.md">验收记录</a></div></header>
+<main>
+<section><h2>实机对照</h2><a href="composition.png"><img src="composition.png" alt="三武器新旧实战与正常新档对照板"></a></section>
+<section><h2>常规与密集交火动态</h2><video controls playsinline preload="metadata" src="motion/composition.mp4"></video>
+<p><a href="motion/composition.gif">GIF 动态</a> · 同种子、同时间点、游戏像素 1× 裁切。</p></section>
+<section><h2>主创复审</h2><form><label>三武器综合美术协调性<select id="grade">
+<option>待复审</option><option>A 通过</option><option>B 局部精修</option><option>C 返工</option><option>D 更换方向</option>
+</select></label><label>补充意见<textarea id="note" rows="3"></textarea></label><button id="export" type="button">导出复审记录</button></form></section>
+</main>
+<script>
+const key="lostship-rc323-composition", grade=document.getElementById("grade"), note=document.getElementById("note");
+try{const saved=JSON.parse(localStorage.getItem(key)||"{}");grade.value=saved.grade||"待复审";note.value=saved.note||"";}catch{}
+const record=()=>({candidate:"RC3.2.3",item:"三武器综合美术协调性",grade:grade.value,note:note.value});
+function save(){try{localStorage.setItem(key,JSON.stringify(record()));}catch{}}
+grade.onchange=save;note.oninput=save;
+document.getElementById("export").onclick=()=>{
+  const file=new Blob([JSON.stringify(record(),null,2)],{type:"application/json"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(file);link.download="lostship-rc323-review.json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>

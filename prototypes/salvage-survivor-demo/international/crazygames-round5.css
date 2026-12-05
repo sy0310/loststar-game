@@ -1,0 +1,52 @@
+#app .r5-panel {
+  inset: 50% auto auto 50%;
+  transform: none;
+  translate: -50% -50%;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 20px 23px;
+  overflow: auto;
+  border: 1px solid #86bfbc;
+  border-radius: 12px;
+  background: linear-gradient(140deg,#142936,#131627 70%);
+  box-shadow: 0 0 0 100vmax #090e1cc4, 0 10px 35px #000a;
+}
+#app .r5-panel[hidden], #r5Threat[hidden] { display: none }
+.r5-panel h2 { margin: 5px 0 14px; font-size: clamp(24px,5vw,46px); line-height: 1.05 }
+.r5-panel p { margin: 5px 0 9px }
+.r5-figures { color: #b5f0e3; font-size: 1.1rem; font-variant-numeric: tabular-nums }
+.r5-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; margin-top: 15px }
+.r5-actions button { margin: 0; width: auto; flex: 1 1 170px; min-height: 42px }
+.r5-filters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px }
+.r5-filters label { display: grid; gap: 2px; color: #c3dedb; font-size: 12px; text-align: start }
+.r5-filters select { min-width: 0; max-width: 100%; height: 32px; color: #e4f5fb; background: #172a36; border: 1px solid #60858b; border-radius: 5px; font-size: 12px }
+.r5-score-wrap { overflow-x: auto; margin: 8px 0; text-align: start }
+.r5-score-wrap table { width: 100%; border-collapse: collapse; color: #f1fafc; font-size: 12px; font-variant-numeric: tabular-nums }
+.r5-score-wrap th, .r5-score-wrap td { padding: 6px 7px; border-bottom: 1px solid #426270; vertical-align: top }
+.r5-score-wrap th { white-space: nowrap; color: #badbd6 }
+.r5-score-wrap td:nth-child(7) { min-width: 102px }
+.r5-score-wrap td:last-child { min-width: 102px }
+.r5-score-wrap tr[data-latest] { background: #28434588 }
+#r5BoardBack { margin-top: 8px; min-height: 42px }
+#r5Threat {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 18px);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #132633eb;
+  border: 1px solid #579d9a;
+  color: #ace9dc;
+  white-space: nowrap;
+  font-size: clamp(9px,1.3vw,11px);
+  pointer-events: none;
+}
+body.cg-round2-ui #start #r5Records { width: auto; margin: 0; align-self: center }
+.skill.r5-growth { border-color: #8ecac4 }
+@media (max-width: 560px) {
+  #app .r5-panel { padding: 13px }
+  .r5-filters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #r5Threat { top: 77px; white-space: normal; width: max-content }
+}

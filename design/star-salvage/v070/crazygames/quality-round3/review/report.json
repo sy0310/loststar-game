@@ -1,0 +1,606 @@
+{
+  "identity": "首轮电影候选 757f21b4eb2e · 返修包 5365079731a1 · 各固定包 SHA-256 见包体索引",
+  "checks": [
+    [
+      "300 秒独立成长门槛",
+      "FAIL",
+      "1500 局 · 每组 60 个新种子、5 种策略"
+    ],
+    [
+      "四路线 900 秒门槛",
+      "PASS",
+      "目标融合 102 / 120，每条路线 30 局"
+    ],
+    [
+      "新旧随机流与历史规则兼容",
+      "PASS",
+      "三种子精确对照"
+    ],
+    [
+      "真实预约、购买和一次性消费",
+      "PASS",
+      "6 / 6"
+    ],
+    [
+      "普通新档进化图鉴与恢复",
+      "PASS",
+      "正常战斗和重载"
+    ],
+    [
+      "cef9c04 存档正常续玩",
+      "PASS",
+      "原规则、原卡池与键盘选卡"
+    ],
+    [
+      "旧回执迁移和重复保护",
+      "PASS",
+      "四条图鉴、七组事务检查"
+    ],
+    [
+      "独立成长触发条件",
+      "PASS",
+      "升满、精英、双进化与经验回收"
+    ],
+    [
+      "连续重开与融合卡预览",
+      "PASS",
+      "8 次重开，4 路预览"
+    ],
+    [
+      "返修版连续重开与融合预览",
+      "PASS",
+      "8 次重开，4 路预览"
+    ],
+    [
+      "四个 Boss 渲染、碰撞和炮口",
+      "PASS",
+      "4 / 4"
+    ],
+    [
+      "首轮 1080P 带声完整压力战斗",
+      "PASS",
+      "3 场达到 900 秒且击败 Boss"
+    ],
+    [
+      "返修版 1080P 带声完整压力战斗",
+      "PASS",
+      "3 场达到 900 秒且击败 Boss"
+    ],
+    [
+      "实际音乐资源切换",
+      "PASS",
+      "24 次完成交叉淡化"
+    ],
+    [
+      "历史 633.4ms 帧定位",
+      "BLOCKED",
+      "旧报告无原始时间戳。新测仍捕获尾部长帧"
+    ],
+    [
+      "1080P 原声文件",
+      "PASS",
+      "来自实际浏览器合成帧和游戏音轨"
+    ],
+    [
+      "返修单变量独立成长门槛",
+      "PASS",
+      "独立种子 · 900 / 900，进化 108 / 180"
+    ],
+    [
+      "返修版四路线普通新档",
+      "FAIL",
+      "目标融合 92 / 120"
+    ]
+  ],
+  "holdout": [
+    [
+      "rng",
+      "179 / 180",
+      "69 / 179",
+      1752.0,
+      19.5
+    ],
+    [
+      "p7",
+      "179 / 180",
+      "70 / 179",
+      1690.5,
+      19.0
+    ],
+    [
+      "focus",
+      "179 / 180",
+      "75 / 179",
+      1817.0,
+      20.0
+    ],
+    [
+      "earned",
+      "180 / 180",
+      "96 / 180",
+      1869.0,
+      20.0
+    ],
+    [
+      "routebalance",
+      "180 / 180",
+      "96 / 180",
+      1869.0,
+      20.0
+    ]
+  ],
+  "routes": [
+    [
+      "雷暴蜂群",
+      "22 / 30",
+      "21 / 30",
+      "19 / 30",
+      "5 / 30",
+      133
+    ],
+    [
+      "爆裂刃环",
+      "27 / 30",
+      "27 / 30",
+      "27 / 30",
+      "2 / 30",
+      80
+    ],
+    [
+      "星环奇点",
+      "26 / 30",
+      "26 / 30",
+      "26 / 30",
+      "2 / 30",
+      111.5
+    ],
+    [
+      "星舰壁垒",
+      "30 / 30",
+      "30 / 30",
+      "30 / 30",
+      "26 / 30",
+      63.0
+    ]
+  ],
+  "supportHoldout": [
+    [
+      "rng",
+      300,
+      "180 / 180",
+      "65 / 180",
+      "0 / 60",
+      1518.0,
+      17.0
+    ],
+    [
+      "routebalance",
+      300,
+      "180 / 180",
+      "98 / 180",
+      "0 / 60",
+      1946.5,
+      21.0
+    ],
+    [
+      "support",
+      300,
+      "180 / 180",
+      "108 / 180",
+      "10 / 60",
+      1946.5,
+      21.0
+    ]
+  ],
+  "supportRoutes": [
+    [
+      "雷暴蜂群",
+      30,
+      14,
+      2,
+      2,
+      455.31
+    ],
+    [
+      "爆裂刃环",
+      30,
+      24,
+      1,
+      1,
+      347.45
+    ],
+    [
+      "星环奇点",
+      30,
+      24,
+      0,
+      0,
+      348.83
+    ],
+    [
+      "星舰壁垒",
+      30,
+      30,
+      21,
+      21,
+      472.47
+    ]
+  ],
+  "growthFiles": [
+    [
+      "分策略与四路线成长报告",
+      "../evidence/growth.md"
+    ],
+    [
+      "成长统计 JSON",
+      "../evidence/growth-summary.json"
+    ],
+    [
+      "26 局低火力配对复查",
+      "../evidence/weak-firepower.json"
+    ],
+    [
+      "f1-explore 逐局数据",
+      "../evidence/f1-explore.ndjson.gz"
+    ],
+    [
+      "f1-explore 配置、样本和分布",
+      "../evidence/f1-explore-summary.json"
+    ],
+    [
+      "exploration-2 逐局数据",
+      "../evidence/exploration-2.ndjson.gz"
+    ],
+    [
+      "exploration-2 配置、样本和分布",
+      "../evidence/exploration-2-summary.json"
+    ],
+    [
+      "route-pilot 逐局数据",
+      "../evidence/route-pilot.ndjson.gz"
+    ],
+    [
+      "route-pilot 配置、样本和分布",
+      "../evidence/route-pilot-summary.json"
+    ],
+    [
+      "starter-final 逐局数据",
+      "../evidence/starter-final.ndjson.gz"
+    ],
+    [
+      "starter-final 配置、样本和分布",
+      "../evidence/starter-final-summary.json"
+    ],
+    [
+      "starter-1 逐局数据",
+      "../evidence/starter-1.ndjson.gz"
+    ],
+    [
+      "starter-1 配置、样本和分布",
+      "../evidence/starter-1-summary.json"
+    ],
+    [
+      "holdout 逐局数据",
+      "../evidence/holdout.ndjson.gz"
+    ],
+    [
+      "holdout 配置、样本和分布",
+      "../evidence/holdout-summary.json"
+    ],
+    [
+      "endurance 逐局数据",
+      "../evidence/endurance.ndjson.gz"
+    ],
+    [
+      "endurance 配置、样本和分布",
+      "../evidence/endurance-summary.json"
+    ],
+    [
+      "玩法随机流、旧规则与保存快照测试",
+      "../evidence/rng-parity.json"
+    ],
+    [
+      "历史回执、图鉴写入和重复结算回归",
+      "../evidence/store-contract.json"
+    ],
+    [
+      "单变量触发条件",
+      "../evidence/path-tests.json"
+    ],
+    [
+      "连续重开与卡片播放检查",
+      "../evidence/browser-smoke.json"
+    ],
+    [
+      "返修版连续重开与卡片播放",
+      "../evidence/support-smoke.json"
+    ],
+    [
+      "第三阶段四条融合实装与实际命中",
+      "../evidence/fusion-fixtures.json"
+    ],
+    [
+      "C3A 四条融合实装与实际命中",
+      "../evidence/fusion-c3a-fixtures.json"
+    ],
+    [
+      "精英配套战利品的零级配件、存档和独立进化检查",
+      "../evidence/support-contract.json"
+    ],
+    [
+      "四条既有通关种子的定向回归",
+      "../evidence/target-replay.json"
+    ],
+    [
+      "support-pilot 逐局数据",
+      "../evidence/support-pilot.ndjson.gz"
+    ],
+    [
+      "support-pilot 配置、样本和分布",
+      "../evidence/support-pilot-summary.json"
+    ],
+    [
+      "support-validation 逐局数据",
+      "../evidence/support-validation.ndjson.gz"
+    ],
+    [
+      "support-validation 配置、样本和分布",
+      "../evidence/support-validation-summary.json"
+    ],
+    [
+      "support-control 逐局数据",
+      "../evidence/support-control.ndjson.gz"
+    ],
+    [
+      "support-control 配置、样本和分布",
+      "../evidence/support-control-summary.json"
+    ],
+    [
+      "support-endurance 逐局数据",
+      "../evidence/support-endurance.ndjson.gz"
+    ],
+    [
+      "support-endurance 配置、样本和分布",
+      "../evidence/support-endurance-summary.json"
+    ],
+    [
+      "配套战利品返修汇总",
+      "../evidence/support-summary.json"
+    ],
+    [
+      "配套战利品实验及四路线报告",
+      "../evidence/support-review.md"
+    ]
+  ],
+  "starters": [
+    [
+      "无人机",
+      "PASS",
+      5.37,
+      114
+    ],
+    [
+      "电弧",
+      "PASS",
+      5.34,
+      114
+    ],
+    [
+      "导弹",
+      "PASS",
+      4.0,
+      114
+    ],
+    [
+      "旋刃",
+      "PASS",
+      4.97,
+      172
+    ],
+    [
+      "棱镜",
+      "PASS",
+      5.33,
+      114
+    ],
+    [
+      "引力井",
+      "PASS",
+      7.29,
+      117
+    ]
+  ],
+  "playerShots": [
+    [
+      "正常对局赚取预约零件",
+      "../evidence/wallet-earned.png"
+    ],
+    [
+      "真实取得的图鉴记录",
+      "../evidence/archive-natural.png"
+    ],
+    [
+      "普通预约旋刃首卡",
+      "../evidence/starter-blade.png"
+    ]
+  ],
+  "boss": [
+    [
+      "星海守卫者 · 第二与第三阶段对照",
+      "../evidence/boss-core.mp4"
+    ],
+    [
+      "裂隙织网者 · 第二与第三阶段对照",
+      "../evidence/boss-weaver.mp4"
+    ],
+    [
+      "机雷方舟 · 第二与第三阶段对照",
+      "../evidence/boss-ark.mp4"
+    ],
+    [
+      "双相裁决舰 · 第二与第三阶段对照",
+      "../evidence/boss-judicator.mp4"
+    ]
+  ],
+  "fusions": [
+    [
+      "雷暴蜂群 · 第二与第三阶段对照",
+      "../evidence/fusion-c3a-thunderhive.mp4"
+    ],
+    [
+      "爆裂刃环 · 第二与第三阶段对照",
+      "../evidence/fusion-c3a-blastwheel.mp4"
+    ],
+    [
+      "星环奇点 · 第二与第三阶段对照",
+      "../evidence/fusion-c3a-eventhorizon.mp4"
+    ],
+    [
+      "星舰壁垒 · 第二与第三阶段对照",
+      "../evidence/fusion-c3a-ionbastion.mp4"
+    ]
+  ],
+  "live": [
+    [
+      "电影候选 · 1920×1080 游戏原声",
+      "../evidence/live-1080-actual.mp4"
+    ],
+    [
+      "返修版 · 1920×1080 游戏原声",
+      "../evidence/live-1080-support.mp4"
+    ]
+  ],
+  "performance": [
+    [
+      "Chrome 92",
+      900,
+      1097,
+      356,
+      62,
+      1233.3000000000466
+    ],
+    [
+      "Chrome 413",
+      900,
+      1249,
+      423,
+      48,
+      816.5999999999767
+    ],
+    [
+      "Edge 38191 首次",
+      900,
+      1297,
+      446,
+      73,
+      null
+    ],
+    [
+      "Edge 38191 重跑",
+      900,
+      638,
+      202,
+      34,
+      1116.5999999999767
+    ],
+    [
+      "Chrome CPU 4×",
+      75.89570000002813,
+      4,
+      2,
+      1,
+      266.6999999999998
+    ],
+    [
+      "返修版 Chrome 92",
+      900,
+      15,
+      1,
+      0,
+      133.19999999995343
+    ],
+    [
+      "返修版 Chrome 413",
+      900,
+      20,
+      2,
+      0,
+      133.30000000004657
+    ],
+    [
+      "返修版 Edge 38191",
+      900,
+      16,
+      1,
+      1,
+      333.30000000004657
+    ],
+    [
+      "返修版 Chrome CPU 4×",
+      75.57550000000408,
+      3,
+      2,
+      1,
+      316.60000000000036
+    ]
+  ],
+  "performanceFiles": [
+    [
+      "长帧定位与浏览器记录",
+      "../evidence/performance.md"
+    ],
+    [
+      "Chrome 92 原始时间轴",
+      "../evidence/round3-live-92.json.gz"
+    ],
+    [
+      "Chrome 413 原始时间轴",
+      "../evidence/round3-live-413.json.gz"
+    ],
+    [
+      "Edge 38191 首次 原始时间轴",
+      "../evidence/round3-live-38191.json.gz"
+    ],
+    [
+      "Edge 38191 重跑 原始时间轴",
+      "../evidence/round3-live-edge-repeat.json.gz"
+    ],
+    [
+      "Chrome CPU 4× 原始时间轴",
+      "../evidence/round3-low-config.json.gz"
+    ],
+    [
+      "返修版 Chrome 92 原始时间轴",
+      "../evidence/round3-rc2-live-92.json.gz"
+    ],
+    [
+      "返修版 Chrome 413 原始时间轴",
+      "../evidence/round3-rc2-live-413.json.gz"
+    ],
+    [
+      "返修版 Edge 38191 原始时间轴",
+      "../evidence/round3-rc2-live-38191.json.gz"
+    ],
+    [
+      "返修版 Chrome CPU 4× 原始时间轴",
+      "../evidence/round3-support-low-config.json.gz"
+    ],
+    [
+      "长帧表与最高三帧",
+      "../evidence/frame-summary.json"
+    ],
+    [
+      "冻结素材字节回归",
+      "../evidence/asset-parity.json"
+    ],
+    [
+      "保存快照微基准",
+      "../evidence/snapshot-bench.json"
+    ]
+  ],
+  "pending": [
+    "BLOCKED · 真实手机。开发机当前没有可用的已连接 iOS 或 Android 真机。",
+    "PENDING · 真人人工听感和主创美术签收。",
+    "PENDING · 两位独立评审和十人盲测。"
+  ]
+}

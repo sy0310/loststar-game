@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-03",
+  "runtime": "3c8d34f8faf12e23c1f0af113e3ef9c2e11ef52c",
+  "environment": {
+    "machine": "Mac14,9",
+    "ramGiB": 16,
+    "os": "macOS 27.2.1 (26B131)",
+    "viewportDpr": 1
+  },
+  "checks": {
+    "concepts": {
+      "count": 4,
+      "commit": "cc965bfdb38aed3f70f697d20f4f5fec97b9c9c8",
+      "manifest": "../concept-manifest.json",
+      "remote": "GitHub Contents SHA and raw image/png bytes from HTTPS 200"
+    },
+    "baselinePackages": {
+      "variants": 7,
+      "manifest": "layout-package-manifest.json"
+    },
+    "desktopBaseline": {
+      "pass": 112,
+      "report": "g0-desktop-matrix.json",
+      "localScreens": "/Users/shuhuayu/lostship-v070-review/g0-matrix"
+    },
+    "portraitBaseline": {
+      "pass": 28,
+      "report": "g0-portrait-matrix.json",
+      "localScreens": "/Users/shuhuayu/lostship-v070-review/g0-portrait"
+    },
+    "candidateBrowser": {
+      "pass": 24,
+      "report": "g1-browser-smoke.json",
+      "localScreens": "/Users/shuhuayu/lostship-v070-review/g1-smoke"
+    },
+    "assetsAndPackages": {
+      "pass": 24,
+      "report": "asset-and-package-checks.json",
+      "payloadManifest": "candidate-package-manifest.json"
+    },
+    "ordinaryAndFixtureRuns": {
+      "report": "game-runs.json",
+      "localRaw": "/Users/shuhuayu/lostship-v070-review"
+    },
+    "video": {
+      "media": "../review/videos",
+      "report": "video.json"
+    },
+    "performance": {
+      "report": "performance.json",
+      "method": "30-second requestAnimationFrame intervals on 1920\u00d71080 Chromium, 30 stationary durable targets and gameplay audio"
+    },
+    "q2Model": {
+      "count": 57,
+      "replaySha256": "1a54709319fcec7f5b363eacba85dcac2215e4e7b462e58f68fe7f6f64340e2b",
+      "report": "../../evidence/q2-model-20261203.json"
+    },
+    "existingModel": {
+      "report": "existing-model-suite.log"
+    },
+    "existingArt": {
+      "report": "existing-art-suite.log",
+      "groups": 12
+    },
+    "homeOverlapFix": {
+      "runtime": "e28b143dd472ce7d9c5c3e2a90c33ac1f4956c64",
+      "browserReport": "home-fix-browser.json",
+      "packageReport": "home-fix-packages.json",
+      "passed": 32,
+      "languageLayoutChecks": 64
+    }
+  },
+  "reproduction": {
+    "concepts": "python3 design/star-salvage/v070/crazygames/art-direction/import_concepts.py --verify-only",
+    "assets": "python3 design/star-salvage/v070/crazygames/art-direction/production/draw_assets.py --output <new-directory>",
+    "baselineBrowser": "node prototypes/salvage-survivor-demo/international/crazygames-layout-smoke.cjs <lab> <evidence> --quality --full",
+    "portraitBrowser": "node prototypes/salvage-survivor-demo/international/crazygames-layout-smoke.cjs <lab> <evidence> --quality --portrait",
+    "candidateBrowser": "node prototypes/salvage-survivor-demo/international/crazygames-art-smoke.cjs <evidence> <V01 URL> <V02 URL> <V03 URL>",
+    "candidateRuns": "node prototypes/salvage-survivor-demo/international/crazygames-art-capture.cjs <URL> <evidence> <natural|fixture|fusion-choice|parity|performance> [--record]",
+    "q2Model": "node prototypes/salvage-survivor-demo/international/crazygames-quality-probe.cjs <output.json>",
+    "existingModel": "npm --prefix prototypes/salvage-survivor-demo test",
+    "existingArt": "npm --prefix prototypes/salvage-survivor-demo run check:art"
+  }
+}

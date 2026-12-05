@@ -1,0 +1,30 @@
+name: CrazyGames RC3.2.1 combat art review
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc321-combat-weapons/**'
+      - '.github/workflows/crazygames-rc321-combat.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc321-combat-weapons/**'
+      - '.github/workflows/crazygames-rc321-combat.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify approved B/B/A images, art assets and frozen bundle
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc321-combat-weapons
+          python3 "$root/package.py" --verify
+          node --check "$root/combat-browser.cjs"
+          node --check "$root/verify-preview.cjs"
+          for entry in game.js rc321-visuals.js art-catalog.js; do
+            unzip -p "$root/packages/lostship-v070-rc3.2.1-bba.zip" "src/$entry" | node --check
+          done

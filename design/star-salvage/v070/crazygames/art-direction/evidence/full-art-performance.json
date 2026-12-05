@@ -1,0 +1,580 @@
+{
+  "scope": "Same Mac14,9, Chromium, 1920\u00d71080 DPR1, 30 durable units, 30 seconds requestAnimationFrame and live audio",
+  "runs": {
+    "a01": {
+      "url": "http://127.0.0.1:45703/",
+      "kind": "performance",
+      "errors": [],
+      "mediaCancellations": [
+        "http://127.0.0.1:45703/assets/audio/nebula-loop.mp3 net::ERR_ABORTED"
+      ],
+      "capture": [],
+      "screenshots": [],
+      "build": {
+        "version": "0.7.0-a01-review-home.1.v03",
+        "commit": "e28b143dd472ce7d9c5c3e2a90c33ac1f4956c64",
+        "dirty": false,
+        "baselineCommit": "da82075448ef6c6683bd1aaab2be61400ebcf984"
+      },
+      "qa": true,
+      "art": 78,
+      "performance": {
+        "frames": 1801,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000291,
+        "fps": 60.03333333333333,
+        "gameSeconds": 30.048799999999574,
+        "ships": 30,
+        "heapStart": 10000000,
+        "heapEnd": 10000000,
+        "audio": {
+          "supported": true,
+          "unlocked": true,
+          "contextCreated": true,
+          "contextState": "running",
+          "state": {
+            "playing": true,
+            "paused": false,
+            "phase": 1,
+            "boss": false,
+            "upgrade": false
+          },
+          "settings": {
+            "master": 0.8,
+            "music": 0.25,
+            "sfx": 0.55,
+            "muted": false,
+            "musicUrl": "approved-playlist"
+          },
+          "externalMusic": {
+            "configured": true,
+            "streaming": true,
+            "fullTrackDecodeCalls": 0,
+            "status": "playing-approved-streams",
+            "mode": "playlist",
+            "activeTrack": "Nebula Groove",
+            "tracks": [
+              {
+                "id": "nebula-groove",
+                "title": "Nebula Groove"
+              },
+              {
+                "id": "nebula-loop",
+                "title": "Nebula Loop"
+              }
+            ],
+            "mediaElements": 2,
+            "activeMedia": 1,
+            "positions": [
+              {
+                "track": 0,
+                "seconds": 30.026304,
+                "duration": 200,
+                "paused": false,
+                "warmed": true,
+                "needsGesture": false,
+                "failed": false,
+                "gain": 0.9,
+                "gainValue": 0.8999999761581421,
+                "elementVolume": 1
+              },
+              {
+                "track": 1,
+                "seconds": 0,
+                "duration": 185.2,
+                "paused": true,
+                "warmed": true,
+                "needsGesture": false,
+                "failed": false,
+                "gain": 0,
+                "gainValue": 0,
+                "elementVolume": 1
+              }
+            ],
+            "crossfading": false,
+            "fadeSeconds": 2,
+            "fadesCompleted": 0,
+            "mediaStarts": 1,
+            "maxMediaPlaying": 1,
+            "mediaFailures": 0,
+            "warming": false,
+            "playbackEvents": [
+              {
+                "kind": "track-start",
+                "audioSeconds": 0.08,
+                "pageMs": 441,
+                "track": "Nebula Groove"
+              }
+            ]
+          },
+          "schedulerCount": 1,
+          "musicStarts": 1,
+          "maxTotalVoices": 20,
+          "recording": {
+            "supported": true,
+            "created": false,
+            "audioTracks": 0
+          },
+          "limits": {
+            "voices": 24,
+            "sfx": 18,
+            "music": 8,
+            "schedulerMs": 80,
+            "lookahead": 0.16
+          },
+          "totals": {
+            "contexts": 1,
+            "unlockCalls": 1,
+            "lockedDrops": 0,
+            "contextWaitTimeouts": 0
+          },
+          "lastError": "",
+          "activeVoices": 10,
+          "sfxVoices": 10,
+          "musicVoices": 0,
+          "maxVoices": 18,
+          "maxSfx": 18,
+          "maxMusic": 0,
+          "voiceDrops": 12,
+          "rateDrops": 3294,
+          "stolenVoices": 0,
+          "played": {
+            "upgrade": 1,
+            "evolution": 1,
+            "fusion": 1,
+            "cannon": 55,
+            "hit": 273,
+            "drone": 90,
+            "arc": 195
+          },
+          "gains": {
+            "master": 0.800000011920929,
+            "music": 0.25,
+            "sfx": 0.550000011920929,
+            "duck": 1,
+            "limiterReductionDb": -0.0001342038594884798
+          }
+        }
+      },
+      "audio": {
+        "supported": true,
+        "unlocked": true,
+        "contextCreated": true,
+        "contextState": "running",
+        "state": {
+          "playing": true,
+          "paused": false,
+          "phase": 1,
+          "boss": false,
+          "upgrade": false
+        },
+        "settings": {
+          "master": 0.8,
+          "music": 0.25,
+          "sfx": 0.55,
+          "muted": false,
+          "musicUrl": "approved-playlist"
+        },
+        "externalMusic": {
+          "configured": true,
+          "streaming": true,
+          "fullTrackDecodeCalls": 0,
+          "status": "playing-approved-streams",
+          "mode": "playlist",
+          "activeTrack": "Nebula Groove",
+          "tracks": [
+            {
+              "id": "nebula-groove",
+              "title": "Nebula Groove"
+            },
+            {
+              "id": "nebula-loop",
+              "title": "Nebula Loop"
+            }
+          ],
+          "mediaElements": 2,
+          "activeMedia": 1,
+          "positions": [
+            {
+              "track": 0,
+              "seconds": 30.030393,
+              "duration": 200,
+              "paused": false,
+              "warmed": true,
+              "needsGesture": false,
+              "failed": false,
+              "gain": 0.9,
+              "gainValue": 0.8999999761581421,
+              "elementVolume": 1
+            },
+            {
+              "track": 1,
+              "seconds": 0,
+              "duration": 185.2,
+              "paused": true,
+              "warmed": true,
+              "needsGesture": false,
+              "failed": false,
+              "gain": 0,
+              "gainValue": 0,
+              "elementVolume": 1
+            }
+          ],
+          "crossfading": false,
+          "fadeSeconds": 2,
+          "fadesCompleted": 0,
+          "mediaStarts": 1,
+          "maxMediaPlaying": 1,
+          "mediaFailures": 0,
+          "warming": false,
+          "playbackEvents": [
+            {
+              "kind": "track-start",
+              "audioSeconds": 0.08,
+              "pageMs": 441,
+              "track": "Nebula Groove"
+            }
+          ]
+        },
+        "schedulerCount": 1,
+        "musicStarts": 1,
+        "maxTotalVoices": 20,
+        "recording": {
+          "supported": true,
+          "created": false,
+          "audioTracks": 0
+        },
+        "limits": {
+          "voices": 24,
+          "sfx": 18,
+          "music": 8,
+          "schedulerMs": 80,
+          "lookahead": 0.16
+        },
+        "totals": {
+          "contexts": 1,
+          "unlockCalls": 1,
+          "lockedDrops": 0,
+          "contextWaitTimeouts": 0
+        },
+        "lastError": "",
+        "activeVoices": 8,
+        "sfxVoices": 8,
+        "musicVoices": 0,
+        "maxVoices": 18,
+        "maxSfx": 18,
+        "maxMusic": 0,
+        "voiceDrops": 12,
+        "rateDrops": 3294,
+        "stolenVoices": 0,
+        "played": {
+          "upgrade": 1,
+          "evolution": 1,
+          "fusion": 1,
+          "cannon": 55,
+          "hit": 273,
+          "drone": 90,
+          "arc": 195
+        },
+        "gains": {
+          "master": 0.800000011920929,
+          "music": 0.25,
+          "sfx": 0.550000011920929,
+          "duck": 1,
+          "limiterReductionDb": -0.0001342038594884798
+        }
+      },
+      "status": "PASS"
+    },
+    "full": {
+      "url": "http://127.0.0.1:45733/",
+      "kind": "performance",
+      "errors": [],
+      "mediaCancellations": [
+        "http://127.0.0.1:45733/assets/audio/nebula-loop.mp3 net::ERR_ABORTED"
+      ],
+      "capture": [],
+      "screenshots": [],
+      "build": {
+        "version": "0.7.0-full-art-review.2.v03",
+        "commit": "a5666dc362e43046014c8274727a8ca08de424db",
+        "dirty": false,
+        "artCount": 107,
+        "baselineCommit": "da82075448ef6c6683bd1aaab2be61400ebcf984"
+      },
+      "qa": true,
+      "art": 107,
+      "performance": {
+        "frames": 1801,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.800000000000182,
+        "max": 16.80000000000291,
+        "fps": 60.03333333333333,
+        "gameSeconds": 30.032099999999666,
+        "ships": 30,
+        "heapStart": 10000000,
+        "heapEnd": 10000000,
+        "audio": {
+          "supported": true,
+          "unlocked": true,
+          "contextCreated": true,
+          "contextState": "running",
+          "state": {
+            "playing": true,
+            "paused": false,
+            "phase": 1,
+            "boss": false,
+            "upgrade": false
+          },
+          "settings": {
+            "master": 0.8,
+            "music": 0.25,
+            "sfx": 0.55,
+            "muted": false,
+            "musicUrl": "approved-playlist"
+          },
+          "externalMusic": {
+            "configured": true,
+            "streaming": true,
+            "fullTrackDecodeCalls": 0,
+            "status": "playing-approved-streams",
+            "mode": "playlist",
+            "activeTrack": "Nebula Groove",
+            "tracks": [
+              {
+                "id": "nebula-groove",
+                "title": "Nebula Groove"
+              },
+              {
+                "id": "nebula-loop",
+                "title": "Nebula Loop"
+              }
+            ],
+            "mediaElements": 2,
+            "activeMedia": 1,
+            "positions": [
+              {
+                "track": 0,
+                "seconds": 29.994376,
+                "duration": 200,
+                "paused": false,
+                "warmed": true,
+                "needsGesture": false,
+                "failed": false,
+                "gain": 0.9,
+                "gainValue": 0.8999999761581421,
+                "elementVolume": 1
+              },
+              {
+                "track": 1,
+                "seconds": 0,
+                "duration": 185.2,
+                "paused": true,
+                "warmed": true,
+                "needsGesture": false,
+                "failed": false,
+                "gain": 0,
+                "gainValue": 0,
+                "elementVolume": 1
+              }
+            ],
+            "crossfading": false,
+            "fadeSeconds": 2,
+            "fadesCompleted": 0,
+            "mediaStarts": 1,
+            "maxMediaPlaying": 1,
+            "mediaFailures": 0,
+            "warming": false,
+            "playbackEvents": [
+              {
+                "kind": "track-start",
+                "audioSeconds": 0.08,
+                "pageMs": 452.80000001192093,
+                "track": "Nebula Groove"
+              }
+            ]
+          },
+          "schedulerCount": 1,
+          "musicStarts": 1,
+          "maxTotalVoices": 20,
+          "recording": {
+            "supported": true,
+            "created": false,
+            "audioTracks": 0
+          },
+          "limits": {
+            "voices": 24,
+            "sfx": 18,
+            "music": 8,
+            "schedulerMs": 80,
+            "lookahead": 0.16
+          },
+          "totals": {
+            "contexts": 1,
+            "unlockCalls": 1,
+            "lockedDrops": 0,
+            "contextWaitTimeouts": 0
+          },
+          "lastError": "",
+          "activeVoices": 8,
+          "sfxVoices": 8,
+          "musicVoices": 0,
+          "maxVoices": 18,
+          "maxSfx": 18,
+          "maxMusic": 0,
+          "voiceDrops": 12,
+          "rateDrops": 3284,
+          "stolenVoices": 0,
+          "played": {
+            "upgrade": 1,
+            "evolution": 1,
+            "fusion": 1,
+            "cannon": 55,
+            "hit": 276,
+            "drone": 90,
+            "arc": 196
+          },
+          "gains": {
+            "master": 1.0071402788162231,
+            "music": 0.25,
+            "sfx": 0.550000011920929,
+            "duck": 1,
+            "limiterReductionDb": -0.0001342038594884798
+          }
+        }
+      },
+      "audio": {
+        "supported": true,
+        "unlocked": true,
+        "contextCreated": true,
+        "contextState": "running",
+        "state": {
+          "playing": true,
+          "paused": false,
+          "phase": 1,
+          "boss": false,
+          "upgrade": false
+        },
+        "settings": {
+          "master": 0.8,
+          "music": 0.25,
+          "sfx": 0.55,
+          "muted": false,
+          "musicUrl": "approved-playlist"
+        },
+        "externalMusic": {
+          "configured": true,
+          "streaming": true,
+          "fullTrackDecodeCalls": 0,
+          "status": "playing-approved-streams",
+          "mode": "playlist",
+          "activeTrack": "Nebula Groove",
+          "tracks": [
+            {
+              "id": "nebula-groove",
+              "title": "Nebula Groove"
+            },
+            {
+              "id": "nebula-loop",
+              "title": "Nebula Loop"
+            }
+          ],
+          "mediaElements": 2,
+          "activeMedia": 1,
+          "positions": [
+            {
+              "track": 0,
+              "seconds": 30.000179,
+              "duration": 200,
+              "paused": false,
+              "warmed": true,
+              "needsGesture": false,
+              "failed": false,
+              "gain": 0.9,
+              "gainValue": 0.8999999761581421,
+              "elementVolume": 1
+            },
+            {
+              "track": 1,
+              "seconds": 0,
+              "duration": 185.2,
+              "paused": true,
+              "warmed": true,
+              "needsGesture": false,
+              "failed": false,
+              "gain": 0,
+              "gainValue": 0,
+              "elementVolume": 1
+            }
+          ],
+          "crossfading": false,
+          "fadeSeconds": 2,
+          "fadesCompleted": 0,
+          "mediaStarts": 1,
+          "maxMediaPlaying": 1,
+          "mediaFailures": 0,
+          "warming": false,
+          "playbackEvents": [
+            {
+              "kind": "track-start",
+              "audioSeconds": 0.08,
+              "pageMs": 452.80000001192093,
+              "track": "Nebula Groove"
+            }
+          ]
+        },
+        "schedulerCount": 1,
+        "musicStarts": 1,
+        "maxTotalVoices": 20,
+        "recording": {
+          "supported": true,
+          "created": false,
+          "audioTracks": 0
+        },
+        "limits": {
+          "voices": 24,
+          "sfx": 18,
+          "music": 8,
+          "schedulerMs": 80,
+          "lookahead": 0.16
+        },
+        "totals": {
+          "contexts": 1,
+          "unlockCalls": 1,
+          "lockedDrops": 0,
+          "contextWaitTimeouts": 0
+        },
+        "lastError": "",
+        "activeVoices": 8,
+        "sfxVoices": 8,
+        "musicVoices": 0,
+        "maxVoices": 18,
+        "maxSfx": 18,
+        "maxMusic": 0,
+        "voiceDrops": 12,
+        "rateDrops": 3284,
+        "stolenVoices": 0,
+        "played": {
+          "upgrade": 1,
+          "evolution": 1,
+          "fusion": 1,
+          "cannon": 55,
+          "hit": 276,
+          "drone": 90,
+          "arc": 196
+        },
+        "gains": {
+          "master": 1.0071402788162231,
+          "music": 0.25,
+          "sfx": 0.550000011920929,
+          "duck": 1,
+          "limiterReductionDb": -0.0001342038594884798
+        }
+      },
+      "status": "PASS"
+    }
+  }
+}

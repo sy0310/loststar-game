@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const { webcrypto } = require("node:crypto");
 const folder = path.resolve(__dirname, "..");
 
-async function createModel(sourceFiles = {}) {
+async function createModel(sourceFiles = {}, { width = 390, height = 844, native = false } = {}) {
   const elements = new Map();
   const context2d = new Proxy(
     {},
@@ -21,15 +21,19 @@ async function createModel(sourceFiles = {}) {
     if (!elements.has(id))
       elements.set(id, {
         style: {},
+        dataset: {},
+        querySelectorAll: () => [],
         classList: { add() {}, remove() {}, toggle() {} },
         hidden: true,
         textContent: "",
         innerHTML: "",
         addEventListener() {},
+        append() {},
+        replaceChildren() {},
         getContext: () => context2d,
         getBoundingClientRect: () => ({
-          width: 390,
-          height: 844,
+          width,
+          height,
           left: 0,
           top: 0,
         }),
@@ -54,9 +58,16 @@ async function createModel(sourceFiles = {}) {
     location: { search: "?qa=1" },
     requestAnimationFrame: () => 1,
     addEventListener() {},
+    matchMedia: (query) => ({ matches: query.includes("min-width") && width >= 800 && width / height >= 1.25 }),
     document: {
       getElementById: element,
       querySelector: element,
+      createElement: tag => {
+        const id=Symbol(tag);
+        const pageElement=element(id);
+        elements.delete(id);
+        return pageElement;
+      },
       addEventListener() {},
       hidden: false,
     },
@@ -81,25 +92,22 @@ async function createModel(sourceFiles = {}) {
     },
   };
   scope.window = scope;
-  vm.createContext(scope);
-  vm.runInContext(
-    fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"),
-    scope,
-  );
+  if (!native) vm.createContext(scope);
+  // The packaged scripts receive the same model APIs in either execution mode.
+  const execute = (source, filename) => native
+    ? vm.compileFunction(source, Object.keys(scope), {filename})(...Object.values(scope))
+    : vm.runInContext(source, scope, {filename});
+  execute(sourceFiles["art-catalog.js"] || fs.readFileSync(path.join(folder, "src/art-catalog.js"), "utf8"), "art-catalog.js");
   for (const [id, entry] of Object.entries(scope.SurvivorArtCatalog))
     if (
+      sourceFiles["art-catalog.js"] ||
       entry.src.includes("/v065/") ||
       entry.src.includes("/v067/") ||
       entry.src.includes("/v068/")
     )
       scope.SurvivorArt.catalog[id] = entry;
   for (const file of ["balance.js", "game.js"])
-    vm.runInContext(
-      sourceFiles[file] ||
-        fs.readFileSync(path.join(folder, "src", file), "utf8"),
-      scope,
-      { filename: file },
-    );
+    execute(sourceFiles[file] || fs.readFileSync(path.join(folder, "src", file), "utf8"), file);
   await new Promise((resolve) => setImmediate(resolve));
   if (!scope.SurvivorDemo.ready())
     throw Error("Model adapter did not initialize");

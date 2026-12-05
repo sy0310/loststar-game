@@ -1,0 +1,30 @@
+:root { color-scheme:dark; background:#0a121c; color:#edf2f5; font:16px/1.58 system-ui,sans-serif }
+* { box-sizing:border-box }
+body { margin:0 }
+.wrap { max-width:1120px; padding-inline:clamp(18px,5vw,64px); margin-inline:auto }
+.mast { min-height:34rem; display:flex; align-items:center; background:linear-gradient(90deg,#0a121c 2%,#0a121cce 36%,#0a121c40 70%),url('../release/cover-landscape.png') center right/cover }
+.mast .wrap { width:100%; padding-block:72px }
+.tag { font-variant-numeric:tabular-nums; color:#f3c986 }
+h1 { font-size:clamp(2.4rem,7vw,4.7rem); line-height:1.06; margin:.35em 0 .28em; letter-spacing:-.025em }
+h1 span { display:block; color:#b8e5e8 }
+h2 { font-size:clamp(1.55rem,4vw,2.1rem); margin-top:0 }
+p { max-width:68ch; color:#c1d3dc }
+a { color:#a9e7e7; text-underline-offset:.22em }
+a:focus-visible { outline:3px solid #f3c986; outline-offset:4px }
+.actions,.links,nav { display:flex; gap:12px 22px; flex-wrap:wrap }
+.actions { margin-top:24px }
+.actions a { display:inline-block; border:1px solid #7ea5b1; padding:8px 14px; border-radius:4px; text-decoration:none; background:#10222bd9 }
+.actions a:first-child { border-color:#dab475; color:#fff1d1 }
+nav { padding-block:22px; border-bottom:1px solid #2c4350 }
+section { padding-block:42px; border-bottom:1px solid #2c4350; scroll-margin-top:12px }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:18px }
+figure { margin:0; border:1px solid #263c49; background:#0e1b25; border-radius:6px; overflow:hidden }
+figure img,video { width:100%; display:block; height:auto; aspect-ratio:16/9; object-fit:contain; background:#050910 }
+.narrow img { object-fit:contain; aspect-ratio:auto; max-height:22rem }
+figcaption { padding:10px 14px; color:#dbe9eb }
+dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:12px }
+dl div { padding:12px 14px; border-inline-start:2px solid #be9963; background:#0e1b25 }
+dt { color:#becfd7; font-size:.91rem }
+dd { margin:0; font-variant-numeric:tabular-nums; font-size:1.1rem }
+footer { padding-block:26px }
+@media (max-width:660px) { .mast { min-height:24rem; background-position:65% 50% } }

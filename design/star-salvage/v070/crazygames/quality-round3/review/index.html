@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>失物号 · 第三阶段审核</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../quality-round2/review/">查看第二阶段</a>
+    <h1>失物号 · 第三阶段审核</h1>
+    <p>玩法平衡、首武器、Boss 与长期成长。审核基线 <code>cef9c04</code>，保留 F1 多方向出怪。</p>
+    <nav aria-label="试玩及下载">
+      <a class="primary" href="http://127.0.0.1:45854/">返修版试玩</a>
+      <a href="http://127.0.0.1:45852/">首轮电影版</a>
+      <a href="http://127.0.0.1:45853/">机库版试玩</a>
+      <a href="../packages/lostship-v070-round3-rc1.zip" download>电影版 ZIP</a>
+      <a href="../packages/lostship-v070-round3-rc1-hangar.zip" download>机库版 ZIP</a>
+      <a href="../packages/lostship-v070-round3-support.zip" download>返修版 ZIP</a>
+      <a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="review-identity">
+      <h2 id="review-identity">候选身份与验收</h2>
+      <p id="identity"></p>
+      <ul id="checks" class="checks"></ul>
+    </section>
+    <section aria-labelledby="review-growth">
+      <h2 id="review-growth">普通新档成长</h2>
+      <p>300 秒比较五种策略，900 秒逐条追踪配方。公开每个样本的结果，包括早亡、拿齐材料却没选到进化、看到融合卡却没选与融合后死亡。</p>
+      <div class="table-wrap"><table>
+        <caption>新种子 300 秒，三类避险策略汇总</caption>
+        <thead><tr><th scope="col">规则</th><th scope="col">存活</th><th scope="col">存活后进化</th><th scope="col">配方击杀中位数</th><th scope="col">配方等级中位数</th></tr></thead>
+        <tbody id="holdout"></tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>普通新档 900 秒，各目标路线</caption>
+        <thead><tr><th scope="col">目标</th><th scope="col">双进化</th><th scope="col">见融合卡</th><th scope="col">融合</th><th scope="col">通关</th><th scope="col">融合后 10 秒击杀中位数</th></tr></thead>
+        <tbody id="routes"></tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>精英配套战利品返修 · 第二批独立种子</caption>
+        <thead><tr><th scope="col">规则</th><th scope="col">开局</th><th scope="col">存活</th><th scope="col">存活后进化</th><th scope="col">火力策略存活后进化</th><th scope="col">配方击杀中位数</th><th scope="col">配方等级中位数</th></tr></thead>
+        <tbody id="support-holdout"></tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>返修版 900 秒普通新档</caption>
+        <thead><tr><th scope="col">目标</th><th scope="col">开局</th><th scope="col">融合</th><th scope="col">通关</th><th scope="col">融合且通关</th><th scope="col">融合中位时间</th></tr></thead>
+        <tbody id="support-routes"></tbody>
+      </table></div>
+      <ul id="growth-files" class="files"></ul>
+    </section>
+    <section aria-labelledby="review-player">
+      <h2 id="review-player">正常预约与图鉴</h2>
+      <div class="table-wrap"><table>
+        <caption>预约首武器实机</caption>
+        <thead><tr><th scope="col">预约武器</th><th scope="col">结论</th><th scope="col">首卡</th><th scope="col">首卡前伤害</th></tr></thead>
+        <tbody id="starters"></tbody>
+      </table></div>
+      <div id="player-shots" class="media-grid"></div>
+    </section>
+    <section aria-labelledby="review-combat">
+      <h2 id="review-combat">Boss / 武器融合动态对照</h2>
+      <p>画面均由游戏运行录制，对照片左侧为第二阶段，右侧为第三阶段。固定靶场用于控制敌机、武器等级和演示时点。</p>
+      <div id="boss-clips" class="media-grid"></div>
+      <div id="fusion-clips" class="media-grid"></div>
+    </section>
+    <section aria-labelledby="review-performance">
+      <h2 id="review-performance">1080P 原声实机与长帧</h2>
+      <div id="live-clips" class="media-grid"></div>
+      <div class="table-wrap"><table>
+        <caption>真实 RAF 复核</caption>
+        <thead><tr><th scope="col">场次</th><th scope="col">战斗秒数</th><th scope="col">&gt;50ms</th><th scope="col">&gt;100ms</th><th scope="col">&gt;250ms</th><th scope="col">最大间隔</th></tr></thead>
+        <tbody id="performance"></tbody>
+      </table></div>
+      <ul id="performance-files" class="files"></ul>
+    </section>
+    <section aria-labelledby="review-human">
+      <h2 id="review-human">人工与设备待验收项</h2>
+      <ul id="pending"></ul>
+    </section>
+  </main>
+  <footer><a href="../README.md">源文件、入口与审核说明</a></footer>
+</body>
+</html>
