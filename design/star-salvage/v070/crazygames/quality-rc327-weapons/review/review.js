@@ -9,6 +9,8 @@ const weapons=[
     note:"观察受损后原有的持续修复，注意机械臂和舰体局部传输反馈。"},
 ];
 const grades=["A","B","C","D"];
+const confirmed={W07:{choice:"A",ui:"A",shape:"A",motion:"B",notes:""}};
+const queue=weapons.filter(({no})=>!confirmed[no]);
 const stage=document.querySelector("#item");
 const notice=document.querySelector("#notice");
 
@@ -19,9 +21,10 @@ function restore() {
       ["ui","shape","motion"].every(key=>grades.includes(saved[no][key]))).map(({no})=>[no,saved[no]]));
   } catch { return {}; }
 }
-const records=restore();
-let current=weapons.findIndex(({no})=>!records[no]);
-if(current<0) current=weapons.length;
+const localReviews=restore();
+const records={...localReviews,...confirmed};
+let current=queue.findIndex(({no})=>!records[no]);
+if(current<0) current=queue.length;
 
 function exportResults() {
   const payload=JSON.stringify({build:"RC3.2.7",weapons:records},null,2)+"\n";
@@ -31,7 +34,7 @@ function exportResults() {
 }
 
 function render(focus=false) {
-  const wp=weapons[current];
+  const wp=queue[current];
   const fragment=document.querySelector(wp?"#weapon":"#complete").content.cloneNode(true);
   const get=selector=>fragment.querySelector(selector);
   const heading=get("h2");
@@ -45,7 +48,7 @@ function render(focus=false) {
   exportButton.onclick=exportResults;
   if(wp) {
     heading.textContent=wp.no+" "+wp.name;
-    get("[data-step]").textContent=`第 ${current+1} 项 / 共 ${weapons.length} 项`;
+    get("[data-step]").textContent=`第 ${weapons.indexOf(wp)+1} 项 / 共 ${weapons.length} 项`;
     get("[data-observe]").textContent=wp.note;
     get("[data-art]").innerHTML=["a","b"].map((tag,index)=>{
       const path=`art/${wp.id}/${tag}/`;
@@ -64,9 +67,10 @@ function render(focus=false) {
     for(const [name,value] of Object.entries(records[wp.no]||{})) form.elements[name].value=value;
     form.onsubmit=event=>{
       event.preventDefault();
-      records[wp.no]=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
+      const review=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
+      records[wp.no]=localReviews[wp.no]=review;
       try {
-        localStorage.setItem(storage,JSON.stringify(records));
+        localStorage.setItem(storage,JSON.stringify(localReviews));
         notice.textContent=wp.no+" 已保存到当前浏览器。";
       } catch {
         notice.textContent=wp.no+" 已保存在当前页面。请在关闭前导出。";
