@@ -252,7 +252,6 @@ async function oldSave(browser) {
       rerolls:SurvivorDemo.state().rerollsRemaining})),pending);
     await click(page,"#rerollBtn");await clear(page);
     assert.equal(await page.evaluate(()=>SurvivorDemo.state().rerollsRemaining),pending.rerolls-1);
-    await evidence("cards");
     await click(page,'#upgradeList [data-pick="0"]');await mode(page,"play");await clear(page);
     await click(page,"#pauseBtn");await mode(page,"pause");await clear(page);
     await click(page,"#leaveBtn");await mode(page,"results");await clear(page);
