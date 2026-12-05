@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · W05 攻击动态复审</title>
+<style>
+:root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#101725;color:#edf6ff }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+main { max-width:1150px; margin:auto; padding:clamp(12px,3vw,30px) }
+header { border-top:3px solid #88dceb; padding-top:14px; margin-bottom:1.4rem }
+h1,h2 { line-height:1.15; margin:.3rem 0 .65rem }
+h1 { font-size:clamp(1.75rem,4vw,2.6rem) }
+h2 { font-size:clamp(1.4rem,3vw,2rem) }
+.intro { color:#bdcfdf; margin:0 0 .55rem }
+a { color:#a5e9f3; text-underline-offset:.18em }
+nav,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.12rem }
+img { max-width:100%; height:auto; display:block; image-rendering:pixelated }
+figure { margin:1rem 0 }
+figcaption { margin:.38rem 0; color:#b9cde1 }
+form { border:1px solid #57768d; background:#162339; padding:clamp(12px,3vw,22px) }
+.group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem }
+select, textarea, button { font:inherit; color:inherit; background:#0b1729; border:1px solid #6b8aa5; padding:.45rem .65rem }
+label { display:block; margin:.45rem 0 .9rem }
+select,textarea { display:block; width:100%;margin-top:.35rem }
+textarea { resize:vertical }
+button { cursor:pointer }
+button[type=submit] { background:#8fdae7; color:#071925; font-weight:650 }
+:focus-visible { outline:2px solid #f1ca80; outline-offset:2px }
+#notice { color:#9de5bf; flex:1 1 12rem }
+@media(max-width:540px) { .group { grid-template-columns:1fr; gap:0 } }
+</style>
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="intro">失物号 / RC3.2.6</p>
+    <h1>W05 旋刃护卫 · 攻击动态复审</h1>
+    <nav aria-label="候选试玩">
+      <a href="http://127.0.0.1:46034/">试玩 A</a><a href="http://127.0.0.1:46036/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.2.6-a.zip">固定 ZIP A</a><a href="../packages/lostship-v070-rc3.2.6-b.zip">固定 ZIP B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section id="blade" aria-label="W05 攻击动态">
+    <p>A 用独立旋转姿态和短像素轨迹帮助看清双刃。B 沿用原姿态，把连续命中的切光分别留在实际接触点。</p>
+    <figure><a href="media/blade.png"><img src="media/blade.png" alt="签收基线、候选 A 和候选 B 的实际环绕及击中静帧"></a></figure>
+    <figure>
+      <a href="media/orbit.mp4"><img id="replay" src="media/orbit.gif" alt="原版、A、B 同步连续环绕及攻击动画"></a>
+      <figcaption class="actions"><a href="media/orbit.mp4">9 秒完整录像 · 1×</a><a href="media/contact.mp4">9 秒局部录像 · 3×</a><a href="media/contact.gif">局部 GIF</a></figcaption>
+    </figure>
+    <form id="motion">
+      <div class="group">
+        <label>候选造型动作<select name="candidate" required>
+          <option value="">选择候选</option><option value="a">A · 姿态与轨迹</option><option value="b">B · 连续切光</option>
+        </select></label>
+        <label>攻击动态评级<select name="grade" required>
+          <option value="">选择评级</option><option value="A">A · 可签收</option><option value="B">B · 需局部精修</option>
+          <option value="C">C · 需重做</option><option value="D">D · 需换方向</option>
+        </select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions"><button type="submit">提交 W05 复审</button><button type="button" data-export hidden>导出复审记录</button><span id="notice" role="status"></span></div>
+    </form>
+  </section>
+  <section id="mix" aria-labelledby="mix-heading" hidden>
+    <h2 id="mix-heading" tabindex="-1">六武器同屏确认</h2>
+    <p id="mix-caption"></p>
+    <figure><img id="mix-shot" alt="选定候选与签收基线的同条件六武器实机对照"></figure>
+    <form id="composition">
+      <label>综合效果<select name="grade" required>
+        <option value="">选择评级</option><option value="A">A · 可签收</option><option value="B">B · 需局部精修</option>
+        <option value="C">C · 需重做</option><option value="D">D · 需换方向</option>
+      </select></label>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions"><button type="submit">提交综合确认</button><button type="button" id="back">返回 W05</button>
+        <button type="button" data-export>导出复审记录</button><span id="mix-notice" role="status"></span></div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
