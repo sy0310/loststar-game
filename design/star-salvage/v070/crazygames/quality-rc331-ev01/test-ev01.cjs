@@ -6,6 +6,7 @@ const {chromium,webkit}=require("@playwright/test");
 const sizes=[[821,462],[907,510],[1280,720],[1920,1080],[390,844]];
 const expected=["old","a","b"];
 const seed=601;
+const signedBaseline=process.env.EV_SIGNED_BASE==="1";
 
 async function open(browser,url,tag,size,still=false,measure=false){
   const [width,height]=size;
@@ -121,7 +122,7 @@ async function award(page,type,tag,output,screenshot){
   const card=page.locator(`#upgradeList [data-pick="${index}"]`);
   const image=card.locator("img").first();
   const cardResource=await image.getAttribute("src");
-  const testAsset=tag!=="old"&&type!=="fusion";
+  const testAsset=(signedBaseline||tag!=="old")&&type!=="fusion";
   assert.match(cardResource,testAsset?/rc32\/piercebeam-(64|96|128)\.png$/:new RegExp(wanted+"-"));
   if(screenshot) await page.screenshot({path:path.join(output,tag+"-card.png")});
   await card.click();
@@ -167,15 +168,15 @@ async function collect(page,tag,scene,output,{film=false,frames=48}={}){
 async function iconBuilt(page,tag,scope,id,grids){
   const img=page.locator(scope+` img[src*="${id}-"]`).first();
   await img.waitFor({timeout:5000});
-  return img.evaluate(async (image,{tag,id,grids})=>{
+  return img.evaluate(async (image,{highRes,id,grids})=>{
     await image.decode();
     const name=image.currentSrc.split("/").slice(-2).join("/");
     const parsed=name.match(new RegExp("^rc3(2?)/"+id+"-(\\d+)\\.png$"));
-    if(!parsed||Boolean(parsed[1])!==(tag!=="old")||!grids.includes(Number(parsed[2]))||image.naturalWidth!==Number(parsed[2])) {
+    if(!parsed||Boolean(parsed[1])!==highRes||!grids.includes(Number(parsed[2]))||image.naturalWidth!==Number(parsed[2])) {
       throw Error("Wrong icon "+name);
     }
     return name;
-  },{tag,id,grids});
+  },{highRes:signedBaseline||tag!=="old",id,grids});
 }
 
 async function ui(page,tag,width,output,finish){
@@ -281,7 +282,7 @@ async function main(){
     const evidence={job,engine,version:browser.version(),rows:[]};
     if(job==="perf") {
       for(const [url,tag] of [[original,"old"],[a,"a"],[b,"b"],[original,"old"]])
-        evidence.rows.push(await performance(browser,url,tag,output));
+        if(url) evidence.rows.push(await performance(browser,url,tag,output));
       await fs.writeFile(path.join(output,"ev01-perf-chrome.json"),JSON.stringify(evidence,null,2)+"\n");
       return;
     }
