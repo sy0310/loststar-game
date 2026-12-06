@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV02 猎手蜂群复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.6</p>
+    <h1>EV02 猎手蜂群</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46172/">试玩返修版</a>
+      <a href="http://127.0.0.1:46175/">试玩 RC3.3.5 A</a>
+      <a href="../packages/lostship-v070-rc3.3.6.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="EV02 实机复审">
+    <p>沿用 A 的稳定编队和独立炮塔。对照双层翼甲、四机同轮出射、炮管回膛、短琥珀锁定和真实弹着反馈。已签收图标保持原样。</p>
+    <p class="actions"><a href="media/old-card.png">旧版真实选卡</a><a href="media/a-card.png">返修版真实选卡</a></p>
+    <p class="weapon-evidence"><a href="media/ev02.png"><img src="media/ev02.png" alt="EV02 分层翼甲、四机齐射与实际命中新旧实机静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/ev02.mp4"><img id="attack-gif" src="media/ev02.gif" alt="猎手蜂群返修前后的十一秒原速实机对照"></a></p>
+    <p class="actions"><a href="media/ev02.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">评级 A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV02 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
