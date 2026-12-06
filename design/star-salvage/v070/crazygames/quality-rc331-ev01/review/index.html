@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV01 贯星轨炮复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.1</p>
+    <h1>EV01 贯星轨炮</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46124/">试玩 A</a>
+      <a href="http://127.0.0.1:46126/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.3.1-a.zip">固定 ZIP A</a>
+      <a href="../packages/lostship-v070-rc3.3.1-b.zip">固定 ZIP B</a>
+    </nav>
+  </header>
+  <section aria-label="EV01 实机复审">
+    <p>A 用铜扣长双导轨拉开轮廓，青蓝束流从狭缝打出。B 用三个分段电容依序积能，短双叉炮口释放带分节亮纹的淡紫贯穿束。</p>
+    <p class="actions review-links">
+      <a href="media/a-card.png">A 真实 Boss 选卡</a><a href="media/b-card.png">B 真实 Boss 选卡</a>
+      <a href="media/a-archive.png">A 图鉴</a><a href="media/b-archive.png">B 图鉴</a>
+    </p>
+    <p class="weapon-evidence"><a href="media/ev01.png"><img src="media/ev01.png" alt="W01 定稿母版及 EV01 两套透明图标和实机对照"></a></p>
+    <p class="weapon-evidence"><a href="media/ev01.mp4"><img id="attack-gif" src="media/ev01.gif" alt="贯星轨炮原版、A、B 的十秒原速实机对照"></a></p>
+    <p class="actions"><a href="media/ev01.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">评级 A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>候选方案<select name="choice" required>
+          <option value="">请选择</option><option value="A">A · 长双导轨</option><option value="B">B · 分段聚能</option>
+        </select></label>
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV01 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
