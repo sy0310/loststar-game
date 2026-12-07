@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV05 分段重刃复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.12</p>
+    <h1>EV05 磁旋收割阵</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46232/">试玩精修版</a><a href="http://127.0.0.1:46235/">试玩 RC3.3.11 B</a>
+      <a href="../packages/lostship-v070-rc3.3.12.zip">固定 ZIP</a><a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="实机复审">
+    <h2>B · 分段重刃</h2>
+    <p>本轮请看三块刃面、青色轴承、真实切光与短尾迹。常规取景两版各记录 73 次原引擎切中。上排为正常战斗比例，下排为同帧近景。</p>
+    <p class="actions"><a href="media/old-viewport.png">旧版 HUD</a><a href="media/a-viewport.png">精修版 HUD</a><a href="media/a-card.png">真实 Boss 奖励卡</a><a href="media/ev05-dense.gif">密集场景 GIF</a></p>
+    <p class="weapon-evidence"><a href="media/ev05.png"><img src="media/ev05.png" alt="旧版与精修版的巡航、实际切中及舰体移动同帧对照"></a></p>
+    <p class="weapon-evidence"><a href="media/ev05.mp4"><img id="attack-gif" src="media/ev05.gif" alt="EV05 返修前后的十一秒连续实机"></a></p>
+    <p class="actions"><a href="media/ev05-full.gif">完整 GIF</a><a href="media/ev05.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV05 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="../README.md">交付与回归</a><a href="https://github.com/sy0310/loststar-game/blob/f11a7fb52185255e32f649689e66dbeafb512bdc/design/star-salvage/v070/crazygames/quality-rc3311-ev05/review/media/growth.gif">已归档成长 GIF</a><a href="tests/ev05-growth-parity-chrome.json">本轮 13 个成长阶段对照</a></p>
+  </section>
+</main>
+</body>
+</html>
