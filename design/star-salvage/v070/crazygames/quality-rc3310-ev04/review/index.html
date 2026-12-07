@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV04 彗星弹幕复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.10</p>
+    <h1>EV04 彗星弹幕</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46212/">试玩精修版</a>
+      <a href="http://127.0.0.1:46215/">试玩 RC3.3.9 B</a>
+      <a href="../packages/lostship-v070-rc3.3.10.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="导弹成长">
+    <h2>从单发到四发追踪</h2>
+    <p>普通导弹 Lv1–2 每轮一枚，Lv3–5 每轮两枚。满级震荡导弹和冷却矩阵开放合法进化奖励，进化后才出现四连发。4 局普通新档在 6:41–12:24 首次取得，其中两局为 Boss 奖励，两局为击败过 Boss 后的普通升级卡。</p>
+    <p class="weapon-evidence"><a href="media/growth.mp4"><img id="growth-gif" src="media/growth.gif" alt="导弹 Lv1、Lv3、Lv5、刚进化、爆裂刃环与无尽输出校准的十秒实战对照"></a></p>
+    <p>使用隔离场景录制成长对照。无尽片段使用合法卡池中的输出校准 I，演示其实际效果。</p>
+    <p class="actions"><a href="media/lv1-viewport.png">Lv1 HUD</a><a href="media/lv3-viewport.png">Lv3 HUD</a><a href="media/lv5-viewport.png">Lv5 HUD</a><a href="media/ev04-viewport.png">EV04 HUD</a><a href="media/fusion-viewport.png">融合 HUD</a><a href="media/endless-viewport.png">无尽 HUD</a></p>
+    <p class="actions"><a href="../README.md">完整实测表</a><a href="tests/growth-chrome.json">隔离实测事件</a><a href="tests/fresh-routes.json">普通新档逐次选卡</a></p>
+  </section>
+  <section aria-label="EV04 实机复审">
+    <h2>重装彗星弹的弹体与爆破</h2>
+    <p>沿用 B 的分层装甲与双侧舵鳍。注意相邻弹体之间的空隙、每枚尾喷和弹着的位置。继续使用已签收的 UI 图标。</p>
+    <p class="actions"><a href="media/old-viewport.png">旧版全视口</a><a href="media/a-viewport.png">精修版全视口</a><a href="media/a-card.png">真实 Boss 奖励卡</a></p>
+    <p class="weapon-evidence"><a href="media/ev04.png"><img src="media/ev04.png" alt="EV04 返修前后的四发接续飞行、第一发弹着与后续冲击波静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/ev04.mp4"><img id="attack-gif" src="media/ev04.gif" alt="重装彗星弹精修前后十一秒连续实机，含同帧近景"></a></p>
+    <p class="actions"><a href="media/ev04-full.gif">完整 GIF</a><a href="media/ev04.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV04 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
