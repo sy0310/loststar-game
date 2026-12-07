@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV05 磁旋收割阵</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.11</p>
+    <h1>EV05 磁旋收割阵</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46222/">试玩 A</a>
+      <a href="http://127.0.0.1:46224/">试玩 B</a>
+      <a href="http://127.0.0.1:46225/">试玩原版</a>
+      <a href="../packages/lostship-v070-rc3.3.11-a.zip">固定包 A</a>
+      <a href="../packages/lostship-v070-rc3.3.11-b.zip">固定包 B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="成长">
+    <h2>从两刃到五刃</h2>
+    <p>旋刃护卫 Lv1 为两刃，Lv2 为三刃，Lv3 起为四刃。旋刃护卫与回收磁场双满后可合法进化为五刃。无尽「输出校准 I」提高伤害，五刃形态与轨道保持一致。</p>
+    <p class="weapon-evidence"><a href="media/growth.mp4"><img src="media/growth.gif" alt="基础两刃、四刃、五刃、八刃融合与无尽输出校准的真实游戏对照"></a></p>
+    <p class="actions"><a href="../README.md">成长实测表</a><a href="tests/fresh-routes.json">普通新档</a><a href="tests/ev05-growth-chrome.json">隔离原始事件</a></p>
+    <p class="actions"><a href="media/lv1-viewport.png">Lv1 HUD</a><a href="media/lv3-viewport.png">Lv3 HUD</a><a href="media/lv5-viewport.png">Lv5 HUD</a><a href="media/ev05-viewport.png">进化 HUD</a><a href="media/fusion-viewport.png">融合 HUD</a><a href="media/endless-viewport.png">无尽 HUD</a></p>
+  </section>
+  <section aria-label="造型与实战">
+    <h2>延展弧刃 / 分段重刃</h2>
+    <div class="art">
+      <figure><a href="media/w05-128.png"><img class="native" src="media/w05-128.png" alt="W05 签收母版"></a><figcaption>W05 签收母版</figcaption></figure>
+      <figure><a href="media/old-card.png"><img class="native" src="media/old-evolution-64.png" alt="原进化图标"></a><figcaption>原进化图标</figcaption></figure>
+      <figure><a href="../art/a/spiralsaw-128.png"><img class="native" src="../art/a/spiralsaw-128.png" alt="延展弧刃透明图标"></a><figcaption>A · 延展弧刃</figcaption><nav><a href="media/a-card.png">真实选卡</a><a href="../art/a/ev05_blade-0.png">俯视精灵</a></nav></figure>
+      <figure><a href="../art/b/spiralsaw-128.png"><img class="native" src="../art/b/spiralsaw-128.png" alt="分段重刃透明图标"></a><figcaption>B · 分段重刃</figcaption><nav><a href="media/b-card.png">真实选卡</a><a href="../art/b/ev05_blade-0.png">俯视精灵</a></nav></figure>
+    </div>
+    <p>上排为实际游戏比例，下排为同帧近景。三个版本共用同一场景和输入，各记录 73 次切中。录像以隔离满级配方经真实 Boss 奖励取得五刃。</p>
+    <p class="weapon-evidence"><a href="media/ev05.png"><img src="media/ev05.png" alt="同场景的原版、延展弧刃与分段重刃静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/ev05.mp4"><img id="attack-gif" src="media/ev05.gif" alt="原版、延展弧刃与分段重刃的十一秒连续实机"></a></p>
+    <p class="actions"><a href="media/ev05-full.gif">完整 GIF</a><a href="media/ev05.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">评级 A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>采用造型<select name="choice" required><option value="">请选择</option><option value="A">A 延展弧刃</option><option value="B">B 分段重刃</option></select></label>
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV05 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
