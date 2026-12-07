@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV05 实战重制</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.14</p>
+    <h1>EV05 磁旋收割阵</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46252/">试玩 A</a><a href="http://127.0.0.1:46254/">试玩 B</a>
+      <a href="http://127.0.0.1:46255/">试玩 RC3.3.13</a>
+      <a href="../packages/lostship-v070-rc3.3.14-a.zip">固定包 A</a>
+      <a href="../packages/lostship-v070-rc3.3.14-b.zip">固定包 B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="实机复审">
+    <h2>A 双翼斩镰 / B 折锋裂刃</h2>
+    <p>A 用宽幅刀翼与连续弧形切光表现重型扫切。B 用折角阶梯刃与断续切光表现快速斩切。三列依次为原版、A、B，上排是完整战斗画布，下排是同一时刻的近景。</p>
+    <p class="actions"><a href="media/ev05.png">签收图标与实战同帧近看</a><a href="media/a-viewport.png">A 原始视口</a><a href="media/b-viewport.png">B 原始视口</a></p>
+    <h3>常规场景</h3>
+    <p class="weapon-evidence"><a href="media/ev05-full.gif"><img id="regular-gif" src="media/ev05.gif" alt="EV05 原版、双翼斩镰与折锋裂刃的十一秒常规实机"></a></p>
+    <h3>密集场景</h3>
+    <p class="weapon-evidence"><a href="media/ev05-dense-full.gif"><img id="attack-gif" src="media/ev05-dense.gif" alt="EV05 原版、双翼斩镰与折锋裂刃的十一秒密集实机"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <label>选择实战方向<select name="choice" required><option value="">请选择</option><option value="A">A 双翼斩镰</option><option value="B">B 折锋裂刃</option></select></label>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV05 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="media/ev05.mp4">常规 MP4</a><a href="media/ev05-dense.mp4">密集 MP4</a><a href="../README.md">测试与交付说明</a><a href="tests/ev05-growth-parity-chrome.json">13 组成长对照</a></p>
+  </section>
+</main>
+</body>
+</html>
