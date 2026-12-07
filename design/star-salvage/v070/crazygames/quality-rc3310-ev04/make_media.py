@@ -103,7 +103,7 @@ def growth(film,scratch):
             y=5+(index//3)*224
             heading(im,(x,y),label,18)
             frame=film/f"{tag}/{i:04}.png"
-            im.paste(image(frame,(344,194)),(x,y+28))
+            im.paste(image(frame,(344,194),bounds=(202,116,736,414)),(x,y+28))
         im.save(folder/f"{i:04}.png",compress_level=1)
     video(folder,MEDIA/"growth.mp4",10)
     gif(MEDIA/"growth.mp4",MEDIA/"growth.gif",936,86)
