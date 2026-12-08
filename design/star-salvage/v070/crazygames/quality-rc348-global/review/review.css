@@ -1,0 +1,27 @@
+:root {color-scheme:dark; background:#111622; color:#e8eaf3; font-family:system-ui,sans-serif}
+* {box-sizing:border-box}
+body {max-width:1160px; margin:auto; padding:24px}
+header,section {border:1px solid #344357; background:#171e2c; padding:clamp(14px,3vw,34px); margin:0 0 24px}
+header {border-top:3px solid #d1a77d}
+header > p:first-child {color:#d1a77d; font-weight:750; letter-spacing:.12em}
+h1,h2,h3,p {margin-top:0}
+h1 {font-size:clamp(24px,5vw,50px)}
+a {color:#96dce7}
+nav {display:flex; gap:12px 21px; flex-wrap:wrap; margin:1rem 0}
+.duo {display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+figure {margin:0 0 22px}
+figure img {max-width:100%; height:auto; display:block; border:1px solid #3d4960; background:#0d121e}
+figcaption {padding-top:8px; color:#c9d0dd; font-size:.9rem}
+.scroll {overflow-x:auto}
+table {min-width:610px; width:100%; text-align:left; border-collapse:collapse}
+td,th {padding:4px 8px; border-bottom:1px solid #334156}
+td img {display:block; image-rendering:pixelated}
+article {border-top:1px solid #334156; padding:19px 0 0; margin-top:20px}
+button,select,textarea {font:inherit; color:inherit; background:#202a3a; border:1px solid #526781; padding:8px}
+button {cursor:pointer; margin:10px 8px 0 0}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible {outline:2px solid #ffe0b8}
+fieldset {padding:8px 16px 16px; border:1px solid #526781}
+#grades {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px}
+label {display:grid; gap:5px}
+.notes {margin-top:14px}
+p:last-child {margin-bottom:0}

@@ -1,0 +1,1787 @@
+{
+  "build": "0.7.0-rc3.4.8",
+  "review": "RC3.4.8",
+  "engine": "chrome",
+  "version": "158.0.8127.36",
+  "fps": 24,
+  "frames": 264,
+  "groups": {
+    "orbit": [
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "viewport": {
+          "assets": [
+            251,
+            251
+          ],
+          "canvas": [
+            907,
+            510,
+            1280,
+            720,
+            1
+          ],
+          "panels": {
+            "pauseBtn": [
+              1232,
+              12,
+              38,
+              47
+            ],
+            "bossBar": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "encounterNotice": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "r5Threat": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hpLabel": [
+              184.5,
+              18,
+              66.5,
+              19
+            ],
+            "loadout": [
+              12,
+              99,
+              246,
+              54
+            ]
+          }
+        },
+        "hud": [
+          {
+            "id": "cannon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              60.296875,
+              100.5,
+              84.296875,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              94.234375,
+              100.5,
+              118.234375,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              128.1875,
+              100.5,
+              152.1875,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "draw": {
+          "atlas": {
+            "fu03_node": {
+              "calls": 792,
+              "sample": {
+                "source": "/assets/fu03/fu03_node@2x.png",
+                "native": [
+                  156,
+                  90
+                ],
+                "sprite": [
+                  78,
+                  90
+                ],
+                "canvas": [
+                  30.42,
+                  35.1
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "7f14d47b067b4b2d8b88a8a6bc24dad40e00c38f56e3bc5f3b21b03537f538ad"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 792
+            },
+            "fu03_bolt": {
+              "calls": 499,
+              "sample": {
+                "source": "/assets/fu03/fu03_bolt@2x.png",
+                "native": [
+                  42,
+                  70
+                ],
+                "sprite": [
+                  42,
+                  70
+                ],
+                "canvas": [
+                  15.54,
+                  25.9
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "bc523a850f4dadf4e5b46ba709c10d8acef80efc6bbf3a926708b89f796c55d6"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 499
+            },
+            "fu03_ring": {
+              "calls": 123,
+              "sample": {
+                "source": "/assets/fu03/fu03_ring@2x.png",
+                "native": [
+                  206,
+                  206
+                ],
+                "sprite": [
+                  206,
+                  206
+                ],
+                "canvas": [
+                  65.14812424242423,
+                  65.14812424242423
+                ],
+                "alpha": 0.95,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "9b9a30275fd3dd147cf0677c995057cffee76b39d11bc9b20428b37e8856ab1a"
+              },
+              "minAlpha": 0.95,
+              "maxAlpha": 0.95,
+              "rotated": 123
+            },
+            "fu03_iris": {
+              "calls": 123,
+              "sample": {
+                "source": "/assets/fu03/fu03_iris@2x.png",
+                "native": [
+                  354,
+                  118
+                ],
+                "sprite": [
+                  118,
+                  118
+                ],
+                "canvas": [
+                  43.66,
+                  43.66
+                ],
+                "alpha": 0.94,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "131117d4fa0cd2718121e6601c8ffce7a622970cac7885f9255bac64f57050df"
+              },
+              "minAlpha": 0.94,
+              "maxAlpha": 0.94,
+              "rotated": 123
+            }
+          },
+          "labels": {
+            "counts": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              6,
+              3,
+              4,
+              4,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              4,
+              9,
+              10,
+              9,
+              10,
+              10,
+              10,
+              9,
+              10,
+              10,
+              10,
+              9,
+              8,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              8,
+              9,
+              9,
+              6,
+              7,
+              8,
+              9,
+              9,
+              9,
+              9,
+              9,
+              8,
+              8,
+              8,
+              7,
+              5,
+              4,
+              5,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              6,
+              5,
+              6,
+              7,
+              7,
+              7,
+              7,
+              7,
+              6,
+              7,
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              4,
+              4,
+              5,
+              5,
+              3,
+              3,
+              4,
+              6,
+              5,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              8,
+              8,
+              10,
+              9,
+              10,
+              10,
+              10,
+              9,
+              9,
+              9,
+              9,
+              6,
+              6,
+              7,
+              6,
+              6,
+              6,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "peak": 10,
+            "at117": [
+              [
+                "152 ·3",
+                629,
+                318
+              ],
+              [
+                "152",
+                577,
+                120.4
+              ],
+              [
+                "35 ·2",
+                617,
+                229
+              ],
+              [
+                "24 ·2",
+                643,
+                181
+              ],
+              [
+                "35 ·2",
+                587,
+                330
+              ],
+              [
+                "24 ·2",
+                650,
+                273
+              ],
+              [
+                "24",
+                550,
+                272
+              ],
+              [
+                "24",
+                561,
+                374
+              ],
+              [
+                "35 ·2",
+                594,
+                153.4
+              ]
+            ],
+            "combined": 532
+          }
+        }
+      }
+    ],
+    "boss": [
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "viewport": {
+          "assets": [
+            251,
+            251
+          ],
+          "canvas": [
+            907,
+            510,
+            1280,
+            720,
+            1
+          ],
+          "panels": {
+            "pauseBtn": [
+              1232,
+              12,
+              38,
+              47
+            ],
+            "bossBar": [
+              450.890625,
+              12,
+              480,
+              38
+            ],
+            "encounterNotice": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "r5Threat": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hpLabel": [
+              184.5,
+              18,
+              66.5,
+              19
+            ],
+            "loadout": [
+              12,
+              116.5,
+              246,
+              54
+            ]
+          }
+        },
+        "hud": [
+          {
+            "id": "repairpod",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              60.296875,
+              118,
+              84.296875,
+              142
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              94.234375,
+              118,
+              118.234375,
+              142
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              128.1875,
+              118,
+              152.1875,
+              142
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "ionbastion",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              162.125,
+              118,
+              186.125,
+              142
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "draw": {
+          "atlas": {
+            "fu03_node": {
+              "calls": 792,
+              "sample": {
+                "source": "/assets/fu03/fu03_node@2x.png",
+                "native": [
+                  156,
+                  90
+                ],
+                "sprite": [
+                  78,
+                  90
+                ],
+                "canvas": [
+                  30.42,
+                  35.1
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "7f14d47b067b4b2d8b88a8a6bc24dad40e00c38f56e3bc5f3b21b03537f538ad"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 792
+            },
+            "fu03_bolt": {
+              "calls": 576,
+              "sample": {
+                "source": "/assets/fu03/fu03_bolt@2x.png",
+                "native": [
+                  42,
+                  70
+                ],
+                "sprite": [
+                  42,
+                  70
+                ],
+                "canvas": [
+                  15.54,
+                  25.9
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "bc523a850f4dadf4e5b46ba709c10d8acef80efc6bbf3a926708b89f796c55d6"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 576
+            },
+            "fu03_ring": {
+              "calls": 123,
+              "sample": {
+                "source": "/assets/fu03/fu03_ring@2x.png",
+                "native": [
+                  206,
+                  206
+                ],
+                "sprite": [
+                  206,
+                  206
+                ],
+                "canvas": [
+                  65.14812424242423,
+                  65.14812424242423
+                ],
+                "alpha": 0.95,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "9b9a30275fd3dd147cf0677c995057cffee76b39d11bc9b20428b37e8856ab1a"
+              },
+              "minAlpha": 0.95,
+              "maxAlpha": 0.95,
+              "rotated": 123
+            },
+            "fu03_iris": {
+              "calls": 123,
+              "sample": {
+                "source": "/assets/fu03/fu03_iris@2x.png",
+                "native": [
+                  354,
+                  118
+                ],
+                "sprite": [
+                  118,
+                  118
+                ],
+                "canvas": [
+                  43.66,
+                  43.66
+                ],
+                "alpha": 0.94,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "131117d4fa0cd2718121e6601c8ffce7a622970cac7885f9255bac64f57050df"
+              },
+              "minAlpha": 0.94,
+              "maxAlpha": 0.94,
+              "rotated": 123
+            }
+          },
+          "labels": {
+            "counts": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              0,
+              5,
+              5,
+              6,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              8,
+              10,
+              10,
+              10,
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              5,
+              5,
+              3,
+              2,
+              3,
+              3,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              6,
+              6,
+              6,
+              6,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              6,
+              6,
+              6,
+              8,
+              5,
+              5,
+              5,
+              5,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              7,
+              8,
+              9,
+              8,
+              7,
+              4,
+              4,
+              5,
+              3,
+              6,
+              7,
+              9,
+              7,
+              7,
+              10,
+              9,
+              10
+            ],
+            "peak": 10,
+            "at117": [
+              [
+                "45 ·3",
+                621,
+                196.8
+              ],
+              [
+                "186 ·8",
+                585,
+                243
+              ],
+              [
+                "45 ·2",
+                606,
+                172.8
+              ],
+              [
+                "45",
+                273,
+                176
+              ],
+              [
+                "77",
+                671,
+                255
+              ],
+              [
+                "77",
+                635,
+                289
+              ],
+              [
+                "77 ·3",
+                610,
+                146
+              ],
+              [
+                "31 ·2",
+                620,
+                130.8
+              ],
+              [
+                "31",
+                654,
+                189.8
+              ]
+            ],
+            "combined": 467
+          }
+        }
+      }
+    ],
+    "prism": [
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "viewport": {
+          "assets": [
+            251,
+            251
+          ],
+          "canvas": [
+            907,
+            510,
+            1280,
+            720,
+            1
+          ],
+          "panels": {
+            "pauseBtn": [
+              1232,
+              12,
+              38,
+              47
+            ],
+            "bossBar": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "encounterNotice": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "r5Threat": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hpLabel": [
+              184.5,
+              18,
+              66.5,
+              19
+            ],
+            "loadout": [
+              12,
+              99,
+              246,
+              54
+            ]
+          }
+        },
+        "hud": [
+          {
+            "id": "cannon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              60.296875,
+              100.5,
+              84.296875,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "prism",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              94.234375,
+              100.5,
+              118.234375,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "draw": {
+          "atlas": {
+            "rc327_prism": {
+              "calls": 660,
+              "sample": {
+                "source": "/assets/rc327/prism@2x.png",
+                "native": [
+                  132,
+                  66
+                ],
+                "sprite": [
+                  66,
+                  66
+                ],
+                "canvas": [
+                  25.080000000000002,
+                  25.080000000000002
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "637b565efc867c1df1bfb0366ad6792a883e4bf027072e307ac117520343305a"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 660
+            },
+            "rc327_crystal": {
+              "calls": 60,
+              "sample": {
+                "source": "/assets/rc331/crystal@2x.png",
+                "native": [
+                  84,
+                  58
+                ],
+                "sprite": [
+                  42,
+                  58
+                ],
+                "canvas": [
+                  15.12,
+                  20.88
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "0a5c3821e525f965e791eafecb095c7c3421b02588d4a616220e4e9620fe06c0"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 60
+            }
+          },
+          "labels": {
+            "counts": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              4,
+              5,
+              4,
+              4,
+              5,
+              5,
+              5,
+              4,
+              4,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              3,
+              3,
+              3,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "peak": 5,
+            "at117": [],
+            "combined": 33
+          }
+        }
+      }
+    ],
+    "crown": [
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "viewport": {
+          "assets": [
+            251,
+            251
+          ],
+          "canvas": [
+            907,
+            510,
+            1280,
+            720,
+            1
+          ],
+          "panels": {
+            "pauseBtn": [
+              1232,
+              12,
+              38,
+              47
+            ],
+            "bossBar": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "encounterNotice": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "r5Threat": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hpLabel": [
+              184.5,
+              18,
+              66.5,
+              19
+            ],
+            "loadout": [
+              12,
+              99,
+              246,
+              54
+            ]
+          }
+        },
+        "hud": [
+          {
+            "id": "cannon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              60.296875,
+              100.5,
+              84.296875,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "kaleidoscope",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              94.234375,
+              100.5,
+              118.234375,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "draw": {
+          "atlas": {
+            "ev07_node": {
+              "calls": 792,
+              "sample": {
+                "source": "/assets/ev07/ev07_node@2x.png",
+                "native": [
+                  186,
+                  66
+                ],
+                "sprite": [
+                  62,
+                  66
+                ],
+                "canvas": [
+                  26.04,
+                  27.72
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "6b6a10e684b78dfe6db808ad0907c5c6e11d3d7f8b7b19193020f381ada94a26"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 792
+            },
+            "ev07_crystal": {
+              "calls": 281,
+              "sample": {
+                "source": "/assets/ev07/ev07_crystal@2x.png",
+                "native": [
+                  60,
+                  50
+                ],
+                "sprite": [
+                  30,
+                  50
+                ],
+                "canvas": [
+                  11.850000000000001,
+                  19.75
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "762810307cf00446b1e5dab0a565bed59d230055342255c7ffa71159082d1ceb"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 281
+            }
+          },
+          "labels": {
+            "counts": [
+              0,
+              0,
+              0,
+              1,
+              2,
+              4,
+              5,
+              5,
+              6,
+              7,
+              8,
+              8,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              8,
+              6,
+              7,
+              6,
+              4,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10,
+              10,
+              10,
+              9,
+              9,
+              10,
+              10,
+              9,
+              9,
+              8,
+              8,
+              8,
+              8,
+              6,
+              6,
+              6,
+              4,
+              4,
+              2,
+              0,
+              1,
+              1,
+              1,
+              1,
+              4,
+              5,
+              8,
+              8,
+              8,
+              9,
+              10,
+              10,
+              10,
+              10,
+              10,
+              9,
+              9,
+              8,
+              8,
+              6,
+              7,
+              6,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5,
+              8,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              9,
+              8,
+              8,
+              7,
+              5,
+              5,
+              4,
+              4,
+              3,
+              3,
+              3,
+              3,
+              2,
+              1,
+              1,
+              1,
+              5,
+              9,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              9,
+              8,
+              7,
+              5,
+              5,
+              3
+            ],
+            "peak": 10,
+            "at117": [
+              [
+                "72",
+                344,
+                179.4
+              ],
+              [
+                "72",
+                345,
+                362
+              ],
+              [
+                "86",
+                291,
+                324.4
+              ],
+              [
+                "72",
+                625,
+                239.4
+              ],
+              [
+                "86",
+                378,
+                364
+              ],
+              [
+                "86",
+                586,
+                240
+              ]
+            ],
+            "combined": 370
+          }
+        }
+      }
+    ],
+    "singularity": [
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "viewport": {
+          "assets": [
+            251,
+            251
+          ],
+          "canvas": [
+            907,
+            510,
+            1280,
+            720,
+            1
+          ],
+          "panels": {
+            "pauseBtn": [
+              1232,
+              12,
+              38,
+              47
+            ],
+            "bossBar": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "encounterNotice": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "r5Threat": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hpLabel": [
+              184.5,
+              18,
+              66.5,
+              19
+            ],
+            "loadout": [
+              12,
+              99,
+              246,
+              54
+            ]
+          }
+        },
+        "hud": [
+          {
+            "id": "cannon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              60.296875,
+              100.5,
+              84.296875,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 24,
+            "display": [
+              24,
+              24
+            ],
+            "box": [
+              94.234375,
+              100.5,
+              118.234375,
+              124.5
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "draw": {
+          "atlas": {
+            "fu03_node": {
+              "calls": 792,
+              "sample": {
+                "source": "/assets/fu03/fu03_node@2x.png",
+                "native": [
+                  156,
+                  90
+                ],
+                "sprite": [
+                  78,
+                  90
+                ],
+                "canvas": [
+                  30.42,
+                  35.1
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "7f14d47b067b4b2d8b88a8a6bc24dad40e00c38f56e3bc5f3b21b03537f538ad"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 792
+            },
+            "fu03_bolt": {
+              "calls": 290,
+              "sample": {
+                "source": "/assets/fu03/fu03_bolt@2x.png",
+                "native": [
+                  42,
+                  70
+                ],
+                "sprite": [
+                  42,
+                  70
+                ],
+                "canvas": [
+                  15.54,
+                  25.9
+                ],
+                "alpha": 1,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "bc523a850f4dadf4e5b46ba709c10d8acef80efc6bbf3a926708b89f796c55d6"
+              },
+              "minAlpha": 1,
+              "maxAlpha": 1,
+              "rotated": 290
+            },
+            "fu03_ring": {
+              "calls": 104,
+              "sample": {
+                "source": "/assets/fu03/fu03_ring@2x.png",
+                "native": [
+                  206,
+                  206
+                ],
+                "sprite": [
+                  206,
+                  206
+                ],
+                "canvas": [
+                  65.14812424242423,
+                  65.14812424242423
+                ],
+                "alpha": 0.95,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "9b9a30275fd3dd147cf0677c995057cffee76b39d11bc9b20428b37e8856ab1a"
+              },
+              "minAlpha": 0.95,
+              "maxAlpha": 0.95,
+              "rotated": 104
+            },
+            "fu03_iris": {
+              "calls": 104,
+              "sample": {
+                "source": "/assets/fu03/fu03_iris@2x.png",
+                "native": [
+                  354,
+                  118
+                ],
+                "sprite": [
+                  118,
+                  118
+                ],
+                "canvas": [
+                  43.66,
+                  43.66
+                ],
+                "alpha": 0.94,
+                "smoothing": false,
+                "rotated": true,
+                "pixels": "131117d4fa0cd2718121e6601c8ffce7a622970cac7885f9255bac64f57050df"
+              },
+              "minAlpha": 0.94,
+              "maxAlpha": 0.94,
+              "rotated": 104
+            }
+          },
+          "labels": {
+            "counts": [
+              0,
+              0,
+              0,
+              1,
+              2,
+              4,
+              6,
+              6,
+              7,
+              8,
+              9,
+              8,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              4,
+              4,
+              4,
+              5,
+              7,
+              7,
+              7,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              5,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6,
+              7,
+              7,
+              6,
+              6,
+              6,
+              6,
+              5,
+              5,
+              5,
+              5,
+              4,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6,
+              6,
+              4,
+              3,
+              2,
+              3,
+              2,
+              2,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              9,
+              9,
+              5,
+              4,
+              3,
+              2,
+              7,
+              7,
+              6,
+              5,
+              6,
+              6,
+              5,
+              5,
+              5,
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              2
+            ],
+            "peak": 10,
+            "at117": [
+              [
+                "180 ·2",
+                546,
+                233.4
+              ],
+              [
+                "180 ·8",
+                563,
+                257.4
+              ],
+              [
+                "180 ·2",
+                345,
+                176.4
+              ],
+              [
+                "61",
+                624,
+                256
+              ],
+              [
+                "61",
+                668,
+                262
+              ]
+            ],
+            "combined": 355
+          }
+        }
+      }
+    ]
+  }
+}
