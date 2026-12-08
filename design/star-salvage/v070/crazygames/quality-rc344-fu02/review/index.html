@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · FU02 爆裂刃环复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.4.4</p>
+    <h1>FU02 爆裂刃环复审</h1>
+    <p>裂甲重爆刃（B） · UI 图标已签收</p>
+    <nav aria-label="试玩与固定包">
+      <a href="http://127.0.0.1:46344/">试玩精修版</a>
+      <a href="http://127.0.0.1:46347/">试玩上轮 B</a>
+      <a href="../packages/lostship-v070-rc3.4.4-b.zip">下载固定包</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="实机对照">
+    <h2>普通敌群 · 11 秒</h2>
+    <p>看前重刃、短副刃和铜质爆破舱，以及切中到爆裂的节奏。</p>
+    <p class="weapon-evidence"><a href="media/fu02-normal-full.gif"><img src="media/fu02-normal.gif" alt="普通敌群，上轮 B 与精修 B 的 11 秒连续实机"></a></p>
+    <h2>密集敌群与坍缩星核同屏 · 11 秒</h2>
+    <p>看橙金接触爆破与坍缩星核的压力波能否分辨。</p>
+    <p class="weapon-evidence"><a href="media/fu02-dense-full.gif"><img id="attack-gif" src="media/fu02-dense.gif" alt="密集敌群，上轮 B 与精修 B 的 11 秒连续实机"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换表现</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>切削与爆破动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 FU02 复审</button>
+        <button type="button" id="export" hidden>导出复审记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="media/fu02-normal.png">普通静帧</a><a href="media/fu02-dense.png">密集静帧</a><a href="media/fu02-near.png">同帧近景</a><a href="media/fu02-growth.png">融合前后对照</a><a href="../previews/blastwheel-refined.mp4">辅助 MP4</a><a href="../README.md">回归报告</a></p>
+  </section>
+</main>
+</body>
+</html>
