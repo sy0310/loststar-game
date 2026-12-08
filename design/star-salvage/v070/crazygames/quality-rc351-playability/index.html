@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 RC3.5.1 可玩性审核</title>
+<style>
+:root{color-scheme:dark;background:#0b1320;color:#edf2f7;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}
+main{max-width:1215px;margin:auto;padding:clamp(16px,4vw,50px)}
+a{color:#96e7ff}
+a:focus-visible,video:focus-visible{outline:2px solid #ffd398;outline-offset:3px}
+h1,h2,h3,p{margin-top:0}
+h1{line-height:1.12;font-size:clamp(31px,5vw,53px);letter-spacing:-.04em;margin-bottom:14px}
+h2{font-size:24px;margin-top:28px;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:8px}
+p,li{max-width:76ch}
+header{border-bottom:1px solid #385066;padding-bottom:17px}
+header p,.caption{color:#bcc9d7}
+nav{display:flex;flex-wrap:wrap;gap:12px 22px}
+article{padding:16px;border:1px solid #354f67;background:#121f2e}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+video,img{width:100%;display:block;border:1px solid #35506c;background:#080f19}
+.caption{font-size:14px;margin:9px 0 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:8px;border-bottom:1px solid #354f67}
+thead th{color:#adc5d8}
+strong{color:#ffd398}
+footer{border-top:1px solid #385066;margin-top:28px;padding-top:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>失物号 RC3.5.1</h1>
+<p>可玩性深度研究，基线 <code>a42491c</code>。五个单因素候选均可独立试玩，C2 与 C3 暂留盲测，正式玩法维持 RC3.4.9。</p>
+<nav aria-label="审核目录">
+  <a href="#film">全程实机</a><a href="#results">模型结果</a>
+  <a href="#packages">试玩包</a><a href="#human">真人验收</a>
+  <a href="README.md">研究报告</a>
+</nav>
+</header>
+<section id="film">
+<h2>正常新档全程</h2>
+<p>相同种子 157932，Chrome 907×510，模型操作。同输入复跑均在游戏内 2:29 首次进化、14:49 取得雷暴蜂群、15:00 进入突破结算。连续实机约 6.67 fps，无声，选卡和结算停顿保留。</p>
+<div class="grid">
+  <article>
+    <h3>RC3.4.9 基线</h3>
+    <video controls playsinline preload="none" poster="evidence/media/base-gate.png" aria-label="RC3.4.9 基线完整实机">
+      <source src="evidence/media/base-full.mp4" type="video/mp4">
+    </video>
+    <p class="caption"><a href="evidence/media/base-full.mp4">打开全程录像</a> · <a href="evidence/media/base-trace.json">事件复跑</a></p>
+  </article>
+  <article>
+    <h3>C3 临近配方优先</h3>
+    <video controls playsinline preload="none" poster="evidence/media/c3-gate.png" aria-label="C3 方案完整实机">
+      <source src="evidence/media/c3-full.mp4" type="video/mp4">
+    </video>
+    <p class="caption"><a href="evidence/media/c3-full.mp4">打开全程录像</a> · <a href="evidence/media/c3-trace.json">事件复跑</a></p>
+  </article>
+</div>
+<h2>普通模型配对录像</h2>
+<p>种子 150013。两局从开局连续记录，保留基线死亡，C2 录像在预定时间结束。单个实机样本用于观察选择与战斗。</p>
+<div class="grid">
+  <article>
+    <h3>基线选择</h3>
+    <video controls playsinline preload="none" aria-label="普通模型的基线实机"><source src="evidence/media/casual-base.mp4" type="video/mp4"></video>
+    <p class="caption"><a href="evidence/media/casual-base.json">选卡及游戏时间轴</a></p>
+  </article>
+  <article>
+    <h3>C2 采纳部分提示</h3>
+    <video controls playsinline preload="none" aria-label="普通模型采纳 C2 提示的实机"><source src="evidence/media/casual-c2.mp4" type="video/mp4"></video>
+    <p class="caption"><a href="evidence/media/casual-c2.json">选卡及游戏时间轴</a></p>
+  </article>
+</div>
+<h2>C2 卡片提示</h2>
+<div class="grid">
+  <article><h3>已知进化进度</h3><a href="evidence/media/hint-chrome-known.png"><img src="evidence/media/hint-chrome-known.png" alt="821×462 Chrome 选卡的已知进化等级和未知黑框"></a></article>
+  <article><h3>低船体状态</h3><a href="evidence/media/hint-chrome-defense.png"><img src="evidence/media/hint-chrome-defense.png" alt="821×462 Chrome 选卡的防护短板提示"></a></article>
+</div>
+</section>
+<section id="results">
+<h2>独立种子结果</h2>
+<p>18 颗种子、七种策略，每组 126 局。84 局历史诊断、固定筛选及独立验证各自保留原始数据。</p>
+<table>
+  <thead><tr><th scope="col">候选</th><th scope="col">到 5 分钟</th><th scope="col">到 10 分钟</th><th scope="col">到 15 分钟</th><th scope="col">进化</th><th scope="col">融合</th></tr></thead>
+  <tbody><tr><th scope="row">基线</th><td>74</td><td>35</td><td>34</td><td>42</td><td>10</td></tr>
+  <tr><th scope="row">C2</th><td>73</td><td>37</td><td>34</td><td>43</td><td>10</td></tr>
+  <tr><th scope="row">C3</th><td>77</td><td>35</td><td>34</td><td>44</td><td>10</td></tr></tbody>
+</table>
+<ul>
+  <li>新手最后两次受击中位相隔 0.89 秒，普通相隔 8.68 秒。</li>
+  <li>普通策略 5 分钟船体中位约 41%，等级与熟练及高水平组相同。</li>
+  <li>历史 84 局只有 1 局凑齐星环奇点双进化，该局实际拿到了融合。</li>
+</ul>
+<nav aria-label="数据报告"><a href="evidence/archive.json">死亡与成长</a><a href="evidence/panel.json">固定种子配对</a><a href="evidence/holdout.json">独立种子配对</a><a href="evidence/neutral-c2.json">C2 不采纳提示对照</a></nav>
+</section>
+<section id="packages">
+<h2>固定试玩包</h2>
+<nav aria-label="候选下载">
+  <a href="../quality-rc349-finish/packages/lostship-v070-rc3.4.9.zip">RC3.4.9 基线</a>
+  <a href="packages/lostship-rc3.5.1-c1.zip">C1 敌群节奏</a><a href="packages/lostship-rc3.5.1-c2.zip">C2 构筑提示</a>
+  <a href="packages/lostship-rc3.5.1-c3.zip">C3 进化节奏</a><a href="packages/lostship-rc3.5.1-c4.zip">C4 经验召回</a>
+  <a href="packages/lostship-rc3.5.1-c5.zip">C5 接触脱困</a><a href="packages/SHA256SUMS.txt">SHA-256</a>
+</nav>
+</section>
+<footer id="human">
+<h2>真人验收</h2>
+<p><strong>待验。</strong> 十人盲测、两位独立评审、人工听感与主创美术签收分别记录。参与者使用中性航次入口。</p>
+<nav aria-label="试玩资料"><a href="http://127.0.0.1:46430/">本机盲测大厅</a><a href="PLAYTEST.md">主持说明</a></nav>
+</footer>
+</main>
+</body>
+</html>
