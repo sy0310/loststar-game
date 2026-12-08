@@ -1,0 +1,7 @@
+# EV08 A 精修素材来源
+
+图标母图使用内置 ImageGen，以上一版 A 图标作风格参照。保留铜爪、紫钢和暗色喉口，重建三个分离的活塞肩部。128/96/64/32 像素各自适配二值透明边界和色板。24/16 像素直接用经过重画的俯视机械轮廓生成。实战压爪、向心指示、中心外标和终结帧由本轮原生像素脚本独立绘制。
+
+## 图标提示
+
+Redesign the supplied gravity weapon icon for the same hand-pixelled retro sci-fi shooter. Preserve the three copper compression rams, purple steel, lavender lilac inner mechanics rust/black recesses, and deep dark gravity throat. This is the higher evolution, with a distinctive open triangular silhouette. Three VERY LARGE SEPARATE industrial copper actuators top left, top right, bottom center, each on an individual short violet mechanical support with open transparent negative-space gaps between outer shoulders. Show each sliding brass piston aiming into an exposed wide central dark void, rivetted piston housing, polished sharp tooth and one or two narrow lavender pressure rails inside. No full thick circular bracelet wall; the outer shape must read as a three-point compressor. Tight original high-end videogame RPG icon in angled isometric viewpoint, detailed pixel clusters with meaningful hard square edges and limited palette warm copper and violet. Headerless independent object centered in square image with clear quiet margins, truly transparent alpha. No text, stars, points outside object, green color, electric arcs, halo or unnecessary shine. Keep top two jaws at noticeably different radial axes and bottom jaw directly aligned to the throat.

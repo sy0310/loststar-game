@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV08 三爪压核精修</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.18</p>
+    <h1>EV08 三爪压核精修</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46292/">试玩精修版</a><a href="http://127.0.0.1:46295/">试玩旧 A</a>
+      <a href="../packages/lostship-v070-rc3.3.18-a.zip">固定 ZIP</a><a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="EV08 新旧实机">
+    <p class="weapon-evidence"><a href="media/ev08-icons.png"><img src="media/ev08-icons.png" alt="原版与精修版的六档透明图标"></a></p>
+    <p class="weapon-evidence"><a href="media/ev08.png"><img src="media/ev08.png" alt="新旧施放、吸附及终结时的完整画面与近景"></a></p>
+    <p class="weapon-evidence"><a href="media/ev08-full.gif"><img id="attack-gif" src="media/ev08.gif" alt="RC3.3.17 A 与 RC3.3.18 A 的 11 秒连续实机对照"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>吸附与坍缩动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV08 复审</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions">
+      <a href="media/ev08-full.gif">全尺寸 GIF</a><a href="media/ev08-dense.gif">密集敌群 GIF</a><a href="media/ev08.mp4">辅助 MP4</a>
+      <a href="media/a-card.png">精修版选卡</a><a href="media/a-viewport.png">精修版完整 HUD</a><a href="media/old-viewport.png">旧版完整 HUD</a>
+      <a href="../README.md">报告</a><a href="tests/ev08-film-chrome.json">实机事件</a>
+    </p>
+  </section>
+</main>
+</body>
+</html>
