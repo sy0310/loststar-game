@@ -1,0 +1,29 @@
+/* Put rank/state on its own line where a two-column overlay hides small silhouettes. */
+@media (max-width: 940px) {
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) {
+    display:grid;
+    grid-template-rows:20px 8px;
+    place-items:center;
+    height:30px;
+    padding:0;
+  }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot img[data-rc32-id] {
+    width:min(20px,100%);
+  }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) small {
+    display:block;
+    position:static;
+    margin:0;
+    width:auto;
+    max-width:100%;
+    min-width:0;
+    padding:0 1px;
+    line-height:8px;
+    font-size:7px;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot.maxed:has(img[data-rc32-id]) small {
+    width:1ch;
+  }
+}

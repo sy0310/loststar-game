@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · RC3.5 可玩性对照</title>
+<style>
+:root{color-scheme:dark;background:#111722;color:#edf2f8;font-family:system-ui,sans-serif}
+body{margin:auto;max-width:1200px;padding:22px}
+header{border-top:3px solid #ddaf7e;padding:18px 0;margin-bottom:10px}
+a{color:#a4ddee}
+main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+article{border:1px solid #405479;background:#162235;padding:15px}
+img{width:100%;height:auto;display:block}
+h2{margin-top:0} .number{font-variant-numeric:tabular-nums;font-weight:700}
+</style>
+<header>
+<h1>RC3.5 可玩性基准与试验</h1>
+<p>三段普通新档，从约 120 秒起各录 11 秒。相同种子和决策策略，战局变化后保留各自真实操作结果。</p>
+<p><a href="README.md">实验报告</a> · <a href="RESEARCH.md">竞品调研</a> · <a href="RUBRIC.md">试玩评价表</a> · <a href="evidence/summary.json">逐阶段数据</a> · <a href="evidence/holdout.json">独立配对</a></p>
+</header>
+<main>
+<article><h2>基线 · 当前美术候选</h2>
+<img src="evidence/media/baseline.gif" alt="RC3.4.9 普通新档实战">
+<p>原敌群速度及接触后的分离距离。</p><p class="number">五分钟存活 24/40</p>
+<p><a href="http://127.0.0.1:46394/">试玩</a> · <a href="evidence/media/baseline.mp4">MP4</a></p></article>
+<article><h2>A · 受击分离</h2>
+<img src="evidence/media/contact-gap.gif" alt="接触分离距离试验实战">
+<p>45–300 秒，实际船体受伤后普通单位多退开 12 单位。</p><p class="number">五分钟存活 18/40</p>
+<p><a href="http://127.0.0.1:46401/">试玩</a> · <a href="evidence/media/contact-gap.mp4">MP4</a> · <a href="packages/lostship-rc3.5-contact-gap.zip">固定 ZIP</a></p></article>
+<article><h2>B · 普通敌机追击</h2>
+<img src="evidence/media/approach-space.gif" alt="早期追击速度包络试验实战">
+<p>45–300 秒，普通单位持续追击速度最多减 8%。</p><p class="number">五分钟存活 25/40</p>
+<p><a href="http://127.0.0.1:46402/">试玩</a> · <a href="evidence/media/approach-space.mp4">MP4</a> · <a href="packages/lostship-rc3.5-approach-space.zip">固定 ZIP</a></p></article>
+</main>
+</html>

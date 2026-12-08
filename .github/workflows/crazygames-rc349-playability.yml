@@ -1,0 +1,52 @@
+name: CrazyGames RC3.4.9 art and playability candidate checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc349-finish/**'
+      - 'design/star-salvage/v070/crazygames/quality-rc35-playability/**'
+      - '.github/workflows/crazygames-rc349-playability.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc349-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc348-global
+            design/star-salvage/v070/crazygames/quality-rc349-finish
+            design/star-salvage/v070/crazygames/quality-rc35-playability
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Guard approval chain, ZIP identity and experimental differences
+        run: |
+          base=design/star-salvage/v070/crazygames
+          art="$base/quality-rc349-finish"
+          games="$base/quality-rc35-playability"
+          fixed="$art/packages/lostship-v070-rc3.4.9.zip"
+          (cd "$art/packages" && sha256sum -c SHA256SUMS.txt)
+          (cd "$games/packages" && sha256sum -c SHA256SUMS.txt)
+          python3 "$art/package.py" --check "$fixed"
+          for tag in contact-gap approach-space; do
+            python3 "$games/experiments.py" "$tag" "$RUNNER_TEMP/$tag.zip"
+            cmp "$RUNNER_TEMP/$tag.zip" "$games/packages/lostship-rc3.5-$tag.zip"
+          done
+          for file in "$art"/*.cjs "$games"/*.cjs; do node --check "$file"; done
+      - name: Verify actual UI resource assignments in Chrome
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc349-finish
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          unzip -q "$root/packages/lostship-v070-rc3.4.9.zip" -d "$RUNNER_TEMP/site/candidate"
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46394 --root "$RUNNER_TEMP/site" &
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:46394/candidate/ -o /dev/null && break; sleep 1; done
+          node "$root/audit.cjs" http://127.0.0.1:46394/candidate/ "$RUNNER_TEMP/audit"

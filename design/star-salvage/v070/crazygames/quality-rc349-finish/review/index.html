@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · RC3.4.9 最终美术审核</title>
+<style>
+:root{color-scheme:dark;background:#111621;color:#e8edf3;font-family:system-ui,sans-serif}
+body{max-width:1180px;margin:auto;padding:22px} header,section{background:#172133;border:1px solid #485772;padding:clamp(12px,3vw,32px);margin-bottom:18px}
+header{border-top:3px solid #dcb588} h1,h2,p{margin-top:0} a{color:#a5dcf0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,343px),1fr));gap:14px}
+img{max-width:100%;display:block}figure{margin:0 0 12px}figcaption{margin-top:5px;color:#becee8}
+label{display:grid;gap:5px;margin-bottom:12px}button,select,textarea{font:inherit;color:inherit;background:#25334a;border:1px solid #7487a2;padding:8px;box-sizing:border-box}
+textarea{width:100%}button{cursor:pointer} :focus-visible{outline:2px solid #f3d0a4}
+</style>
+<header><h1>RC3.4.9 最终美术审核</h1><p>雷暴蜂群、爆裂刃环、星舰壁垒和磁旋收割阵的小图。Boss 同帧、受击轮廓及窄屏。</p>
+<p><a href="../packages/lostship-v070-rc3.4.9.zip">固定 ZIP</a> · <a href="../packages/SHA256SUMS.txt">SHA-256</a> · <a href="../README.md">测试报告</a> · <a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a></p></header>
+<main>
+<section><h2>图标与窄屏</h2>
+<figure><img src="media/icons.png" alt="16、24、32 像素与签收高清图标的前后对照"></figure>
+<figure><img src="media/narrow-hud.png" alt="821×462 满武器槽真实战斗 HUD"><figcaption>821×462 实机。图像、等级和进化或融合状态使用独立的行。</figcaption></figure>
+</section>
+<section><h2>Boss 同帧与密集受击</h2>
+<figure><img src="media/synchronized.png" alt="Boss 第 31 帧与刃环奇点第 28 帧的严格同帧对照"><figcaption>Boss 第 31 帧两版均为 40,547 / 85,500。<a href="tests/parity.json">采样口径和原始帧索引</a></figcaption></figure>
+<div class="grid">
+<figure><img loading="lazy" src="media/old-boss-1280.gif" alt="RC3.4.8 父包 Boss 连续实机"><figcaption>父包 · <a href="media/old-boss-1280.mp4">MP4</a></figcaption></figure>
+<figure><img loading="lazy" src="media/boss-1280.gif" alt="RC3.4.9 Boss 连续实机"><figcaption>候选 · <a href="media/boss-1280.mp4">MP4</a> · <a href="media/boss-821.gif">窄屏 GIF</a></figcaption></figure>
+</div></section>
+<section><h2>星环奇点原版与候选</h2>
+<div class="grid">
+<figure><img loading="lazy" src="media/field-original.gif" alt="RC3.4.4 B 星环奇点原版连续实机"><figcaption>RC3.4.4 B · <a href="media/field-original.mp4">MP4</a></figcaption></figure>
+<figure><img loading="lazy" src="media/field-candidate.gif" alt="RC3.4.9 星环奇点连续实机"><figcaption>RC3.4.9 · <a href="media/field-candidate.mp4">MP4</a></figcaption></figure>
+</div>
+<p><a href="media/gold-1280.gif">雷暴蜂群＋星舰壁垒</a> · <a href="media/orbit-1280.gif">爆裂刃环＋星环奇点</a> · <a href="media/mixedBuild-1280.gif">跨阶段满六槽</a></p></section>
+<section><h2>最终美术意见</h2>
+<form id="review">
+<label>综合评分<select name="grade" required><option value="">选择 A/B/C/D</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label>反馈<textarea name="notes" rows="4" placeholder="可附武器、视口与录像时间"></textarea></label>
+<button type="submit">保存意见</button> <button type="button" id="export">导出 JSON</button>
+<p id="status" aria-live="polite"></p>
+</form></section>
+</main>
+<script>
+const form=document.querySelector("#review");
+const key="loststar.rc349.art-review";
+const status=document.querySelector("#status");
+const data=()=>({version:"0.7.0-rc3.4.9",...Object.fromEntries(new FormData(form))});
+try { const saved=JSON.parse(localStorage.getItem(key)); if(saved){form.elements.grade.value=saved.grade;form.elements.notes.value=saved.notes;} } catch {}
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  try {localStorage.setItem(key,JSON.stringify(data()));status.textContent="已保存到当前浏览器。";}
+  catch {status.textContent="当前浏览器无法保存，请导出 JSON。";}
+});
+document.querySelector("#export").addEventListener("click",()=>{
+  if(!form.reportValidity())return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:"application/json"}));
+  const link=document.createElement("a");link.href=url;link.download="loststar-rc349-review.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>
+</html>
