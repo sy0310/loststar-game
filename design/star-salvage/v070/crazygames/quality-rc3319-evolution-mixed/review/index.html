@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · 八件进化武器综合审核</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="version">失物号 · RC3.3.19</p>
+    <h1>八件进化武器综合审核</h1>
+    <nav aria-label="审核入口">
+      <a href="http://127.0.0.1:46304/">试玩签收版</a>
+      <a href="#decision">填写综合意见</a>
+      <a href="../README.md">实测报告</a>
+    </nav>
+  </header>
+  <figure class="overview"><img src="media/icons.png" alt="八件进化武器签收原图与 HUD 尺寸对照"></figure>
+  <section aria-labelledby="line-title">
+    <h2 id="line-title">远距贯穿与晶片分流</h2>
+    <p>贯星轨炮、猎手蜂群、星链雷网、万花星阵</p>
+    <a href="media/line-stills.png"><img src="media/line-stills.png" alt="1280×720 与 821×462 的远距战斗同帧对照"></a>
+    <img src="media/line.gif" alt="远距贯穿与晶片分流，连续实机">
+    <a href="media/line.mp4">原尺寸 MP4</a>
+  </section>
+  <section aria-labelledby="guard-title">
+    <h2 id="guard-title">近身环切与护盾反冲</h2>
+    <p>彗星弹幕、磁旋收割阵、反应壁垒、坍缩星核</p>
+    <a href="media/guard-stills.png"><img src="media/guard-stills.png" alt="两个视口的近身环切、护盾与引力同帧对照"></a>
+    <img src="media/guard.gif" alt="近身环切与护盾反冲，连续实机">
+    <a href="media/guard.mp4">原尺寸 MP4</a>
+  </section>
+  <section aria-labelledby="boss-title">
+    <h2 id="boss-title">六槽 Boss 二阶段与密集敌群</h2>
+    <p>猎手蜂群、星链雷网、磁旋收割阵、反应壁垒、万花星阵、坍缩星核</p>
+    <a href="media/boss-stills.png"><img src="media/boss-stills.png" alt="两个视口的六进化 Boss 二阶段同帧对照"></a>
+    <img id="boss-gif" src="media/boss.gif" alt="六进化与 Boss 二阶段密集战斗，连续实机">
+    <a href="media/boss.mp4">原尺寸 MP4</a>
+  </section>
+  <form id="decision">
+    <h2>综合意见</h2>
+    <p>比较 UI 与实战一致性、同屏辨识、武器效果区分、整体协调以及遮挡和亮度。</p>
+    <label>综合评级
+      <select name="grade" required>
+        <option value="">请选择</option><option value="A">A · 可以通过</option><option value="B">B · 局部精修后复审</option>
+        <option value="C">C · 关键问题需返审</option><option value="D">D · 方向需重审</option>
+      </select>
+    </label>
+    <label>观察与修改意见（可选）<textarea name="notes" rows="3" placeholder="可注明场景、时间和涉及的武器"></textarea></label>
+    <div class="actions">
+      <button type="submit">保存综合意见</button>
+      <button id="export" type="button" hidden>导出 JSON</button>
+      <span id="notice" role="status"></span>
+    </div>
+  </form>
+</main>
+</body>
+</html>
