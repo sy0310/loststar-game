@@ -46,6 +46,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
           export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
           command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          mkdir -p "$RUNNER_TEMP/site/candidate"
           unzip -q "$root/packages/lostship-v070-rc3.4.9.zip" -d "$RUNNER_TEMP/site/candidate"
           node prototypes/salvage-survivor-demo/serve.cjs --port 46394 --root "$RUNNER_TEMP/site" &
           for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:46394/candidate/ -o /dev/null && break; sleep 1; done
