@@ -48,9 +48,11 @@ def entries(files, paths):
 
 def references(index):
     if index<9:
-        return ["quality-rc331-weapons/README.md"]
+        return [f"quality-rc333-mixed-review/review/media/group-{1 if index<=5 else 2}-1280.png"]
     if index<17:
-        return ["quality-rc3319-evolution-mixed/review/index.html"]
+        view="line" if index<13 else "guard"
+        return [f"quality-rc3319-evolution-mixed/review/media/{view}-stills.png",
+                "quality-rc3319-evolution-mixed/review/media/boss-stills.png"]
     prefix={"thunderhive":"gold","blastwheel":"orbit","eventhorizon":"orbit","ionbastion":"boss"}[WEAPONS[index][0]]
     return [f"quality-rc347-fusion-mixed/review/media/{prefix}-stills.png"]
 
