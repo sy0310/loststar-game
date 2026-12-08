@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · FU03 星环奇点</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.4.5</p>
+    <h1>FU03 星环奇点</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46354/">试玩 A</a><a href="http://127.0.0.1:46356/">试玩 B</a>
+      <a href="http://127.0.0.1:46357/">试玩原版</a>
+      <a href="../packages/lostship-v070-rc3.4.5-a.zip">固定包 A</a>
+      <a href="../packages/lostship-v070-rc3.4.5-b.zip">固定包 B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="FU03 实机审核">
+    <h2>A 分光星门 / B 暮影浑仪</h2>
+    <p>A 用青晶三向光门，B 用粉晶错层轨环。请观察实际井心、六个出射点、折射转角和末段坍缩。</p>
+    <p class="weapon-evidence"><a href="media/fu03-icons.png"><img src="media/fu03-icons.png" alt="万花星阵、坍缩星核、原版与 A/B 新图标"></a></p>
+    <p class="actions"><a href="../art/a/eventhorizon-128.png">A 透明原图</a><a href="../art/b/eventhorizon-128.png">B 透明原图</a><a href="media/a-card.png">A 实际选卡</a><a href="media/b-card.png">B 实际选卡</a></p>
+    <h2>同帧实战近景</h2>
+    <p class="weapon-evidence"><a href="media/fu03-near.png"><img src="media/fu03-near.png" alt="同帧放大观察实际井心和坍缩"></a></p>
+    <h2>普通敌群 · 11 秒</h2>
+    <p class="weapon-evidence"><a href="media/fu03-normal-full.gif"><img src="media/fu03-normal.gif" alt="原版及两套候选在普通敌群中的连续实机"></a></p>
+    <h2>密集敌群 · 11 秒</h2>
+    <p class="weapon-evidence"><a href="media/fu03-dense-full.gif"><img id="attack-gif" src="media/fu03-dense.gif" alt="原版及两套候选在密集敌群中的连续实机"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <label>选择方案<select name="choice" required><option value="">请选择</option><option value="A">A 分光星门</option><option value="B">B 暮影浑仪</option></select></label>
+      <div class="scores">
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>吸附、折射与坍缩动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 FU03 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="media/fu03-dense.png">密集场景静帧</a><a href="media/fu03-normal-full.gif">普通原比例 GIF</a><a href="media/fu03-dense-full.gif">密集原比例 GIF</a><a href="../previews/eventhorizon-a.mp4">A 预览 MP4</a><a href="../previews/eventhorizon-b.mp4">B 预览 MP4</a></p>
+    <h2>基础、进化与无尽强化</h2>
+    <p class="weapon-evidence"><a href="media/fu03-growth.png"><img src="media/fu03-growth.png" alt="基础武器、两件进化和星环奇点的实战"></a></p>
+    <p class="actions"><a href="../README.md">交付与验证报告</a><a href="tests/fu03-film-chrome.json">普通战斗记录</a><a href="tests/fu03-dense-chrome.json">密集战斗记录</a></p>
+  </section>
+</main>
+</body>
+</html>
