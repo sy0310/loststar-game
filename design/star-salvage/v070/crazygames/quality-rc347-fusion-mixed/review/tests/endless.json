@@ -1,0 +1,661 @@
+{
+  "build": "0.7.0-rc3.4.6-b",
+  "review": "RC3.4.7",
+  "engine": "chrome",
+  "version": "158.0.8127.36",
+  "fps": 24,
+  "frames": 264,
+  "groups": {
+    "boss": {
+      "label": "\u4e09\u878d\u5408 + \u81ea\u52a8\u7ef4\u4fee\u8231 \u00b7 Boss \u9ad8\u538b",
+      "fusions": [
+        "blastwheel",
+        "eventhorizon",
+        "ionbastion"
+      ],
+      "extra": "repairpod",
+      "time": 712,
+      "seed": 2927,
+      "count": 38,
+      "boss": true,
+      "receipts": [
+        {
+          "id": "meteorbarrage",
+          "kind": "evo",
+          "offered": [
+            "meteorbarrage",
+            "eliteCache"
+          ],
+          "reward": 1,
+          "missing": []
+        },
+        {
+          "id": "spiralsaw",
+          "kind": "evo",
+          "offered": [
+            "spiralsaw",
+            "eliteCache"
+          ],
+          "reward": 2,
+          "missing": []
+        },
+        {
+          "id": "blastwheel",
+          "kind": "fusion",
+          "offered": [
+            "blastwheel",
+            "eliteCache"
+          ],
+          "reward": 3,
+          "missing": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "kaleidoscope",
+          "kind": "evo",
+          "offered": [
+            "kaleidoscope",
+            "eliteCache"
+          ],
+          "reward": 4,
+          "missing": []
+        },
+        {
+          "id": "collapse",
+          "kind": "evo",
+          "offered": [
+            "collapse",
+            "eliteCache"
+          ],
+          "reward": 5,
+          "missing": []
+        },
+        {
+          "id": "eventhorizon",
+          "kind": "fusion",
+          "offered": [
+            "eventhorizon",
+            "eliteCache"
+          ],
+          "reward": 6,
+          "missing": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "piercebeam",
+          "kind": "evo",
+          "offered": [
+            "piercebeam",
+            "repair",
+            "reserveShield"
+          ],
+          "reward": 7,
+          "missing": []
+        },
+        {
+          "id": "reactiveaegis",
+          "kind": "evo",
+          "offered": [
+            "reactiveaegis",
+            "repair",
+            "reserveShield"
+          ],
+          "reward": 8,
+          "missing": []
+        },
+        {
+          "id": "ionbastion",
+          "kind": "fusion",
+          "offered": [
+            "ionbastion",
+            "repair",
+            "reserveShield"
+          ],
+          "reward": 9,
+          "missing": [
+            true,
+            true
+          ]
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "active",
+          "id": "missile",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "cooler",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "blade",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "magnet",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "prism",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "refraction",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "gravity",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "singularity",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "cannon",
+          "levels": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "lens",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "shield",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "passive",
+          "id": "armor",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "active",
+          "id": "repairpod",
+          "levels": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "load": {
+        "active": {
+          "repairpod": 5
+        },
+        "evolved": {},
+        "fused": {
+          "blastwheel": true,
+          "eventhorizon": true,
+          "ionbastion": true
+        },
+        "passive": {
+          "cooler": 5,
+          "magnet": 5,
+          "refraction": 5,
+          "singularity": 5,
+          "lens": 5,
+          "armor": 5
+        }
+      },
+      "rules": {
+        "activeCap": 6,
+        "passiveCap": 6,
+        "recipes": [
+          {
+            "id": "thunderhive",
+            "sources": [
+              "drone",
+              "arc"
+            ],
+            "passives": [
+              "lock",
+              "capacitor"
+            ]
+          },
+          {
+            "id": "blastwheel",
+            "sources": [
+              "missile",
+              "blade"
+            ],
+            "passives": [
+              "cooler",
+              "magnet"
+            ]
+          },
+          {
+            "id": "eventhorizon",
+            "sources": [
+              "prism",
+              "gravity"
+            ],
+            "passives": [
+              "refraction",
+              "singularity"
+            ]
+          },
+          {
+            "id": "ionbastion",
+            "sources": [
+              "cannon",
+              "shield"
+            ],
+            "passives": [
+              "lens",
+              "armor"
+            ]
+          }
+        ]
+      },
+      "limit": {
+        "used": [
+          "cooler",
+          "magnet",
+          "refraction",
+          "singularity",
+          "lens",
+          "armor"
+        ],
+        "supports": [
+          "lock",
+          "capacitor"
+        ],
+        "supportOffered": [
+          false,
+          false
+        ],
+        "fusionOffered": false,
+        "validated": true
+      },
+      "summary": {
+        "damage": {
+          "blastwheel": 120913.60096032757,
+          "ionbastion": 40286.35653336005,
+          "eventhorizon": 102597.66512403039
+        },
+        "hiveHits": 0,
+        "jumps": 0,
+        "bladeContacts": 356,
+        "refractions": 334,
+        "collapses": 3,
+        "blocks": 3,
+        "hullHits": 6,
+        "rails": 39,
+        "counters": 3,
+        "recharge": 2,
+        "repaired": 7.897499999999964,
+        "minimumHull": 30.76039869170912,
+        "bossPhaseAt": 1200.6583333333344,
+        "highestHostiles": 24,
+        "initialEnemies": 38,
+        "stage": "endless",
+        "upgrades": {
+          "r5Tune-ionbastion": 1
+        }
+      },
+      "frames": {
+        "firstBlock": 22,
+        "firstRefraction": 5,
+        "firstWell": 14,
+        "bossPhase": 15
+      },
+      "crossViewportFrames": 264,
+      "hud": {
+        "full": [
+          {
+            "id": "repairpod",
+            "pixels": 16,
+            "display": [
+              21.78125,
+              15.59375
+            ],
+            "box": [
+              61.40625,
+              120.703125,
+              83.1875,
+              136.296875
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 16,
+            "display": [
+              23.359375,
+              17.15625
+            ],
+            "box": [
+              94.5625,
+              119.921875,
+              117.921875,
+              137.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 16,
+            "display": [
+              23.34375,
+              17.15625
+            ],
+            "box": [
+              128.515625,
+              119.921875,
+              151.859375,
+              137.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "ionbastion",
+            "pixels": 16,
+            "display": [
+              23.359375,
+              17.15625
+            ],
+            "box": [
+              162.453125,
+              119.921875,
+              185.8125,
+              137.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "compact": [
+          {
+            "id": "repairpod",
+            "pixels": 16,
+            "display": [
+              15.421875,
+              15.59375
+            ],
+            "box": [
+              60.515625,
+              115.703125,
+              75.9375,
+              131.296875
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 16,
+            "display": [
+              16.984375,
+              17.15625
+            ],
+            "box": [
+              85.515625,
+              114.921875,
+              102.5,
+              132.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 16,
+            "display": [
+              16.984375,
+              17.15625
+            ],
+            "box": [
+              111.296875,
+              114.921875,
+              128.28125,
+              132.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "ionbastion",
+            "pixels": 16,
+            "display": [
+              16.984375,
+              17.15625
+            ],
+            "box": [
+              137.078125,
+              114.921875,
+              154.0625,
+              132.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ]
+      },
+      "pause": {
+        "full": [
+          {
+            "id": "repairpod",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              500.5,
+              218.078125,
+              532.5,
+              250.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              537.078125,
+              218.078125,
+              569.078125,
+              250.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              573.65625,
+              218.078125,
+              605.65625,
+              250.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "ionbastion",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              610.234375,
+              218.078125,
+              642.234375,
+              250.078125
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ],
+        "compact": [
+          {
+            "id": "repairpod",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              56.40625,
+              274.40625,
+              88.40625,
+              306.40625
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "blastwheel",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              129.859375,
+              274.40625,
+              161.859375,
+              306.40625
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "eventhorizon",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              203.3125,
+              274.40625,
+              235.3125,
+              306.40625
+            ],
+            "pixelated": true,
+            "visible": true
+          },
+          {
+            "id": "ionbastion",
+            "pixels": 32,
+            "display": [
+              32,
+              32
+            ],
+            "box": [
+              276.765625,
+              274.40625,
+              308.765625,
+              306.40625
+            ],
+            "pixelated": true,
+            "visible": true
+          }
+        ]
+      }
+    }
+  }
+}
