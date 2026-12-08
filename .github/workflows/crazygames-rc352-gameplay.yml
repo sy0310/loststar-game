@@ -1,0 +1,56 @@
+name: CrazyGames RC3.5.2 gameplay research checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc352-gameplay/**'
+      - '.github/workflows/crazygames-rc352-gameplay.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc352-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      STUDY: design/star-salvage/v070/crazygames/quality-rc352-gameplay
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc349-finish/packages
+            design/star-salvage/v070/crazygames/quality-rc351-playability
+            design/star-salvage/v070/crazygames/quality-rc352-gameplay
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Guard fixed archives and regenerate paired results
+        run: |
+          (cd "$STUDY/packages" && sha256sum -c SHA256SUMS.txt)
+          for script in "$STUDY"/*.cjs; do node --check "$script"; done
+          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/site"
+          for variant in d2-triage d3-pair d3-bridge; do
+            python3 "$STUDY/package.py" "$variant" "$STUDY/packages/lostship-rc3.5.2-$variant.zip" --check
+            python3 "$STUDY/package.py" "$variant" "$RUNNER_TEMP/site/$variant" --stage
+          done
+          for archive in "$STUDY"/evidence/*.ndjson.gz; do
+            gzip -dc "$archive" > "$RUNNER_TEMP/results/$(basename "$archive" .gz)"
+          done
+          python3 "$STUDY/report.py" "$RUNNER_TEMP/results" d1 routes routes-bridge refresh screen uptake holdout
+          git diff --exit-code -- "$STUDY/evidence/"'*.json'
+      - name: Check actual cards, offer gates, hidden recipes and clicks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46524 --root "$RUNNER_TEMP/site" &
+          base=http://127.0.0.1:46524
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$base/d2-triage/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$STUDY/candidate-check.cjs" "$RUNNER_TEMP/qa" "$base/d2-triage/" "$base/d3-pair/" "$base/d3-bridge/"
