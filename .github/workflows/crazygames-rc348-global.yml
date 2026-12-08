@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,10 @@ jobs:
           root=design/star-salvage/v070/crazygames/quality-rc348-global
           npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
           export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
-          "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          fi
+          google-chrome --version
           unzip -q "$root/packages/lostship-v070-rc3.4.8.zip" -d "$RUNNER_TEMP/game"
           node prototypes/salvage-survivor-demo/serve.cjs --port 46384 --root "$RUNNER_TEMP/game" &
           for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:46384/ -o /dev/null && break; sleep 1; done
