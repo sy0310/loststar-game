@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "default": "standard",
+  "modes": {
+    "easy": {
+      "parent": "c",
+      "coordination": 1,
+      "combat": {
+        "earlyDamage": 0.69,
+        "middleDamage": 0.74,
+        "lateDamage": 0.84,
+        "xp": 0.84,
+        "supportAt": 68,
+        "bridgeAt": 142
+      },
+      "label": [
+        "简单",
+        "Easy"
+      ],
+      "description": [
+        "降低受伤，构筑稍快。结算入账 60%，图鉴共享。",
+        "Take less damage and build faster. Bank 60% of collected parts."
+      ],
+      "rewardPercent": 60
+    },
+    "standard": {
+      "parent": "c",
+      "coordination": 1,
+      "combat": {},
+      "label": [
+        "标准",
+        "Standard"
+      ],
+      "description": [
+        "推荐。C+ 战斗节奏，结算入账 100%。",
+        "Recommended. C+ combat and growth. Bank 100% of collected parts."
+      ],
+      "rewardPercent": 100
+    },
+    "hard": {
+      "parent": "b",
+      "combat": {},
+      "label": [
+        "困难",
+        "Hard"
+      ],
+      "description": [
+        "参考 B，敌人更耐打。结算入账 120%。",
+        "B difficulty. Tougher enemies. Bank 120% of collected parts."
+      ],
+      "rewardPercent": 120
+    }
+  },
+  "legacyRewards": {
+    "1": {
+      "easy": 0,
+      "standard": 100,
+      "hard": 100
+    }
+  }
+}
