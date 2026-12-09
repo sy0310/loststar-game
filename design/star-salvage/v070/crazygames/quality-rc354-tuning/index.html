@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 RC3.5.4 实机审核</title>
+<style>
+:root{color-scheme:dark;background:#0b1420;color:#edf2f8;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}main{max-width:1380px;margin:auto;padding:clamp(15px,4vw,50px)}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin-bottom:12px}
+h2{font-size:24px;margin:26px 0 10px}h3{font-size:17px;margin-bottom:8px}
+p{max-width:80ch;color:#c8d6e3}a{color:#99e8fa}
+header,footer{border-bottom:1px solid #41596d;padding-bottom:14px}
+footer{border-top:1px solid #41596d;border-bottom:0;margin-top:26px}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:12px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+article{padding:14px;background:#142333;border:1px solid #41596d}
+video,img{display:block;width:100%;height:auto;background:#071019;border:1px solid #41596d}
+.caption{font-size:14px;margin-top:8px}.meta{font-size:14px;color:#f3cf9b}
+button,select{font:inherit;font-size:14px;background:#20354a;color:#f3f5f8;border:1px solid #607e9a;padding:3px 7px}
+a:focus-visible,button:focus-visible,select:focus-visible,video:focus-visible{outline:2px solid #f7cf96;outline-offset:3px}
+table{width:100%;border-collapse:collapse;text-align:left;margin:9px 0}
+th,td{padding:6px 8px;border-bottom:1px solid #435c71}
+@media(max-width:850px){.grid{grid-template-columns:1fr}th,td{font-size:13px;padding:5px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>失物号 RC3.5.4</h1>
+  <p>B+ 调整前三分钟的操作容错与选卡信息。B 保留中后期参考，C 保留更宽容的对照。三份固定包各自独立。</p>
+  <nav aria-label="审核分区">
+    <a href="#battle">连续战斗</a><a href="#routes">完整航行</a><a href="#cases">失守对照</a>
+    <a href="#model">八类策略</a><a href="#download">试玩和固定包</a><a href="README.md">报告</a>
+  </nav>
+</header>
+<section id="battle">
+  <h2>突破前、释放期、压力回升</h2>
+  <p>每条为同一实际游戏过程的连续画面，围绕一次真实进化或融合，跟到之后一段预设敌潮回升。保留升级界面与受击。视频按原时钟播放，无声。</p>
+  <div id="battles" class="grid"></div>
+  <div id="fusion-return"></div>
+</section>
+<section id="routes">
+  <h2>同种子完整航行</h2>
+  <p>种子 157932，Chrome 正常新档，定向模型驾驶。B、C 使用各自的 RC3.5.3 固定记录，B+ 使用本轮包。节点按钮跳到录像的对应场景附近，实际时间见航行记录。</p>
+  <div id="voyages" class="grid"></div>
+  <h2>无尽阶段</h2>
+  <div id="endless" class="grid"></div>
+</section>
+<section id="cases">
+  <h2>慢反应失守对照</h2>
+  <p>种子 1238968，三局均从普通新档录至死亡结算。轨迹用于看早期容错，完整分布由独立模型表报告。</p>
+  <div id="failures" class="grid"></div>
+  <h2>急修与攻防引导</h2>
+  <p>821×462 的隔离浏览器夹具。用相同船体和真实精英奖励比较。正常航行录像与这些技术夹具分开。</p>
+  <div class="grid two">
+    <article><h3>B 的早期精英奖励</h3><a href="evidence/media/elite-b.png"><img src="evidence/media/elite-b.png" alt="B 候选的早期精英战利品"></a></article>
+    <article><h3>B+ 的装备与急修选择</h3><a href="evidence/media/elite-plus.png"><img src="evidence/media/elite-plus.png" alt="B+ 早期精英奖励同时给出既有战利品和急修"></a></article>
+  </div>
+</section>
+<section id="model">
+  <h2>独立配对 · 八类策略</h2>
+  <p>每类 8 局，到达和取得均按同一分母。模型策略用于比较行为，真人体验待验。</p>
+  <label>查看策略 <select id="profile">
+    <option value="novice">新手低反应</option><option value="casual">普通即时火力</option>
+    <option value="veteran">熟练避险</option><option value="strategy">高水平定向</option>
+    <option value="preference">武器偏好</option><option value="random">随机选卡</option>
+    <option value="mismatched">非最优构筑</option><option value="adaptive">攻防适应</option>
+  </select></label>
+  <table><thead><tr><th scope="col">方案</th><th scope="col">3 分</th><th scope="col">5 分</th><th scope="col">10 分</th><th scope="col">完成</th><th scope="col">进化</th><th scope="col">融合</th></tr></thead><tbody id="data"></tbody></table>
+  <nav><a href="evidence/fresh.json">独立配对及 20/40/60 秒窗口</a><a href="evidence/screen.json">复用固定种子对照</a><a href="evidence/advice.json">主动采用建议对照</a></nav>
+</section>
+<section id="download">
+  <h2>本地试玩及固定包</h2>
+  <nav><a href="http://127.0.0.1:46540/">试玩 B</a><a href="http://127.0.0.1:46541/">试玩 C</a><a href="http://127.0.0.1:46542/">试玩 B+</a><a href="http://127.0.0.1:46550/">三包盲测大厅</a></nav>
+  <nav><a href="../quality-rc353-power-steps/packages/lostship-rc3.5.3-b.zip">B 固定 ZIP</a><a href="../quality-rc353-power-steps/packages/lostship-rc3.5.3-c.zip">C 固定 ZIP</a><a href="packages/lostship-rc3.5.4-b-plus.zip">B+ 固定 ZIP</a><a href="packages/SHA256SUMS.txt">三包 SHA-256</a></nav>
+</section>
+<footer><h2>主创与真人验收待验</h2><p>请在自然游玩中记录首次变强、压力回升、失守和是否真的重开。<a href="PLAYTEST.md">盲测主持说明</a></p></footer>
+</main>
+<script>
+const arms={b:"B",c:"C",plus:"B+"};
+const mm=t=>Math.floor(Math.round(t)/60)+":"+String(Math.round(t)%60).padStart(2,"0");
+function node(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+}
+function card(section,label){
+  const article=node("article");
+  article.append(node("h3",label));
+  document.getElementById(section).append(article);
+  return article;
+}
+function video(article,src,poster,label){
+  const player=node("video");
+  Object.assign(player,{controls:true,playsInline:true,preload:"none",src});
+  if(poster)player.poster=poster;
+  player.setAttribute("aria-label",label);
+  article.append(player);
+  return player;
+}
+function link(href,title){
+  const a=node("a",title);
+  a.href=href;
+  return a;
+}
+fetch("evidence/media/chapters.json").then(r=>r.json()).then(data=>{
+  for(const [arm,record] of Object.entries(data)){
+    const label=arms[arm];
+    const moment=card("battles",label+" · "+record.anchor+" "+mm(record.eventAt));
+    video(moment,record.clip,record.stills[180],label+" 连续突破与回潮");
+    moment.append(node("p",mm(record.releaseStart)+"–"+mm(record.releaseEnd)+" 为本段标记的预设回落窗口。","caption"));
+    if(record.fusionReturn){
+      const fusion=card("fusion-return",label+" · 融合 "+mm(record.fusionAt)+" 至再加压");
+      video(fusion,record.fusionReturn.clip,record.stills[180],label+" 融合与后续完整敌潮");
+      fusion.append(node("p","保留融合前的交战、紧接着的压力、"+mm(record.fusionReturn.releaseStart)+"–"+mm(record.fusionReturn.releaseEnd)+" 的下一段释放及后续回潮。","caption"));
+    }
+    const voyage=card("voyages",label+" · 完整标准航行");
+    const player=video(voyage,record.full,record.stills[180],label+" 完整实机");
+    const controls=node("div","","controls");
+    for(const mark of record.markers){
+      const button=node("button",mark.label);
+      button.type="button";
+      button.onclick=()=>{
+        if(player.readyState)player.currentTime=mark.seekNear;
+        else{
+          player.addEventListener("loadedmetadata",()=>{player.currentTime=mark.seekNear},{once:true});
+          player.load();
+        }
+      };
+      controls.append(button);
+    }
+    voyage.append(controls);
+    const stills=node("nav");
+    for(const t of [30,60,180])stills.append(link(record.stills[t],"静帧 "+mm(t)));
+    stills.append(link(record.run,"逐次选卡与时间轴"));
+    voyage.append(stills);
+    const failure=card("failures",label+" · "+mm(record.failureAt)+" 死亡结算");
+    video(failure,record.failure,"",label+" 失败全程");
+    failure.append(link(record.failureRun,"失守与选卡记录"));
+    const end=card("endless",label+" · 无尽");
+    end.append(node("p",record.endlessTime?"于 "+mm(record.endlessTime)+" 实际选择无尽强化。":
+      "继续至 "+mm(record.endlessEnd)+" 的观察截点，本样本没有选到无尽强化。","caption"));
+    const endLinks=node("nav");
+    if(record.endlessClip)endLinks.append(link(record.endlessClip,"无尽实机片段"));
+    endLinks.append(link(record.endlessRun,"航行记录"));
+    end.append(endLinks);
+  }
+});
+fetch("evidence/fresh.json").then(r=>r.json()).then(({results})=>{
+  const select=document.getElementById("profile"), table=document.getElementById("data");
+  function render(){
+    table.replaceChildren();
+    for(const [arm,source] of Object.entries(results)){
+      const profile=source.profiles[select.value], m=profile.milestones;
+      const row=table.insertRow();
+      const header=node("th",arms[arm]);header.scope="row";row.append(header);
+      for(const value of [m[180].n,m[300].n,m[600].n,profile.completed,m[900].growth.evo,m[900].growth.fusion])
+        row.insertCell().textContent=value;
+    }
+  }
+  select.onchange=render;render();
+});
+</script>
+</body>
+</html>
