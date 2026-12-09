@@ -101,7 +101,10 @@ def rules(source):
     const key = summary.voyage?.conditions?.rule?.split("/")[0].match(/^r6\\.0-v\\d+-(easy|standard|hard)$/)?.[1];
     tag.hidden = !key;
     tag.textContent = difficultyLabel(key) + (summary.rewardCredits===0
-      ? r5Text(" · 图鉴保留，整备零件 +0"," · Discoveries kept, +0 refit parts") : "");''')
+      ? r5Text(" · 图鉴保留，整备零件 +0"," · Discoveries kept, +0 refit parts") : "");
+    if (summary.rewardCredits===0)
+      $("resultDesc").innerHTML=round2Label("场内零件仅计入本局成绩。新的图鉴发现会保留。",
+        "Collected parts count toward this voyage only. New archive discoveries are kept.");''')
     return source
 
 

@@ -291,7 +291,10 @@ async function modeCheck(browser){
     assert.equal(ended.rows.length,1);
     if(choice==="easy")assert(ended.discoveries.piercebeam);
     assert(ended.rows[0].rule.startsWith("r6.0-v1-"+choice));
-    if(choice==="easy")await page.screenshot({path:path.join(dest,"easy-results.png")});
+    if(choice==="easy"){
+      assert((await page.locator("#resultDesc").textContent()).includes("this voyage only"));
+      await page.screenshot({path:path.join(dest,"easy-results.png")});
+    }
     await page.locator("#r5ResultRecords").click();
     await page.locator("#rc360BoardDifficulty").selectOption(choice==="standard"?"hard":"standard");
     assert.equal(await page.locator("#r5Scores tr").count(),0);
