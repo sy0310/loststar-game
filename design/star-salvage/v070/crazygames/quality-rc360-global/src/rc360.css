@@ -1,0 +1,47 @@
+#rc360Launch {
+  display: grid;
+  gap: 4px;
+  max-width: 380px;
+  margin: 8px 0;
+  padding: 7px 10px;
+  background: #141e30;
+  border: 1px solid #6e7783;
+  border-left: 3px solid #dfaf71;
+  text-align: left;
+}
+#rc360Launch label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #e8deca;
+}
+#rc360Launch select, #rc360BoardDifficulty {
+  color-scheme: dark;
+  border: 1px solid #758497;
+  border-radius: 2px;
+  min-height: 26px;
+  padding: 1px 8px;
+  background: #1f3042;
+  color: #fff3d5;
+  font: inherit;
+}
+#rc360Description { color: #bdcbd4; font-size: 11px; line-height: 1.3; }
+#rc360Result { font-size: 12px; color: #b6dce3; }
+#rc360Launch select:focus-visible, #rc360BoardDifficulty:focus-visible {
+  outline: 2px solid #90e8ec;
+  outline-offset: 2px;
+}
+@media(max-height: 470px) {
+  #rc360Launch { margin: 4px 0; padding-block: 4px; }
+}
+
+body.cg-round2-ui.r2-cinematic #start {
+  background: linear-gradient(90deg,#11192bf5 4%,#0c1525e0 38%,#0c152538 80%),
+    url("../assets/rc360/r2_scene_deep_far@2x.png") center / cover;
+  image-rendering: pixelated;
+}
+body.cg-round2-ui.r2-cinematic #start .r2-showpiece::before {
+  background: radial-gradient(ellipse at center,#136c7b36,transparent 67%);
+}

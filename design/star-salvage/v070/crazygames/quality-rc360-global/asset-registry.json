@@ -1,0 +1,2263 @@
+{
+  "source": {
+    "actors": "d8e399dfcedbda170f348d06e950e8cf8ea59ec9ecf04c4b9768fbd22a373880",
+    "nebula": "00f69ab7a55f455a6e3583bc954759cffe0adcb21bb1436035417514fead669d",
+    "hardware": "8d1d2c14fed8d277460165eb0b20fbf290c4542bca46d9ba42af147896e509c0",
+    "bosses": "a2aaff33f80d337992619680688d5bde06a01af535b3cf7a469f094c31002e7a",
+    "equipment": "f5971f76b3218457608fc93d95cb1ace21371d5eb354377c401d7f02f3f1aaa4"
+  },
+  "remapped": {
+    "skimmer": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/skimmer@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_skimmer@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:0",
+      "sha256": "4cc7606726b7478390c00512c68c9eba5bc1ee83b9e70843464899128cfb059d"
+    },
+    "tank": {
+      "nativeSize": [
+        32,
+        32
+      ],
+      "newPath": "assets/rc360/tank@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_tank@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:1",
+      "sha256": "dcf36b324d4d2518b4a86758bf132d7d23065666f98324579e9bd2df4d63ce09"
+    },
+    "ranger": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/ranger@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_ranger@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:2",
+      "sha256": "4990b8f6c075890b065aae4d8b0e98da7506bf14f4a0320ed496924334c440c9"
+    },
+    "wisp": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/wisp@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_wisp@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:3",
+      "sha256": "8d0a8798ae70cd040e3742773355232304f3a2b37969d5bb55ce29154a5fc67c"
+    },
+    "lancer": {
+      "nativeSize": [
+        28,
+        28
+      ],
+      "newPath": "assets/rc360/lancer@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_lancer@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:4",
+      "sha256": "2f5576ae30bf6256bd75dbc5bd8282a1209d29a08fa867b44066676de1f57ac7"
+    },
+    "minelayer": {
+      "nativeSize": [
+        32,
+        32
+      ],
+      "newPath": "assets/rc360/minelayer@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_minelayer@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:5",
+      "sha256": "15e204423e2992b60538939077469282bfafa4881d33019767b525e27b2083d2"
+    },
+    "sentinel": {
+      "nativeSize": [
+        32,
+        32
+      ],
+      "newPath": "assets/rc360/sentinel@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_sentinel@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:6",
+      "sha256": "677d4097d04efbac0d1b9be1752e55b0b651377f30e486be055db2ac3a51e892"
+    },
+    "watcher": {
+      "nativeSize": [
+        40,
+        40
+      ],
+      "newPath": "assets/rc360/watcher@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_watcher@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:7",
+      "sha256": "63c4ae2db6176803dcc55704a2a732549e4d64fb97df1d50a6b20c37b2ba7ef3"
+    },
+    "courier": {
+      "nativeSize": [
+        32,
+        32
+      ],
+      "newPath": "assets/rc360/courier@2x.png",
+      "previousPath": "assets/round2-combat/r2_actor_courier@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:8",
+      "sha256": "9d4c3f9773509362408b578b69f9d2dc17abf9cf9a34fdab2cae7b762c79f31e"
+    },
+    "elite": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/elite@2x.png",
+      "previousPath": "assets/a01/elite@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:9",
+      "sha256": "f430428a0164d43d5134f1d86c16cb616be570e07314f9caccf0e9dcc4a02d61"
+    },
+    "elite_raider": {
+      "nativeSize": [
+        40,
+        40
+      ],
+      "newPath": "assets/rc360/elite_raider@2x.png",
+      "previousPath": "assets/a01/elite_raider@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:10",
+      "sha256": "337d94f59110e0118d63d0dbeb88ba395a3f137049f937b544981dc68934fb8c"
+    },
+    "elite_warden": {
+      "nativeSize": [
+        48,
+        48
+      ],
+      "newPath": "assets/rc360/elite_warden@2x.png",
+      "previousPath": "assets/a01/elite_warden@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:11",
+      "sha256": "b0df9dcc2f411a1912989ae465e97329ea0ef1756055642918af00c496734ab9"
+    },
+    "elite_reaver": {
+      "nativeSize": [
+        40,
+        40
+      ],
+      "newPath": "assets/rc360/elite_reaver@2x.png",
+      "previousPath": "assets/a01/elite_reaver@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:12",
+      "sha256": "e1ed60db7ca469b29b79e86beecacb8693476b20ce11769d6f3d77221c66a2b9"
+    },
+    "elite_hive": {
+      "nativeSize": [
+        48,
+        40
+      ],
+      "newPath": "assets/rc360/elite_hive@2x.png",
+      "previousPath": "assets/a01/elite_hive@2x.png",
+      "runtime": "render → actorId → SurvivorArt.draw (facing, existing charge atlas and exhaust anchors)",
+      "source": "actors:13",
+      "sha256": "e07f6ec72a1a8b53fdd5d88f524b1614bc958442b6c503b1395129d6555f6ea2"
+    },
+    "r2_scene_deep_far": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_deep_far@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_deep_far@2x.png",
+      "runtime": "background → drawWorldTile (independent far scroll)",
+      "source": "nebula:0 + hardware",
+      "sha256": "5c0c57acfd5909dbcd848bc96ad7657a69dba46a0d50d3ddc2ed2bab65ba48cf"
+    },
+    "r2_scene_deep_mid": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_deep_mid@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_deep_mid@2x.png",
+      "runtime": "background → drawWorldTile (independent mid scroll)",
+      "source": "nebula:0 + hardware",
+      "sha256": "8805783567ed0c54f954158efdf734872941117b97d4a8de89c3561da7aff800"
+    },
+    "r2_scene_deep_decor": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_deep_decor@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_deep_decor@2x.png",
+      "runtime": "background → drawWorldTile (independent decor scroll)",
+      "source": "nebula:0 + hardware",
+      "sha256": "b36f5b2ef7b93c0b070685d4fe23b16a88c03854f0296f04bd04db391adac0af"
+    },
+    "r2_scene_salvage_far": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_salvage_far@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_salvage_far@2x.png",
+      "runtime": "background → drawWorldTile (independent far scroll)",
+      "source": "nebula:1 + hardware",
+      "sha256": "1cfbb6b1ab4c15c166fea4d3c539653cea0dd2ba3e76629d3a30ca0d9ce197f6"
+    },
+    "r2_scene_salvage_mid": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_salvage_mid@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_salvage_mid@2x.png",
+      "runtime": "background → drawWorldTile (independent mid scroll)",
+      "source": "nebula:1 + hardware",
+      "sha256": "0e930c633bbc24e0cea0bd7056ab348d227e0e58a74cac5348aa4d0ed490b187"
+    },
+    "r2_scene_salvage_decor": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_salvage_decor@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_salvage_decor@2x.png",
+      "runtime": "background → drawWorldTile (independent decor scroll)",
+      "source": "nebula:1 + hardware",
+      "sha256": "f03141ef4342cea2ce67566521edee2e3e23603257e160b7ad6809f0d5536cd4"
+    },
+    "r2_scene_station_far": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_station_far@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_station_far@2x.png",
+      "runtime": "background → drawWorldTile (independent far scroll)",
+      "source": "nebula:2 + hardware",
+      "sha256": "8e2158d3057f945837ab252cadb384077a3abc29778b025e62340078cedbc969"
+    },
+    "r2_scene_station_mid": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_station_mid@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_station_mid@2x.png",
+      "runtime": "background → drawWorldTile (independent mid scroll)",
+      "source": "nebula:2 + hardware",
+      "sha256": "af1f85a39b58728da0c3fe33ed1ed4e072481ff31c7f4ffb4c56748a0e2b7912"
+    },
+    "r2_scene_station_decor": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_station_decor@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_station_decor@2x.png",
+      "runtime": "background → drawWorldTile (independent decor scroll)",
+      "source": "nebula:2 + hardware",
+      "sha256": "305a92d3bdc452cce669472292dca417184a8fa07850c6ef921c17a99224d711"
+    },
+    "r2_scene_gravity_far": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_gravity_far@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_gravity_far@2x.png",
+      "runtime": "background → drawWorldTile (independent far scroll)",
+      "source": "nebula:3 + hardware",
+      "sha256": "643e74b9c509569a83ce88813efc7d5432c9cc73b480a06f1dc46794718d5f1f"
+    },
+    "r2_scene_gravity_mid": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_gravity_mid@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_gravity_mid@2x.png",
+      "runtime": "background → drawWorldTile (independent mid scroll)",
+      "source": "nebula:3 + hardware",
+      "sha256": "00dd87c2707c40baace75ca1a91e2d2da5052874162efeb63e12c5105c9b8a57"
+    },
+    "r2_scene_gravity_decor": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_gravity_decor@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_gravity_decor@2x.png",
+      "runtime": "background → drawWorldTile (independent decor scroll)",
+      "source": "nebula:3 + hardware",
+      "sha256": "bbdb4935c12e2e08f752415e5dce0f46040eaa20601ded35711e35726a54269a"
+    },
+    "r2_scene_storm_far": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_storm_far@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_storm_far@2x.png",
+      "runtime": "background → drawWorldTile (independent far scroll)",
+      "source": "nebula:4 + hardware",
+      "sha256": "2ba6ea18612ac0ccd0b8994aa2a67d39a3a17039b37b90990f08e46199cfe65d"
+    },
+    "r2_scene_storm_mid": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_storm_mid@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_storm_mid@2x.png",
+      "runtime": "background → drawWorldTile (independent mid scroll)",
+      "source": "nebula:4 + hardware",
+      "sha256": "1b27e546de9c5ad11b38db0db6e08a870a6c5b80e9ca0b0b26bdab2594271c71"
+    },
+    "r2_scene_storm_decor": {
+      "nativeSize": [
+        640,
+        360
+      ],
+      "newPath": "assets/rc360/r2_scene_storm_decor@2x.png",
+      "previousPath": "assets/round2-world/r2_scene_storm_decor@2x.png",
+      "runtime": "background → drawWorldTile (independent decor scroll)",
+      "source": "nebula:4 + hardware",
+      "sha256": "7d57cf836b089cf0413197e452e744709a09c5ad28c24dfd13d56a0040f8bad3"
+    },
+    "r2_boss_guardian_a_hull": {
+      "nativeSize": [
+        96,
+        96
+      ],
+      "newPath": "assets/rc360/r2_boss_guardian_a_hull@2x.png",
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_hull@2x.png",
+      "runtime": "drawWorldBoss hull with inherited reactor, real muzzle, and separate charge pods",
+      "source": "bosses:0 + signed silhouette",
+      "sha256": "ab6a9d4bf8698109eee9695deb945633f039f021d71d305fb0cb61b867523b4c"
+    },
+    "r2_boss_weaver_hull": {
+      "nativeSize": [
+        128,
+        128
+      ],
+      "newPath": "assets/rc360/r2_boss_weaver_hull@2x.png",
+      "previousPath": "assets/round2-world/r2_boss_weaver_hull@2x.png",
+      "runtime": "drawWorldBoss hull with inherited reactor, real muzzle, and separate charge pods",
+      "source": "bosses:1 + signed silhouette",
+      "sha256": "29d19047e536cf3bc86098685f178f8d4dbfa3d9f1abcafe213b1a5a93df1e67"
+    },
+    "r2_boss_ark_hull": {
+      "nativeSize": [
+        128,
+        128
+      ],
+      "newPath": "assets/rc360/r2_boss_ark_hull@2x.png",
+      "previousPath": "assets/round2-world/r2_boss_ark_hull@2x.png",
+      "runtime": "drawWorldBoss hull with inherited reactor, real muzzle, and separate charge pods",
+      "source": "bosses:2 + signed silhouette",
+      "sha256": "b15b998e53970dcb3b4e9758a44f2fb9b5d4ea44f6c5bb071ddcc571f203826e"
+    },
+    "r2_boss_judicator_hull": {
+      "nativeSize": [
+        128,
+        128
+      ],
+      "newPath": "assets/rc360/r2_boss_judicator_hull@2x.png",
+      "previousPath": "assets/round2-world/r2_boss_judicator_hull@2x.png",
+      "runtime": "drawWorldBoss hull with inherited reactor, real muzzle, and separate charge pods",
+      "source": "bosses:3 + signed silhouette",
+      "sha256": "dc43e20b0be333a9012c0e940a2ee51c8515d9f3cacfd9f489c0ce933f037244"
+    },
+    "r6_boss_rail": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_rail@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics recoil and r3BossFragments wreck",
+      "source": "hardware:0",
+      "sha256": "1407a99cea3600cc89d1f41ef4f43a70d00e9bbc475ebfb76ddd6e8359764e70"
+    },
+    "r6_boss_rail_lit": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_rail_lit@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics charge or fire",
+      "source": "hardware:0",
+      "sha256": "e4e923b8a907bed48578cf291e256bed12afb0b43c21011b66aa0767db0af92d"
+    },
+    "r6_boss_spool": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_spool@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics recoil and r3BossFragments wreck",
+      "source": "hardware:1",
+      "sha256": "0ce91a1dd2e6fbf558fea84f4fb520d663a1924bc03e611339ad38f4a27c9ed3"
+    },
+    "r6_boss_spool_lit": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_spool_lit@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics charge or fire",
+      "source": "hardware:1",
+      "sha256": "277094d3d52c7fb199097b41d0fa7b62d92366a2faf91b0f02f2beca15b11063"
+    },
+    "r6_boss_bay": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_bay@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics recoil and r3BossFragments wreck",
+      "source": "hardware:2",
+      "sha256": "ff80457fe6fcd0a4a5d4b6dae236a44d799856cd044efe460a206ebe90bcfaa0"
+    },
+    "r6_boss_bay_lit": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_bay_lit@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics charge or fire",
+      "source": "hardware:2",
+      "sha256": "9e361fc57354993a3c539aba487c740536e2e04e2171955f2f518695a7439a15"
+    },
+    "r6_boss_gun": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_gun@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics recoil and r3BossFragments wreck",
+      "source": "hardware:3",
+      "sha256": "784b955f300324acb912c72ed0cde8ec8805b502e6f0084411a68b370131d52e"
+    },
+    "r6_boss_gun_lit": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_boss_gun_lit@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossMechanics charge or fire",
+      "source": "hardware:3",
+      "sha256": "90f440127efdb4f7d6ba1f3ad3a3e277c05855168ae8d6e5ec0939aacc2e1b9d"
+    },
+    "r6_wreck_fragment": {
+      "nativeSize": [
+        36,
+        36
+      ],
+      "newPath": "assets/rc360/r6_wreck_fragment@2x.png",
+      "previousPath": null,
+      "runtime": "r3BossFragments",
+      "source": "hardware:14",
+      "sha256": "dee20fbf59f0f8dd5736ea7f9fcf2207b2f9597f8869cd691d29052bc6304edc"
+    },
+    "r6_refit_plate": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/r6_refit_plate@2x.png",
+      "previousPath": null,
+      "runtime": "drawShip (purchased plating)",
+      "source": "hardware:5",
+      "sha256": "d5165387cd3f4e809523537bf6fce79c7aaa747b84c1874b212dd5f7d7b57d11"
+    },
+    "r6_refit_salvage": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/r6_refit_salvage@2x.png",
+      "previousPath": null,
+      "runtime": "drawShip (salvage refit)",
+      "source": "hardware:6",
+      "sha256": "2f04714cd685c1b302b907ff5fdaef1819cd0a8a9833527f97058f4e5a8cef56"
+    },
+    "xp_crystal": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/xp_crystal@2x.png",
+      "previousPath": "assets/a01/xp_crystal@2x.png",
+      "runtime": "render (xp)",
+      "source": "hardware:8",
+      "sha256": "18193525fb823d98eda44da809754eb8c45aede88754eabb5a8e507e1d853133"
+    },
+    "scrap": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/scrap@2x.png",
+      "previousPath": "assets/a01/scrap@2x.png",
+      "runtime": "render (scrap)",
+      "source": "hardware:9",
+      "sha256": "564cf30484ba96d0c3945d9d71298da7625613f97d1645ec0ff19310912df06e"
+    },
+    "heal_pickup": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/heal_pickup@2x.png",
+      "previousPath": "assets/a01/heal_pickup@2x.png",
+      "runtime": "render (heal)",
+      "source": "hardware:10",
+      "sha256": "602b571b894c729b8a9624dd9c4d842fc6c650eb883866556e22fe81be9c4d9a"
+    },
+    "mine_marker": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/mine_marker@2x.png",
+      "previousPath": "assets/a01/mine_marker@2x.png",
+      "runtime": "drawHazards (actual mine latch and radius)",
+      "source": "hardware:11",
+      "sha256": "02f3faff1d947884ecb9623a47ca87f4cd59c72588a14cd19a9b29aaa6d65d7e"
+    },
+    "r2_hostile_bolt": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/r2_hostile_bolt@2x.png",
+      "previousPath": "assets/round2-combat/r2_hostile_bolt@2x.png",
+      "runtime": "render (actual hostile bolt)",
+      "source": "hardware:12",
+      "sha256": "be825bda25d040ca6117ecde46226febc4667f3e73d77801b29440a93753ef08"
+    },
+    "r2_hostile_lance": {
+      "nativeSize": [
+        24,
+        24
+      ],
+      "newPath": "assets/rc360/r2_hostile_lance@2x.png",
+      "previousPath": "assets/round2-combat/r2_hostile_lance@2x.png",
+      "runtime": "render (actual needle/curl)",
+      "source": "hardware:13",
+      "sha256": "e4373f2f504c33de056521bfc5269ad9ca53993ac63e7016a5628457ad7783f2"
+    }
+  },
+  "ui": {
+    "lens": {
+      "source": "equipment:0",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-lens-32.png",
+          "sha256": "78ba172eeeb8285ab1bd6ff511e4ab460eb5c0ae6efc4a13c4f4e4339f2ec953",
+          "previousPath": "assets/rc3/lens-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-lens-64.png",
+          "sha256": "d9d78da799af87fa8f7afdc875ac96e2620cf41a3793ba5d01f4b92777c1980e",
+          "previousPath": "assets/rc3/lens-64.png"
+        }
+      }
+    },
+    "lock": {
+      "source": "equipment:1",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-lock-32.png",
+          "sha256": "2052a2d652dcfdad0ed32fc8a9b661058d62e9233f8c66e09c6e42bd47da2866",
+          "previousPath": "assets/rc3/lock-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-lock-64.png",
+          "sha256": "01e373c7c2a93ff2041ae05dbbc278d02d70955e01b13c445634c39466c8a692",
+          "previousPath": "assets/rc3/lock-64.png"
+        }
+      }
+    },
+    "capacitor": {
+      "source": "equipment:2",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-capacitor-32.png",
+          "sha256": "e788597fc41feb126b1a3a6243c6b7064ee60b29b1fb9e4386f88c6b58f84add",
+          "previousPath": "assets/rc3/capacitor-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-capacitor-64.png",
+          "sha256": "5d8693294b0e825563fd896cf271725ca4d7cb82698ed0f991af543a5c82a995",
+          "previousPath": "assets/rc3/capacitor-64.png"
+        }
+      }
+    },
+    "cooler": {
+      "source": "equipment:3",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-cooler-32.png",
+          "sha256": "318b9decec5815a1a1d85bf5b9b1ac9481adfccf5a0c6b1689c3f0a452c894ad",
+          "previousPath": "assets/rc3/cooler-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-cooler-64.png",
+          "sha256": "e74d29bdf841b70ffd078724ed02e2baca7890a9937d699d259c86003fb18401",
+          "previousPath": "assets/rc3/cooler-64.png"
+        }
+      }
+    },
+    "magnet": {
+      "source": "equipment:4",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-magnet-32.png",
+          "sha256": "080a36580488d3114bbc8299c5f2825031499137bc475f7d24ba47550d0fc634",
+          "previousPath": "assets/rc3/magnet-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-magnet-64.png",
+          "sha256": "78d450e8333a455c38ad44b472ffcc22c2aecb604ddcdc6ea7a6411ede2edd26",
+          "previousPath": "assets/rc3/magnet-64.png"
+        }
+      }
+    },
+    "armor": {
+      "source": "equipment:5",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-armor-32.png",
+          "sha256": "153e9ad0dbb99e4a4f30b85910cfc923b2d81a7afaf9fac480d86330ca9521f6",
+          "previousPath": "assets/rc3/armor-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-armor-64.png",
+          "sha256": "61ea32a4743bbe95ce2fa95469a39d711371d8069f039768dc36fb1852dc11ee",
+          "previousPath": "assets/rc3/armor-64.png"
+        }
+      }
+    },
+    "refraction": {
+      "source": "equipment:6",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-refraction-32.png",
+          "sha256": "6b1feb7b7cf9f94685ce08a592739f40c3cdbf21ff1c63ad028b35da59128a00",
+          "previousPath": "assets/rc3/refraction-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-refraction-64.png",
+          "sha256": "b62e9bd0167d2ba958f5903572b0d7d4dae252a9d54443f739451f4454d74b19",
+          "previousPath": "assets/rc3/refraction-64.png"
+        }
+      }
+    },
+    "singularity": {
+      "source": "equipment:7",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-singularity-32.png",
+          "sha256": "6d5704aecc3e9a018754474326835da4808e8ebc1b7701cdad68a8877839a67e",
+          "previousPath": "assets/rc3/singularity-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-singularity-64.png",
+          "sha256": "23aeaa3f5c3be0524026611ac41cc0cdef0203c50e44b121b9059e763a3a22fa",
+          "previousPath": "assets/rc3/singularity-64.png"
+        }
+      }
+    },
+    "repair": {
+      "source": "equipment:8",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-repair-32.png",
+          "sha256": "6818a9c46309e1bc936a53aae3a60c3bdddc4b23c2873e9770fc953743fa8ebc",
+          "previousPath": "assets/rc3/repair-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-repair-64.png",
+          "sha256": "37910ff0772cfe7ec9609d7adcbc34ccdad8fdafbf9726013d0a1ae030e543c5",
+          "previousPath": "assets/rc3/repair-64.png"
+        }
+      }
+    },
+    "eliteCache": {
+      "source": "equipment:9",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-eliteCache-32.png",
+          "sha256": "180a2abd024ebd1199c401ae49c3cb2ea7b87fcf424473aecb0361a1a1e38ba8",
+          "previousPath": "assets/rc3/eliteCache-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-eliteCache-64.png",
+          "sha256": "93830c0c7b6b998bf776c6da7456d0e701331baa04e45b075840870e0bbab1aa",
+          "previousPath": "assets/rc3/eliteCache-64.png"
+        }
+      }
+    },
+    "reserveShield": {
+      "source": "equipment:10",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-reserveShield-32.png",
+          "sha256": "4142a86d688323dac358012750f11354ab7d477cdabc5cc1e56aee2866ff3e2f",
+          "previousPath": "assets/rc3/reserveShield-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-reserveShield-64.png",
+          "sha256": "44e4f97602fb78b38f170f627dbe53c7e1769b7c90d21904b2d71eea747952eb",
+          "previousPath": "assets/rc3/reserveShield-64.png"
+        }
+      }
+    },
+    "salvage": {
+      "source": "equipment:11",
+      "runtime": "SurvivorRC3.icon (card, archive, pause)",
+      "sizes": {
+        "32": {
+          "path": "assets/rc360/ui-salvage-32.png",
+          "sha256": "fc6f416fbfe0c0ee780dbed6d0f22b17e03760548c22c4fe400d76ceab2d40ed",
+          "previousPath": "assets/rc3/salvage-32.png"
+        },
+        "64": {
+          "path": "assets/rc360/ui-salvage-64.png",
+          "sha256": "85e49c2001192b3f2b0306683cb33199ac0a855076e236cab29d8d3a5cfba7b0",
+          "previousPath": "assets/rc3/salvage-64.png"
+        }
+      }
+    }
+  },
+  "catalog": {
+    "player": {
+      "previousPath": "assets/a01/v03-hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/a01/v03-hull@2x.png",
+      "parentSHA256": "156b11c7619c9a94d12e24cd8bbf7029350a523d951ba8673d108900433460ce"
+    },
+    "skimmer": {
+      "previousPath": "assets/round2-combat/r2_actor_skimmer@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/skimmer@2x.png",
+      "parentSHA256": "1b72d7f622b3738e422f913572cf13852281fa3b024b7ac246526447bb47530e"
+    },
+    "wisp": {
+      "previousPath": "assets/round2-combat/r2_actor_wisp@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/wisp@2x.png",
+      "parentSHA256": "9dc4d643833508d2d7c5573322aeb3cbf72a2195e6e56307439a8f179e4342c4"
+    },
+    "ranger": {
+      "previousPath": "assets/round2-combat/r2_actor_ranger@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/ranger@2x.png",
+      "parentSHA256": "ed2419c3478a9e88c3ccc5ee74912932a1d56dff819f7a7b7ec8ae55a90b53e3"
+    },
+    "tank": {
+      "previousPath": "assets/round2-combat/r2_actor_tank@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/tank@2x.png",
+      "parentSHA256": "aeda96bdbe4e0c7b11e023aff6101d4f3ca5924bb73784f6295bd414dd4f2e93"
+    },
+    "elite": {
+      "previousPath": "assets/a01/elite@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/elite@2x.png",
+      "parentSHA256": "9a68643ef96287edce2353319057203bdeb19c2bd5b75358c9d7f48ef9cc5965"
+    },
+    "boss": {
+      "previousPath": "assets/a01/boss@2x.png",
+      "kind": "actor",
+      "activePath": "assets/a01/boss@2x.png",
+      "parentSHA256": "b57d7152c2c0b7cd56d020c02a9d9bb11597e53c5157e453c46915f3857c61ac"
+    },
+    "cannon": {
+      "previousPath": "assets/a01/cannon@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/cannon@2x.png",
+      "parentSHA256": "0d0df46ade1aaa2fabd92161420492b0f541f3a12a9da471100f0b050b01f4a0"
+    },
+    "drone": {
+      "previousPath": "assets/a01/drone@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/drone@2x.png",
+      "parentSHA256": "35da3274bc078d70973043673cb56e54475cdb2a21ab414decf1c7aea4f3f36f"
+    },
+    "arc": {
+      "previousPath": "assets/a01/arc@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/arc@2x.png",
+      "parentSHA256": "7ef9119e98d85f346bd836fc7ebfbea5c32c3057ac62bfdacd74e1435643b883"
+    },
+    "missile": {
+      "previousPath": "assets/a01/missile@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/missile@2x.png",
+      "parentSHA256": "ac3641d53d7e898d0f15a6f6940bf3eadfec36ea537997eca2a87bda4e5afec8"
+    },
+    "blade": {
+      "previousPath": "assets/a01/blade@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/blade@2x.png",
+      "parentSHA256": "ac9ddf1779654855f59a1b02043a503b607c794fbe79b2be2d6dde1b584ed287"
+    },
+    "shield": {
+      "previousPath": "assets/a01/shield@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/shield@2x.png",
+      "parentSHA256": "0d615a5ab258612a87bf793098296fc070d01be70569c9dde3ba1f6e979a1b8b"
+    },
+    "lens": {
+      "previousPath": "assets/a01/lens@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/lens@2x.png",
+      "parentSHA256": "3b56f4da9c420adc1e42930d818238ce6c53ca90f2e230600d7d70ab85d43952"
+    },
+    "lock": {
+      "previousPath": "assets/a01/lock@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/lock@2x.png",
+      "parentSHA256": "564cf6175c9e45db8a426baf59332db0d46a214b55b1cad9c99047b1bfba3aab"
+    },
+    "capacitor": {
+      "previousPath": "assets/a01/capacitor@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/capacitor@2x.png",
+      "parentSHA256": "5f4debcb587e43695fbd3e90fa6aca1d4faaa4b746aa26c96f0dfbf9cb29f619"
+    },
+    "cooler": {
+      "previousPath": "assets/a01/cooler@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/cooler@2x.png",
+      "parentSHA256": "3fb7920ce543115f6d36587846c721785756cffaacb6aeb3cbc5d1daaa22698d"
+    },
+    "magnet": {
+      "previousPath": "assets/a01/magnet@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/magnet@2x.png",
+      "parentSHA256": "40ceed7021e6c714b2c2fc8cd2dd3c8a2e20469c90dcf759f2ef1f1bab4dea22"
+    },
+    "armor": {
+      "previousPath": "assets/a01/armor@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/armor@2x.png",
+      "parentSHA256": "7cc64cb05cb95c673db7b9bffd7384f68d1ec4a9b975c57740e10e2c5464f686"
+    },
+    "piercebeam": {
+      "previousPath": "assets/a01/piercebeam@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/piercebeam@2x.png",
+      "parentSHA256": "e68d13e59db87d8781e22be3b4900d98d1d27a9a68e8c8cf0fb24cfb2ca0f209"
+    },
+    "hunterswarm": {
+      "previousPath": "assets/a01/hunterswarm@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/hunterswarm@2x.png",
+      "parentSHA256": "920c56111ef6e0ead8e8fb17f45c33f04273ba3a760b2c21718e6d3e334f9c81"
+    },
+    "chainstorm": {
+      "previousPath": "assets/a01/chainstorm@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/chainstorm@2x.png",
+      "parentSHA256": "b2246a587da627107f63bd185f8045c0e66410aea6f1ea53e170a4701bd2ae33"
+    },
+    "meteorbarrage": {
+      "previousPath": "assets/a01/meteorbarrage@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/meteorbarrage@2x.png",
+      "parentSHA256": "4e92d3029be7a3984ed6b4ed8d2e5c85ad4f9ef579abe5e28c7530fc612f6ff9"
+    },
+    "spiralsaw": {
+      "previousPath": "assets/a01/spiralsaw@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/spiralsaw@2x.png",
+      "parentSHA256": "ac9ddf1779654855f59a1b02043a503b607c794fbe79b2be2d6dde1b584ed287"
+    },
+    "reactiveaegis": {
+      "previousPath": "assets/a01/reactiveaegis@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/reactiveaegis@2x.png",
+      "parentSHA256": "46ae84c55b40c5fe378e06ef6eb8121d3f61c5f5ba3eb9027c1f1694a257f749"
+    },
+    "thunderhive": {
+      "previousPath": "assets/a01/thunderhive@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/thunderhive@2x.png",
+      "parentSHA256": "b1692cbcf270e3a5d99a7423cfe97b2e4b8a0d9c8c9cabfa88a7509fdcc4e06f"
+    },
+    "blastwheel": {
+      "previousPath": "assets/a01/blastwheel@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/blastwheel@2x.png",
+      "parentSHA256": "c935ac067876279954f8e4a787d7c88f8f6e341cac07eb517d5f2c138985ed04"
+    },
+    "xp_crystal": {
+      "previousPath": "assets/a01/xp_crystal@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/xp_crystal@2x.png",
+      "parentSHA256": "7b8dd8ece0520c3a81c84365142ca0ccf44c19a00fed1d53b084874858cf808e"
+    },
+    "scrap": {
+      "previousPath": "assets/a01/scrap@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/scrap@2x.png",
+      "parentSHA256": "b449061b27ad43372b82828a8e48f57a71892aad90f7a25c6e901ed6d6146ed6"
+    },
+    "pulse": {
+      "previousPath": "assets/a01/pulse@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/pulse@2x.png",
+      "parentSHA256": "c7be51f30493bf1f45dae61d2ce17b037e6edbe1afe11028695ef7384f8fcb94"
+    },
+    "threat": {
+      "previousPath": "assets/a01/threat@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/threat@2x.png",
+      "parentSHA256": "ad3d1e32c3cce6242675f59487471aec559ef8875f11a27262db5217aeca5824"
+    },
+    "missile_body": {
+      "previousPath": "assets/a01/missile_body@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/missile_body@2x.png",
+      "parentSHA256": "ac3641d53d7e898d0f15a6f6940bf3eadfec36ea537997eca2a87bda4e5afec8"
+    },
+    "blade_body": {
+      "previousPath": "assets/a01/blade_body@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/blade_body@2x.png",
+      "parentSHA256": "d226d67180d96eb677f9882ad1e5a116d19511af9d52f1f1de5c9486177ad728"
+    },
+    "drone_body": {
+      "previousPath": "assets/a01/drone_body@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/drone_body@2x.png",
+      "parentSHA256": "9b889cf9f224108420e2daa48f0b05d6d15ad816e1a42ab0e10f0a052bef689b"
+    },
+    "shield_piece": {
+      "previousPath": "assets/a01/shield_piece@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/shield_piece@2x.png",
+      "parentSHA256": "0d615a5ab258612a87bf793098296fc070d01be70569c9dde3ba1f6e979a1b8b"
+    },
+    "beam_cap": {
+      "previousPath": "assets/a01/beam_cap@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/beam_cap@2x.png",
+      "parentSHA256": "ea178160d5f2aea1ab0546ffaeddb34108c7bdc2c525c1ae090f75379413d0a6"
+    },
+    "explosion": {
+      "previousPath": "assets/a01/explosion@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/explosion@2x.png",
+      "parentSHA256": "55a33b5b7ebd1082eaa2bc845c41d2a9f92099e5271dc2ae7a289ff9d02a2195"
+    },
+    "hit": {
+      "previousPath": "assets/a01/hit@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/hit@2x.png",
+      "parentSHA256": "ff6a15a1039195ad07fb1ed66a705edc1c81813a2b2ad19d9b2d83e7965cebad"
+    },
+    "thruster": {
+      "previousPath": "assets/a01/thruster@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/thruster@2x.png",
+      "parentSHA256": "99e476c8cb454a95adccf34d6de0711a5906e7cc8783a8beb02792cf77568291"
+    },
+    "prism": {
+      "previousPath": "assets/a01/prism@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/prism@2x.png",
+      "parentSHA256": "7d33b13ddd271dfd6a086c609c796b2942c950cfb412299b03776e4e744b92c1"
+    },
+    "gravity": {
+      "previousPath": "assets/a01/gravity@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/gravity@2x.png",
+      "parentSHA256": "acee407de326311d03c7472e804b0cf273a1e740f119634fa35f3faad91eeb6a"
+    },
+    "refraction": {
+      "previousPath": "assets/a01/refraction@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/refraction@2x.png",
+      "parentSHA256": "fab889767b9565ab2deb3921c4798d8f4889a7746646abc7ab369af09062a83d"
+    },
+    "singularity": {
+      "previousPath": "assets/a01/singularity@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/singularity@2x.png",
+      "parentSHA256": "062b77e85678e36be6c8ead9fd8ea5106b5debc7542fffa6b9223b3d9794ec0d"
+    },
+    "kaleidoscope": {
+      "previousPath": "assets/a01/kaleidoscope@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/kaleidoscope@2x.png",
+      "parentSHA256": "f0e884e7d7f6c5e63760203e714758ca4bc38809c8fd761ff608eb89593a27f4"
+    },
+    "collapse": {
+      "previousPath": "assets/a01/collapse@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/collapse@2x.png",
+      "parentSHA256": "062b77e85678e36be6c8ead9fd8ea5106b5debc7542fffa6b9223b3d9794ec0d"
+    },
+    "eventhorizon": {
+      "previousPath": "assets/a01/eventhorizon@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/eventhorizon@2x.png",
+      "parentSHA256": "bb35e17210837df9428380f3b6ce07b3f1d3a6881376204ede8b8bfb531f01ed"
+    },
+    "rail_muzzle": {
+      "previousPath": "assets/a01/rail_muzzle@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/rail_muzzle@2x.png",
+      "parentSHA256": "734ef3b48c26fa6058d73e491d899c15fd658e153e6cd334259aa9983aa3f609"
+    },
+    "gravity_burst": {
+      "previousPath": "assets/a01/gravity_burst@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/gravity_burst@2x.png",
+      "parentSHA256": "11f117329f26dcc2c3a6e70c2176531811c05cab33acc25bb87f91ee719aceff"
+    },
+    "evolution_corona": {
+      "previousPath": "assets/a01/evolution_corona@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/evolution_corona@2x.png",
+      "parentSHA256": "f4eb3a9206969b01e4c15668eb93a46d0d43b36edc7e93e141b60b510ea0a7cf"
+    },
+    "fusion_nova": {
+      "previousPath": "assets/a01/fusion_nova@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/fusion_nova@2x.png",
+      "parentSHA256": "1b5b16a1ae5a7b0146fe1b44ddb0f1d81e6ee31dbcd93325d7d9c62670c641b2"
+    },
+    "lancer": {
+      "previousPath": "assets/round2-combat/r2_actor_lancer@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/lancer@2x.png",
+      "parentSHA256": "f6c15f35c43db90feeacf3b3e5f944e0e19c7b5b42d886f93da8262442d93f84"
+    },
+    "sentinel": {
+      "previousPath": "assets/round2-combat/r2_actor_sentinel@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/sentinel@2x.png",
+      "parentSHA256": "d54c1fbe8dccb1866fec3a441597315a92d4003de67e6aab5eade47e47f256bb"
+    },
+    "minelayer": {
+      "previousPath": "assets/round2-combat/r2_actor_minelayer@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/minelayer@2x.png",
+      "parentSHA256": "d30f511ccfa8f9f03e7d8052a4c8fdd1b758c0b8dec486aa1a4b39a1af55e99d"
+    },
+    "courier": {
+      "previousPath": "assets/round2-combat/r2_actor_courier@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/courier@2x.png",
+      "parentSHA256": "debe6b16d1dbd904f0b7d162e1eb93563d4558bd58ab55bb4040cc173cd8c24c"
+    },
+    "watcher": {
+      "previousPath": "assets/round2-combat/r2_actor_watcher@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/watcher@2x.png",
+      "parentSHA256": "9cc69b96bcc1d7d637bdb9b7b949e80883add041ccca73930fe3fc281ddd12ff"
+    },
+    "deep_space": {
+      "previousPath": "assets/a01/deep_space@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/deep_space@2x.png",
+      "parentSHA256": "002fd42af03196a95885ac843318b7643043660392ebf8a192c722de06caf898"
+    },
+    "elite_raider": {
+      "previousPath": "assets/a01/elite_raider@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/elite_raider@2x.png",
+      "parentSHA256": "fe09a3369cb3d0e8f4363d6ccc03152afd67d9ad7cf33928462e8259ad514ed7"
+    },
+    "elite_warden": {
+      "previousPath": "assets/a01/elite_warden@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/elite_warden@2x.png",
+      "parentSHA256": "307f3af2e8d690ba74beaba6916e76a0156164309733f5bb2651f4c1af13ecf3"
+    },
+    "prism_crystal": {
+      "previousPath": "assets/a01/prism_crystal@2x.png",
+      "kind": "effect",
+      "activePath": "assets/a01/prism_crystal@2x.png",
+      "parentSHA256": "509e6343cd11cced005fb75bed6ed106e8f8cfd2577fecda9814a4a8d37b6366"
+    },
+    "boss_weaver": {
+      "previousPath": "assets/a01/boss_weaver@2x.png",
+      "kind": "actor",
+      "activePath": "assets/a01/boss_weaver@2x.png",
+      "parentSHA256": "ff95bd4f42447a9cb578a0e298b6ed507b5b8a26aa6f23df571797efe5b1568e"
+    },
+    "boss_ark": {
+      "previousPath": "assets/a01/boss_ark@2x.png",
+      "kind": "actor",
+      "activePath": "assets/a01/boss_ark@2x.png",
+      "parentSHA256": "462e5cb72dfe4eb1fbb852c8af4cb408e40e80827d45bf7152474a9c16fa8a34"
+    },
+    "boss_judicator": {
+      "previousPath": "assets/a01/boss_judicator@2x.png",
+      "kind": "actor",
+      "activePath": "assets/a01/boss_judicator@2x.png",
+      "parentSHA256": "e3f027decace18ab6563066dc58b3f3e9adb782735c3c758a7c16255246759a4"
+    },
+    "elite_reaver": {
+      "previousPath": "assets/a01/elite_reaver@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/elite_reaver@2x.png",
+      "parentSHA256": "e27ed5f6491103e7110659a1e105257dea8b4ebdfb2a1da0af1e7a017df2c5bb"
+    },
+    "elite_hive": {
+      "previousPath": "assets/a01/elite_hive@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/elite_hive@2x.png",
+      "parentSHA256": "9d2893a8290624b66d32a9592c77a89d771b2ef649a353702db07557aba1f244"
+    },
+    "hunter_drone": {
+      "previousPath": "assets/a01/hunter_drone@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/hunter_drone@2x.png",
+      "parentSHA256": "7533dbc937ea2d4faedadf0e41ffb099aff4e884ed772d3c0093e36cf9a10c46"
+    },
+    "hive_drone": {
+      "previousPath": "assets/a01/hive_drone@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/hive_drone@2x.png",
+      "parentSHA256": "c79b835d8cf59b8ab0deac944833d0a264f562082184c7a0b91f88ee85437117"
+    },
+    "bastion_mount": {
+      "previousPath": "assets/a01/bastion_mount@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/bastion_mount@2x.png",
+      "parentSHA256": "c461e050fb009a5c5da7c9a9c57a417cb43ed0efefe341e73dd766616831abca"
+    },
+    "ionbastion": {
+      "previousPath": "assets/a01/ionbastion@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/ionbastion@2x.png",
+      "parentSHA256": "c533ac0061b01020c16f8a905e2ebe478110a97cbeeba797cfc243eed760b1dc"
+    },
+    "repair_pod": {
+      "previousPath": "assets/a01/repair_pod@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/repair_pod@2x.png",
+      "parentSHA256": "236696243718e774ac4800b3444496dc7256c70ef93c067a77ba20480aaa2b8b"
+    },
+    "repairpod": {
+      "previousPath": "assets/a01/repairpod@2x.png",
+      "kind": "icon",
+      "activePath": "assets/a01/repairpod@2x.png",
+      "parentSHA256": "4bf62eb5776a044c1dc35822102acdb8d6e54cc2223fc1c5931acfcf54cc6f9c"
+    },
+    "eventhorizon_core": {
+      "previousPath": "assets/a01/eventhorizon_core@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/eventhorizon_core@2x.png",
+      "parentSHA256": "646de230e8cefcde642adcacb3deac4ffecb6ab073f8768edd894eeadad30df6"
+    },
+    "eventhorizon_ring": {
+      "previousPath": "assets/a01/eventhorizon_ring@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/eventhorizon_ring@2x.png",
+      "parentSHA256": "400452aa6ef46c8400f04374225c24a05811fc56416cd45925a01ce581fca630"
+    },
+    "thunder_relay": {
+      "previousPath": "assets/a01/thunder_relay@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/thunder_relay@2x.png",
+      "parentSHA256": "cace822bb1f499237badc1e59965508378d287f6a7842d6ca47542ca8f2c7684"
+    },
+    "blastwheel_hub": {
+      "previousPath": "assets/a01/blastwheel_hub@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/blastwheel_hub@2x.png",
+      "parentSHA256": "d08f5053fb2998e2212234859e1ac8986ed38c22b786101292ca4a28cfa1e3aa"
+    },
+    "a01_core": {
+      "previousPath": "assets/a01/v03-core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/v03-core@2x.png",
+      "parentSHA256": "cf546156fcb5d3f8716e54dfd69a3c16a8b2650459621845d750c11b85c68542"
+    },
+    "a01_shield": {
+      "previousPath": "assets/a01/shield-field@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/shield-field@2x.png",
+      "parentSHA256": "f2f082f56eb6479a414c1f979ae38c238a17792bd7e6d873f1ad8b14340500a9"
+    },
+    "a01_arc_hit": {
+      "previousPath": "assets/a01/arc-hit@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/arc-hit@2x.png",
+      "parentSHA256": "cb056a7cad00ec976093e85b7d577e4b500ca9dbcc8f4a91f1d93e228d12778d"
+    },
+    "a01_hive_hit": {
+      "previousPath": "assets/a01/hive-hit@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/hive-hit@2x.png",
+      "parentSHA256": "42e9c385bac63d49f2f0b95d8d5b92e3670923ee14cf6c64864759d45daa83b5"
+    },
+    "elite_charge": {
+      "previousPath": "assets/a01/elite_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/elite_charge@2x.png",
+      "parentSHA256": "79ab4addc43dc3e5299ad8ba9b948dcaf0655be5bc301c75de3e10072c97bf63"
+    },
+    "boss_charge": {
+      "previousPath": "assets/a01/boss_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/boss_charge@2x.png",
+      "parentSHA256": "29fb87b140cdd99de4c81978f04acbb13c73ca1a6338c635de42b50fb35f241c"
+    },
+    "watcher_charge": {
+      "previousPath": "assets/a01/watcher_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/watcher_charge@2x.png",
+      "parentSHA256": "18aefb57df73781d32243b2426b4b5a71e53d1387c8171bf4f1c48a0dc2689ef"
+    },
+    "elite_raider_charge": {
+      "previousPath": "assets/a01/elite_raider_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/elite_raider_charge@2x.png",
+      "parentSHA256": "18aefb57df73781d32243b2426b4b5a71e53d1387c8171bf4f1c48a0dc2689ef"
+    },
+    "elite_warden_charge": {
+      "previousPath": "assets/a01/elite_warden_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/elite_warden_charge@2x.png",
+      "parentSHA256": "29fb87b140cdd99de4c81978f04acbb13c73ca1a6338c635de42b50fb35f241c"
+    },
+    "boss_weaver_charge": {
+      "previousPath": "assets/a01/boss_weaver_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/boss_weaver_charge@2x.png",
+      "parentSHA256": "eb598595f8f489248270f14dae41f92d7da01d2e37be95fd1af30b22d1340b53"
+    },
+    "boss_ark_charge": {
+      "previousPath": "assets/a01/boss_ark_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/boss_ark_charge@2x.png",
+      "parentSHA256": "eb598595f8f489248270f14dae41f92d7da01d2e37be95fd1af30b22d1340b53"
+    },
+    "boss_judicator_charge": {
+      "previousPath": "assets/a01/boss_judicator_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/boss_judicator_charge@2x.png",
+      "parentSHA256": "eb598595f8f489248270f14dae41f92d7da01d2e37be95fd1af30b22d1340b53"
+    },
+    "elite_reaver_charge": {
+      "previousPath": "assets/a01/elite_reaver_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/elite_reaver_charge@2x.png",
+      "parentSHA256": "18aefb57df73781d32243b2426b4b5a71e53d1387c8171bf4f1c48a0dc2689ef"
+    },
+    "elite_hive_charge": {
+      "previousPath": "assets/a01/elite_hive_charge@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/elite_hive_charge@2x.png",
+      "parentSHA256": "b3525332e9f8429dc2b53a6769a51c1c5a44c673b1589e9ca30f468ea4ef4cad"
+    },
+    "evolved_blade": {
+      "previousPath": "assets/a01/evolved_blade@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/evolved_blade@2x.png",
+      "parentSHA256": "22f9414a5773a1423a97a3eac33f5c1ea202bf54192ed8b34692af0ef35c8977"
+    },
+    "blastwheel_blade": {
+      "previousPath": "assets/a01/blastwheel_blade@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/blastwheel_blade@2x.png",
+      "parentSHA256": "df05eb675a16ce4d7a278f58266336b28ee5faa8eee7f80984c94c0544c835ac"
+    },
+    "evolved_missile": {
+      "previousPath": "assets/a01/evolved_missile@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/evolved_missile@2x.png",
+      "parentSHA256": "e422e405807a6a39aeb229c83b05caec000bfd778f742da4842831290309da44"
+    },
+    "fused_prism": {
+      "previousPath": "assets/a01/fused_prism@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/a01/fused_prism@2x.png",
+      "parentSHA256": "d72023609398f22d00b341f6ae830f14b71db8f2880612be50e858ba7a073079"
+    },
+    "heal_pickup": {
+      "previousPath": "assets/a01/heal_pickup@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/heal_pickup@2x.png",
+      "parentSHA256": "4bf62eb5776a044c1dc35822102acdb8d6e54cc2223fc1c5931acfcf54cc6f9c"
+    },
+    "mine_marker": {
+      "previousPath": "assets/a01/mine_marker@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/mine_marker@2x.png",
+      "parentSHA256": "404f931f532e733637da2bf97b81c8b4dc8a29bbd30a2865d728bb8c2a182dd1"
+    },
+    "hostile_thruster": {
+      "previousPath": "assets/a01/hostile_thruster@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/hostile_thruster@2x.png",
+      "parentSHA256": "f207674c9089c0bddca938d317da04c63b3de19b091d8083cdb25a76bc8c9ec1"
+    },
+    "shield_break": {
+      "previousPath": "assets/a01/shield_break@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/shield_break@2x.png",
+      "parentSHA256": "f0d4375813e177f9e10df1f0601b568d9c2466337bc6b8cb30cc98d6ea03188d"
+    },
+    "warp_entry": {
+      "previousPath": "assets/a01/warp_entry@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/warp_entry@2x.png",
+      "parentSHA256": "a750c78bd0198a7ec4fcb7ea21e4ca6d5b8fec1c3690d599357a8916734e8fbd"
+    },
+    "blastwheel_ignition": {
+      "previousPath": "assets/a01/blastwheel_ignition@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/a01/blastwheel_ignition@2x.png",
+      "parentSHA256": "d94e910f1ca0aac0330022e59069db54e7a2745200e8724eaeb052fed1dbd8d3"
+    },
+    "deep_space_debris": {
+      "previousPath": "assets/a01/deep_space_debris@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/deep_space_debris@2x.png",
+      "parentSHA256": "9fff9bc57a84f7862b2e5ac85a0922eddebf3087de00cf447de2d308b8d7f1ce"
+    },
+    "salvage_field": {
+      "previousPath": "assets/a01/salvage_field@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/salvage_field@2x.png",
+      "parentSHA256": "c4a0e71125b487a7e46684a845e736140bb9423a09c3a0560207a85d59f83899"
+    },
+    "salvage_field_debris": {
+      "previousPath": "assets/a01/salvage_field_debris@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/salvage_field_debris@2x.png",
+      "parentSHA256": "6dd18e37c96c94702212b62d572d29f97eba26918dbd24f457279bf75d14abc5"
+    },
+    "ring_station": {
+      "previousPath": "assets/a01/ring_station@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/ring_station@2x.png",
+      "parentSHA256": "39bb7a829ffb12d37541c1208665fa08f226ae564d1cba66533b3761622da670"
+    },
+    "ring_station_debris": {
+      "previousPath": "assets/a01/ring_station_debris@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/ring_station_debris@2x.png",
+      "parentSHA256": "70dd6b5ab4f5605b3bb07f10fe6be215bf1a955401cf818eb238470199a7790a"
+    },
+    "gravity_zone": {
+      "previousPath": "assets/a01/gravity_zone@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/gravity_zone@2x.png",
+      "parentSHA256": "491688418782061c1f5135fcbcf061ce8708f58b4dbc00c834e1e644f49c52f2"
+    },
+    "gravity_zone_debris": {
+      "previousPath": "assets/a01/gravity_zone_debris@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/gravity_zone_debris@2x.png",
+      "parentSHA256": "c7dabf0af0bb8d20eadcee4845b4e048ad9e720ed79a255a8a943042e1c2317d"
+    },
+    "storm_corridor": {
+      "previousPath": "assets/a01/storm_corridor@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/storm_corridor@2x.png",
+      "parentSHA256": "52bd9eff022959e000ca2235511487a3a65bbeb2a2603ab7a01a18f6269e5def"
+    },
+    "storm_corridor_debris": {
+      "previousPath": "assets/a01/storm_corridor_debris@2x.png",
+      "kind": "background",
+      "activePath": "assets/a01/storm_corridor_debris@2x.png",
+      "parentSHA256": "43de581dde2fa77d4d651c96a59348b00883dc71416a0a849407a163ec21e9e9"
+    },
+    "r2_scene_deep_far": {
+      "previousPath": "assets/round2-world/r2_scene_deep_far@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_deep_far@2x.png",
+      "parentSHA256": "5d220f05fe43e2636da8b7ac3419e789f1bcff7a8d139a080d2eb79d2bd03c75"
+    },
+    "r2_scene_deep_mid": {
+      "previousPath": "assets/round2-world/r2_scene_deep_mid@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_deep_mid@2x.png",
+      "parentSHA256": "fed7aac4a1a49ad3d67abed398027c5782a39498a7cc538837d8f59a06073e8f"
+    },
+    "r2_scene_deep_decor": {
+      "previousPath": "assets/round2-world/r2_scene_deep_decor@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_deep_decor@2x.png",
+      "parentSHA256": "421148bcba95505e21f52ce20a8d6c14e17ab9173ba4ea846fc5637f2a19147e"
+    },
+    "r2_scene_salvage_far": {
+      "previousPath": "assets/round2-world/r2_scene_salvage_far@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_salvage_far@2x.png",
+      "parentSHA256": "1a972c89ff6789afbf3688d82fd640b9b7747495c3663a2ed5c076dcc7e98e28"
+    },
+    "r2_scene_salvage_mid": {
+      "previousPath": "assets/round2-world/r2_scene_salvage_mid@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_salvage_mid@2x.png",
+      "parentSHA256": "eb07c1fc888eaa8ef63767ee5c36e6b4859de6b79f5594bd64aa19359b73c76f"
+    },
+    "r2_scene_salvage_decor": {
+      "previousPath": "assets/round2-world/r2_scene_salvage_decor@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_salvage_decor@2x.png",
+      "parentSHA256": "dba9a883f99fdf9448e1825a87448ba06773b024015581242ef47cc3a8f0f777"
+    },
+    "r2_scene_station_far": {
+      "previousPath": "assets/round2-world/r2_scene_station_far@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_station_far@2x.png",
+      "parentSHA256": "5c4b80d8731c1b0c520baf6d75c7cf040f942354f029b4bdc9febe269da04d22"
+    },
+    "r2_scene_station_mid": {
+      "previousPath": "assets/round2-world/r2_scene_station_mid@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_station_mid@2x.png",
+      "parentSHA256": "7a1edcc6fc2e70f5ce941e400df0bd5c2be75dd5ee3744f03b18afe05bbd40d0"
+    },
+    "r2_scene_station_decor": {
+      "previousPath": "assets/round2-world/r2_scene_station_decor@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_station_decor@2x.png",
+      "parentSHA256": "c3280e6e189264067d89cfd39ce5d36d46fe6e0d6693183b4b0a3801aa60a5ba"
+    },
+    "r2_scene_gravity_far": {
+      "previousPath": "assets/round2-world/r2_scene_gravity_far@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_gravity_far@2x.png",
+      "parentSHA256": "427fc7dff002f73d1f9614c248688357eb5b56a6ca685acad27219dc4f36df4d"
+    },
+    "r2_scene_gravity_mid": {
+      "previousPath": "assets/round2-world/r2_scene_gravity_mid@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_gravity_mid@2x.png",
+      "parentSHA256": "557cce62c11232821e5c9d82130fe35243b3e4e3f2b35eae916beadf53451eaf"
+    },
+    "r2_scene_gravity_decor": {
+      "previousPath": "assets/round2-world/r2_scene_gravity_decor@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_gravity_decor@2x.png",
+      "parentSHA256": "5b615206b05506ecb850a006aba3f0c750eee15fdb9546eb13f640d3a722c5b4"
+    },
+    "r2_scene_storm_far": {
+      "previousPath": "assets/round2-world/r2_scene_storm_far@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_storm_far@2x.png",
+      "parentSHA256": "140e25ce1ac522f45445162592c074030e14b221043864678f7b2415228d47aa"
+    },
+    "r2_scene_storm_mid": {
+      "previousPath": "assets/round2-world/r2_scene_storm_mid@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_storm_mid@2x.png",
+      "parentSHA256": "668342bd015aa7becfdfb8a1946453c2367804501525f1194d74abb670c0189f"
+    },
+    "r2_scene_storm_decor": {
+      "previousPath": "assets/round2-world/r2_scene_storm_decor@2x.png",
+      "kind": "background",
+      "activePath": "assets/rc360/r2_scene_storm_decor@2x.png",
+      "parentSHA256": "fb2367f46e5313c179bc2f8c521c631348ed54dcedc4ad5cc269038ed40ac82a"
+    },
+    "r2_boss_guardian_a_hull": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/r2_boss_guardian_a_hull@2x.png",
+      "parentSHA256": "b84f4df8795c42fbc621d3b699c0b673b6bbbe897ff6a4fb47b6a78ba2d504de"
+    },
+    "r2_boss_guardian_a_armor": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_armor@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_guardian_a_armor@2x.png",
+      "parentSHA256": "068590c554b491d9c6133bbde1209f373c16685dd9df24976b2ef6bdc345bad8"
+    },
+    "r2_boss_guardian_a_modules": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_modules@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_guardian_a_modules@2x.png",
+      "parentSHA256": "36c11b571599fb7fe79c19939aac27a9ef4846561f05777224a20e9513d35671"
+    },
+    "r2_boss_guardian_a_core": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_a_core@2x.png",
+      "parentSHA256": "2e774a4a11b0030619bd9fe3742fb56bd9dbf44d06eda9c96048299d7cd40031"
+    },
+    "r2_boss_guardian_a_fire": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_fire@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_a_fire@2x.png",
+      "parentSHA256": "e20dcffb73f0e16822c68cd6283aa15b2722e7cdbf43a9e82fd459e2f62a2f6e"
+    },
+    "r2_boss_guardian_a_wreck": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_a_wreck@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_a_wreck@2x.png",
+      "parentSHA256": "b9a2e77ada0b5bfc61a69adb9d89ffc1c3166073012ea3cd65986b485591e0cc"
+    },
+    "r2_boss_guardian_b_hull": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_hull@2x.png",
+      "parentSHA256": "9d27f6188a817cc47ae3fb0be397eab8ce86cf151d7e1d78665821f6c338e4a1"
+    },
+    "r2_boss_guardian_b_armor": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_armor@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_armor@2x.png",
+      "parentSHA256": "82deb4b41175c7685a5f4b44025aa3a469765fbbe4275a61c945656290b5be7a"
+    },
+    "r2_boss_guardian_b_modules": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_modules@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_modules@2x.png",
+      "parentSHA256": "e6e4eebba6c5306d4b353d3efe63dcfd268779076ab4cce76cb0ce133d1c4b0f"
+    },
+    "r2_boss_guardian_b_core": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_core@2x.png",
+      "parentSHA256": "de6507ff5c8a5381595edcf5039ed1a0fec8f3e1215429acdcb96b2d2498051d"
+    },
+    "r2_boss_guardian_b_fire": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_fire@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_fire@2x.png",
+      "parentSHA256": "ea03f9b4e5967f9ddee4685f18eac6540f0b9d915d46fe3bb91516eb0f45aa08"
+    },
+    "r2_boss_guardian_b_wreck": {
+      "previousPath": "assets/round2-world/r2_boss_guardian_b_wreck@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_guardian_b_wreck@2x.png",
+      "parentSHA256": "e55c37196013f6fe9c420eb98a82e14fef79e79cb1896ee486529b10e558af36"
+    },
+    "r2_boss_weaver_hull": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/r2_boss_weaver_hull@2x.png",
+      "parentSHA256": "1023c1bc36d3b72a801c987c01bb78e0159ff502a188802fde0d4fdd479e8c94"
+    },
+    "r2_boss_weaver_armor": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_armor@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_weaver_armor@2x.png",
+      "parentSHA256": "406a136eee3cf5cb81ba61092255a9c40edc588915cf124e406de9261b407ea8"
+    },
+    "r2_boss_weaver_modules": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_modules@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_weaver_modules@2x.png",
+      "parentSHA256": "23ac16873d20b303819e7e5a8b6deece0adeb50f2e276dd3afd025ff20d1406d"
+    },
+    "r2_boss_weaver_core": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_weaver_core@2x.png",
+      "parentSHA256": "937aad4e636c392ca9a50661bd029bfd79a1d5f9770e37280fdeb76dcdcee4d3"
+    },
+    "r2_boss_weaver_fire": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_fire@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_weaver_fire@2x.png",
+      "parentSHA256": "5a05a56214093c89409b867b47100e5bbfc3b7613cde26bcf5aa4acb41ac7e10"
+    },
+    "r2_boss_weaver_wreck": {
+      "previousPath": "assets/round2-world/r2_boss_weaver_wreck@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_weaver_wreck@2x.png",
+      "parentSHA256": "de3f01c83971f68a34bb3570c1cd6a9b98596b43090518d525f128e2f14d2328"
+    },
+    "r2_boss_ark_hull": {
+      "previousPath": "assets/round2-world/r2_boss_ark_hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/r2_boss_ark_hull@2x.png",
+      "parentSHA256": "65d813865930c1f889ec6dc4f7969e2946fb84424af63d27b7033e247e06a160"
+    },
+    "r2_boss_ark_armor": {
+      "previousPath": "assets/round2-world/r2_boss_ark_armor@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_ark_armor@2x.png",
+      "parentSHA256": "b8b66d38c1ac32cbd27797587b366c1e4fd62795a5e569de5acdf14454f614e7"
+    },
+    "r2_boss_ark_modules": {
+      "previousPath": "assets/round2-world/r2_boss_ark_modules@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_ark_modules@2x.png",
+      "parentSHA256": "3cc73c99ff21fe83e46500a09f5e4df887fba8a7fbf63a2d24f53b550fa3c042"
+    },
+    "r2_boss_ark_core": {
+      "previousPath": "assets/round2-world/r2_boss_ark_core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_ark_core@2x.png",
+      "parentSHA256": "88ef3075b97534ac5e65983dc48b96abb2394ec5071bb649e4a67a8fa13a44a0"
+    },
+    "r2_boss_ark_fire": {
+      "previousPath": "assets/round2-world/r2_boss_ark_fire@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_ark_fire@2x.png",
+      "parentSHA256": "e16b0bb40b8f60b6c72de0f15be81014f968bfaeb2ec440f2b08a16de3b0db5d"
+    },
+    "r2_boss_ark_wreck": {
+      "previousPath": "assets/round2-world/r2_boss_ark_wreck@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_ark_wreck@2x.png",
+      "parentSHA256": "52ee4302ead1224ed28d9d69f226db77cc9929b6147f25d8d37bd94457d86b3b"
+    },
+    "r2_boss_judicator_hull": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_hull@2x.png",
+      "kind": "actor",
+      "activePath": "assets/rc360/r2_boss_judicator_hull@2x.png",
+      "parentSHA256": "807dfc937fbd0a60ec243afa798b1018c84fd161d0c3088435796d137feae58b"
+    },
+    "r2_boss_judicator_armor": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_armor@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_judicator_armor@2x.png",
+      "parentSHA256": "9388aaf322a139d412a8a5831d7b50a7f190176bc7d91bbd64638705b50f6440"
+    },
+    "r2_boss_judicator_modules": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_modules@2x.png",
+      "kind": "actor",
+      "activePath": "assets/round2-world/r2_boss_judicator_modules@2x.png",
+      "parentSHA256": "190f4b9d285f4aa1326e51e6fb7e951fd96b04bce9c97a37f62588eb80f09982"
+    },
+    "r2_boss_judicator_core": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_core@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_judicator_core@2x.png",
+      "parentSHA256": "355ce450009022b0afbb9bd4cdf3e0f986f76cfdae85ae2777a1cc58e0153f6a"
+    },
+    "r2_boss_judicator_fire": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_fire@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_judicator_fire@2x.png",
+      "parentSHA256": "1f323b24fb4ad65293d5b6c62a4a5dd4a01a154d4e68a70ea4af52257be966d0"
+    },
+    "r2_boss_judicator_wreck": {
+      "previousPath": "assets/round2-world/r2_boss_judicator_wreck@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-world/r2_boss_judicator_wreck@2x.png",
+      "parentSHA256": "72456cbf2c49b219af8628bc0f8f2a6d87e9792688887bed4de56775756ce844"
+    },
+    "r2_rail_turret": {
+      "previousPath": "assets/round2-combat/r2_rail_turret@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_rail_turret@2x.png",
+      "parentSHA256": "aaa92d79af0eb38abeb7c75c42bf6d56220078975995ecf4691c013ac5d6c5b9"
+    },
+    "r2_hull_armor": {
+      "previousPath": "assets/round2-combat/r2_hull_armor@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_hull_armor@2x.png",
+      "parentSHA256": "429dfd7e7ff85cc9fb0fd1b2621a82fc4cea707f8a092b9c8347c6ec0c175005"
+    },
+    "r2_missile_rack": {
+      "previousPath": "assets/round2-combat/r2_missile_rack@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_missile_rack@2x.png",
+      "parentSHA256": "07c8f5c4754c8120da5d8da986b2ab00c9fbb1f7b3f8757b3d45ad32c24fa7ed"
+    },
+    "r2_drone_uplink": {
+      "previousPath": "assets/round2-combat/r2_drone_uplink@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_drone_uplink@2x.png",
+      "parentSHA256": "350a32ab8c24f34d74e69c200bb502e2366d613a860e59524f5bafae0dabb264"
+    },
+    "r2_prism_socket": {
+      "previousPath": "assets/round2-combat/r2_prism_socket@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_prism_socket@2x.png",
+      "parentSHA256": "c023e3d375b98193aae586f91f3089af3041b8f76cd95500270b29c7792050a2"
+    },
+    "r2_edge_drive": {
+      "previousPath": "assets/round2-combat/r2_edge_drive@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_edge_drive@2x.png",
+      "parentSHA256": "3e41a66df472dfcca75bd92ee346e456c4a0bb70c6f0013d753f02bbf319801f"
+    },
+    "r2_exhaust": {
+      "previousPath": "assets/round2-combat/r2_exhaust@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_exhaust@2x.png",
+      "parentSHA256": "d7785d8c34c33c547ed4c0e9538466de2491845f7bb7319251c3944b2357b4dc"
+    },
+    "r2_impact": {
+      "previousPath": "assets/round2-combat/r2_impact@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_impact@2x.png",
+      "parentSHA256": "5c958ababdfac2873767df73307e60608bd3f5d6e6dc46782fd7858203d4fe92"
+    },
+    "r2_detonation": {
+      "previousPath": "assets/round2-combat/r2_detonation@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_detonation@2x.png",
+      "parentSHA256": "700663e27e30ca4031eafead17e9f068350457cfaf678eed9657a902ed8b5037"
+    },
+    "r2_shield_fracture": {
+      "previousPath": "assets/round2-combat/r2_shield_fracture@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_shield_fracture@2x.png",
+      "parentSHA256": "2a732d1b67a625ae43fd44e4f75dac7aafe3e21f238d4b890fc8699289f7fff2"
+    },
+    "r2_evolution": {
+      "previousPath": "assets/round2-combat/r2_evolution@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_evolution@2x.png",
+      "parentSHA256": "a97cfd0b5054f7b2298c6f766f056e96f3861ebdc327615caee516f6f59b5742"
+    },
+    "r2_fusion": {
+      "previousPath": "assets/round2-combat/r2_fusion@2x.png",
+      "kind": "atlas",
+      "activePath": "assets/round2-combat/r2_fusion@2x.png",
+      "parentSHA256": "4ac9b1db2d9cedef9c94dc21e129c16dc2ebe240c71f595d31f177ed2e3c1d4f"
+    },
+    "r2_coil_bolt": {
+      "previousPath": "assets/round2-combat/r2_coil_bolt@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_coil_bolt@2x.png",
+      "parentSHA256": "2c9af212a9cb20ccadd777584bc94c06c0350ee4398e5b7bb943d07ab29884d8"
+    },
+    "r2_drone_bolt": {
+      "previousPath": "assets/round2-combat/r2_drone_bolt@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_drone_bolt@2x.png",
+      "parentSHA256": "9e711b23659a3159f6b6d18d58fd2b59c269339ed291fabeaf19072e2b5501cb"
+    },
+    "r2_hive_bolt": {
+      "previousPath": "assets/round2-combat/r2_hive_bolt@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/round2-combat/r2_hive_bolt@2x.png",
+      "parentSHA256": "15763eaa9dc3bc1548cb28ef454e34ec97d21b0025df4c6dd23bf02e483e8a49"
+    },
+    "r2_hostile_bolt": {
+      "previousPath": "assets/round2-combat/r2_hostile_bolt@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/r2_hostile_bolt@2x.png",
+      "parentSHA256": "f364643dcb4de79149158d109daf65c9b4f7609b4e0281a4c647b10723bd9895"
+    },
+    "r2_hostile_lance": {
+      "previousPath": "assets/round2-combat/r2_hostile_lance@2x.png",
+      "kind": "sprite",
+      "activePath": "assets/rc360/r2_hostile_lance@2x.png",
+      "parentSHA256": "75b5b7be0889cafe3dff614b8225e77fabd9fe22eb06971b96b3067244be7b66"
+    },
+    "rc321_cannon": {
+      "previousPath": "assets/rc321/rc321_cannon@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc321/rc321_cannon@2x.png",
+      "parentSHA256": "782e9a380a06322663ae24f6b582c9ecdc3d8e1bdaf7319370fb7a504cc9aa13"
+    },
+    "rc321_drone": {
+      "previousPath": "assets/rc321/rc321_drone@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc321/rc321_drone@2x.png",
+      "parentSHA256": "b67383b47d536c0a9e56e7526fdccb8901749f8db0c7c98f47851ddcb0781c85"
+    },
+    "rc321_arc": {
+      "previousPath": "assets/rc321/rc321_arc@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc321/rc321_arc@2x.png",
+      "parentSHA256": "d4d31fd310574294faccad647b9ba5ae40cf45bcad1f94d522cf725d27a38308"
+    },
+    "rc321_nozzle": {
+      "previousPath": "assets/rc321/rc321_nozzle@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc321/rc321_nozzle@2x.png",
+      "parentSHA256": "fe477d2bb3a9b6bd5ddbe304e8e55642197c0762bfeef1ab53b3a6a52840b580"
+    },
+    "rc321_spark": {
+      "previousPath": "assets/rc321/rc321_spark@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc321/rc321_spark@2x.png",
+      "parentSHA256": "45f74c46c2d4b7f139f40f94895ca381f416ef551f5f298cd14d75e73497bdc1"
+    },
+    "rc322_arc_saddle": {
+      "previousPath": "assets/rc322/rc322_arc_saddle@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc322/rc322_arc_saddle@2x.png",
+      "parentSHA256": "ae4c61fb66fb907f471fad92a103e412bbd110216d53357cfdebd28f09d676e0"
+    },
+    "rc324_missile": {
+      "previousPath": "assets/rc324/missile@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/missile@2x.png",
+      "parentSHA256": "8b74e57637af97ac142167624bd391051fa5d3b34e5b34073900ac48b285d36f"
+    },
+    "rc324_exhaust": {
+      "previousPath": "assets/rc324/exhaust@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/exhaust@2x.png",
+      "parentSHA256": "9baf6eba95cbb4cb5c09854335245e3ef9a868530e7bfd26ac434532682b63aa"
+    },
+    "rc324_rack": {
+      "previousPath": "assets/rc324/rack@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/rack@2x.png",
+      "parentSHA256": "5f300dc40934d74a44f2a27568f784761aa3a0baf26e7a389b54cee356fa3dbb"
+    },
+    "rc324_blade": {
+      "previousPath": "assets/rc324/blade@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/blade@2x.png",
+      "parentSHA256": "526de3cce3a7506719f358d9fd8abb17a547ccfc133582c702231addea955f69"
+    },
+    "rc324_shard": {
+      "previousPath": "assets/rc324/shard@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/shard@2x.png",
+      "parentSHA256": "a8f05c620cc630753b669cde35a0d79bc79916cb675929979c34a4fcb86002c8"
+    },
+    "rc324_shield": {
+      "previousPath": "assets/rc324/shield@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/shield@2x.png",
+      "parentSHA256": "de70576caa65ef8d6a2886ba100980ab690bd55907f962b3f59938eb649c84ef"
+    },
+    "rc324_impact": {
+      "previousPath": "assets/rc324/impact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc324/impact@2x.png",
+      "parentSHA256": "bdf106f4fea61ba97eecfebf65fd6b5291c74e67ddfe4ab77a0f973dee53ff11"
+    },
+    "rc325_blade": {
+      "previousPath": "assets/rc325/blade@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc325/blade@2x.png",
+      "parentSHA256": "554bc702869e99c45094dc9f4e7cf033a71335b55848a3a91ce95e6b4dd1016b"
+    },
+    "rc325_shard": {
+      "previousPath": "assets/rc325/shard@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc325/shard@2x.png",
+      "parentSHA256": "8190a4e4918b21509d71c58a526302790ebc6deecfc41b29fa0de2422384cdd3"
+    },
+    "rc325_shear": {
+      "previousPath": "assets/rc325/shear@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc325/shear@2x.png",
+      "parentSHA256": "446843998e7f2986b7ebdf35def9864031e808c6c4204374751bb5ddddf86307"
+    },
+    "rc325_shield": {
+      "previousPath": "assets/rc325/shield@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc325/shield@2x.png",
+      "parentSHA256": "bc162739e82d04e18b6ea6f4ca4b994531acf849b61af31439d1963f17e0f47e"
+    },
+    "rc325_field": {
+      "previousPath": "assets/rc325/field@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc325/field@2x.png",
+      "parentSHA256": "9f7da8cc27978eda856a2722c312679a551811b751a27c167f2d2d5b6950e604"
+    },
+    "rc327_prism": {
+      "previousPath": "assets/rc327/prism@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc327/prism@2x.png",
+      "parentSHA256": "637b565efc867c1df1bfb0366ad6792a883e4bf027072e307ac117520343305a"
+    },
+    "rc327_crystal": {
+      "previousPath": "assets/rc331/crystal@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc331/crystal@2x.png",
+      "parentSHA256": "0a5c3821e525f965e791eafecb095c7c3421b02588d4a616220e4e9620fe06c0"
+    },
+    "rc327_gravity": {
+      "previousPath": "assets/rc327/gravity@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc327/gravity@2x.png",
+      "parentSHA256": "8c0e98852da48a8173cef5519a50c33301a525c4e71d440f961cd70568f947cf"
+    },
+    "rc327_repairpod": {
+      "previousPath": "assets/rc327/repairpod@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc327/repairpod@2x.png",
+      "parentSHA256": "5f7c921ea085f0f44f03b7b7f083a90cdc4c80e70fa5cd89990ceead5d88adb0"
+    },
+    "rc328_gravity": {
+      "previousPath": "assets/rc328/gravity@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc328/gravity@2x.png",
+      "parentSHA256": "ea7892c315981c16eb40fcdd76288efed413ce6b4aaae4f69062de31fa084a74"
+    },
+    "rc328_repairpod": {
+      "previousPath": "assets/rc331/repairpod@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc331/repairpod@2x.png",
+      "parentSHA256": "869be36e0d4a7d2e4fd231a42761d6420ce6925de2bc55721ed827f16d51e051"
+    },
+    "rc329_launch": {
+      "previousPath": "assets/rc331/launch@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc331/launch@2x.png",
+      "parentSHA256": "4ef8978d2fd86de9d543e2d64036f67ab13eeba05469715fd71413a3aaf328cd"
+    },
+    "rc329_shard": {
+      "previousPath": "assets/rc331/shard@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc331/shard@2x.png",
+      "parentSHA256": "7a38850d065a68a0eb1c134158bb9be1c69b5a09a9f1feaf6c014b08849556c0"
+    },
+    "rc329_impact": {
+      "previousPath": "assets/rc331/impact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc331/impact@2x.png",
+      "parentSHA256": "0c9cca8bb833b14502d2bb8817804fff32b7f70a80fadebb0db3ce9ee313dec7"
+    },
+    "rc330_link": {
+      "previousPath": "assets/rc330/link@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc330/link@2x.png",
+      "parentSHA256": "d5e71bcab6cb8f2ea0f6b3378d7b1546553795151e87a035e56394b879451ba5"
+    },
+    "rc330_clamp": {
+      "previousPath": "assets/rc330/clamp@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc330/clamp@2x.png",
+      "parentSHA256": "fdf10f7cda0d978b6db6e602d9c1a261f0acf44746074d95051ab7665fa301be"
+    },
+    "rc330_spark": {
+      "previousPath": "assets/rc330/spark@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc330/spark@2x.png",
+      "parentSHA256": "a0d0bc5bc5ddd92047698a1d8b3385d3e74dab4fa67bf28891a8b7e66b4ebc46"
+    },
+    "rc330_dose": {
+      "previousPath": "assets/rc330/dose@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc330/dose@2x.png",
+      "parentSHA256": "9923ce2fb9176735d3a0dc8d8fc1c7d26378c90b04c84337dcef311842381c9e"
+    },
+    "rc330_patch": {
+      "previousPath": "assets/rc330/patch@2x.png",
+      "kind": "effect",
+      "activePath": "assets/rc330/patch@2x.png",
+      "parentSHA256": "86a825796f2fb00ff37163d694354320a53e59b8a3a9924ce3a3aa00eef03b4f"
+    },
+    "ev01_turret": {
+      "previousPath": "assets/ev01/ev01_turret@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev01/ev01_turret@2x.png",
+      "parentSHA256": "123256caf1c959830ce53003a295fd7c654a75ad9776ec7970a97abc17580bee"
+    },
+    "ev01_contact": {
+      "previousPath": "assets/ev01/ev01_contact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev01/ev01_contact@2x.png",
+      "parentSHA256": "db9a208fa109959cf11159b30af82c760513de70d259e07939727d287c3fa95f"
+    },
+    "ev01_breech": {
+      "previousPath": "assets/ev01/ev01_breech@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev01/ev01_breech@2x.png",
+      "parentSHA256": "fe26dd309f92af4f0f78e56db1ee26589f63fa949e0eaae07c9e79df125cc2f0"
+    },
+    "ev02_hunter": {
+      "previousPath": "assets/ev02/ev02_hunter@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev02/ev02_hunter@2x.png",
+      "parentSHA256": "93d5f96e66d779fb9581576426e52b4543746c12db79a53eda474ad7320e3fbd"
+    },
+    "ev02_flash": {
+      "previousPath": "assets/ev02/ev02_flash@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev02/ev02_flash@2x.png",
+      "parentSHA256": "e4eda913e8485647f76f35c052e1c5bb0eac1c8babc3d808f330fdea02e9d798"
+    },
+    "ev02_impact": {
+      "previousPath": "assets/ev01/ev02_impact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev01/ev02_impact@2x.png",
+      "parentSHA256": "7546604dd21a469d5b92031ce1c3c1aff3b19d9213dd83271fd599435be4f0dd"
+    },
+    "ev02_lock": {
+      "previousPath": "assets/ev02/ev02_lock@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev02/ev02_lock@2x.png",
+      "parentSHA256": "c7bf1e477e917bf941bc5d8465987017277258b1fd45591ac7670569c0da187e"
+    },
+    "ev02_mount": {
+      "previousPath": "assets/ev02/ev02_mount@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev02/ev02_mount@2x.png",
+      "parentSHA256": "0032f97c842ab23cb1a11bef5af7627c8c585cc759e0d6ec4a8a851e5bbbec5c"
+    },
+    "ev03_emitter": {
+      "previousPath": "assets/ev03/ev03_emitter@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev03/ev03_emitter@2x.png",
+      "parentSHA256": "642a78c835f72b1b4abb2e3e5cd91711e53400e4a3c0ddb37734acbbcab44c14"
+    },
+    "ev03_saddle": {
+      "previousPath": "assets/ev03/ev03_saddle@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev03/ev03_saddle@2x.png",
+      "parentSHA256": "be32bd9cb7fc162d34768813cc78e8d8bd83e518d3e1af70a99bd1edeef46f40"
+    },
+    "ev03_contact": {
+      "previousPath": "assets/ev03/ev03_contact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev03/ev03_contact@2x.png",
+      "parentSHA256": "3b786d4f2c817d218bdbf63a206b35746ed557ea693d8a9498fdada1373f8b8c"
+    },
+    "ev04_body": {
+      "previousPath": "assets/ev04/ev04_body@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev04/ev04_body@2x.png",
+      "parentSHA256": "cf466d47557c4e8a75f0c5ef6b03f4534feabe47cbc0d13a9b9b78ee2447fa31"
+    },
+    "ev04_plume": {
+      "previousPath": "assets/ev04/ev04_plume@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev04/ev04_plume@2x.png",
+      "parentSHA256": "f7737f4145e070f9735a2268e762e3bebac4a2e30b078d03b6b73d04f6bc67b2"
+    },
+    "ev04_launch": {
+      "previousPath": "assets/ev04/ev04_launch@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev04/ev04_launch@2x.png",
+      "parentSHA256": "6aebcda510e9227f2c16b544a510dace71061886934953c79dd2655e244c2831"
+    },
+    "ev04_impact": {
+      "previousPath": "assets/ev04/ev04_impact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev04/ev04_impact@2x.png",
+      "parentSHA256": "6598df213a020caa7a6737cae1e209a747b03b084c97d79af12f2e301ab5ebd8"
+    },
+    "ev05_blade": {
+      "previousPath": "assets/ev05/ev05_blade@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev05/ev05_blade@2x.png",
+      "parentSHA256": "e350f7c133a968eeb3047d1a696651930ee71f30f8e8d9888a72761e1c708f03"
+    },
+    "ev05_hit": {
+      "previousPath": "assets/ev05/ev05_hit@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev05/ev05_hit@2x.png",
+      "parentSHA256": "035a8625d7e65e72b94b78dcc53591acb4669c7ccd12065c514c84a5d3ea2bd2"
+    },
+    "ev06_generator": {
+      "previousPath": "assets/ev06/ev06_generator@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev06/ev06_generator@2x.png",
+      "parentSHA256": "222e33fe122d74642c73bacc9a17a4f85f639b462f8889c2c58b7fa6726d8f61"
+    },
+    "ev06_field": {
+      "previousPath": "assets/ev06/ev06_field@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev06/ev06_field@2x.png",
+      "parentSHA256": "6a9ad0fd08db585892ce11955508ac6ac1a045c5db8e8f1074ab08d4cf2634a8"
+    },
+    "ev06_pulse": {
+      "previousPath": "assets/ev06/ev06_pulse@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev06/ev06_pulse@2x.png",
+      "parentSHA256": "72b70b190c53d7a1fdcc83246cef7a6c0090ce73a3a66e8662087a461e1fa419"
+    },
+    "ev06_impact": {
+      "previousPath": "assets/ev06/ev06_impact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev06/ev06_impact@2x.png",
+      "parentSHA256": "5f1a6762777613497555595f8cca25d00f1b0959b3fe798bf8a90a6af328a4fa"
+    },
+    "ev07_node": {
+      "previousPath": "assets/ev07/ev07_node@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_node@2x.png",
+      "parentSHA256": "6b6a10e684b78dfe6db808ad0907c5c6e11d3d7f8b7b19193020f381ada94a26"
+    },
+    "ev07_crystal": {
+      "previousPath": "assets/ev07/ev07_crystal@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_crystal@2x.png",
+      "parentSHA256": "762810307cf00446b1e5dab0a565bed59d230055342255c7ffa71159082d1ceb"
+    },
+    "ev07_shard": {
+      "previousPath": "assets/ev07/ev07_shard@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_shard@2x.png",
+      "parentSHA256": "fe9391b36a455b75fb8326e7abe2fa73aa9d29eecb29ab0346a7b1f3cf2106c7"
+    },
+    "ev07_launch": {
+      "previousPath": "assets/ev07/ev07_launch@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_launch@2x.png",
+      "parentSHA256": "b0de68a6f406cd1c6a9ee669f1b5bedeeb19d9f0cc48f448115e3fd0de120091"
+    },
+    "ev07_turn": {
+      "previousPath": "assets/ev07/ev07_turn@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_turn@2x.png",
+      "parentSHA256": "32a338193bac8357f1aff800821c789571a45d15495adc5b342e463073343f09"
+    },
+    "ev07_hit": {
+      "previousPath": "assets/ev07/ev07_hit@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev07/ev07_hit@2x.png",
+      "parentSHA256": "117fe789b3a40e8eb2c6065b578448043f7ebe1476072daccacfd0a702ab9b9d"
+    },
+    "ev08_core": {
+      "previousPath": "assets/ev08/ev08_core@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev08/ev08_core@2x.png",
+      "parentSHA256": "64813b1bd595a5ff6e02e0be6c2fb0abccd47a4e4e9147281bff7b466e4b5f4e"
+    },
+    "ev08_focus": {
+      "previousPath": "assets/ev08/ev08_focus@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev08/ev08_focus@2x.png",
+      "parentSHA256": "d8c5145ba667493dc986e2a49e085397869c12e79ae21873dec51c1dc7d883ce"
+    },
+    "ev08_flow": {
+      "previousPath": "assets/ev08/ev08_flow@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev08/ev08_flow@2x.png",
+      "parentSHA256": "f4c13490cf55b907df948db4e163bf1190406dda3b12deda3e855cc183340ff7"
+    },
+    "ev08_seal": {
+      "previousPath": "assets/ev08/ev08_seal@2x.png",
+      "kind": "effect",
+      "activePath": "assets/ev08/ev08_seal@2x.png",
+      "parentSHA256": "e446ffa8f64e1fa8b51d5501fd7d808c4b43d8f2c6abd5b74981b4dd563e9ac3"
+    },
+    "fu01_escort": {
+      "previousPath": "assets/fu01/fu01_escort@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_escort@2x.png",
+      "parentSHA256": "c83a5d921f031f9389f5a9617da61197723d4ff4f0001796dedcdc7be02ceb72"
+    },
+    "fu01_turret": {
+      "previousPath": "assets/fu01/fu01_turret@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_turret@2x.png",
+      "parentSHA256": "9965a59797642a33b2a45d04cbc4a627137d0b686211e8127fffa6e1bc24ac14"
+    },
+    "fu01_bolt": {
+      "previousPath": "assets/fu01/fu01_bolt@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_bolt@2x.png",
+      "parentSHA256": "e87ad86c8f61384243d079a735503edee288fe854de67dcd47d1f9d0b204d2b5"
+    },
+    "fu01_muzzle": {
+      "previousPath": "assets/fu01/fu01_muzzle@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_muzzle@2x.png",
+      "parentSHA256": "35b2dbd5133d6d6700074a48c585fc621a438d254406149462ed764986065daf"
+    },
+    "fu01_contact": {
+      "previousPath": "assets/fu01/fu01_contact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_contact@2x.png",
+      "parentSHA256": "a9adb34a61c2455ef3f887c3ca0ea1240747adb9507a732208920dfe487545c1"
+    },
+    "fu01_relay": {
+      "previousPath": "assets/fu01/fu01_relay@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu01/fu01_relay@2x.png",
+      "parentSHA256": "87029450709ff173324af705f259f71d35fa285d4e6a585db989cdbc072a7cb4"
+    },
+    "fu02_blade": {
+      "previousPath": "assets/fu02/fu02_blade@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu02/fu02_blade@2x.png",
+      "parentSHA256": "6af55b1554b641acd95074fbd0e2a2bedbfc64cecab8b83edf9ab111dd6e64e6"
+    },
+    "fu02_cut": {
+      "previousPath": "assets/fu02/fu02_cut@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu02/fu02_cut@2x.png",
+      "parentSHA256": "517f2307b67d6a46ee601ac6602ca8fbb21d3c75c176c49b9ba34b4d0f48929f"
+    },
+    "fu02_ignition": {
+      "previousPath": "assets/fu02/fu02_ignition@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu02/fu02_ignition@2x.png",
+      "parentSHA256": "9bcf12ec6675ad841e5856ab16d3beafd12cb7cc6cc48353f2fea87ed8c14cc1"
+    },
+    "fu03_ring": {
+      "previousPath": "assets/fu03/fu03_ring@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_ring@2x.png",
+      "parentSHA256": "9b9a30275fd3dd147cf0677c995057cffee76b39d11bc9b20428b37e8856ab1a"
+    },
+    "fu03_iris": {
+      "previousPath": "assets/fu03/fu03_iris@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_iris@2x.png",
+      "parentSHA256": "131117d4fa0cd2718121e6601c8ffce7a622970cac7885f9255bac64f57050df"
+    },
+    "fu03_node": {
+      "previousPath": "assets/fu03/fu03_node@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_node@2x.png",
+      "parentSHA256": "7f14d47b067b4b2d8b88a8a6bc24dad40e00c38f56e3bc5f3b21b03537f538ad"
+    },
+    "fu03_bolt": {
+      "previousPath": "assets/fu03/fu03_bolt@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_bolt@2x.png",
+      "parentSHA256": "bc523a850f4dadf4e5b46ba709c10d8acef80efc6bbf3a926708b89f796c55d6"
+    },
+    "fu03_vane": {
+      "previousPath": "assets/fu03/fu03_vane@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_vane@2x.png",
+      "parentSHA256": "ab6d4936e125b54c74a2313822c60e1ef63c1deb020cf8b240c4cf60154f5563"
+    },
+    "fu03_contact": {
+      "previousPath": "assets/fu03/fu03_contact@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_contact@2x.png",
+      "parentSHA256": "83248f39be8bb36707dca6b7e3fdb6b3dca46f350dc6008e2af76890fdc71feb"
+    },
+    "fu03_nova": {
+      "previousPath": "assets/fu03/fu03_nova@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu03/fu03_nova@2x.png",
+      "parentSHA256": "018418132e470cab1adaa3e95af96a4a2d8a13adf1a76dd272c367f407640063"
+    },
+    "fu04_barrel": {
+      "previousPath": "assets/fu04/fu04_barrel@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu04/fu04_barrel@2x.png",
+      "parentSHA256": "847830ef5f72e3fbe8e3ead49af6fdeb3150dd19b706e53d06c76e7b5597e8ac"
+    },
+    "fu04_emitter": {
+      "previousPath": "assets/fu04/fu04_emitter@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu04/fu04_emitter@2x.png",
+      "parentSHA256": "6507d9d1dea3c683c14d1eb05f5a03458bf9507b1702568bd963b6db2c6dfdfa"
+    },
+    "fu04_spark": {
+      "previousPath": "assets/fu04/fu04_spark@2x.png",
+      "kind": "effect",
+      "activePath": "assets/fu04/fu04_spark@2x.png",
+      "parentSHA256": "1d6cfb3fa5c706e5950dd1c240fbef586b6064b271a83bd14f822a0500d98c10"
+    }
+  }
+}
