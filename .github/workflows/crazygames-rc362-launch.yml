@@ -1,0 +1,75 @@
+name: CrazyGames RC3.6.2 release candidate
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc362-launch/**'
+      - '.github/workflows/crazygames-rc362-launch.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc362-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      RESEARCH: design/star-salvage/v070/crazygames
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc361-finish
+            design/star-salvage/v070/crazygames/quality-rc362-launch
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify ZIP sizes, original members, lossless artwork and fonts
+        run: |
+          python -m pip install 'fonttools==4.60.2' 'brotli==1.1.0' 'pillow==11.3.0'
+          study="$RESEARCH/quality-rc362-launch"
+          (cd "$study/packages" && sha256sum -c SHA256SUMS)
+          python "$study/package.py" "$study/packages/lostship-v070-rc3.6.2.zip" --check --inventory "$study/evidence/package-inventory.json"
+          python "$study/package.py" "$study/packages/lostship-v070-rc3.6.2-sdk.zip" --check --sdk
+          mkdir -p "$RUNNER_TEMP/site/"{parent,final,sdk}
+          unzip -q "$RESEARCH/quality-rc361-finish/packages/lostship-v070-rc3.6.1.zip" -d "$RUNNER_TEMP/site/parent"
+          unzip -q "$study/packages/lostship-v070-rc3.6.2.zip" -d "$RUNNER_TEMP/site/final"
+          unzip -q "$study/packages/lostship-v070-rc3.6.2-sdk.zip" -d "$RUNNER_TEMP/site/sdk"
+          for file in "$RUNNER_TEMP/site/final/src/"*.js; do node --check "$file"; done
+      - name: Check loading, recovery, weapon snapshots and SDK contract
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          study="$RESEARCH/quality-rc362-launch"
+          node "$study/serve.cjs" --port 46620 --root "$RUNNER_TEMP/site" &
+          base=http://127.0.0.1:46620
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$base/final/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$study/loading.cjs" "$base" "$RUNNER_TEMP/qa" quick
+          node "$RESEARCH/quality-rc361-finish/weapons.cjs" "$base/parent/" "$base/final/" "$RUNNER_TEMP/weapons"
+      - name: Check promotional media identity and dimensions
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from PIL import Image
+          listing = Path(os.environ['RESEARCH']) / 'quality-rc362-launch/listing'
+          manifest = json.loads((listing / 'media.json').read_text())
+          assert manifest['build'] == '0.7.0-rc3.6.2'
+          for section in ('covers', 'outputs'):
+              for asset in manifest[section].values():
+                  path = listing / asset['file']
+                  assert hashlib.sha256(path.read_bytes()).hexdigest() == asset['sha256']
+                  if section == 'covers':
+                      with Image.open(path) as cover:
+                          assert list(cover.size) == asset['pixels']
+          PY
