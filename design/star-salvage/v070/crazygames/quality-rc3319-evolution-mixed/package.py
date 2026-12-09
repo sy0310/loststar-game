@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parent / "quality-rc3318-ev08/packages/lostship-v070-rc3.3.18-a.zip"
 GAME_SHA256 = "12488295912c5256040701c69154735db146df1fa02c16d00050773c9f6e887d"
 NAME = "lostship-v070-rc3.3.19-evolution-review.zip"
+REVIEW_SHA256 = "ae35e5e16339e7fbb95cfa9752dc8a6fe7ed633adf0d6c4b8fecfcc1c7b406ed"
+SIGNOFF_SHA256 = "f8c9a87aacd344efd6a9aee20e09309a2d25aa816a45aba5bf2b53864562cc45"
 GROUPS = ("line","guard","boss")
 
 
@@ -46,7 +48,8 @@ def payload():
     assert all(group["crossViewportFrames"]==264 for group in report["groups"].values())
     files = {"game/"+SOURCE.name: source,
              "game/SHA256SUMS":f"{GAME_SHA256}  {SOURCE.name}\n".encode()}
-    for item in ("README.md","capture-mixed.cjs","scenes.json","make_media.py"):
+    files["README.md"] = (ROOT/"archive/README.894127b.md").read_bytes()
+    for item in ("capture-mixed.cjs","scenes.json","make_media.py"):
         files[item] = (ROOT/item).read_bytes()
     for item in sorted(review.rglob("*")):
         if item.is_file():
@@ -54,10 +57,27 @@ def payload():
     return files
 
 
+def verify_signoff():
+    """Check the accepted decision added after the portable kit was frozen."""
+    document = (ROOT/"README.md").read_bytes()
+    heading = "## 主创综合最终签收".encode()
+    _, marker, tail = document.partition(heading)
+    receipt, next_heading, _ = tail.partition(b"\n## ")
+    assert marker and next_heading, "Missing historical decision in README.md"
+    assert digest(marker + receipt + b"\n") == SIGNOFF_SHA256, "Historical final sign-off changed"
+    print("Post-archive sign-off verified separately")
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--verify",action="store_true")
-    verify=parser.parse_args().verify
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", action="store_true")
+    mode.add_argument("--verify-signoff", action="store_true")
+    options = parser.parse_args()
+    if options.verify_signoff:
+        verify_signoff()
+        return
+    verify = options.verify
     expected=payload()
     target=ROOT/"packages"/NAME
     if not verify:
@@ -69,11 +89,16 @@ def main():
                 entry.external_attr=0o100644 << 16
                 compress=ZIP_STORED if key.endswith((".zip",".png",".gif",".mp4")) else ZIP_DEFLATED
                 output.writestr(entry,content,compress_type=compress)
+    archive_hash = digest(target.read_bytes())
+    assert archive_hash == REVIEW_SHA256, f"Frozen review ZIP changed: {archive_hash}"
     with ZipFile(target) as output:
         assert output.testzip() is None
-        assert len(output.namelist()) == len(expected)
-        assert {key:output.read(key) for key in output.namelist()} == expected
-    sums=f"{digest(target.read_bytes())}  {target.name}\n"
+        members = output.namelist()
+        assert len(members) == len(set(members)), "Duplicate ZIP member"
+        assert set(members) == expected.keys(), f"Member set changed: {set(members) ^ expected.keys()}"
+        changed = [key for key in members if output.read(key) != expected[key]]
+        assert not changed, f"Changed ZIP members: {changed}"
+    sums=f"{archive_hash}  {target.name}\n"
     sidecar=target.parent/"SHA256SUMS"
     if verify:
         assert sidecar.read_text()==sums
