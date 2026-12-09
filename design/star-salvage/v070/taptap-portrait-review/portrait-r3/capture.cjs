@@ -53,6 +53,10 @@ async function capture(page, dir, name, sel, result, enforce) {
   if(name==="03-upgrade"&&data.viewport.w===390&&data.viewport.h===844&&data.cards.length===3&&!data.cards.every(c=>c.fullyVisible)) failures.push("390x844 normal upgrade: not all three cards fully visible");
   if(name==="04-pause"&&data.portrait&&data.stats&&data.audio&&data.stats.y>data.audio.y) failures.push("Pause audio still precedes voyage status");
   if(data.portrait&&["04-pause","08-results"].includes(name)&&!data.primary.some(x=>x.bg.includes("gradient")&&x.color==="rgb(23, 33, 48)"&&x.h>=44)) failures.push(name+": primary action lacks R3 highlight");
+  if(data.portrait&&name==="11-pause-audio"){
+    const motion=data.controls.find(x=>x.id==="rc3Motion"),sfx=data.controls.find(x=>x.id==="sfxVolume");
+    if(!motion?.verticallyVisible||!sfx?.verticallyVisible) failures.push("Audio controls not reachable after scrolling");
+  }
   if(data.portrait&&name==="06-archive"&&!data.selected.some(x=>x.shadow!=="none")) failures.push("Active archive tab lacks selection treatment");
   if(data.portrait&&name==="10-starter-picker"){
     const back=data.controls.find(x=>x.id==="closeLaunchBtn");
@@ -114,7 +118,7 @@ async function visit(browser,version,w,h,locale) {
     await snap("02-hud","#hud");
     await click("#pauseBtn"); await snap("04-pause","#pause");
     if(enforce){
-      await page.locator("#musicVolume").scrollIntoViewIfNeeded();
+      await page.locator("#rc3Motion").scrollIntoViewIfNeeded();
       await snap("11-pause-audio","#pause");
       await page.locator("#resumeBtn").scrollIntoViewIfNeeded();
     }

@@ -4,7 +4,7 @@ import argparse, hashlib, json, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 BASE="0.7.0-rc3.6.2-taptap.4-portrait-r2"
-VERSION=BASE.removesuffix("-r2")+"-r3"
+VERSION=BASE.removesuffix("-r2")+"-r3.1"
 CSS="src/taptap-portrait-r3.css"
 PINNED={
  "src/game.js":"0de76e6aa4a306ea4b66293b376bd93d5fe16765e5b7de4b30ae92521c1ab425",
