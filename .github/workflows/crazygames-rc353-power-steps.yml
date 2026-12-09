@@ -1,0 +1,57 @@
+name: CrazyGames RC3.5.3 gameplay candidate checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc353-power-steps/**'
+      - '.github/workflows/crazygames-rc353-power-steps.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc353-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      STUDY: design/star-salvage/v070/crazygames/quality-rc353-power-steps
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc349-finish/packages
+            design/star-salvage/v070/crazygames/quality-rc351-playability
+            design/star-salvage/v070/crazygames/quality-rc353-power-steps
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify immutable assets, candidate ZIPs and paired evidence
+        run: |
+          (cd "$STUDY/packages" && sha256sum -c SHA256SUMS.txt)
+          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/site"
+          for arm in a b c; do
+            python3 "$STUDY/package.py" "$arm" "$STUDY/packages/lostship-rc3.5.3-$arm.zip" --check
+            python3 "$STUDY/package.py" "$arm" "$RUNNER_TEMP/site/$arm" --stage
+            node --check "$RUNNER_TEMP/site/$arm/src/game.js"
+          done
+          for file in "$STUDY"/*.cjs; do node --check "$file"; done
+          for raw in "$STUDY"/evidence/*.ndjson.gz; do
+            gzip -dc "$raw" > "$RUNNER_TEMP/results/$(basename "$raw" .gz)"
+          done
+          python3 "$STUDY/report.py" "$RUNNER_TEMP/results" screen holdout routes legacy cadence
+          git diff --exit-code -- "$STUDY/evidence/"'*.json'
+      - name: Verify weapon progression, legal offers and actual reload in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46535 --root "$RUNNER_TEMP/site" &
+          base=http://127.0.0.1:46535
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$base/a/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$STUDY/check.cjs" "$base/a/,$base/b/,$base/c/" "$RUNNER_TEMP/qa"
