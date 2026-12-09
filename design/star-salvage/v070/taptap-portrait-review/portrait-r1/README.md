@@ -21,3 +21,7 @@
 解压输出 ZIP 后用 `python3 -m http.server 8080 --directory <解压目录>` 运行。旧版本仍可独立审阅，不覆盖固定包。R1 的 CSS 仅在 `orientation: portrait` 且 `body.taptap-mobile` 生效，原 DOM ID、事件、武器图片、Canvas、游戏逻辑、存档不变。标题/主按钮的视觉调整来自首页 .4 的金色+青色体系，不代表主创签收。
 
 **验收状态：** 代码候选，待浏览器实跑、实际截图、iOS/安卓真机和主创签收。不可当作已通过的 TapTap 开发版。参照 [TEST.md](TEST.md)。
+
+## 静态校验结果
+
+[静态验证记录](static-verification.json)：.4 清单 494/494 哈希一致，450 项 assets 原字节保留；内存重建候选 496/496 ZIP CRC 和 495/495 清单 SHA-256 一致。唯一变更为 index.html、round5-manifest.json 和新增竖屏 CSS。候选 ZIP 在上传时连接中断，未归档成品；使用上述 build.py 可重建同内容候选（压缩容器 SHA 可能不同）。**未执行浏览器实跑，未产生 R1 实机截图，未上传 TapTap。**
