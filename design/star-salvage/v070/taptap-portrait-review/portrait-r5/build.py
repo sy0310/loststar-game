@@ -40,7 +40,7 @@ def svg(kind):
  return '<svg class="r5-nav-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">'+ICONS[kind]+'</svg>'
 def main():
  p=argparse.ArgumentParser();p.add_argument("--r41",type=Path);p.add_argument("--locale",choices=["zh-CN","en"],required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
- lang=a.locale;en=lang=="en";version=BASE.replace("r4.1-review","r5.1-review-"+("en" if en else "cn"))
+ lang=a.locale;en=lang=="en";version=BASE.replace("r4.1-review","r5.2-review-"+("en" if en else "cn"))
  with tempfile.TemporaryDirectory() as t:
   r=a.r41 or Path(t)/"r41.zip"
   if not a.r41:subprocess.run([sys.executable,str(HERE.parent/"portrait-r4/build.py"),"--out",str(r)],check=True)

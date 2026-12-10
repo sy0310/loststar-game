@@ -121,6 +121,9 @@ async function visit(browser,version,w,h,locale) {
     await click("#dockBtn"); await snap("05-refit","#dock");
     const dockGeometry=await page.locator("#dock").evaluate(e=>{const r=x=>{const b=x.getBoundingClientRect();return {top:b.top,bottom:b.bottom};};return {body:r(e.querySelector("#r5DockScroll")),footer:r(e.querySelector(".r3-action-row")),scrollHeight:e.querySelector("#r5DockScroll").scrollHeight,clientHeight:e.querySelector("#r5DockScroll").clientHeight};});
     result.dockGeometry=dockGeometry;
+    const dockArt=await page.locator("#dock .rc3-dock-ship img").evaluate(i=>{const b=i.getBoundingClientRect(),p=i.parentElement.getBoundingClientRect();return {loaded:i.complete&&i.naturalWidth>0,fit:getComputedStyle(i).objectFit,contained:b.top>=p.top-1&&b.bottom<=p.bottom+1&&b.left>=p.left-1&&b.right<=p.right+1,image:{w:b.width,h:b.height},figure:{w:p.width,h:p.height}}});
+    result.dockArt=dockArt;
+    assert(dockArt.loaded&&dockArt.contained&&dockArt.fit==="contain","refit ship image clipped");
     assert(dockGeometry.body.bottom<=dockGeometry.footer.top+1,"refit footer overlaps scroll body");
     await page.locator("#chooseLaunchBtn").scrollIntoViewIfNeeded();
     await snap("15-refit-starting-weapon","#dock");

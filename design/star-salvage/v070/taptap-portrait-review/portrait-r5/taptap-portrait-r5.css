@@ -95,3 +95,11 @@ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Paint
   body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item img{width:42px;height:42px}
  }
 }
+
+/* R5.2: the R5.1 image had an intrinsic grid height exceeding the new
+   figure's height. The image element now occupies the entire fixed figure
+   and object-fit:contain letterboxes the approved image without cropping. */
+@media(orientation:portrait){
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship{position:relative;display:block;overflow:hidden;isolation:isolate}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship img[data-r5-hero]{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;margin:0!important}
+}
