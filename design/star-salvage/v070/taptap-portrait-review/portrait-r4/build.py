@@ -4,7 +4,7 @@ import argparse, hashlib, json, subprocess, sys, tempfile, zipfile, re
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 BASE="0.7.0-rc3.6.2-taptap.4-portrait-r3.1"
-VERSION="0.7.0-rc3.6.2-taptap.4-portrait-r4-review"
+VERSION="0.7.0-rc3.6.2-taptap.4-portrait-r4.1-review"
 CSS="src/taptap-portrait-r4.css"
 JS="src/taptap-portrait-r4.js"
 def sha(x):return hashlib.sha256(x).hexdigest()
@@ -26,6 +26,9 @@ def main():
  f=dict(base);h=f["index.html"].decode()
  assert h.count("</head>")==1 and h.count("</body>")==1
  h=h.replace("</head>",'  <link rel="stylesheet" href="./'+CSS+'">\n  </head>',1)
+ needle='<header class="tap-home-heading">'
+ assert h.count(needle)==1
+ h=h.replace(needle,'<div class="r4-home-art" aria-hidden="true"><img src="./assets/a01/hangar@2x.png" alt=""></div>'+needle,1)
  needle='<section class="rc3-pause-actions rc3-pane">'
  assert h.count(needle)==1
  h=h.replace(needle,'<details class="r4-expander" id="r4Settings" open><summary data-i18n-skip><span class="r2-zh" lang="zh-CN">声音与显示</span><span class="r2-en" lang="en">Audio &amp; display</span></summary>'+needle,1)

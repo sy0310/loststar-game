@@ -97,6 +97,11 @@ async function visit(browser,version,w,h,locale) {
     const snap=(name,sel)=>capture(page,dir,name,sel,result,enforce);
     const click=async(sel)=>{await page.locator(sel).first().click({timeout:30000});};
     await snap("01-home","#start");
+    if(enforce){
+      const hero=await page.locator(".r4-home-art img").evaluate(el=>({loaded:el.complete&&el.naturalWidth>0,w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height,src:el.getAttribute("src")}));
+      result.hero=hero;
+      if(!hero.loaded||hero.w<200||hero.h<120||!hero.src.endsWith("/hangar@2x.png")) result.failures.push("Original portrait hero art did not display");
+    }
     await click("#dockBtn"); await snap("05-refit","#dock");
     await click("#chooseLaunchBtn"); await snap("10-starter-picker","#launchPicker");
     await click("#closeLaunchBtn"); await panel(page,"#dock");

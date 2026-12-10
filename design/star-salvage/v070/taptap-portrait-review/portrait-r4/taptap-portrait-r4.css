@@ -117,3 +117,28 @@ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archi
 }
 }
 @media (orientation:landscape){#r4Settings>summary,#r4ResultMore>summary{display:none}#r4Settings,#r4ResultMore{display:contents}.r4-result-links{display:flex;flex-wrap:wrap;gap:8px}}
+
+/* R4.1: use the real image element; the legacy pixel corner ::after
+   has size/position declarations that shrank the previous background. */
+#start .r4-home-art {display:none}
+@media (orientation:portrait) {
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home::after {content:none!important;display:none!important}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home::before {border:0!important;box-shadow:none!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .r4-home-art {
+  position:absolute;inset:18% 0 31%;z-index:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 49%,#385b8544,transparent 62%);
+ }
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .r4-home-art img {
+  position:static!important;inset:auto!important;display:block!important;max-width:none!important;
+  width:min(105%,400px)!important;height:auto!important;max-height:100%!important;
+  object-fit:contain!important;transform:translate(14.7%,-6.6%)!important;
+  margin:0!important;opacity:1!important;filter:none!important;image-rendering:pixelated!important;
+ }
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home :is(.tap-home-heading,.tap-home-console,.language-toggle){position:relative;z-index:1}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home > .language-toggle{position:absolute}
+ @media (max-height:700px) {
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .r4-home-art{inset:18% 0 34%}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .r4-home-art img{width:min(92%,330px)!important}
+ }
+}
