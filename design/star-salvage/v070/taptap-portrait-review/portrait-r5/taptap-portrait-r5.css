@@ -61,3 +61,37 @@ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Paint
  #r5PaintScreen .r5-paint-options button{display:flex;align-items:center}
  #start .r5-nav-icon{display:none}
 }
+
+/* R5.1: observed in R5's real EN/CN captures, not speculative redesign. */
+@media(orientation:portrait){
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;align-content:stretch;gap:7px;padding-bottom:14px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .r5-dock-heading{display:grid;gap:4px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .r5-dock-heading h2{margin:0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock #dockPerkHint{margin:0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock #r5DockScroll{min-height:0;max-height:none;overflow:auto;display:block;touch-action:pan-y;padding:0 1px 4px;scrollbar-width:thin}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-grid{gap:6px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship{height:clamp(82px,15.1vh,150px);min-height:0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship img[data-r5-hero]{max-height:100%;max-width:100%;object-fit:contain}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .dock-base button{min-height:48px;line-height:1.2;padding:5px 4px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .engineering-grid{gap:2px;margin:6px 0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock #engineeringList .engineering-card{min-height:48px;padding:6px 0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .launch-prep{margin:4px 0 0;padding:6px 0 0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .r3-action-row{position:static;bottom:auto;padding:4px 0 0;margin:0;min-height:44px;background:#0a1320}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc3ArchiveTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc3ArchiveTabs button:nth-child(n){grid-column:auto;min-width:0;min-height:44px;line-height:1.2;font-size:11px;overflow-wrap:normal;padding:4px 1px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc3ArchiveTabs button[aria-pressed=true]{outline:0}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item{min-height:86px;padding:6px 3px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item img{width:50px;height:50px}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .cg-result-banner{background-image:var(--r5-hero-url),linear-gradient(115deg,var(--r2-outcome-bg,#243248),#0d1b2d 88%);background-position:right 5px center,center;background-repeat:no-repeat;background-size:auto 94%,auto}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Gate .rc31-breakthrough img[data-r5-hero]{object-fit:contain;image-rendering:auto}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #launchCards .launch-card small{grid-column:1/-1;overflow-wrap:normal;white-space:normal;text-align:right}
+ body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5PaintScreen:not([hidden]){padding-bottom:16px}
+ body.taptap-mobile #app:has(#r5PaintScreen:not([hidden])) #saveBar:not(.error){display:none}
+ @media(max-height:700px){
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock:not([hidden]){padding:12px;gap:5px}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship{height:92px}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .r5-dock-heading{gap:2px}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item{min-height:72px}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item img{width:42px;height:42px}
+ }
+}

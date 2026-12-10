@@ -40,7 +40,7 @@ def svg(kind):
  return '<svg class="r5-nav-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">'+ICONS[kind]+'</svg>'
 def main():
  p=argparse.ArgumentParser();p.add_argument("--r41",type=Path);p.add_argument("--locale",choices=["zh-CN","en"],required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
- lang=a.locale;en=lang=="en";version=BASE.replace("r4.1-review","r5-review-"+("en" if en else "cn"))
+ lang=a.locale;en=lang=="en";version=BASE.replace("r4.1-review","r5.1-review-"+("en" if en else "cn"))
  with tempfile.TemporaryDirectory() as t:
   r=a.r41 or Path(t)/"r41.zip"
   if not a.r41:subprocess.run([sys.executable,str(HERE.parent/"portrait-r4/build.py"),"--out",str(r)],check=True)
@@ -73,6 +73,13 @@ def main():
  conf=json.loads(match.group(1));conf.update(version=version,defaultLocale=lang,fixedLocale=lang,artCount=conf["artCount"]+6)
  h=once(h,match.group(0),"window.SurvivorBuild = "+json.dumps(conf,ensure_ascii=False,separators=(",",":"))+";")
  h=once(h,'<html lang="zh-CN">','<html lang="'+lang+'">') if en else h
+ # R5.1: make refit content a true scroll region, with no sticky cover.
+ h=once(h,'<div class="subtitle">零件换来真实成长</div>','<header class="r5-dock-heading"><div class="subtitle">零件换来真实成长</div>')
+ h=once(h,'<p class="small" id="dockPerkHint"></p>','<p class="small" id="dockPerkHint"></p></header><div id="r5DockScroll" class="rc31-scroll r5-dock-body" tabindex="0" role="region" aria-label="'+tr("整备内容","Refit content")+'">')
+ h=once(h,'<div class="r3-action-row">\n          <button id="r3DockArchive"','</div><div class="r3-action-row">\n          <button id="r3DockArchive"')
+ h=once(h,'<img src="./assets/a01/hangar@2x.png" alt="" width="96" height="96"></header>','<img data-r5-hero src="./assets/r5-ui/hero-violet.webp" alt="" width="96" height="96"></header>')
+ h=once(h,'<span class="r2-en" lang="en">Armaments</span>','<span class="r2-en" lang="en">Arms</span>')
+ h=once(h,'<span class="r2-en" lang="en">Evolutions</span>','<span class="r2-en" lang="en">Evolve</span>')
  # Language locking is actual behavior, not merely hidden controls. No saved or query override.
  loc=f["src/international-i18n.js"].decode()
  loc=once(loc,'let locale = window.SurvivorBuild?.defaultLocale ?? "en";','const fixedLocale = window.SurvivorBuild?.fixedLocale;\n  let locale = fixedLocale || (window.SurvivorBuild?.defaultLocale ?? "en");')

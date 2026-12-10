@@ -119,12 +119,19 @@ async function visit(browser,version,w,h,locale) {
     // blue for a genuine combat rendering test in a separate frame.
     await click("#r5PaintBtn");await click('[data-paint="violet"]');await click("#r5PaintBack");
     await click("#dockBtn"); await snap("05-refit","#dock");
+    const dockGeometry=await page.locator("#dock").evaluate(e=>{const r=x=>{const b=x.getBoundingClientRect();return {top:b.top,bottom:b.bottom};};return {body:r(e.querySelector("#r5DockScroll")),footer:r(e.querySelector(".r3-action-row")),scrollHeight:e.querySelector("#r5DockScroll").scrollHeight,clientHeight:e.querySelector("#r5DockScroll").clientHeight};});
+    result.dockGeometry=dockGeometry;
+    assert(dockGeometry.body.bottom<=dockGeometry.footer.top+1,"refit footer overlaps scroll body");
+    await page.locator("#chooseLaunchBtn").scrollIntoViewIfNeeded();
+    await snap("15-refit-starting-weapon","#dock");
     await click("#chooseLaunchBtn"); await snap("10-starter-picker","#launchPicker");
     await click("#closeLaunchBtn"); await panel(page,"#dock");
     await click("#closeDockBtn"); await panel(page,"#start");
     await click("#rc3HomeArchive"); await panel(page,"#r3Archive");
     await click('#rc3ArchiveTabs button[data-pane="rc3ArchiveArms"]');
     await snap("06-archive","#r3Archive");
+    const tabRows=await page.locator("#rc3ArchiveTabs button").evaluateAll(xs=>[...new Set(xs.map(x=>Math.round(x.getBoundingClientRect().top)))]);
+    assert(tabRows.length===1,"archive categories wrap onto multiple rows");
     await click("#rc3ArchiveArms .rc31-archive-item");
     await panel(page,"#rc31ArchiveDetail");
     await page.locator("#rc31ArchiveDetail").scrollIntoViewIfNeeded();
@@ -155,6 +162,7 @@ async function visit(browser,version,w,h,locale) {
     await click("#leaveBtn");
     // The original UI may prompt for confirmation; do not fabricate results.
     await snap("08-results","#results");
+    assert(await page.locator("#results .cg-result-banner").evaluate(el=>getComputedStyle(el).backgroundImage.includes("hero-blue.webp")),"result uses stale ship artwork");
     result.stats=await page.locator("#results").evaluate(e=>Object.fromEntries(["statTime","statKills","statScrap","statLevel"].map(id=>[id,e.querySelector("#"+id)?.textContent])));
     if(enforce){await page.locator("#r4ResultMore summary").click();await snap("12-results-more","#results");}
     await click("#r5ResultRecords"); await snap("09-records","#r5BoardScreen");

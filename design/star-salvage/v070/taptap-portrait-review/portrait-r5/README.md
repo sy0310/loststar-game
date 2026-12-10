@@ -12,3 +12,6 @@
 
 ## 构建
 安装 Pillow，执行 `python build.py --locale zh-CN --out /tmp/lostship-cn.zip` 与 `python build.py --locale en --out /tmp/lostship-en.zip`。两包从固定 R4.1 构建，不重做游戏。Chrome/WebKit 实际正常新档导航、实际首卡、结算和历史记录、四款涂装页及实际改色绘制/刷新持久性、相反语言请求和 API 锁定、3 个竖屏尺寸与旋转检查均进入 CI。证据从新工作流下载，不能以概念图或 CI 构建通过冒充实机验收。长局 Boss/无尽、实体手机、英文完整翻译逐屏核验另列待验。
+
+## R5.1 visual correction from R5 actual captures
+R5 build [400a7d2](https://github.com/sy0310/loststar-game/commit/400a7d2254c0e69c532153ba2a633fdc8d37845c), [four browser jobs passed](https://github.com/sy0310/loststar-game/actions/runs/48589851125), both fixed languages, three portrait viewports plus landscape scope check, 14 screens per portrait visit. Original asset count 450. Manual image inspection found the English refit footer overlaid the starting weapon button and the five archive tabs still wrapped to three rows; result illustration remained the rejected old hangar asset. R5.1: independent scrolling refit body, one-row archive navigation, actual selected hero art in results and breakthrough screen, full-width starter card price line, remove non-error save stamp overlay on Paint only. Additional geometry/assertions retain old gates. No stats, gameplay, approved weapon art or prior packages changed. R5.1 status depends on its own CI; physical devices and full 15-minute/endless retest remain outstanding.
