@@ -86,6 +86,13 @@ def main():
  loc=once(loc,'if (["zh-CN","en"].includes(choice)) locale = choice;','if (!fixedLocale && ["zh-CN","en"].includes(choice)) locale = choice;')
  loc=once(loc,'function setLocale(value) {','function setLocale(value) {\n    if (fixedLocale) return;')
  loc=once(loc,'for (const id of ["start", "pause"]) {','for (const id of (fixedLocale ? [] : ["start", "pause"])) {')
+ # The archive reads canonical upgrade labels from the core, including in English.
+ # Use the English names already defined for the corresponding in-game cards.
+ loc=once(loc,'    const complete = {','''    const complete = {
+      "输出校准": "Weapon tuning",
+      "矢量推进": "Vector drive",
+      "修复增压": "Repair tuning",
+'''.rstrip())
  f["src/international-i18n.js"]=loc.encode()
  f["index.html"]=h.encode()
  f["src/taptap-portrait-r5.css"]=(HERE/"taptap-portrait-r5.css").read_bytes()

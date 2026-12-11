@@ -32,7 +32,7 @@ async function capture(page, dir, name, sel, result, enforce) {
     });
     const pause=el.querySelector("#pauseBtn"),head=el.querySelector(".rc3-pause-head"),stats=el.querySelector(".rc3-pause-data"),audio=el.querySelector(".rc3-pause-actions");
     const slots=el.querySelectorAll("#loadout .slot").length;
-    return {box,appBox,controls,cards,slots,viewport:{w:innerWidth,h:innerHeight},portrait:matchMedia("(orientation: portrait)").matches,
+    return {box,appBox,controls,cards,slots,text:el.innerText,viewport:{w:innerWidth,h:innerHeight},portrait:matchMedia("(orientation: portrait)").matches,
       pause:pause&&visible(pause)?rect(pause):null,head:head?rect(head):null,stats:stats?rect(stats):null,audio:audio?rect(audio):null,
       primary:[...el.querySelectorAll("#resumeBtn,#retryBtn,#r5Continue")].filter(visible).map(x=>({id:x.id,bg:getComputedStyle(x).backgroundImage,color:getComputedStyle(x).color,...rect(x)})),
       selected:[...el.querySelectorAll("#rc3ArchiveTabs [aria-pressed=true],.rc31-archive-item[aria-pressed=true]")].filter(visible).map(x=>({bg:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow})),
@@ -43,6 +43,7 @@ async function capture(page, dir, name, sel, result, enforce) {
   result.shots[name]=data;
   if(!enforce) return;
   const failures=result.failures;
+  if (data.locale==="en" && /[\u3400-\u9fff]/.test(data.text)) failures.push(name+": Chinese text in the English build");
   const bad=data.controls.filter(x=>x.horizontalClip);
   if(data.portrait&&bad.length) failures.push(name+": horizontally clipped controls "+bad.map(x=>x.id).join(", "));
   if(data.portrait&&(data.box.x<data.appBox.x-2||data.box.right>data.appBox.right+2)) failures.push(name+": panel exceeds app safe bounds");
