@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+shots=$1
+media="$root/review/media"
+python3 "$root/make_media.py" "$@"
+ffmpeg -v error -y -framerate 24 -i "$shots/old/%04d.png" -framerate 24 -i "$shots/revision/%04d.png"   -loop 1 -i "$shots/header.png"   -filter_complex '[0:v]split[o][oc];[1:v]split[n][nc];[o]scale=512:288:flags=neighbor[of];[n]scale=512:288:flags=neighbor[nf];[oc]crop=610:338:335:172,scale=512:284:flags=neighbor[od];[nc]crop=610:338:335:172,scale=512:284:flags=neighbor[nd];[of][nf]hstack[full];[od][nd]hstack[detail];[2:v]fps=24,format=rgb24[title];[title][full][detail]vstack=inputs=3[out]'   -map '[out]' -t 11 -an -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart "$media/ev03.mp4"
+ffmpeg -v error -y -i "$media/ev03.mp4"   -filter_complex 'fps=15,split[i][j];[i]palettegen=max_colors=88:stats_mode=diff[p];[j][p]paletteuse=dither=none:diff_mode=rectangle'   -loop 0 "$media/ev03-full.gif"
+ffmpeg -v error -y -i "$media/ev03.mp4"   -filter_complex 'fps=12,scale=832:-1:flags=neighbor,split[i][j];[i]palettegen=max_colors=72:stats_mode=diff[p];[j][p]paletteuse=dither=none:diff_mode=rectangle'   -loop 0 "$media/ev03.gif"
+ffmpeg -v error -y -framerate 24 -i "$shots/revision/%04d.png" -t 11 -an   -vf 'scale=640:360:flags=neighbor' -c:v libx264 -preset fast -crf 21 -pix_fmt yuv420p -movflags +faststart   "$root/previews/chainstorm.mp4"

@@ -1,0 +1,53 @@
+name: CrazyGames RC3.6.0 global art and difficulty
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc360-global/**'
+      - '.github/workflows/crazygames-rc360-global.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc360-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      RESEARCH: design/star-salvage/v070/crazygames
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc355-coordination/packages
+            design/star-salvage/v070/crazygames/quality-rc360-global
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify frozen archives, protected assets and paired C+ regression
+        run: |
+          study="$RESEARCH/quality-rc360-global"
+          bundle="$study/packages/lostship-v070-rc3.6.0.zip"
+          (cd "$study/packages" && sha256sum -c SHA256SUMS.txt)
+          python3 "$study/package.py" "$bundle" --check
+          python3 "$study/regression.py"
+          for file in "$study"/*.cjs; do node --check "$file"; done
+          mkdir -p "$RUNNER_TEMP/site/current" "$RUNNER_TEMP/site/parent"
+          unzip -q "$bundle" -d "$RUNNER_TEMP/site/current"
+          unzip -q "$RESEARCH/quality-rc355-coordination/packages/lostship-rc3.5.5-c-plus.zip" -d "$RUNNER_TEMP/site/parent"
+          for path in game persistence rc3-ui art-catalog; do node --check "$RUNNER_TEMP/site/current/src/$path.js"; done
+      - name: Verify runtime mappings, three difficulty saves and separate boards
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46602 --root "$RUNNER_TEMP/site" &
+          base=http://127.0.0.1:46602
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$base/current/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$RESEARCH/quality-rc360-global/browser.cjs" "$base/current/" "$base/parent/" "$RUNNER_TEMP/qa"

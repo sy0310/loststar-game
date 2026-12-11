@@ -1,0 +1,449 @@
+{
+  "build": "0.7.0-rc3.3.18-a",
+  "engine": "webkit",
+  "browser": "27.2",
+  "fps": 24,
+  "frames": 264,
+  "groups": {
+    "boss": {
+      "label": "六槽 Boss 二阶段与密集敌群",
+      "time": 712,
+      "gear": [
+        "drone",
+        "arc",
+        "blade",
+        "shield",
+        "prism",
+        "gravity"
+      ],
+      "count": 37,
+      "boss": true,
+      "seed": 2927,
+      "receipts": [
+        {
+          "base": "drone",
+          "passive": "lock",
+          "evolution": "hunterswarm",
+          "name": "猎手蜂群",
+          "image": {
+            "id": "hunterswarm",
+            "url": "/assets/rc32/hunterswarm-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": 1,
+          "source": "boss"
+        },
+        {
+          "base": "arc",
+          "passive": "capacitor",
+          "evolution": "chainstorm",
+          "name": "星链雷网",
+          "image": {
+            "id": "chainstorm",
+            "url": "/assets/rc32/chainstorm-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": null,
+          "source": "level"
+        },
+        {
+          "base": "blade",
+          "passive": "magnet",
+          "evolution": "spiralsaw",
+          "name": "磁旋收割阵",
+          "image": {
+            "id": "spiralsaw",
+            "url": "/assets/rc32/spiralsaw-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": null,
+          "source": "level"
+        },
+        {
+          "base": "shield",
+          "passive": "armor",
+          "evolution": "reactiveaegis",
+          "name": "反应壁垒",
+          "image": {
+            "id": "reactiveaegis",
+            "url": "/assets/rc32/reactiveaegis-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": null,
+          "source": "level"
+        },
+        {
+          "base": "prism",
+          "passive": "refraction",
+          "evolution": "kaleidoscope",
+          "name": "万花星阵",
+          "image": {
+            "id": "kaleidoscope",
+            "url": "/assets/rc32/kaleidoscope-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": null,
+          "source": "level"
+        },
+        {
+          "base": "gravity",
+          "passive": "singularity",
+          "evolution": "collapse",
+          "name": "坍缩星核",
+          "image": {
+            "id": "collapse",
+            "url": "/assets/rc32/collapse-96.png",
+            "size": 96,
+            "rendered": [
+              115.1875,
+              115.1875
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          "reward": null,
+          "source": "level"
+        }
+      ],
+      "initialEnemies": 38,
+      "remainingEnemies": 1,
+      "minimumHull": 103.38384819333335,
+      "firstDamage": {
+        "hunterswarm": 3,
+        "chainstorm": 6,
+        "spiralsaw": 0,
+        "reactiveaegis": 9,
+        "kaleidoscope": 3,
+        "collapse": 11
+      },
+      "shield": {
+        "blocks": 1,
+        "firstBlock": 9,
+        "recharge": 91
+      },
+      "pressure": {
+        "highestHostiles": 31,
+        "firstWell": 11,
+        "bossSecondPhase": 9
+      },
+      "damage": {
+        "spiralsaw": 4027.625,
+        "kaleidoscope": 15371.843042559998,
+        "drone": 6141.855824000006,
+        "droneArc": 974.52714816,
+        "chainstorm": 1981.3388,
+        "reactiveaegis": 1033.56,
+        "collapse": 17091.26953344002,
+        "gravityPrism": 414.53992447999997
+      },
+      "refractions": 100,
+      "crossViewportFrames": 264,
+      "hud": {
+        "desktop": [
+          {
+            "id": "hunterswarm",
+            "url": "/assets/rc32/hunterswarm-16.png",
+            "size": 16,
+            "rendered": [
+              23.34375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "chainstorm",
+            "url": "/assets/rc32/chainstorm-16.png",
+            "size": 16,
+            "rendered": [
+              23.359375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "spiralsaw",
+            "url": "/assets/rc32/spiralsaw-16.png",
+            "size": 16,
+            "rendered": [
+              23.34375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "reactiveaegis",
+            "url": "/assets/rc32/reactiveaegis-16.png",
+            "size": 16,
+            "rendered": [
+              23.359375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "kaleidoscope",
+            "url": "/assets/rc32/kaleidoscope-16.png",
+            "size": 16,
+            "rendered": [
+              23.34375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "collapse",
+            "url": "/assets/rc32/collapse-16.png",
+            "size": 16,
+            "rendered": [
+              23.359375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          }
+        ],
+        "compact": [
+          {
+            "id": "hunterswarm",
+            "url": "/assets/rc32/hunterswarm-16.png",
+            "size": 16,
+            "rendered": [
+              16.984375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "chainstorm",
+            "url": "/assets/rc32/chainstorm-16.png",
+            "size": 16,
+            "rendered": [
+              16.984375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "spiralsaw",
+            "url": "/assets/rc32/spiralsaw-16.png",
+            "size": 16,
+            "rendered": [
+              16.984375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "reactiveaegis",
+            "url": "/assets/rc32/reactiveaegis-16.png",
+            "size": 16,
+            "rendered": [
+              16.984375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "kaleidoscope",
+            "url": "/assets/rc32/kaleidoscope-16.png",
+            "size": 16,
+            "rendered": [
+              16.984375,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "collapse",
+            "url": "/assets/rc32/collapse-16.png",
+            "size": 16,
+            "rendered": [
+              17,
+              17.15625
+            ],
+            "onScreen": true,
+            "pixelated": true
+          }
+        ]
+      },
+      "pause": {
+        "desktop": [
+          {
+            "id": "hunterswarm",
+            "url": "/assets/rc32/hunterswarm-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "chainstorm",
+            "url": "/assets/rc32/chainstorm-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "spiralsaw",
+            "url": "/assets/rc32/spiralsaw-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "reactiveaegis",
+            "url": "/assets/rc32/reactiveaegis-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "kaleidoscope",
+            "url": "/assets/rc32/kaleidoscope-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "collapse",
+            "url": "/assets/rc32/collapse-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          }
+        ],
+        "compact": [
+          {
+            "id": "hunterswarm",
+            "url": "/assets/rc32/hunterswarm-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "chainstorm",
+            "url": "/assets/rc32/chainstorm-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "spiralsaw",
+            "url": "/assets/rc32/spiralsaw-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "reactiveaegis",
+            "url": "/assets/rc32/reactiveaegis-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "kaleidoscope",
+            "url": "/assets/rc32/kaleidoscope-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          },
+          {
+            "id": "collapse",
+            "url": "/assets/rc32/collapse-32.png",
+            "size": 32,
+            "rendered": [
+              32,
+              32
+            ],
+            "onScreen": true,
+            "pixelated": true
+          }
+        ]
+      }
+    }
+  }
+}

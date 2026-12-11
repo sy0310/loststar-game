@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV03 星链雷网复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.8</p>
+    <h1>EV03 星链雷网</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46192/">试玩返修版</a>
+      <a href="http://127.0.0.1:46195/">试玩 RC3.3.7 B</a>
+      <a href="../packages/lostship-v070-rc3.3.8.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="EV03 实机复审">
+    <p>沿用 B 双舱电容。对照放电后的无目标间隔、主舰已经转向时的电极朝向，以及下一次真实换目标时的转向。已签收图标保持原样。</p>
+    <p class="actions"><a href="media/old-card.png">旧版真实选卡</a><a href="media/a-card.png">返修版真实选卡</a></p>
+    <p class="weapon-evidence"><a href="media/ev03.png"><img src="media/ev03.png" alt="EV03 放电、无目标保持朝向及真实换目标实机静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/ev03.mp4"><img id="attack-gif" src="media/ev03.gif" alt="星链雷网返修前后的十一秒原速实机对照"></a></p>
+    <p class="actions"><a href="media/ev03-full.gif">完整 GIF</a><a href="media/ev03.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">评级 A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV03 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+name: TapTap portrait R5 fixed-language runtime
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/taptap-portrait-review/portrait-r5/**'
+      - '.github/workflows/taptap-portrait-r5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portrait-r5-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        mode: [cn, en]
+    env:
+      STUDY: design/star-salvage/v070/taptap-portrait-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/taptap-portrait-review
+            design/star-salvage/v070/crazygames/quality-rc362-launch/packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build protected fixed language review packages
+        run: |
+          python -m pip install Pillow==11.3.0
+          mkdir -p "$RUNNER_TEMP/site"/{cn,en} "$RUNNER_TEMP/evidence"
+          python "$STUDY/portrait-r4/build.py" --out "$RUNNER_TEMP/r41.zip"
+          for v in cn en; do
+            lang=zh-CN; if [ "$v" = en ]; then lang=en; fi
+            python "$STUDY/portrait-r5/build.py" --r41 "$RUNNER_TEMP/r41.zip" --locale "$lang" --out "$RUNNER_TEMP/$v.zip"
+            unzip -q "$RUNNER_TEMP/$v.zip" -d "$RUNNER_TEMP/site/$v"
+            cp "$RUNNER_TEMP/$v.zip" "$RUNNER_TEMP/$v.json" "$RUNNER_TEMP/evidence/"
+          done
+          node --check "$STUDY/portrait-r5/capture.cjs"
+      - name: Install fonts and browsers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          if [ "${{ matrix.engine }}" = webkit ]; then
+            "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit
+          else
+            command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          fi
+      - name: Real UI navigation, palette and locale lock
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          python -m http.server 46621 --directory "$RUNNER_TEMP/site" >"$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:46621/cn/ -o /dev/null && break; sleep 1; done
+          node "$STUDY/portrait-r5/capture.cjs" http://127.0.0.1:46621 "$RUNNER_TEMP/evidence" "${{ matrix.engine }}" "${{ matrix.mode }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portrait-r5-${{ matrix.engine }}-${{ matrix.mode }}
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
+          retention-days: 14

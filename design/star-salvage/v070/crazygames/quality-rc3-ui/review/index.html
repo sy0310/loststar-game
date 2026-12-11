@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · RC3 像素界面与武装探索审核</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <h1>失物号 <small>RC3 审核</small></h1>
+    <nav aria-label="试玩包">
+      <a class="primary" href="http://127.0.0.1:45954/">RC3 综合试玩</a>
+      <a href="http://127.0.0.1:45951/">机械像素 A</a>
+      <a href="http://127.0.0.1:45952/">能源科技 B</a>
+      <a href="http://127.0.0.1:45953/">探索规则对照</a>
+      <a href="http://127.0.0.1:45915/">固定 RC2 对照</a>
+    </nav>
+    <p>点击任一实机图放大。在各模块记录 A/B/C/D 审核意见，结果保存在本机，可导出回传。</p>
+    <p><a href="../README.md">交付索引</a> · <a href="../packages/index.json">固定包与 SHA-256</a> · <a href="../evidence/acceptance.md">自评与验收记录</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="shots">
+    <h2 id="shots">实际游戏画面对照</h2>
+    <div id="modules"></div>
+  </section>
+  <section aria-labelledby="movies">
+    <h2 id="movies">动态操作</h2>
+    <div id="films" class="views"></div>
+  </section>
+  <section aria-labelledby="assets">
+    <h2 id="assets">原始像素素材</h2>
+    <label>类别 <select id="group"></select></label>
+    <div id="gallery"></div>
+    <h3>两套边框组件</h3>
+    <div id="parts"></div>
+  </section>
+</main>
+<footer class="wrap"><button id="export" type="button">导出审核意见</button> <a href="https://github.com/sy0310/loststar-game/pull/6">Draft PR #6</a></footer>
+<dialog id="detail"><form method="dialog"><button aria-label="关闭放大图">关闭</button></form><figure><img id="zoom" alt=""><figcaption id="zoom-label"></figcaption></figure></dialog>
+</body></html>

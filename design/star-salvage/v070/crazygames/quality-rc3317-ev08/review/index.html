@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV08 坍缩星核</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.17</p>
+    <h1>EV08 坍缩星核</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46282/">试玩 A</a><a href="http://127.0.0.1:46284/">试玩 B</a>
+      <a href="http://127.0.0.1:46285/">试玩原版</a>
+      <a href="../packages/lostship-v070-rc3.3.17-a.zip">固定包 A</a>
+      <a href="../packages/lostship-v070-rc3.3.17-b.zip">固定包 B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="EV08 实机审核">
+    <h2>A 三爪压核 / B 对合重阱</h2>
+    <p>A 用三组铜压爪和三段主压力面。B 用两片对向闸门和错位压力面。刻线显示实际吸附边界，亮纹向真实星核内收。</p>
+    <p class="weapon-evidence"><a href="media/ev08-icons.png"><img src="media/ev08-icons.png" alt="签收 W08、原 EV08 和两个新候选的 UI 图标"></a></p>
+    <p class="actions"><a href="../art/a/collapse-128.png">A 透明原图</a><a href="../art/b/collapse-128.png">B 透明原图</a><a href="media/a-card.png">A 实际选卡</a><a href="media/b-card.png">B 实际选卡</a><a href="media/a-viewport.png">A 完整 HUD</a><a href="media/b-viewport.png">B 完整 HUD</a></p>
+    <p class="weapon-evidence"><a href="media/ev08.png"><img src="media/ev08.png" alt="定位、向心收束和终段坍缩的真实静帧对照"></a></p>
+    <p class="weapon-evidence"><a href="media/ev08-full.gif"><img id="attack-gif" src="media/ev08.gif" alt="原版、A、B 十一秒连续技能实机"></a></p>
+    <p class="actions"><a href="media/ev08-full.gif">全尺寸 GIF</a><a href="media/ev08.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <label>选择方案<select name="choice" required><option value="">请选择</option><option value="A">A 三爪压核</option><option value="B">B 对合重阱</option></select></label>
+      <div class="scores">
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>吸附与坍缩动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV08 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="../README.md">交付与验证报告</a><a href="tests/ev08-film-chrome.json">11 秒实机事件</a><a href="tests/fresh-routes.json">普通新档成长</a><a href="tests/ev08-growth-chrome.json">成长实测</a></p>
+  </section>
+</main>
+</body>
+</html>

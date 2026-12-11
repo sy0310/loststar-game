@@ -1,0 +1,76 @@
+name: CrazyGames RC3.4.8 signed asset and runtime checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc348-global/**'
+      - 'design/star-salvage/v070/crazygames/quality-rc346-fu04/packages/**'
+      - '.github/workflows/crazygames-rc348-global.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc348-global/**'
+      - 'design/star-salvage/v070/crazygames/quality-rc346-fu04/packages/**'
+      - '.github/workflows/crazygames-rc348-global.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc346-fu04/packages
+            design/star-salvage/v070/crazygames/quality-rc348-global
+            design/star-salvage/v070/crazygames/quality-rc347-fusion-mixed
+            prototypes/salvage-survivor-demo/serve.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check signed input, change allowlist and reproducible game ZIP
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc348-global
+          archive="$root/packages/lostship-v070-rc3.4.8.zip"
+          (cd "$root/packages" && sha256sum -c SHA256SUMS.txt)
+          python3 "$root/package.py" --check "$archive"
+          python3 "$root/registry.py" --archive "$archive"
+          python3 "$root/package.py" "$RUNNER_TEMP/replica.zip"
+          cmp "$archive" "$RUNNER_TEMP/replica.zip"
+          for script in "$root"/*.cjs "$root"/*.js "$root"/review/*.js; do node --check "$script"; done
+      - name: Decode actual game art and fusion previews in Chrome
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc348-global
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          fi
+          google-chrome --version
+          unzip -q "$root/packages/lostship-v070-rc3.4.8.zip" -d "$RUNNER_TEMP/game"
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46384 --root "$RUNNER_TEMP/game" &
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:46384/ -o /dev/null && break; sleep 1; done
+          node "$root/smoke.cjs" http://127.0.0.1:46384/ "$RUNNER_TEMP/smoke.json"
+          cat "$RUNNER_TEMP/smoke.json"
+          RC348_SIZES='[[1280,720]]' RC348_SCENES=orbit,singularity node "$root/capture.cjs" http://127.0.0.1:46384/ "$RUNNER_TEMP/runtime" audit
+          node - "$root" "$RUNNER_TEMP/runtime/mixed-audit-chrome.json" <<'JS'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const [root,report]=process.argv.slice(2);
+          const catalog=JSON.parse(fs.readFileSync(root+'/art/catalog.json'));
+          const {groups}=JSON.parse(fs.readFileSync(report));
+          for(const scene of ['orbit','singularity']){
+            const draw=groups[scene][0].draw;
+            assert(draw.labels.peak<=13);
+            assert(draw.labels.combined>0);
+            for(const id of Object.keys(catalog)){
+              const sample=draw.atlas[id];
+              assert(sample.calls>0&&sample.rotated>0);
+              assert.equal(sample.sample.source,catalog[id].src.slice(1));
+              assert.equal(sample.sample.smoothing,false);
+              assert.equal(sample.sample.alpha,1);
+              assert.equal(sample.sample.pixels,catalog[id].sha256);
+            }
+          }
+          JS

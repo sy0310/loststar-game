@@ -1,0 +1,33 @@
+name: CrazyGames RC3.2.2 combat polish
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc322-combat-polish/**'
+      - '.github/workflows/crazygames-rc322-combat.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc322-combat-polish/**'
+      - '.github/workflows/crazygames-rc322-combat.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify fixed package, unchanged gameplay and approved effects
+        run: |
+          root=design/star-salvage/v070/crazygames
+          old="$root/quality-rc321-combat-weapons"
+          current="$root/quality-rc322-combat-polish"
+          python3 "$current/package.py" --verify
+          scratch=$(mktemp -d)
+          unzip -q "$old/packages/lostship-v070-rc3.2.1-bba.zip" -d "$scratch/old"
+          unzip -q "$current/packages/lostship-v070-rc3.2.2-bba.zip" -d "$scratch/new"
+          node "$current/locked-visuals.cjs" "$scratch/old" "$scratch/new"
+          node --check "$scratch/new/src/rc3-ui.js"
+          node --check "$current/review-browser.cjs"

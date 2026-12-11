@@ -21,6 +21,9 @@ const types = {
   ".mp3": "audio/mpeg",
   ".json": "application/json",
   ".wav": "audio/wav",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".zip": "application/zip",
 };
 const server = http.createServer((request, response) => {
   if (!["GET", "HEAD"].includes(request.method)) {

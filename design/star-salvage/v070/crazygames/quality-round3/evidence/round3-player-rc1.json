@@ -1,0 +1,220 @@
+{
+  "scope": "Production code, actual browser with normal new games; one genuinely earned IndexedDB wallet copied to six independent contexts.",
+  "browser": "158.0.8127.36",
+  "starters": [
+    {
+      "weapon": "arc",
+      "status": "PASS",
+      "value": {
+        "weapon": "arc",
+        "before": {
+          "credits": 279,
+          "best": 518,
+          "runs": 1,
+          "hull": 0,
+          "gun": 0
+        },
+        "booked": {
+          "credits": 79,
+          "best": 518,
+          "runs": 1,
+          "hull": 0,
+          "gun": 0,
+          "launchPlan": {
+            "weapon": "arc",
+            "paid": 200
+          }
+        },
+        "started": {
+          "profile": {
+            "credits": 79,
+            "best": 518,
+            "runs": 1,
+            "hull": 0,
+            "gun": 0
+          },
+          "launch": "arc",
+          "active": {
+            "arc": 1
+          }
+        },
+        "first": {
+          "time": 5.378100000023848,
+          "damage": 114,
+          "cards": [
+            "arc",
+            "magnet",
+            "singularity"
+          ]
+        },
+        "beforeRetry": {
+          "credits": 85,
+          "best": 518,
+          "runs": 2,
+          "hull": 0,
+          "gun": 0
+        },
+        "retry": {
+          "launch": "cannon",
+          "profile": {
+            "credits": 85,
+            "best": 518,
+            "runs": 2,
+            "hull": 0,
+            "gun": 0
+          }
+        }
+      }
+    },
+    {
+      "weapon": "missile",
+      "status": "PASS",
+      "value": {
+        "weapon": "missile",
+        "before": {
+          "credits": 279,
+          "best": 518,
+          "runs": 1,
+          "hull": 0,
+          "gun": 0
+        },
+        "booked": {
+          "credits": 79,
+          "best": 518,
+          "runs": 1,
+          "hull": 0,
+          "gun": 0,
+          "launchPlan": {
+            "weapon": "missile",
+            "paid": 200
+          }
+        },
+        "started": {
+          "profile": {
+            "credits": 79,
+            "best": 518,
+            "runs": 1,
+            "hull": 0,
+            "gun": 0
+          },
+          "launch": "missile",
+          "active": {
+            "missile": 1
+          }
+        },
+        "first": {
+          "time": 3.9980000000119205,
+          "damage": 114,
+          "cards": [
+            "missile",
+            "prism",
+            "lock"
+          ]
+        },
+        "beforeRetry": {
+          "credits": 82,
+          "best": 518,
+          "runs": 2,
+          "hull": 0,
+          "gun": 0
+        },
+        "retry": {
+          "launch": "cannon",
+          "profile": {
+            "credits": 82,
+            "best": 518,
+            "runs": 2,
+            "hull": 0,
+            "gun": 0
+          }
+        }
+      }
+    },
+    {
+      "weapon": "drone",
+      "status": "FAIL",
+      "error": "TimeoutError: page.waitForFunction: Timeout 120000ms exceeded."
+    },
+    {
+      "weapon": "blade",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45852/\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+      "weapon": "gravity",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45852/\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+      "weapon": "prism",
+      "status": "FAIL",
+      "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45852/\", waiting until \"load\"\u001b[22m\n"
+    }
+  ],
+  "migration": {
+    "status": "PASS",
+    "value": {
+      "oldRules": {
+        "version": "0.6.11",
+        "runSeconds": 900,
+        "activeSlots": 6,
+        "passiveSlots": 6,
+        "combatVersion": 8,
+        "repairScalingVersion": 1,
+        "onboardingVersion": 1,
+        "progressionVersion": 2,
+        "round2Growth": "P3"
+      },
+      "continuedRules": {
+        "version": "0.6.11",
+        "runSeconds": 900,
+        "activeSlots": 6,
+        "passiveSlots": 6,
+        "combatVersion": 8,
+        "repairScalingVersion": 1,
+        "onboardingVersion": 1,
+        "progressionVersion": 2,
+        "round2Growth": "P3"
+      },
+      "cards": [
+        "singularity",
+        "gravity",
+        "armor"
+      ]
+    }
+  },
+  "wallet": {
+    "runs": [
+      {
+        "state": {
+          "mode": "play",
+          "credits": 275,
+          "time": 97.52989999984221,
+          "kills": 517,
+          "level": 12,
+          "hp": 100
+        },
+        "profile": {
+          "credits": 279,
+          "best": 518,
+          "runs": 1,
+          "hull": 0,
+          "gun": 0
+        }
+      }
+    ],
+    "profile": {
+      "credits": 279,
+      "best": 518,
+      "runs": 1,
+      "hull": 0,
+      "gun": 0
+    }
+  },
+  "naturalArchive": {
+    "status": "FAIL",
+    "error": "Error: Normal pilot timeout"
+  },
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n"
+}

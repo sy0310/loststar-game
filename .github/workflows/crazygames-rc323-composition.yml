@@ -1,0 +1,34 @@
+name: CrazyGames RC3.2.3 combat composition
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc323-combat-composition/**'
+      - '.github/workflows/crazygames-rc323-composition.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc323-combat-composition/**'
+      - '.github/workflows/crazygames-rc323-composition.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify frozen candidate and approved combat primitives
+        run: |
+          root=design/star-salvage/v070/crazygames
+          old="$root/quality-rc322-combat-polish"
+          current="$root/quality-rc323-combat-composition"
+          python3 "$current/package.py" --verify
+          scratch=$(mktemp -d)
+          unzip -q "$old/packages/lostship-v070-rc3.2.2-bba.zip" -d "$scratch/old"
+          unzip -q "$current/packages/lostship-v070-rc3.2.3-bba.zip" -d "$scratch/new"
+          node "$current/verify-layers.cjs" "$scratch/old" "$scratch/new"
+          node --check "$scratch/new/src/game.js"
+          node --check "$scratch/new/src/rc321-visuals.js"
+          node --check "$current/paired-motion.cjs"

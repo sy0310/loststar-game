@@ -1,0 +1,99 @@
+{
+  "scope": "Production HTTP, Google Chrome and IndexedDB. Boundary clock and pressure fixtures are isolated from the normal first-minute run.",
+  "cases": [
+    {
+      "case": "ordinary new save and first card with an empty local board",
+      "time": 4.087200000035759,
+      "kills": 7
+    },
+    {
+      "case": "gate fits the five requested viewports",
+      "layouts": [
+        {
+          "width": 821,
+          "height": 462,
+          "gate": {
+            "x": 70.5,
+            "y": 43.15625,
+            "width": 680,
+            "height": 375.6875
+          }
+        },
+        {
+          "width": 907,
+          "height": 510,
+          "gate": {
+            "x": 113.5,
+            "y": 67.15625,
+            "width": 680,
+            "height": 375.6875
+          }
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "gate": {
+            "x": 300,
+            "y": 160.15625,
+            "width": 680,
+            "height": 399.6875
+          }
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "gate": {
+            "x": 620,
+            "y": 340.15625,
+            "width": 680,
+            "height": 399.6875
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "gate": {
+            "x": 12,
+            "y": 195.15625,
+            "width": 366,
+            "height": 453.6875
+          }
+        }
+      ]
+    },
+    {
+      "case": "standard record remains in its original group, changed endless rules have their own record",
+      "rules": {
+        "standard": "r5.1/L7C2/E3/EG2R",
+        "endless": "r5.2/L7C2/E3/EG2R"
+      }
+    },
+    {
+      "case": "persisted 899.99 choice, 900 gate, continuation and post-20-minute return",
+      "laps": 1,
+      "sameRun": true,
+      "credits": 27,
+      "threat": 2
+    },
+    {
+      "case": "lethal hit on the terminal tick takes precedence",
+      "second": 900
+    },
+    {
+      "case": "safe return settles exactly once",
+      "credits": 38
+    },
+    {
+      "case": "Chinese board with over-hour display and eight-digit kills at all viewports",
+      "time": "1:01:01",
+      "kills": 98765432
+    },
+    {
+      "case": "mobile hint, endless card and death settle once through a reload",
+      "credited": 31
+    }
+  ],
+  "browser": "Google Chrome",
+  "version": "158.0.8127.36",
+  "status": "PASS"
+}

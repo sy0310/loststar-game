@@ -1,0 +1,65 @@
+name: TapTap portrait runtime review
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/taptap-portrait-review/portrait-r2/**'
+      - '.github/workflows/taptap-portrait-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: taptap-portrait-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        mode: [main, matrix]
+    env:
+      STUDY: design/star-salvage/v070/taptap-portrait-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/taptap-portrait-review
+            design/star-salvage/v070/crazygames/quality-rc362-launch/packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build actual content-verified game packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"/{base,r1,r2} "$RUNNER_TEMP/evidence"
+          python "$STUDY/portrait-r1/build.py" --out "$RUNNER_TEMP/r1.zip"
+          python "$STUDY/portrait-r2/build.py" --baseline-out "$RUNNER_TEMP/base.zip" --out "$RUNNER_TEMP/r2.zip"
+          for v in base r1 r2; do
+            unzip -q "$RUNNER_TEMP/$v.zip" -d "$RUNNER_TEMP/site/$v"
+          done
+          cp "$RUNNER_TEMP/r2.zip" "$RUNNER_TEMP/r2.json" "$RUNNER_TEMP/evidence/"
+          node --check "$STUDY/portrait-r2/capture.cjs"
+      - name: Install browser and capture actual navigation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          if [ "${{ matrix.engine }}" = webkit ]; then
+            "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps webkit
+          else
+            command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          fi
+          python -m http.server 46621 --directory "$RUNNER_TEMP/site" >"$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:46621/r2/ -o /dev/null && break; sleep 1; done
+          node "$STUDY/portrait-r2/capture.cjs" http://127.0.0.1:46621 "$RUNNER_TEMP/evidence" "${{ matrix.engine }}" "${{ matrix.mode }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portrait-${{ matrix.engine }}-${{ matrix.mode }}
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
+          retention-days: 14

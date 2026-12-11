@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "check": "Old rule saved and standard model unchanged after visual draws",
+      "seed": 3228080875,
+      "time": 13.983333333333608
+    },
+    {
+      "check": "Real optional slot, rank validation and near-recipe protection",
+      "offered": [
+        "r5Tune-ionbastion"
+      ]
+    },
+    {
+      "check": "90/120-minute chase and pressure calculation",
+      "phases": [
+        {
+          "tested": {
+            "time": 5400,
+            "clock": 3600,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": true
+          },
+          "control": {
+            "time": 5400,
+            "clock": 5400,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": true
+          }
+        },
+        {
+          "tested": {
+            "time": 5470,
+            "clock": 3600,
+            "pressure": 1.542608695652174,
+            "tier": 12,
+            "surge": false
+          },
+          "control": {
+            "time": 5470,
+            "clock": 5470,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": false
+          }
+        },
+        {
+          "tested": {
+            "time": 7200,
+            "clock": 3600,
+            "pressure": 1.542608695652174,
+            "tier": 12,
+            "surge": false
+          },
+          "control": {
+            "time": 7200,
+            "clock": 7200,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": false
+          }
+        },
+        {
+          "tested": {
+            "time": 7290,
+            "clock": 3600,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": true
+          },
+          "control": {
+            "time": 7290,
+            "clock": 7290,
+            "pressure": 1.65,
+            "tier": 12,
+            "surge": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "default": "standard",
+  "modes": {
+    "easy": {
+      "parent": "c",
+      "coordination": 1,
+      "combat": {"earlyDamage": 0.69, "middleDamage": 0.74, "lateDamage": 0.84, "xp": 0.84, "supportAt": 68, "bridgeAt": 142},
+      "wallet": false,
+      "label": ["简单", "Easy"],
+      "description": ["承受伤害较低，构筑稍快。图鉴通用，本局零件不汇入整备。", "Take less damage and build faster. Discoveries carry over; parts stay in this run."]
+    },
+    "standard": {
+      "parent": "c",
+      "coordination": 1,
+      "combat": {},
+      "wallet": true,
+      "label": ["标准", "Standard"],
+      "description": ["推荐。延续已签收的拾荒狂潮 C+，零件可用于整备。", "Recommended. The approved C+ waves and growth. Earn parts for refits."]
+    },
+    "hard": {
+      "parent": "b",
+      "combat": {},
+      "wallet": true,
+      "label": ["困难", "Hard"],
+      "description": ["参考 B，敌方更耐打，后段失血代价更高。零件可用于整备。", "The B ruleset. Tougher enemies and less room for mistakes. Earn parts for refits."]
+    }
+  }
+}

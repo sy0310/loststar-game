@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · 六槽混装实战审核</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.13 A</p>
+    <h1>九件基础武器 · 六槽混装实战审核</h1>
+    <nav aria-label="运行与交付">
+      <a href="http://127.0.0.1:46114/">试玩定稿版</a>
+      <a href="https://github.com/sy0310/loststar-game/blob/c5e3b3b1c7679f6011c54c2a651d56c53f29ce5b/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">定稿 ZIP</a>
+      <a href="../README.md">采集条件与验证记录</a>
+    </nav>
+  </header>
+  <section aria-label="两组实战证据">
+    <p>两组各六件。录像来自定稿包的隔离 QA，初始同为 38 敌。可全屏查看 1280×720 原画面。请观察舰体、敌机与攻击方向在多种特效叠加下是否仍容易辨认。</p>
+    <div class="groups">
+      <article aria-labelledby="group-1">
+        <h2 id="group-1">第一组</h2>
+        <p>主炮、无人机、电弧、棱镜、引力锚、维修舱</p>
+        <video controls muted playsinline preload="metadata" width="1280" height="720"
+               poster="media/group-1-1280.png" src="media/group-1.mp4" aria-label="第一组 12 秒完整实战"></video>
+        <p class="actions"><a href="media/group-1-1280.png">完整静帧</a><a href="media/group-1-821.png">821×462 静帧</a><a href="media/group-1.mp4">原比例录像</a></p>
+      </article>
+      <article aria-labelledby="group-2">
+        <h2 id="group-2">第二组</h2>
+        <p>导弹、旋刃、护盾、棱镜、引力锚、维修舱</p>
+        <video controls muted playsinline preload="metadata" width="1280" height="720"
+               poster="media/group-2-1280.png" src="media/group-2.mp4" aria-label="第二组 12 秒完整实战"></video>
+        <p class="actions"><a href="media/group-2-1280.png">完整静帧</a><a href="media/group-2-821.png">821×462 静帧</a><a href="media/group-2.mp4">原比例录像</a></p>
+      </article>
+    </div>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重做有问题的部分 · D 调整整体方案</p>
+      <label>综合美术评级<select name="grade" required>
+        <option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option>
+      </select></label>
+      <label>修改意见（可选）<textarea name="notes" rows="3" placeholder="可以注明组别、时间和影响识别的特效。"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存综合审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

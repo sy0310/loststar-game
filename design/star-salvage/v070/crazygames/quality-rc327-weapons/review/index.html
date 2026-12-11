@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · 第三批武器审核</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.7</p>
+    <h1>第三批武器逐件审核</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46044/">试玩 A</a><a href="http://127.0.0.1:46046/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.2.7-a.zip">ZIP A</a><a href="../packages/lostship-v070-rc3.2.7-b.zip">ZIP B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <p id="notice" role="status"></p>
+  <div id="item"></div>
+  <template id="weapon">
+    <section aria-labelledby="item-name">
+      <p class="eyebrow" data-step></p>
+      <h2 id="item-name" tabindex="-1"></h2>
+      <p data-observe></p>
+      <div class="art" data-art></div>
+      <p class="weapon-evidence"><a data-static-link><img data-static alt="同条件实机静帧"></a></p>
+      <p class="weapon-evidence"><a data-film><img data-gif alt="旧版、候选 A、候选 B 的实机动作"></a></p>
+      <p><a data-full-film>8 秒连续实机录像</a></p>
+      <form>
+        <p class="rubric">造型 A/B 用于择优。评级 A 可签收，B 需局部精修，C 需重做，D 需换方向。</p>
+        <div class="scores">
+          <label>方案选择 <select name="choice" required><option value="">请选择</option><option>A</option><option>B</option></select></label>
+          <label>UI 图标 <select name="ui" required data-grade></select></label>
+          <label>实战造型 <select name="shape" required data-grade></select></label>
+          <label><span data-motion-label></span> <select name="motion" required data-grade></select></label>
+        </div>
+        <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+        <div class="actions">
+          <button type="submit">提交本件</button><button type="button" data-previous hidden>返回上一件</button>
+          <button type="button" data-export hidden>导出已保存的意见</button>
+        </div>
+      </form>
+    </section>
+  </template>
+  <template id="complete">
+    <section>
+      <h2 tabindex="-1">三件审核已保存</h2>
+      <ul data-summary></ul>
+      <div class="actions">
+        <button type="button" data-export>导出审核记录</button><button type="button" data-previous>返回上一件</button>
+      </div>
+    </section>
+  </template>
+</main>
+</body>
+</html>

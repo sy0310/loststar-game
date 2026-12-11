@@ -1,0 +1,37 @@
+name: CrazyGames RC3.3.10 EV04 review
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3310-ev04/**'
+      - '.github/workflows/crazygames-rc3310-ev04.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3310-ev04/**'
+      - '.github/workflows/crazygames-rc3310-ev04.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc339-ev04/packages
+            design/star-salvage/v070/crazygames/quality-rc3310-ev04
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify fixed ZIP and byte-identical game rules
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc3310-ev04
+          python3 "$root/package.py" --verify
+          scratch=$(mktemp -d)
+          unzip -q "$root/packages/lostship-v070-rc3.3.10.zip" -d "$scratch"
+          node --check "$scratch/src/game.js"
+          node --check "$scratch/src/ev04-visuals.js"
+          node --check "$root/review/review.js"
+          node --check "$root/test-review.cjs"
+          node --check "$root/test-growth.cjs"
+          node --check "$root/test-route.cjs"

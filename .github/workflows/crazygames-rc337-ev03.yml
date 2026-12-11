@@ -1,0 +1,38 @@
+name: CrazyGames RC3.3.7 EV03 review
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc337-ev03/**'
+      - '.github/workflows/crazygames-rc337-ev03.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc337-ev03/**'
+      - '.github/workflows/crazygames-rc337-ev03.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc336-ev02/packages
+            design/star-salvage/v070/crazygames/quality-rc337-ev03
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify both EV03 packages and signed files
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc337-ev03
+          python3 "$root/package.py" --verify
+          scratch=$(mktemp -d)
+          for variant in a b; do
+            unzip -q "$root/packages/lostship-v070-rc3.3.7-$variant.zip" -d "$scratch/$variant"
+            node --check "$scratch/$variant/src/game.js"
+            node --check "$scratch/$variant/src/ev03-visuals.js"
+          done
+          node --check "$root/review/review.js"
+          node --check "$root/test-review.cjs"
+          node --check "$root/test-ev03.cjs"

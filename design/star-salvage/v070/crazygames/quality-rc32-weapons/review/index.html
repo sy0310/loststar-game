@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.2 武器图标审核</title>
+<link rel="stylesheet" href="review.css">
+<main>
+  <header class="hero">
+    <p class="identity">LOSTSHIP / RC3.2 · FIRST BATCH</p>
+    <h1>三件主武器美术基准</h1>
+    <p>分别检查透明原图、实际像素尺寸和固定包里的同状态界面。主创签收首批后开始 W04–W09。</p>
+    <nav class="links" aria-label="试玩和资料">
+      <a href="http://127.0.0.1:45974/">试玩 A</a><a href="http://127.0.0.1:45976/">试玩 B</a>
+      <a href="http://127.0.0.1:45964/">RC3.1 对照</a>
+      <a href="../packages/lostship-v070-rc3.2-weapons.zip">固定 ZIP A</a>
+      <a href="../packages/lostship-v070-rc3.2-weapons-b.zip">固定 ZIP B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a><a href="../README.md">制作与验证记录</a>
+    </nav>
+  </header>
+
+  <section class="workspace">
+    <aside>
+      <nav id="weapons" aria-label="主武器"></nav>
+      <button id="export" type="button">导出审核记录</button>
+    </aside>
+    <article aria-labelledby="weapon-title">
+      <div class="weapon-head">
+        <div><p id="weapon-id" class="identity"></p><h2 id="weapon-title"></h2><p id="weapon-note"></p></div>
+      </div>
+      <div id="pending" class="subpanel" hidden>待首批 W01–W03 主创签收后制作。</div>
+      <div id="inspector">
+        <section class="subpanel" aria-labelledby="artifact-title">
+          <h3 id="artifact-title">透明素材与像素网格</h3>
+          <div class="controls">
+            <label>原生精度 <select id="size"></select></label>
+            <label>像素倍率 <select id="zoom"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+            <label>检查底色 <select id="matte"><option value="dark">深色</option><option value="light">浅色</option><option value="grid">透明棋盘</option></select></label>
+          </div>
+          <div id="artworks" class="compare"></div>
+          <div id="scaled" class="compare"></div>
+        </section>
+
+        <section class="subpanel" aria-labelledby="game-title">
+          <h3 id="game-title">实际运行包对照</h3>
+          <div class="controls">
+            <label>视口 <select id="viewport"></select></label>
+            <label>界面 <select id="scene"></select></label>
+          </div>
+          <p id="scene-note"></p><div id="screens" class="compare screenshots"></div>
+        </section>
+
+        <section class="subpanel" aria-labelledby="rating-title">
+          <h3 id="rating-title">主创审核</h3>
+          <p>A 通过 · B 局部精修 · C 造型或材质返工 · D 更换方向。记录保存在当前浏览器。</p>
+          <div id="ratings" class="compare"></div>
+          <output id="save-note" role="status"></output>
+        </section>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="review.js"></script>

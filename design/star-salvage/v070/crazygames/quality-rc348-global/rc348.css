@@ -1,0 +1,30 @@
+/* Six display columns use square art, including stretched desktop loadouts. */
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) {
+  height: 27px;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot img[data-rc32-id] {
+  display: block;
+  width: min(24px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) small {
+  background: #101728;
+  padding: 1px 2px;
+  min-width: 8px;
+}
+@media (max-width: 940px) and (min-aspect-ratio: 1/1) {
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot img[data-rc32-id] {
+    width: min(21px, 100%);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) {
+    height: 24px;
+  }
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot img[data-rc32-id] {
+    width: min(20px, 100%);
+  }
+}

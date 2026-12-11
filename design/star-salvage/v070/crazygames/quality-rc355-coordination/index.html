@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.5.5 实机审核</title>
+<style>
+:root{color-scheme:dark;background:#101522;color:#e8eff8;font:16px/1.55 system-ui,sans-serif}
+body{margin:0} main{width:min(1250px,100% - 32px);margin:auto}
+header,section,footer{padding:25px 0;border-bottom:1px solid #313e57}
+h1,h2,h3,p{margin-top:0} h1{margin-bottom:8px;font-size:clamp(27px,5vw,40px)} h2{font-size:22px}
+h3{font-size:17px;margin-bottom:10px} p{color:#bdcadd;margin-bottom:13px}
+a{color:#a7dcf9} nav,.controls{display:flex;flex-wrap:wrap;gap:7px 16px;margin:8px 0}
+.button,button,select{background:#202e46;color:#eef7ff;border:1px solid #546684;border-radius:4px;
+  padding:5px 10px;font:inherit;text-decoration:none}
+.button:hover,button:hover{background:#344866}
+:focus-visible{outline:2px solid #ffcf8f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+article{padding:14px;background:#1a2437;border:1px solid #34445f;border-radius:6px;min-width:0}
+video,img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0e1727;border-radius:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:6px 3px;border-bottom:1px solid #40506b}
+th:first-child{text-align:left}
+.caption{font-size:14px;margin:10px 0 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}th,td{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>失物号 RC3.5.5 实机审核</h1>
+  <p>C+ 继承 C 的阶梯成长，平滑敌潮交接与接触分离退场。固定三包同时试玩。</p>
+  <nav aria-label="试玩固定版本">
+    <a class="button" href="http://127.0.0.1:46541/">试玩 C</a>
+    <a class="button" href="http://127.0.0.1:46560/">试玩 C+</a>
+    <a class="button" href="http://127.0.0.1:46542/">试玩 B+</a>
+    <a class="button" href="http://127.0.0.1:46570/">进入三包盲测</a>
+  </nav>
+  <nav><a href="#power">连续突破与回潮</a><a href="#voyages">完整航行</a><a href="#failure">失守对照</a><a href="#model">八类策略</a><a href="README.md">完整报告</a></nav>
+</header>
+<section id="power">
+  <h2>突破前、战力优势与再加压</h2>
+  <p>同一普通新档种子 157932。同一选卡和驾驶策略，按各版本实际取得进化的时点开始看。保留战斗和选卡，视频从真实规则运行的游戏连续采集。</p>
+  <div id="breakthroughs" class="grid"></div>
+  <div id="fusion-run"></div>
+</section>
+<section id="voyages">
+  <h2>完整标准航行与无尽</h2>
+  <p>三份实机使用模型驾驶。录像按游戏时钟正常播放，无声。章节按钮定位到附近录像时间，精确时点见原始记录。</p>
+  <div id="standard" class="grid"></div>
+  <div id="endless" class="grid"></div>
+</section>
+<section id="failure">
+  <h2>慢反应策略失守全程</h2>
+  <p>同一个种子 1238968。对照三份正常新档，从开局到各自自然失守，保留中间所有选择。</p>
+  <div id="failures" class="grid"></div>
+</section>
+<section id="model">
+  <h2>独立配对模型</h2>
+  <p>每类策略每包 8 局。进化和融合次数均以该策略的全部样本为分母。模型结果用于发现问题，真人体验待验。</p>
+  <label>查看策略 <select id="profile">
+    <option value="novice">新手低反应</option><option value="casual">普通即时火力</option>
+    <option value="veteran">熟练避险</option><option value="strategy">高水平定向</option>
+    <option value="preference">武器偏好</option><option value="random">随机选卡</option>
+    <option value="mismatched">非最优构筑</option><option value="adaptive">攻防适应</option>
+  </select></label>
+  <table><thead><tr><th scope="col">方案</th><th scope="col">3 分</th><th scope="col">5 分</th><th scope="col">10 分</th>
+    <th scope="col">完成</th><th scope="col">进化</th><th scope="col">融合</th></tr></thead><tbody id="data"></tbody></table>
+  <nav><a href="evidence/independent.json">独立配对、成长窗口和失败</a><a href="evidence/diagnosis.json">两批失守逐局核对</a><a href="evidence/routes.json">四路线和无尽补充</a></nav>
+</section>
+<footer>
+  <h2>固定包与真人验收</h2>
+  <nav><a href="../quality-rc353-power-steps/packages/lostship-rc3.5.3-c.zip">C 固定 ZIP</a>
+    <a href="packages/lostship-rc3.5.5-c-plus.zip">C+ 固定 ZIP</a>
+    <a href="../quality-rc354-tuning/packages/lostship-rc3.5.4-b-plus.zip">B+ 固定 ZIP</a>
+    <a href="packages/SHA256SUMS.txt">三包 SHA-256</a><a href="PLAYTEST.md">盲测主持说明</a></nav>
+</footer>
+</main>
+<script>
+const names={c:"C",cplus:"C+",plus:"B+"};
+const clock=t=>Math.floor(Math.round(t)/60)+":"+String(Math.round(t)%60).padStart(2,"0");
+const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text||""});
+function card(section,label){
+  const el=node("article");el.append(node("h3",label));document.getElementById(section).append(el);return el;
+}
+function paragraph(parent,text){
+  const el=node("p",text);el.className="caption";parent.append(el);
+}
+function link(parent,href,title){
+  const el=node("a",title);el.href=href;parent.append(el);
+}
+function video(parent,src,poster,label){
+  const el=node("video");Object.assign(el,{controls:true,playsInline:true,preload:"none",src});
+  if(poster)el.poster=poster;
+  el.setAttribute("aria-label",label);parent.append(el);return el;
+}
+function playChapters(player,record,parent){
+  const controls=node("div");controls.className="controls";
+  for(const {label,seekNear} of record.markers){
+    const button=node("button",label);button.type="button";
+    button.onclick=()=>{
+      if(player.readyState){player.currentTime=seekNear;return;}
+      player.addEventListener("loadedmetadata",()=>{player.currentTime=seekNear},{once:true});player.load();
+    };
+    controls.append(button);
+  }
+  parent.append(controls);
+}
+fetch("evidence/media/chapters.json").then(r=>r.json()).then(data=>{
+  for(const [arm,record] of Object.entries(data)){
+    const name=names[arm];
+    const scene=card("breakthroughs",name+" · 首次进化 "+clock(record.eventAt));
+    video(scene,record.clip,record.stills[180],name+" 首次进化与回潮");
+    paragraph(scene,"预设释放段 "+clock(record.releaseStart)+"–"+clock(record.releaseEnd));
+    if(record.fusionReturn){
+      const part=card("fusion-run",name+" · 首次融合 "+clock(record.fusionAt)+" 与敌潮回升");
+      video(part,record.fusionReturn.clip,record.stills[180],name+" 融合前后与敌潮回升");
+      const links=node("nav");
+      link(links,record.fusionReturn.gif,"直接查看实机 GIF");part.append(links);
+    }
+    const full=card("standard",name+" · 标准全程");
+    const player=video(full,record.full,record.stills[180],name+" 完整标准航行");
+    playChapters(player,record,full);
+    const links=node("nav");
+    [30,60,180].forEach(t=>link(links,record.stills[t],clock(t)+" 截图"));
+    link(links,record.run,"完整选卡记录");full.append(links);
+    const endless=card("endless",name+" · 无尽 "+clock(record.endlessTime));
+    video(endless,record.endlessClip,null,name+" 实际取得无尽强化");
+    link(endless,record.endlessRun,"无尽成长记录");
+    const lost=card("failures",name+" · "+clock(record.failureAt)+" 死亡结算");
+    video(lost,record.failure,null,name+" 失守实机");
+    link(lost,record.failureRun,"死亡与选卡记录");
+  }
+});
+fetch("evidence/independent.json").then(r=>r.json()).then(({results})=>{
+  const select=document.getElementById("profile"),table=document.getElementById("data");
+  function show(){
+    table.replaceChildren();
+    for(const [arm,result] of Object.entries(results)){
+      const run=result.profiles[select.value],m=run.milestones,row=table.insertRow();
+      const label=node("th",names[arm]);label.scope="row";row.append(label);
+      const values=[m[180].n,m[300].n,m[600].n,run.completed,m[900].growth.evo,m[900].growth.fusion];
+      for(const value of values)row.insertCell().textContent=value;
+    }
+  }
+  select.onchange=show;show();
+});
+</script>
+</body>
+</html>

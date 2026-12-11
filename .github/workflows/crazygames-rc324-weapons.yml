@@ -1,0 +1,32 @@
+name: CrazyGames RC3.2.4 weapon art
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc324-weapons/**'
+      - '.github/workflows/crazygames-rc324-weapons.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc324-weapons/**'
+      - '.github/workflows/crazygames-rc324-weapons.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify both candidate archives against the signed parent
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc324-weapons
+          python3 "$root/package.py" --verify
+          scratch=$(mktemp -d)
+          for variant in a b; do
+            unzip -q "$root/packages/lostship-v070-rc3.2.4-$variant.zip" -d "$scratch/$variant"
+            node --check "$scratch/$variant/src/game.js"
+            node --check "$scratch/$variant/src/rc324-visuals.js"
+          done
+          node --check "$root/browser.cjs"

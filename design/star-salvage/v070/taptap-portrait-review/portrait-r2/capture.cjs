@@ -1,0 +1,139 @@
+/* Actual runtime screenshots. No fixture or replacement of game state. */
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { chromium, webkit } = require("@playwright/test");
+const [base, out, engine="chromium", mode="main"] = process.argv.slice(2);
+const sizes = mode==="main" ? [[390,844,"zh-CN"]] :
+  [[360,640,"zh-CN"],[360,800,"en"],[390,844,"en"],[430,932,"zh-CN"],[844,390,"en"],[1280,720,"zh-CN"]];
+const versions = mode==="main" ? ["base","r1","r2"] : ["r2"];
+const ready = () => window.SurvivorDemo?.ready() &&
+  window.SurvivorArt && SurvivorArt.loaded()===Object.keys(SurvivorArt.catalog).length;
+const report=[];
+const assert = (condition,message) => { if(!condition) throw Error(message); };
+async function panel(page,selector) {
+  await page.locator(selector).waitFor({state:"visible",timeout:30000});
+  await page.evaluate(()=>document.fonts.ready);
+}
+async function capture(page, dir, name, sel, result, enforce) {
+  await panel(page,sel);
+  const data=await page.locator(sel).evaluate((el)=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+    const visible=e=>{const s=getComputedStyle(e);return !e.closest("[hidden]")&&s.display!=="none"&&s.visibility!=="hidden"&&e.getClientRects().length>0;};
+    const app=document.querySelector("#app"), box=rect(el), appBox=rect(app);
+    const controls=[...el.querySelectorAll("button:not(:disabled),select,summary,input:not([type=hidden])")].filter(visible).map(e=>{
+      const b=rect(e),scroll=e.closest(".rc31-scroll");
+      const sb=scroll?rect(scroll):box;
+      return {id:e.id||e.getAttribute("data-pick")||e.textContent.trim().slice(0,45),...b,
+        horizontalClip:b.x<sb.x-2||b.right>sb.right+2,verticallyVisible:b.y>=sb.y-2&&b.bottom<=sb.bottom+2};
+    });
+    const cards=[...el.querySelectorAll("#upgradeList button[data-pick]")].filter(visible).map(e=>{
+      const b=rect(e),s=rect(e.closest(".rc31-scroll")||el);
+      return {name:e.textContent.trim().slice(0,100),...b,fullyVisible:b.y>=s.y-2&&b.bottom<=s.bottom+2};
+    });
+    const pause=el.querySelector("#pauseBtn"),head=el.querySelector(".rc3-pause-head"),stats=el.querySelector(".rc3-pause-data"),audio=el.querySelector(".rc3-pause-actions");
+    const slots=el.querySelectorAll("#loadout .slot").length;
+    return {box,appBox,controls,cards,slots,viewport:{w:innerWidth,h:innerHeight},portrait:matchMedia("(orientation: portrait)").matches,
+      pause:pause&&visible(pause)?rect(pause):null,head:head?rect(head):null,stats:stats?rect(stats):null,audio:audio?rect(audio):null,
+      scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,cssVersion:getComputedStyle(app).getPropertyValue("--p-title").trim(),
+      build:window.SurvivorBuild?.version,locale:document.documentElement.lang};
+  });
+  await page.screenshot({path:path.join(dir,name+".png"),animations:"disabled"});
+  result.shots[name]=data;
+  if(!enforce) return;
+  const failures=result.failures;
+  const bad=data.controls.filter(x=>x.horizontalClip);
+  if(data.portrait&&bad.length) failures.push(name+": horizontally clipped controls "+bad.map(x=>x.id).join(", "));
+  if(data.portrait&&(data.box.x<data.appBox.x-2||data.box.right>data.appBox.right+2)) failures.push(name+": panel exceeds app safe bounds");
+  if(name==="02-hud"&&data.portrait){
+    if(!data.pause||data.pause.w<44||data.pause.h<44) failures.push("HUD pause hit target smaller than 44px");
+    if(data.slots!==12) failures.push("HUD expected 12 slots, saw "+data.slots);
+  }
+  if(name==="03-upgrade"&&data.viewport.w===390&&data.viewport.h===844&&data.cards.length===3&&!data.cards.every(c=>c.fullyVisible)) failures.push("390x844 normal upgrade: not all three cards fully visible");
+  if(name==="04-pause"&&data.portrait&&data.stats&&data.audio&&data.stats.y>data.audio.y) failures.push("Pause audio still precedes voyage status");
+  if(data.portrait&&!data.cssVersion) failures.push(name+": R2 CSS scope inactive");
+  if(!data.portrait&&data.cssVersion) failures.push(name+": R2 portrait CSS leaked into landscape");
+}
+async function visit(browser,version,w,h,locale) {
+  const dir=path.join(out,engine,version,w+"x"+h+"-"+locale);
+  await fs.mkdir(dir,{recursive:true});
+  const result={version,engine,viewport:[w,h],locale,shots:{},errors:[],failures:[]};
+  report.push(result);
+  const portrait=h>w;
+  const context=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:portrait,isMobile:portrait,locale});
+  try {
+    const page=await context.newPage();
+    page.on("pageerror",e=>result.errors.push(String(e)));
+    page.on("response",r=>{if(r.status()>=400) result.errors.push(r.status()+" "+r.url());});
+    await page.goto(base+"/"+version+"/?lang="+(locale==="en"?"en":"zh-CN"),{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(ready,null,{timeout:90000});
+    if(portrait) {
+      const top=h===844?47:24,bottom=h===844?34:16;
+      await page.addStyleTag({content:"body.taptap-mobile{--tap-top:"+top+"px;--tap-right:8px;--tap-bottom:"+bottom+"px;--tap-left:8px}"});
+    }
+    if(!portrait) {
+      // A separate viewport regression: no R2 variables or layout in landscape.
+      // The TapTap runtime may itself impose portrait rotation; don't bypass it.
+      await page.screenshot({path:path.join(dir,"landscape.png")});
+      const value=await page.evaluate(()=>getComputedStyle(document.querySelector("#app")).getPropertyValue("--p-title").trim());
+      if(value) result.failures.push("R2 portrait CSS leaked into landscape");
+      return;
+    }
+    const enforce=version==="r2";
+    const snap=(name,sel)=>capture(page,dir,name,sel,result,enforce);
+    const click=async(sel)=>{await page.locator(sel).first().click({timeout:30000});};
+    await snap("01-home","#start");
+    await click("#dockBtn"); await snap("05-refit","#dock");
+    await click("#chooseLaunchBtn"); await snap("10-starter-picker","#launchPicker");
+    await click("#closeLaunchBtn"); await panel(page,"#dock");
+    await click("#closeDockBtn"); await panel(page,"#start");
+    await click("#rc3HomeArchive"); await panel(page,"#r3Archive");
+    await click('#rc3ArchiveTabs button[data-pane="rc3ArchiveArms"]');
+    await snap("06-archive","#r3Archive");
+    await click("#rc3ArchiveArms .rc31-archive-item");
+    await panel(page,"#rc31ArchiveDetail");
+    await page.locator("#rc31ArchiveDetail").scrollIntoViewIfNeeded();
+    await snap("07-equipment-detail","#r3Archive");
+    await click("#r3ArchiveClose"); await panel(page,"#start");
+    await page.locator("#startBtn").click({timeout:30000});
+    await page.waitForFunction(()=>window.SurvivorDemo?.state()?.mode==="play",null,{timeout:30000});
+    // Normal auto-fire, never inject cards. Capture after first genuine choice.
+    await page.locator("#upgrade").waitFor({state:"visible",timeout:90000});
+    await snap("03-upgrade","#upgrade");
+    assert(await page.locator("#upgradeList button[data-pick]").count()>0,"no genuine cards");
+    await click("#upgradeList button[data-pick]");
+    await page.locator("#upgrade").waitFor({state:"hidden",timeout:30000});
+    await snap("02-hud","#hud");
+    await click("#pauseBtn"); await snap("04-pause","#pause");
+    await click("#resumeBtn"); await page.locator("#pause").waitFor({state:"hidden"});
+    await click("#pauseBtn"); await panel(page,"#pause");
+    await click("#leaveBtn");
+    // The original UI may prompt for confirmation; do not fabricate results.
+    await snap("08-results","#results");
+    result.stats=await page.locator("#results").evaluate(e=>Object.fromEntries(["statTime","statKills","statScrap","statLevel"].map(id=>[id,e.querySelector("#"+id)?.textContent])));
+    await click("#r5ResultRecords"); await snap("09-records","#r5BoardScreen");
+    result.recordRows=await page.locator("#r5Scores tr").count();
+    if(!result.recordRows) result.failures.push("No actual record row after return");
+    await click("#r5BoardBack"); await panel(page,"#results");
+    if(result.errors.length) result.failures.push("Runtime errors: "+result.errors.join("; "));
+  } catch(e) {
+    result.failures.push(String(e));
+    try {const page=context.pages()[0];if(page)await page.screenshot({path:path.join(dir,"failure.png")});}catch{}
+  } finally {
+    await fs.writeFile(path.join(dir,"capture.json"),JSON.stringify(result,null,2));
+    await context.close();
+  }
+}
+(async()=>{
+  await fs.mkdir(out,{recursive:true});
+  const type=engine==="webkit"?webkit:chromium;
+  const browser=await type.launch(engine==="chromium"?{channel:"chrome",headless:true}:{headless:true});
+  try {
+    for(const [w,h,locale] of sizes) for(const version of versions) await visit(browser,version,w,h,locale);
+  } finally {
+    await browser.close();
+    await fs.writeFile(path.join(out,"report-"+engine+"-"+mode+".json"),JSON.stringify(report,null,2));
+  }
+  // Baseline/R1 are diagnostic, R2 is a gate. All failures remain in JSON.
+  const failed=report.filter(x=>x.version==="r2"&&x.failures.length);
+  if(failed.length){console.error(JSON.stringify(failed.map(x=>({viewport:x.viewport,locale:x.locale,failures:x.failures})),null,2));process.exitCode=1;}
+})().catch(e=>{console.error(e);process.exitCode=1;});

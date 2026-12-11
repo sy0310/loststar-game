@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV05 分段重刃复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.13</p>
+    <h1>EV05 磁旋收割阵</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46242/">试玩精修版</a><a href="http://127.0.0.1:46245/">试玩 RC3.3.12 B</a>
+      <a href="../packages/lostship-v070-rc3.3.13.zip">固定 ZIP</a><a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="实机复审">
+    <h2>B · 分段重刃</h2>
+    <p>长主刃向前掠出尖钩，短次刃反挑，与中段承力装甲形成三个清晰的刃面。切光只在真实切中处出现。</p>
+    <p class="actions"><a href="media/ev05.png">真实静帧与刃体近看</a><a href="media/a-viewport.png">精修版 HUD</a><a href="media/ev05-full.gif">完整 GIF</a><a href="media/ev05.mp4">辅助 MP4</a></p>
+    <h3>常规场景</h3>
+    <p class="weapon-evidence"><a href="media/ev05-full.gif"><img id="regular-gif" src="media/ev05.gif" alt="常规场景旧版与精修版的十一秒同条件实机对照"></a></p>
+    <h3>密集场景</h3>
+    <p class="weapon-evidence"><a href="media/ev05-dense.gif"><img id="attack-gif" src="media/ev05-dense.gif" alt="密集场景旧版与精修版的十一秒同条件实机对照"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV05 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="../README.md">测试与交付说明</a><a href="tests/ev05-growth-parity-chrome.json">成长规则对照</a></p>
+  </section>
+</main>
+</body>
+</html>

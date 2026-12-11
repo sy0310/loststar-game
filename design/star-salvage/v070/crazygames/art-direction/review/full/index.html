@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · 四张设计板实机审阅</title>
+<style>
+  :root{color-scheme:dark;--bg:#100f21;--ink:#f5ebff;--muted:#ccbddf;--line:#625185;--panel:#1b1a30;--cyan:#9aeafa;--warm:#ffbf87}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+  main{max-width:1440px;margin:auto;padding:clamp(14px,4vw,52px)}
+  h1{font-size:clamp(32px,5vw,62px);line-height:1.08;margin:6px 0 18px}
+  h2{font-size:clamp(23px,3vw,34px);margin:0 0 14px}
+  h3{margin:18px 0 8px}
+  p{margin:9px 0;color:var(--muted)}
+  a{color:var(--cyan);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+  nav,.actions{display:flex;gap:10px 17px;flex-wrap:wrap;margin:15px 0}
+  nav a,.actions a{min-height:30px;display:inline-flex;align-items:center}
+  header,section{padding:24px 0;border-bottom:1px solid var(--line)}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  figure,.tile{margin:0;background:var(--panel);border:1px solid var(--line);padding:10px;min-width:0}
+  figcaption{padding-top:7px;color:var(--muted)}
+  img,video{width:100%;height:auto;display:block}
+  video{aspect-ratio:16/9;background:#080813}
+  label,select{margin:4px 6px 12px 0}
+  select{padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+  summary{cursor:pointer;color:var(--cyan)}
+  .warm{color:var(--warm)}
+  @media(max-width:690px){.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header>
+  <p class="warm">LOSTSHIP: STAR SURGE · CRAZYGAMES</p>
+  <h1>四张设计板实机审阅</h1>
+  <p>同一套候选覆盖四融合、18 个敌方单位、五段深空背景，以及首页、战斗 HUD、选卡、结算和战斗反馈。</p>
+  <div class="actions"><a href="http://127.0.0.1:45731/">试玩 V01</a><a href="http://127.0.0.1:45732/">试玩 V02</a><a href="http://127.0.0.1:45733/">试玩 V03</a><a href="../../FULL_ART_DELIVERY.md">逐项交付与待验</a><a href="../index.html">首批对照</a></div>
+  <nav aria-label="审核目录"><a href="#progression">构筑优化</a><a href="#a01">A01 四融合</a><a href="#a02">A02 敌方</a><a href="#a03">A03 场景</a><a href="#a04">A04 界面与原声</a><a href="#assets">素材与包</a></nav>
+</header>
+<section>
+  <h2>设计来源</h2>
+  <div id="boards" class="grid four"></div>
+</section>
+<section id="progression">
+  <h2>构筑优化候选</h2>
+  <p>先通过选卡确定培养方向。后续普通升级至多提供一个补齐当前配方的推荐，首张卡仍使用原随机池。旧在途对局按照原规则续玩。</p>
+  <div class="actions">
+    <a href="http://127.0.0.1:45743/">试玩配方候选 V03</a>
+    <a href="../progression/lostship-v070-progression-v03.zip">下载固定 ZIP</a>
+    <a href="../../PROGRESSION_REVIEW.md">数值对照与存档验证</a>
+    <a href="../progression/candidate-evolution-card.png">3:51 普通档猎手蜂群进化选卡</a>
+    <a href="../progression/opening.mp4">候选 1080p 开局原声</a>
+  </div>
+  <div class="grid" id="progression-scenes"></div>
+</section>
+<section id="a01">
+  <h2>A01 主舰与四条融合</h2>
+  <p>选择武器路线和阶段，查看首批候选与新候选的真实游戏画面。受控档通过实际奖励和选卡触发融合。</p>
+  <label for="route">融合路线</label><select id="route"><option value="thunderhive">雷暴蜂群</option><option value="blastwheel">爆裂刃环</option><option value="eventhorizon">星环奇点</option><option value="ionbastion">星舰壁垒</option></select>
+  <label for="rank">阶段</label><select id="rank"><option value="basic">基础</option><option value="evolved">进化</option><option value="card">融合选卡</option><option value="fused" selected>融合实战</option></select>
+  <div class="grid" id="fusion-compare"></div>
+</section>
+<section id="a02">
+  <h2>A02 敌方、精英与 Boss</h2>
+  <p>同一阵容、位置和血量条件的前后对照。Boss 第二阶段沿用原半血阈值。点图查看原尺寸截图。</p>
+  <label for="roster">阵容</label><select id="roster"><option value="regular">9 个普通／访客机型</option><option value="elite">5 个精英</option><option value="boss">4 个 Boss</option><option value="boss-phase-2">Boss 半血阶段</option></select>
+  <div class="grid" id="enemy-compare"></div>
+</section>
+<section id="a03">
+  <h2>A03 五段星域与战场拾取物</h2>
+  <p>场景按真实航行时间切换，独立背景和残片层保留战场对比。图中三件拾取物和地雷由游戏真实渲染。</p>
+  <div class="grid" id="areas"></div>
+</section>
+<section id="a04">
+  <h2>A04 正常首页、HUD、选卡、结算</h2>
+  <div class="grid" id="screens"></div>
+  <h3>1080p 游戏原声</h3>
+  <p>普通开局由脚本使用可见操作。融合录像来自单独标记的受控档，音轨来自游戏主混音总线。</p>
+  <div class="grid">
+    <figure><video controls playsinline preload="none" src="videos/opening.mp4" aria-label="普通开局原声"></video><figcaption>普通开局与首次选卡</figcaption></figure>
+    <figure><video controls playsinline preload="none" src="videos/thunderhive.mp4" aria-label="雷暴蜂群原声"></video><figcaption>雷暴蜂群融合按钮及命中 · QA</figcaption></figure>
+  </div>
+</section>
+<section id="assets">
+  <h2>生产素材、候选 ZIP 与验证</h2>
+  <div class="actions">
+    <a href="packages/lostship-v070-full-art-v01.zip">V01 ZIP</a><a href="packages/lostship-v070-full-art-v02.zip">V02 ZIP</a><a href="packages/lostship-v070-full-art-v03.zip">V03 ZIP</a>
+    <a href="../../production/additional/manifest.json">91 项素材清单</a><a href="../../production/draw_additional.py">可编辑绘制源</a>
+    <a href="../../evidence/full-art-assets.json">素材与包体验证</a><a href="../../evidence/full-four-board-checks.json">四融合与敌方对照日志</a>
+  </div>
+</section>
+</main>
+<script>
+const artwork = (file,title) => `<figure><a href="${file}" target="_blank" rel="noopener"><img loading="lazy" src="${file}" alt="${title}"></a><figcaption>${title}</figcaption></figure>`;
+const frame = (id,title) => artwork("images/"+id+".png",title);
+const dispatch = (name,html) => {document.getElementById(name).innerHTML=html;};
+const pair=(id)=>frame("previous-"+id,"更新前 · 实机") + frame("full-"+id,"更新后 · 实机");
+dispatch("boards",[
+ ["A01-player-and-fusions","A01 主舰与融合"],["A02-enemy-roster","A02 敌方阵容"],
+ ["A03-space-biomes-and-props","A03 星域与道具"],["A04-ui-vfx-collectibles","A04 界面与特效"],
+].map(([id,title])=>artwork("../../concepts/"+id+".png",title)).join(""));
+dispatch("progression-scenes",[
+ ["recipe-zh","配方推荐 · 中文"],["recipe-en","配方推荐 · English"]
+].map(([id,title])=>artwork("../progression/"+id+".png",title)).join(""));
+const updateFusion=()=>dispatch("fusion-compare",pair(document.getElementById("route").value+"-"+document.getElementById("rank").value));
+const updateRoster=()=>dispatch("enemy-compare",pair(document.getElementById("roster").value));
+for(const id of ["route","rank"]) document.getElementById(id).addEventListener("change",updateFusion);
+document.getElementById("roster").addEventListener("change",updateRoster);
+updateFusion(); updateRoster();
+dispatch("areas",[
+ ["deep_space","深空星云"],["salvage_field","小行星回收区"],["ring_station","残破环站"],
+ ["gravity_zone","引力异常区"],["storm_corridor","能量风暴走廊"],
+].map(([id,title])=>frame("full-"+id,title+" · QA")).join(""));
+dispatch("screens",[
+ ["normal-home","横屏首页"],["normal-home-mobile","中英文通过重叠检查 · 中文窄屏"],
+ ["normal-battle-30","普通实战 · 30 秒"],["normal-first-upgrade","首次升级"],["normal-result","普通档结算"],["endurance","900 秒胜利结算 · 固定步长 QA"],
+].map(([id,title])=>frame(id,title)).join(""));
+</script>
+</html>

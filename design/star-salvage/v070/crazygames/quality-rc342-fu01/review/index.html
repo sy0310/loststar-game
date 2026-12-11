@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雷暴蜂群 · RC3.4.2 动态复审</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="version">失物号 / RC3.4.2 / FU01</p>
+      <h1>雷暴蜂群</h1>
+      <p>聚雷猎机（B） · UI 图标与实战造型已签收，本轮复审攻击与连锁动态。</p>
+      <nav aria-label="试玩与包体">
+        <a href="http://127.0.0.1:46324/">试玩金色跳链</a>
+        <a href="http://127.0.0.1:46327/">试玩原紫色跳链</a>
+        <a href="../packages/lostship-v070-rc3.4.2-b.zip">下载固定 ZIP</a>
+        <a href="../packages/SHA256SUMS">查看 SHA-256</a>
+      </nav>
+    </header>
+    <section aria-labelledby="normal">
+      <h2 id="normal">普通场景</h2>
+      <figure>
+        <img src="media/fu01-normal.gif" width="920" height="402" alt="同一局普通敌群，左为原紫色连锁，右为新版金色连锁，连续 11 秒">
+        <figcaption>18 架敌机。看弹丸命中后，电链如何从受击敌机跳向下一目标。</figcaption>
+      </figure>
+      <a href="media/fu01-normal.png">查看同一时刻的静帧</a>
+    </section>
+    <section aria-labelledby="dense">
+      <h2 id="dense">密集场景</h2>
+      <figure>
+        <img src="media/fu01-dense.gif" width="920" height="402" alt="同一局密集敌群，左为原紫色连锁，右为新版金色连锁，连续 11 秒">
+        <figcaption>38 架敌机。看多条电链重叠时，弹道、敌机和编队是否仍能分辨。</figcaption>
+      </figure>
+      <a href="media/fu01-dense.png">查看同一时刻的静帧</a>
+    </section>
+    <section aria-labelledby="review">
+      <h2 id="review">攻击与连锁动态</h2>
+      <form id="rating">
+        <label for="motion">复审评分</label>
+        <select id="motion" required>
+          <option value="">请选择</option>
+          <option value="A">A · 通过</option>
+          <option value="B">B · 局部精修</option>
+          <option value="C">C · 重做动态</option>
+          <option value="D">D · 更换动态方向</option>
+        </select>
+        <label for="notes">修改意见</label>
+        <textarea id="notes" rows="4" maxlength="3000" placeholder="可记录场景、时刻和要调整的内容"></textarea>
+        <button type="submit">导出复审记录</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

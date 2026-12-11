@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.2.11 逐件复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.11</p>
+    <h1>第三批武器局部精修复审</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46084/">试玩 RC3.2.11</a>
+      <a href="../packages/lostship-v070-rc3.2.11.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <p id="notice" role="status"></p>
+  <div id="item"></div>
+  <template id="weapon">
+    <section aria-labelledby="item-name">
+      <p class="eyebrow" data-step></p>
+      <h2 id="item-name" tabindex="-1"></h2>
+      <p data-observe></p>
+      <p class="weapon-evidence"><a data-static-link><img data-static alt="定稿图标与新旧实机对照"></a></p>
+      <p class="weapon-evidence"><a data-clip><img data-gif alt="旧版与候选的同条件实机动作"></a></p>
+      <p><a data-full-film>8 秒实机录像</a></p>
+      <form>
+        <p class="rubric">A 可签收 · B 需局部精修 · C 需重做 · D 需换方向</p>
+        <div class="scores" data-scores></div>
+        <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+        <div class="actions">
+          <button type="submit">提交本件</button>
+          <button type="button" data-previous hidden>返回上一件</button>
+          <button type="button" data-export hidden>导出已保存的意见</button>
+        </div>
+      </form>
+    </section>
+  </template>
+  <template id="complete">
+    <section>
+      <h2 tabindex="-1">三件复审记录已保存</h2>
+      <ul data-summary></ul>
+      <div class="actions">
+        <button type="button" data-export>导出复审记录</button>
+        <button type="button" data-previous>返回上一件</button>
+        <button type="button" data-mixed hidden>进入六槽混装确认</button>
+      </div>
+    </section>
+  </template>
+  <template id="mixed">
+    <section>
+      <h2 tabindex="-1">九种武器的六槽混装确认</h2>
+      <p>两组各六件，一起覆盖全部九种武器。请观察主体、轨迹、作用范围和同屏辨识度。</p>
+      <p class="weapon-evidence"><img src="media/mixed.png" alt="两组各六件的运行包混装对照"></p>
+      <form>
+        <div class="scores" data-scores></div>
+        <label>综合意见（可选）<textarea name="notes" rows="2"></textarea></label>
+        <div class="actions">
+          <button type="submit">提交混装确认</button>
+          <button type="button" data-back>返回复审结果</button>
+          <button type="button" data-export>导出复审记录</button>
+        </div>
+      </form>
+    </section>
+  </template>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: CrazyGames RC3.5.5 coordination candidate checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc355-coordination/**'
+      - '.github/workflows/crazygames-rc355-coordination.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc355-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      RESEARCH: design/star-salvage/v070/crazygames
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc351-playability
+            design/star-salvage/v070/crazygames/quality-rc353-power-steps
+            design/star-salvage/v070/crazygames/quality-rc354-tuning
+            design/star-salvage/v070/crazygames/quality-rc355-coordination
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify fixed packages, protected bytes and paired reports
+        run: |
+          study="$RESEARCH/quality-rc355-coordination"
+          (cd "$study/packages" && sha256sum -c SHA256SUMS.txt)
+          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/site"
+          python3 "$study/package.py" "$study/packages/lostship-rc3.5.5-c-plus.zip" --check
+          python3 "$study/package.py" "$RUNNER_TEMP/site/cplus" --stage
+          node --check "$RUNNER_TEMP/site/cplus/src/game.js"
+          for file in "$study"/*.cjs; do node --check "$file"; done
+          for raw in "$study"/evidence/*.ndjson.gz; do
+            gzip -dc "$raw" > "$RUNNER_TEMP/results/$(basename "$raw" .gz)"
+          done
+          for arm in c plus; do
+            gzip -dc "$RESEARCH/quality-rc354-tuning/evidence/fresh-$arm.ndjson.gz" > "$RUNNER_TEMP/results/diagnosis-$arm.ndjson"
+          done
+          python3 "$study/report.py" "$RUNNER_TEMP/results" diagnosis independent routes legacy
+          git diff --exit-code -- "$study/evidence/"'*.json'
+      - name: Check live handoffs, legal upgrades and save resume in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46560 --root "$RUNNER_TEMP/site" &
+          base=http://127.0.0.1:46560
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "$base/cplus/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$RESEARCH/quality-rc355-coordination/check.cjs" "$base/cplus/" "$RUNNER_TEMP/qa"

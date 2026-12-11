@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · RC3.2.5 逐件复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.5</p>
+    <h1>第二批武器复审</h1>
+    <nav aria-label="候选资料">
+      <a href="http://127.0.0.1:46024/">试玩混合候选</a>
+      <a href="../packages/lostship-v070-rc3.2.5-abb.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <p id="notice" role="status"></p>
+  <div id="item"></div>
+  <template id="weapon">
+    <section aria-labelledby="weapon-heading">
+      <p class="eyebrow" data-progress></p>
+      <h2 id="weapon-heading" tabindex="-1"></h2>
+      <p data-description></p>
+      <div class="art">
+        <figure>
+          <a data-locked><img data-icon width="128" height="128" alt="已签收的 B 版透明图标"></a>
+          <figcaption>已签收 B 版 UI 原图</figcaption>
+        </figure>
+        <figure>
+          <a data-native><img data-native class="native" alt="精修俯视精灵的原生像素"></a>
+          <figcaption>RC3.2.5 透明战斗精灵</figcaption>
+        </figure>
+      </div>
+      <p><a data-board><img data-still alt="RC3.2.4 B 与 RC3.2.5 同条件实战截图对照"></a></p>
+      <p><a data-clip><img data-gif alt="RC3.2.4 B 与 RC3.2.5 实际攻击或防护动作对照"></a></p>
+      <form>
+        <p class="rubric">A 可签收 · B 需局部精修 · C 需重做 · D 需换方向</p>
+        <div class="scores">
+          <label>实战造型
+            <select name="shape" required></select>
+          </label>
+          <label data-motion-label><span></span>
+            <select name="motion" required></select>
+          </label>
+        </div>
+        <label for="notes">修改意见（可选）</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+        <div class="actions">
+          <button type="submit">提交本项</button>
+          <button type="button" data-previous hidden>返回上一项</button>
+        </div>
+      </form>
+    </section>
+  </template>
+  <template id="complete">
+    <section>
+      <h2 tabindex="-1">已保存两项复审</h2>
+      <ul data-summary></ul>
+      <div class="actions">
+        <button type="button" id="export">导出复审记录</button>
+        <button type="button" data-previous>返回上一项</button>
+      </div>
+      <details>
+        <summary>查看六武器同屏对照</summary>
+        <a href="media/six.png"><img src="media/six.png" alt="RC3.2.4 与 RC3.2.5 的六武器同屏实战对照"></a>
+      </details>
+    </section>
+  </template>
+</main>
+</body>
+</html>

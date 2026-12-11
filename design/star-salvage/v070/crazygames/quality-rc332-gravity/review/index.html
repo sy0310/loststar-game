@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · W08 技能动态复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.12</p>
+    <h1>W08 引力锚 · 技能动态</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46094/">本地试玩</a>
+      <a href="../packages/lostship-v070-rc3.2.12.zip">固定 ZIP</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="W08 技能动态复审">
+    <p>观察固定刻线是否能读出作用范围，场内压力弧是否清楚地向锚心收拢，以及敌机与主舰是否依然容易辨认。</p>
+    <p class="weapon-evidence"><a href="media/gravity.png"><img src="media/gravity.png" alt="已签收机械锚体及引力场新旧实机静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/gravity.mp4"><img id="gravity-gif" src="media/gravity.gif" alt="基线和候选的八秒实机引力场对照"></a></p>
+    <p class="actions"><a href="media/gravity.mp4">8 秒实机 MP4</a><a href="media/cofire.png">电弧、护盾同场画面</a></p>
+    <form id="motion">
+      <p class="rubric">A 可签收 · B 局部精修 · C 需要重做 · D 需要换方向</p>
+      <label>引力技能动态评级<select name="motion" required>
+        <option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option>
+      </select></label>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 W08 复审</button>
+        <button type="button" id="export" hidden>导出复审记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

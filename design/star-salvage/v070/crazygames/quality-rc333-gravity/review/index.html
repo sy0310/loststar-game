@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · W08 引力动态增强复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.13</p>
+    <h1>W08 引力锚 · 增强动态</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46104/">试玩 A</a>
+      <a href="http://127.0.0.1:46106/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.2.13-a.zip">固定 ZIP A</a>
+      <a href="../packages/lostship-v070-rc3.2.13-b.zip">固定 ZIP B</a>
+    </nav>
+  </header>
+  <section aria-label="W08 实机复审">
+    <p>A 用两层分段压力波向里收缩。B 用三道螺旋流带把粒子卷向锚心。先在完整战斗画面中看特效的辨识度，再对照局部细节。</p>
+    <p class="actions">1280×720 密集战斗
+      <a href="media/native-old.mp4">原版</a><a href="media/native-a.mp4">A 压力波</a><a href="media/native-b.mp4">B 漩涡</a>
+    </p>
+    <p class="actions">821×462 实机截图
+      <a href="media/native-old-821.png">原版</a><a href="media/native-a-821.png">A 压力波</a><a href="media/native-b-821.png">B 漩涡</a>
+    </p>
+    <p class="weapon-evidence"><a href="media/gravity.png"><img src="media/gravity.png" alt="已签收锚体及原版、A、B 的实际技能静帧"></a></p>
+    <p class="weapon-evidence"><a href="media/gravity.mp4"><img id="gravity-gif" src="media/gravity.gif" alt="原版、A、B 在同一模拟时点的八秒实机对照"></a></p>
+    <p class="actions"><a href="media/gravity.mp4">局部对照 MP4</a></p>
+    <form id="motion">
+      <p class="rubric">候选 A/B 用来选择表现。评级 A 可签收，B 局部精修，C 重做，D 换方向。</p>
+      <div class="scores">
+        <label>动态候选<select name="choice" required>
+          <option value="">请选择</option><option value="A">A · 向心压力波</option><option value="B">B · 引力漩涡</option>
+        </select></label>
+        <label>引力技能动态评级<select name="motion" required>
+          <option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option>
+        </select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 W08 复审</button>
+        <button type="button" id="export" hidden>导出复审记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

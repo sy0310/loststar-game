@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 · RC3.4.8 综合审核</title>
+<link rel="stylesheet" href="review.css">
+<header>
+  <p>失物号 / LOSTSTAR</p>
+  <h1>RC3.4.8 综合实机审核</h1>
+  <p>星环奇点晶体与坍缩、六槽装备识别、混装战斗可读性。候选等待主创签收。</p>
+  <nav><a href="#crystals">晶体对照</a><a href="#icons">武器图标</a><a href="#battles">实机战斗</a><a href="#growth">普通新档</a><a href="#review">填写审核</a></nav>
+  <p><a href="../packages/lostship-v070-rc3.4.8.zip">固定游戏 ZIP</a> ·
+    <a href="../packages/SHA256SUMS.txt">SHA-256</a> ·
+    <a href="../asset-registry.json">签收资产注册表</a> ·
+    <a href="../README.md">技术及复现记录</a></p>
+</header>
+<main>
+<section id="crystals">
+  <h2>晶体继承与原版引力节奏</h2>
+  <figure><img src="media/crystal-assets.png" alt="W07、EV07 与 FU03 像素晶体，及星环奇点小图标前后对照"><figcaption>原生像素与整数近观。FU03 的铜环、虹膜与原签收高清图标继续用于候选。</figcaption></figure>
+  <div class="duo">
+    <figure><img src="media/parent-singularity-1280.gif" alt="RC3.4.6 B 独立星环奇点实际战斗"><figcaption>父包 · 星环奇点</figcaption></figure>
+    <figure><img src="media/singularity-1280.gif" alt="RC3.4.8 独立星环奇点实际战斗"><figcaption>候选 · 同输入，同真实作用中心</figcaption></figure>
+  </div>
+  <div id="crystal-scenes"></div>
+</section>
+<section id="icons">
+  <h2>21 件武器六档图标</h2>
+  <figure><img src="media/hud-compare.png" alt="真实满六槽 HUD 新旧对照"><figcaption>满六槽，1280×720 和 821×462 的实际 HUD 裁切。完整画面见跨阶段混装。</figcaption></figure>
+  <div id="icon-grid" class="scroll" tabindex="0" aria-label="六档图标，可横向滚动"></div>
+</section>
+<section id="battles">
+  <h2>综合战斗</h2>
+  <p>每段连续 11 秒，24 帧/秒原速采集。布置场景使用合法卡牌流程，攻击、格挡、维修和坍缩由引擎计算。并排提供 1280×720 和 821×462 的独立实机录制。</p>
+  <figure><img loading="lazy" src="media/combat-before-after.png" alt="刃环奇点和 Boss 同时点的父包候选对照"><figcaption>同条件实机对照。上排刃环奇点约 1.17 秒，下排 Boss 约 1.29 秒。</figcaption></figure>
+  <div id="battle-scenes"></div>
+</section>
+<section id="growth">
+  <h2>普通新档与反应壁垒</h2>
+  <p>默认脉冲主炮开局，测试驾驶员使用键盘和原版奖励流程。录像取自普通新档的连续实机片段。</p>
+  <figure><img src="media/fresh-1280.gif" alt="普通新档取得星舰壁垒后的连续实战"><figcaption>取得星舰壁垒后的实战 · <a href="media/fresh-1280.mp4">高清 MP4</a></figcaption></figure>
+  <figure><img loading="lazy" src="media/shield-growth.gif" alt="采用真实游戏选卡与挡弹验证的护盾逐级实拍"><figcaption>Lv1–Lv5、反应壁垒逐级实拍；阶段之间剪接。 <a href="media/shield-growth.mp4">高清 MP4</a></figcaption></figure>
+  <p><a href="tests/growth.json">四路线时间、反应壁垒取得及后续证据</a> · <a href="tests/parity.json">同种子战斗逐帧对照摘要</a> · <a href="tests/performance.json">桌面性能对照</a></p>
+</section>
+<section id="review">
+  <h2>综合人工审核</h2>
+  <p>A 通过，B 局部返修，C 需要重做，D 更换方向。</p>
+  <form id="rating">
+    <fieldset><legend>主创评分</legend><div id="grades"></div></fieldset>
+    <label class="notes">补充意见<textarea name="notes" rows="5" placeholder="可注明场景、视口与时间"></textarea></label>
+    <button type="submit">保存审核</button>
+    <button id="export" type="button">导出 JSON</button>
+    <p id="message" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<script src="review.js"></script>
+</html>

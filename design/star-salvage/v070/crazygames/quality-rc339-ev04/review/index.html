@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · EV04 彗星弹幕复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.3.9</p>
+    <h1>EV04 彗星弹幕</h1>
+    <nav aria-label="候选入口">
+      <a href="http://127.0.0.1:46202/">试玩 A</a>
+      <a href="http://127.0.0.1:46204/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.3.9-a.zip">固定 ZIP A</a>
+      <a href="../packages/lostship-v070-rc3.3.9-b.zip">固定 ZIP B</a>
+    </nav>
+  </header>
+  <section aria-label="EV04 实机复审">
+    <p>A 用细长双导轨与单喷口，命中后沿原爆点展开暖金冲击波。B 用分段装甲与独立姿控组件，弹着散出局部火星和分段冲击环。两版依照原四连发与真实弹道绘制。</p>
+    <p class="actions review-links">
+      <a href="media/old-card.png">旧版 Boss 选卡</a><a href="media/a-card.png">A 真实 Boss 选卡</a><a href="media/b-card.png">B 真实 Boss 选卡</a>
+      <a href="media/old-archive.png">旧版图鉴</a><a href="media/a-archive.png">A 图鉴</a><a href="media/b-archive.png">B 图鉴</a>
+    </p>
+    <p class="weapon-evidence"><a href="media/ev04.png"><img src="media/ev04.png" alt="W04 定稿母版及 EV04 两套透明图标和实机对照"></a></p>
+    <p class="weapon-evidence"><a href="media/ev04.mp4"><img id="attack-gif" src="media/ev04.gif" alt="彗星弹幕原版、A、B 的11 秒原速实机对照"></a></p>
+    <p class="actions"><a href="media/ev04-full.gif">完整 GIF</a><a href="media/ev04.mp4">辅助 MP4</a></p>
+    <form id="review">
+      <p class="rubric">评级 A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <div class="scores">
+        <label>候选方案<select name="choice" required>
+          <option value="">请选择</option><option value="A">A · 长矛追踪弹</option><option value="B">B · 重装彗星弹</option>
+        </select></label>
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>攻击动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 EV04 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

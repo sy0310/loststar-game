@@ -1,0 +1,39 @@
+name: CrazyGames RC3.3.16 EV07 review
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3316-ev07/**'
+      - '.github/workflows/crazygames-rc3316-ev07.yml'
+  pull_request:
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc3316-ev07/**'
+      - '.github/workflows/crazygames-rc3316-ev07.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc3315-ev06/packages
+            design/star-salvage/v070/crazygames/quality-rc3316-ev07
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify both EV07 candidates and protected assets
+        run: |
+          root=design/star-salvage/v070/crazygames/quality-rc3316-ev07
+          python3 "$root/package.py" --verify
+          scratch=$(mktemp -d)
+          for variant in a b; do
+            unzip -q "$root/packages/lostship-v070-rc3.3.16-$variant.zip" -d "$scratch/$variant"
+            node --check "$scratch/$variant/src/game.js"
+            node --check "$scratch/$variant/src/ev07-visuals.js"
+          done
+          node --check "$root/test-ev07.cjs"
+          node --check "$root/test-route.cjs"
+          node --check "$root/test-review.cjs"
+          node --check "$root/review/review.js"

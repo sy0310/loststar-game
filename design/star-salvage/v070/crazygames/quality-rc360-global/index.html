@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失物号 RC3.6.0 实机审核</title>
+<style>
+:root{color-scheme:dark;background:#0c1522;color:#ecf3fa;font:16px/1.55 system-ui,sans-serif}
+body{margin:0}main{max-width:1235px;margin:auto;padding:24px 20px}
+header,section{padding:18px 0;border-bottom:1px solid #293954}
+h1,h2,h3{color:#f4e4bb;margin:.2em 0 .45em} p{color:#b9cbdc;margin:8px 0}
+a{color:#8fe5e7} nav{display:flex;flex-wrap:wrap;gap:10px 16px;margin:10px 0}
+.pair,.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+article{border:1px solid #354760;background:#121d2c;margin:14px 0;padding:10px;min-width:0}
+img,video{width:100%;display:block;border:1px solid #2b394e;box-sizing:border-box}
+img{image-rendering:pixelated} figure{margin:0} figcaption{margin-top:5px;font-size:.83rem;color:#acc1cb}
+.play{border:1px solid #77b1b4;padding:7px 13px;color:#b7f7ee;text-decoration:none}
+:focus-visible{outline:2px solid #ffd987;outline-offset:2px}
+@media(max-width:690px){main{padding-inline:12px}.pair,.media{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header>
+  <h1>失物号 · 全局美术与难度</h1>
+  <p>RC3.6.0 三档共享同一个固定包。先在首页选难度，再开始新航行。</p>
+  <nav><a class="play" href="http://127.0.0.1:46602/">打开 RC3.6.0 试玩</a>
+    <a href="packages/lostship-v070-rc3.6.0.zip">固定 ZIP</a>
+    <a href="packages/SHA256SUMS.txt">SHA-256</a><a href="README.md">验收报告</a></nav>
+  <nav><a href="#video">完整航行和无尽</a><a href="#art">同状态画面对照</a>
+    <a href="evidence/runtime-inventory.json">运行资源索引</a><a href="difficulty.json">难度配置</a></nav>
+</header>
+<section id="video">
+  <h2>真实战斗</h2>
+  <p>同一个普通新档种子，模型驾驶。保留实际进化、融合、Boss 和无尽入口；采集无声。</p>
+  <div class="media">
+    <article><h3>标准档完整航行</h3><video controls preload="none" poster="evidence/media/natural-180.png" src="evidence/media/standard-full.mp4"></video>
+      <nav><a href="evidence/standard-voyage.json">时间轴与实际选卡</a>
+        <a href="../quality-rc355-coordination/evidence/media/cplus-full.mp4">C+ 同种子完整参考</a></nav></article>
+    <article><h3>无尽实际选择强化</h3><video controls preload="none" poster="evidence/media/after-endless.png" src="evidence/media/endless.mp4"></video>
+      <nav><a href="evidence/endless-voyage.json">强化与航行记录</a></nav></article>
+    <article><h3>普通敌群实战对照</h3><video controls playsinline preload="none" src="evidence/media/opening-compare.mp4"></video></article>
+    <article><h3>裂隙编织者实战对照</h3><video controls playsinline preload="none" src="evidence/media/boss-compare.mp4"></video></article>
+  </div>
+</section>
+<section id="art">
+  <h2>相同状态比较</h2>
+  <p>使用实际浏览器引擎和相同画布、敌机类型、血量及时间。点击打开原尺寸。画面用于逐项检查渲染调用。</p>
+  <div id="shots"></div>
+</section>
+</main>
+<script>
+for(const [id,title] of Object.entries({home:"首页和难度入口",ordinary:"九种普通／访客机体、敌弹、地雷及拾取物",
+  elites:"五种精英",guardian:"星海守卫者",weaver:"裂隙编织者 · 二阶段",ark:"布雷方舟 · 二阶段",judicator:"终局审判者",
+  wreck:"解体与飞散装甲",dense:"密集敌群、武装及引力星域",endless:"无尽战斗",cards:"真实升级卡",dock:"永久整备",archive:"发现图鉴"})){
+  const item=document.createElement("article");
+  const heading=document.createElement("h3");heading.textContent=title;item.append(heading);
+  const pair=document.createElement("div");pair.className="pair";
+  for(const [arm,name] of [["before","C+"],["after","RC3.6.0"]]){
+    const f=document.createElement("figure"),a=document.createElement("a"),im=document.createElement("img");
+    a.href=im.src="evidence/media/"+arm+"-"+id+".png";im.alt=name+" "+title;im.loading="lazy";
+    a.append(im);f.append(a);
+    const caption=document.createElement("figcaption");caption.textContent=name;f.append(caption);pair.append(f);
+  }
+  item.append(pair);document.getElementById("shots").append(item);
+}
+</script>
+</body></html>

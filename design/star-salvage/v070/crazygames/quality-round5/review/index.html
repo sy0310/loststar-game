@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 v0.7.0｜第五阶段审核</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="data.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">失物号 · CrazyGames 横屏版</p>
+<h1>第五阶段审核</h1>
+<p class="hold" id="status">发行待审核 · 独立候选</p>
+<p>标准航行、无尽敌潮、成长和个人航行纪录。运行及证据基线 b43f507。</p>
+<div class="actions">
+<a class="primary" href="http://127.0.0.1:45889/">综合候选 · 电影首页</a><a href="http://127.0.0.1:45890/">综合候选 · 机库首页</a>
+</div>
+<div class="actions">
+<a href="http://127.0.0.1:45870/">C0 旧版 L6</a><a href="http://127.0.0.1:45885/">C1 新标准</a><a href="http://127.0.0.1:45886/">C2 温和增长</a><a href="http://127.0.0.1:45887/">C3 波次增长</a><a href="http://127.0.0.1:45888/">C4 高压交替</a>
+</div>
+</header>
+<nav aria-label="审核目录">
+<a href="#balance">标准难度</a><a href="#waves">无尽敌潮</a><a href="#flight">游戏实录</a><a href="#saving">保存和纪录</a><a href="#acceptance">验收</a>
+</nav>
+<section id="balance">
+<h2>标准难度与构筑</h2>
+<div class="summary-grid" id="summary"></div>
+<div id="standard"></div>
+<details><summary>Support 与 L6 的冻结基线</summary><div id="baselines"></div></details>
+<details><summary>推荐、修复与威胁筛选</summary><div id="screen"></div></details>
+<details><summary>雷暴蜂群的第二配件</summary><div id="hive"></div></details>
+<details><summary>同种子配对</summary><div id="paired"></div></details>
+<details><summary>三个开局策略</summary><div id="opening"></div></details>
+<details><summary>首五分钟返修独立对照</summary><div id="openingRepair"></div></details>
+<details><summary>选卡与走位各层级</summary><div id="cross"></div></details>
+<details><summary>同四颗种子的选卡和走位组合</summary><div id="crossSame"></div></details>
+<details><summary>进化、融合及三段成长输出</summary><div id="windows"></div></details>
+<p><a href="../evidence/comparison.md">完整模型及实机数据</a></p>
+<p><a href="../evidence/acceptance.md">验收结果与当前发行差距</a></p>
+</section>
+<section id="waves">
+<h2>无尽敌潮与成长</h2>
+<p>15 分钟后进入深空追击，随后依次遇到精英围攻、舰队封锁、极限战场和持续升级的深空战线。</p>
+<div id="stages"></div>
+<details><summary>无尽强化选位实验</summary><div id="growthAccess"></div><p><a href="http://127.0.0.1:45891/">试玩 EG2B 选位实验</a></p></details>
+<div id="limits"></div>
+<details><summary>长局零件产出</summary><div id="supplies"></div></details>
+</section>
+<section id="flight">
+<h2>实际游戏画面</h2>
+<div id="live"></div>
+<div id="videos"></div>
+<div class="gallery">
+<figure><img src="../evidence/gate-1280.png" alt="阶段胜利界面的真实浏览器边界测试截图"><figcaption>实际 UI · 900 秒边界测试</figcaption></figure>
+<figure><img src="../evidence/entered-fixture.png" alt="进入无尽后的真实浏览器边界测试截图"><figcaption>实际 UI · 无尽入口测试</figcaption></figure>
+</div>
+<div class="gallery" id="fieldPictures"></div>
+</section>
+<section id="saving">
+<h2>保存与航行纪录</h2>
+<p>新旧规则分离，零改装、已整备、预约起始武器分榜。融合标签来自当局实际取得的融合。</p>
+<div class="gallery">
+<figure><img src="../evidence/records-fixture.png" alt="真实界面中用于验证存档回归的独立测试成绩"><figcaption>独立测试档 · 排行榜验证</figcaption></figure>
+</div>
+<p><a href="../evidence/g2-browser.json">浏览器阶段切换与存档回归</a> · <a href="../evidence/core-checks.json">核心规则和纪录检查</a></p>
+<div id="browsers"></div>
+</section>
+<section id="acceptance">
+<h2>包体和人工验收</h2>
+<div id="files"></div>
+<p>手机、真实低配置设备、两位独立评审和十人真人试玩分别记录。<a href="../PLAYTEST.md">真人试玩与评审表</a></p>
+<p><a href="../evidence/performance.md">原生浏览器性能、长帧与保存恢复</a> · <a href="../evidence/technical.md">技术回归、构建及待审核项</a></p>
+</section>
+</main></body></html>

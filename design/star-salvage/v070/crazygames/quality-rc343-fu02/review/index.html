@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · FU02 爆裂刃环</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.4.3</p>
+    <h1>FU02 爆裂刃环</h1>
+    <nav aria-label="实机与固定包">
+      <a href="http://127.0.0.1:46334/">试玩 A</a><a href="http://127.0.0.1:46336/">试玩 B</a>
+      <a href="http://127.0.0.1:46337/">试玩原版</a>
+      <a href="../packages/lostship-v070-rc3.4.3-a.zip">固定包 A</a>
+      <a href="../packages/lostship-v070-rc3.4.3-b.zip">固定包 B</a>
+      <a href="../packages/SHA256SUMS">SHA-256</a>
+    </nav>
+  </header>
+  <section aria-label="FU02 实机审核">
+    <h2>A 爆裂双翼刃 / B 裂甲重爆刃</h2>
+    <p>A 是双翼长刃与暖金短爆，B 是折角重刃与橙铜爆闪。看八枚刃的轮廓、切中时的反馈，以及密集时爆点与引力场是否分得开。</p>
+    <p class="weapon-evidence"><a href="media/fu02-icons.png"><img src="media/fu02-icons.png" alt="基础武器、两件进化、旧爆裂刃环和两套候选图标"></a></p>
+    <p class="actions"><a href="../art/a/blastwheel-128.png">A 透明原图</a><a href="../art/b/blastwheel-128.png">B 透明原图</a><a href="media/a-card.png">A 实际选卡</a><a href="media/b-card.png">B 实际选卡</a></p>
+    <h2>实战静帧</h2>
+    <p class="weapon-evidence"><a href="media/fu02-normal.png"><img src="media/fu02-normal.png" alt="同帧显示八枚旋刃与实际爆点"></a></p>
+    <p><a href="media/fu02-near.png">同帧爆点近景 · 原像素放大两倍</a></p>
+    <h2>普通敌群 · 11 秒</h2>
+    <p class="weapon-evidence"><a href="media/fu02-normal-full.gif"><img src="media/fu02-normal.gif" alt="原版及两套候选在普通敌群中的连续实机"></a></p>
+    <h2>密集敌群与坍缩星核同屏 · 11 秒</h2>
+    <p class="weapon-evidence"><a href="media/fu02-dense-full.gif"><img id="attack-gif" src="media/fu02-dense.gif" alt="原版及两套候选在密集敌群中的连续实机"></a></p>
+    <form id="review">
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <label>选择方案<select name="choice" required><option value="">请选择</option><option value="A">A 爆裂双翼刃</option><option value="B">B 裂甲重爆刃</option></select></label>
+      <div class="scores">
+        <label>UI 图标<select name="icon" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>实战造型<select name="shape" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>切削与爆破动态<select name="motion" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">保存 FU02 审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="media/fu02-dense.png">密集场景静帧</a><a href="media/fu02-normal-full.gif">普通原比例 GIF</a><a href="media/fu02-dense-full.gif">密集原比例 GIF</a><a href="../previews/blastwheel-a.mp4">A 预览 MP4</a><a href="../previews/blastwheel-b.mp4">B 预览 MP4</a></p>
+    <h2>基础、进化与无尽强化</h2>
+    <p class="weapon-evidence"><a href="media/fu02-growth.png"><img src="media/fu02-growth.png" alt="基础武器、两件进化和取得爆裂刃环无尽强化后的实战"></a></p>
+    <p class="actions"><a href="../README.md">交付与验证报告</a><a href="tests/fu02-film-chrome.json">普通战斗记录</a><a href="tests/fu02-dense-chrome.json">密集战斗记录</a></p>
+  </section>
+</main>
+</body>
+</html>

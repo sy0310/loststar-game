@@ -1,0 +1,57 @@
+name: CrazyGames RC3.5.1 research package checks
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/crazygames/quality-rc351-playability/**'
+      - '.github/workflows/crazygames-rc351-playability.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rc351-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      STUDY: design/star-salvage/v070/crazygames/quality-rc351-playability
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/crazygames/quality-rc349-finish/packages
+            design/star-salvage/v070/crazygames/quality-rc35-playability
+            design/star-salvage/v070/crazygames/quality-rc351-playability
+            prototypes/salvage-survivor-demo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check fixed package scope and reproduce all research tables
+        run: |
+          (cd "$STUDY/packages" && sha256sum -c SHA256SUMS.txt)
+          for variant in c1 c2 c3 c4 c5; do
+            python3 "$STUDY/package.py" "$variant" "$STUDY/packages/lostship-rc3.5.1-$variant.zip" --check
+          done
+          for script in "$STUDY"/*.cjs; do node --check "$script"; done
+          mkdir "$RUNNER_TEMP/results"
+          gzip -dc "$STUDY/evidence/archive-death-timelines.ndjson.gz" > "$RUNNER_TEMP/results/archive.ndjson"
+          for input in "$STUDY/evidence/"{panel,holdout,neutral}-*.ndjson.gz; do
+            name="$(basename "$input" .gz)"
+            gzip -dc "$input" > "$RUNNER_TEMP/results/$name"
+          done
+          python3 "$STUDY/report.py" "$RUNNER_TEMP/results" archive neutral panel holdout
+          git diff --exit-code -- "$STUDY/evidence/"'*.json'
+      - name: Check visible hints, legal picks and undiscovered weapons in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" @playwright/test@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          command -v google-chrome || "$RUNNER_TEMP/tools/node_modules/.bin/playwright" install --with-deps chrome
+          mkdir -p "$RUNNER_TEMP/site/candidate"
+          unzip -q "$STUDY/packages/lostship-rc3.5.1-c2.zip" -d "$RUNNER_TEMP/site/candidate"
+          node prototypes/salvage-survivor-demo/serve.cjs --port 46412 --root "$RUNNER_TEMP/site" &
+          for i in 1 2 3 4 5; do
+            if curl -fsS http://127.0.0.1:46412/candidate/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node "$STUDY/browser-check.cjs" http://127.0.0.1:46412/candidate/ "$RUNNER_TEMP/hint"

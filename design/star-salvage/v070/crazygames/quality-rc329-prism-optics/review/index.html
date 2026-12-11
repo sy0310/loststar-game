@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · W07 攻击动态复审</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 / RC3.2.9</p>
+    <h1>W07 折跃棱镜 · 攻击动态</h1>
+    <nav aria-label="候选试玩">
+      <a href="http://127.0.0.1:46064/">试玩 A</a>
+      <a href="http://127.0.0.1:46066/">试玩 B</a>
+      <a href="../packages/lostship-v070-rc3.2.9-a.zip">固定 ZIP A</a>
+      <a href="../packages/lostship-v070-rc3.2.9-b.zip">固定 ZIP B</a>
+    </nav>
+  </header>
+  <section aria-label="W07 实际攻击动态">
+    <p>A 让晶弹掠过少量分离的棱片，命中时散开。B 在出射点短闪，命中时出现四段几何切光。注意晶弹本体和电弧同场时的辨识度。</p>
+    <p class="weapon-evidence"><a href="media/prism.png"><img src="media/prism.png" alt="定稿原图和原版、A、B 实机分阶段对照"></a></p>
+    <p class="weapon-evidence"><a href="media/prism.mp4"><img id="prism-gif" src="media/prism.gif" alt="原版、A、B 的八秒实机动作对照"></a></p>
+    <p class="actions"><a href="media/prism.mp4">8 秒连续实机 MP4</a><a href="media/mixed-prism.png">W03 与双节点 W07 同时攻击</a></p>
+    <form id="motion">
+      <p class="rubric">候选 A/B 用来选择表现。评级 A 可签收，B 局部精修，C 重做，D 换方向。</p>
+      <div class="scores">
+        <label>动态候选<select name="choice" required>
+          <option value="">请选择</option><option value="A">A · 分离折射碎片</option><option value="B">B · 短促棱镜脉冲</option>
+        </select></label>
+        <label>攻击动态评级<select name="motion" required>
+          <option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option>
+        </select></label>
+      </div>
+      <label>修改意见（可选）<textarea name="notes" rows="2"></textarea></label>
+      <div class="actions">
+        <button type="submit">提交 W07 复审</button>
+        <button type="button" id="export" hidden>导出复审记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

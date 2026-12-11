@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四融合综合实战 · RC3.4.7</title>
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">失物号 · RC3.4.7 审核包</p>
+    <h1>四融合综合实战</h1>
+    <p>运行 RC3.4.6 B 签收游戏。各组按原配方与槽位取卡，Boss 组使用三件融合和自动维修舱。</p>
+    <nav aria-label="试玩与下载">
+      <a href="http://127.0.0.1:46374/">试玩签收版</a>
+      <a href="../packages/lostship-v070-rc3.4.7-fusion-review.zip">下载审核 ZIP</a>
+      <a href="../packages/SHA256SUMS">查看 SHA-256</a>
+      <a href="../README.md">读回归与观察</a>
+      <a href="media/near.png">看实战近景</a>
+    </nav>
+  </header>
+  <section aria-labelledby="icons">
+    <h2 id="icons">四件融合武器定稿图标</h2>
+    <p class="weapon-evidence"><img src="media/icons.png" alt="雷暴蜂群、爆裂刃环、星环奇点和星舰壁垒的定稿图标"></p>
+  </section>
+  <section aria-labelledby="gold">
+    <h2 id="gold">雷暴蜂群 + 星舰壁垒</h2>
+    <p>看六机、金色跳链和金白贯穿是否容易区分，以及格挡后能否认出冷青反击。</p>
+    <p class="weapon-evidence"><img src="media/gold.gif" alt="雷暴蜂群与星舰壁垒的 11 秒实际战斗"></p>
+    <p class="actions"><a href="media/gold-1280.gif">1280×720 GIF</a><a href="media/gold-821.gif">821×462 GIF</a><a href="media/gold-stills.png">双视口静帧</a><a href="media/gold.mp4">MP4</a></p>
+  </section>
+  <section aria-labelledby="orbit">
+    <h2 id="orbit">爆裂刃环 + 星环奇点</h2>
+    <p>看橙铜接触爆破、粉晶折射与吸附范围。构筑从默认新局保留了基础主炮。</p>
+    <p class="weapon-evidence"><img src="media/orbit.gif" alt="爆裂刃环和星环奇点的 11 秒实际战斗"></p>
+    <p class="actions"><a href="media/orbit-1280.gif">1280×720 GIF</a><a href="media/orbit-821.gif">821×462 GIF</a><a href="media/orbit-stills.png">双视口静帧</a><a href="media/orbit.mp4">MP4</a></p>
+  </section>
+  <section aria-labelledby="boss">
+    <h2 id="boss">三融合 + 维修舱 · Boss 高压</h2>
+    <p>看 Boss 换阶段、冷却内船体受击、回充及维修反馈。</p>
+    <p class="weapon-evidence"><img id="last-movie" src="media/boss.gif" alt="三融合与维修舱、38 敌含 Boss 的 11 秒实际战斗"></p>
+    <form id="review">
+      <h3>综合实战评分</h3>
+      <p class="rubric">A 可签收 · B 局部精修 · C 重新制作 · D 更换方向</p>
+      <label for="grade">综合等级</label>
+      <select id="grade" name="grade" required><option value="">请选择</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      <label for="notes">修改意见</label>
+      <textarea id="notes" name="notes" rows="3" maxlength="3000" placeholder="可记录场景和时刻"></textarea>
+      <div class="actions">
+        <button type="submit">保存综合审核</button>
+        <button type="button" id="export" hidden>导出审核记录</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+    <p class="actions"><a href="media/boss-1280.gif">1280×720 GIF</a><a href="media/boss-821.gif">821×462 GIF</a><a href="media/boss-stills.png">双视口静帧</a><a href="media/boss.mp4">MP4</a></p>
+  </section>
+  <section aria-labelledby="fresh">
+    <h2 id="fresh">普通新档对照</h2>
+    <p>定向自动操作，从默认装备开局。实际融合卡与取得后的实战分别留证。</p>
+    <p class="weapon-evidence"><a href="media/fresh.mp4"><img src="media/fresh.png" alt="星舰壁垒从默认开局到真实融合后的截图"></a></p>
+    <p><a href="media/fresh.mp4">播放真实取卡后战斗</a> · <a href="tests/fresh.json">查看成长与取得记录</a></p>
+  </section>
+</main>
+</body>
+</html>

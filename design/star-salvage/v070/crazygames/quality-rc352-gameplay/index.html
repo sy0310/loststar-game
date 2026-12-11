@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 RC3.5.2 玩法审核</title>
+<style>
+:root{color-scheme:dark;background:#0c141e;color:#eef3f7;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}a{color:#9be6f4}a:focus-visible,video:focus-visible{outline:2px solid #f7cc91;outline-offset:3px}
+main{max-width:1250px;margin:auto;padding:clamp(16px,4vw,52px)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin-bottom:12px}
+h2{margin:28px 0 10px}h3{font-size:18px;margin-bottom:9px}
+p{max-width:76ch;color:#cbd6e4}strong{color:#f7cc91}
+nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0}
+header,footer{border-block-end:1px solid #44586b;padding-block-end:12px}
+footer{margin-top:24px;border-block-start:1px solid #44586b;border-block-end:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+article{padding:15px;background:#132130;border:1px solid #41596c}
+img,video{width:100%;height:auto;display:block;background:#080e16;border:1px solid #41596c}
+figure a{display:block}
+figcaption,.caption{font-size:14px;color:#bacadb;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin-top:10px;text-align:left}
+th,td{padding:7px 10px;border-bottom:1px solid #40586b}
+@media(max-width:680px){.grid{grid-template-columns:1fr}th,td{padding:6px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>失物号 RC3.5.2</h1>
+<p>核心玩法与成长机制。正式对照 <code>a42491c</code>，研究基线 <code>91d50c2</code>。急修与接续供给是独立研究候选，真人验收待验。</p>
+<nav aria-label="审核目录">
+  <a href="#choices">攻防对照</a><a href="#routes">四条融合</a><a href="#variants">可玩候选</a>
+  <a href="#test">实验结果</a><a href="#playtest">真人试玩</a><a href="README.md">报告</a>
+</nav>
+</header>
+
+<section id="choices">
+<h2>同新档种子，改变选卡方式</h2>
+<p>Chrome 种子 1238968，由同一驾驶模型操作。录像从正常开局录至死亡结算，有效时长由游戏时钟读回。</p>
+<div class="grid">
+  <article>
+    <h3>即时火力 · 4:34 结算</h3>
+    <video controls playsinline preload="none" poster="evidence/media/fire-3m.png" aria-label="即时火力策略完整战斗"><source src="evidence/media/pressure-fire.mp4" type="video/mp4"></video>
+    <p class="caption"><a href="evidence/media/fire-voyage.json">实际选卡和航行记录</a></p>
+  </article>
+  <article>
+    <h3>按压力选卡 · 10:24 结算</h3>
+    <video controls playsinline preload="none" poster="evidence/media/pressure-3m.png" aria-label="按敌群压力选卡的完整战斗"><source src="evidence/media/pressure-adaptive.mp4" type="video/mp4"></video>
+    <p class="caption">8:55 取得反应壁垒。<a href="evidence/media/pressure-voyage.json">实际选卡和航行记录</a></p>
+  </article>
+</div>
+</section>
+
+<section id="routes">
+<h2>四条融合的正常新档</h2>
+<p>每条动图均从实际合法选中融合后的战斗录制，连续 11 秒。从初始脉冲主炮到取得两项进化的完整成长记录分别附在图下。</p>
+<div class="grid">
+  <article>
+    <h3>雷暴蜂群</h3>
+    <figure>
+      <a href="evidence/media/thunderhive.gif"><img src="evidence/media/thunderhive.gif" loading="lazy" alt="雷暴蜂群实际弹丸命中与金色连锁"></a>
+      <figcaption>弹丸命中后向敌群连锁。 <a href="evidence/media/thunderhive-legal-offer.png">合法选卡</a> · <a href="evidence/media/thunderhive-voyage.json">正常局成长</a></figcaption>
+    </figure>
+  </article>
+  <article>
+    <h3>爆裂刃环</h3>
+    <figure>
+      <a href="evidence/media/blastwheel.gif"><img src="evidence/media/blastwheel.gif" loading="lazy" alt="爆裂刃环近场机械刃接触和爆破"></a>
+      <figcaption>沿近场接触点切削与爆破。 <a href="evidence/media/blastwheel-legal-offer.png">合法选卡</a> · <a href="evidence/media/blastwheel-voyage.json">正常局成长</a></figcaption>
+    </figure>
+  </article>
+  <article>
+    <h3>星环奇点</h3>
+    <figure>
+      <a href="evidence/media/eventhorizon.gif"><img src="evidence/media/eventhorizon.gif" loading="lazy" alt="星环奇点的真实吸附中心与折射晶环"></a>
+      <figcaption>围绕作用中心吸附、折射与坍缩。 <a href="evidence/media/eventhorizon-legal-offer.png">合法选卡</a> · <a href="evidence/media/eventhorizon-voyage.json">正常局成长</a></figcaption>
+    </figure>
+  </article>
+  <article>
+    <h3>星舰壁垒</h3>
+    <figure>
+      <a href="evidence/media/ionbastion.gif"><img src="evidence/media/ionbastion.gif" loading="lazy" alt="星舰壁垒直线贯穿与盾破反击"></a>
+      <figcaption>贯穿火线配合实际挡击和盾破反击。 <a href="evidence/media/ionbastion-legal-offer.png">合法选卡</a> · <a href="evidence/media/ionbastion-voyage.json">正常局成长</a></figcaption>
+    </figure>
+  </article>
+</div>
+</section>
+
+<section id="variants">
+<h2>独立机制候选</h2>
+<p>这些截图来自隔离浏览器夹具，展示实际可点选的合法卡。独立固定包和完整正常新档证据可分别打开。</p>
+<div class="grid">
+  <article>
+    <h3>D2 急修</h3>
+    <a href="evidence/media/d2-triage-candidate.png"><img src="evidence/media/d2-triage-candidate.png" alt="中期精英奖励在舰炮升级与船体急修之间选择"></a>
+    <p class="caption">恢复 43 船体会放弃本次主炮升级。 <a href="evidence/media/d2-triage-legacy.png">固定规则对照</a> · <a href="http://127.0.0.1:46521/">本地试玩</a> · <a href="packages/lostship-rc3.5.2-d2-triage.zip">固定 ZIP</a></p>
+  </article>
+  <article>
+    <h3>D3 接续</h3>
+    <a href="evidence/media/d3-bridge-candidate.png"><img src="evidence/media/d3-bridge-candidate.png" alt="拿到一次进化后，有机会在普通选卡选择搭档的基础武器"></a>
+    <p class="caption">本局已取得一次进化，可实际选择引力锚。 <a href="evidence/media/d3-bridge-legacy.png">固定规则对照</a> · <a href="http://127.0.0.1:46524/">本地试玩</a> · <a href="packages/lostship-rc3.5.2-d3-bridge.zip">固定 ZIP</a></p>
+  </article>
+</div>
+<div class="grid">
+  <article>
+    <h3>D2 正常新档采用急修 · 3:51</h3>
+    <a href="evidence/media/triage-taken.gif"><img src="evidence/media/triage-taken.gif" loading="lazy" alt="实际打开精英奖励、选择急修并回到战斗"></a>
+    <p class="caption"><a href="evidence/media/triage-taken.json">采用记录</a> · <a href="evidence/media/triage-skipped.json">保留战利品记录</a></p>
+  </article>
+  <article>
+    <h3>D3 接续全程 · 突破封锁并进入无尽</h3>
+    <video controls playsinline preload="none" poster="evidence/media/bridge-gate.png" aria-label="D3接续候选从初始船到突破并进入无尽的实机">
+      <source src="evidence/media/bridge-full.mp4" type="video/mp4">
+    </video>
+    <p class="caption">取得两次进化，未成融合。 <a href="evidence/media/bridge-full.mp4">完整录像</a> · <a href="evidence/media/bridge-voyage.json">正常新档记录</a> · <a href="../quality-rc351-playability/evidence/media/base-full.mp4">同种子正式对照</a></p>
+  </article>
+</div>
+<div class="grid">
+  <article>
+    <h3>D3 接续 · 11:28 取得星环奇点</h3>
+    <a href="evidence/media/bridge-eventhorizon.gif"><img src="evidence/media/bridge-eventhorizon.gif" loading="lazy" alt="种子1173接续候选合法取得星环奇点后的实际攻击"></a>
+    <p class="caption">种子 1173。两包均在 2:36 完成第一次进化，正式包打到 21:40 未取得此融合。 <a href="evidence/media/bridge-eventhorizon-legal.png">合法奖励</a> · <a href="evidence/media/bridge-eventhorizon-baseline.json">正式对照</a> · <a href="evidence/media/bridge-eventhorizon-candidate.json">接续实机记录</a></p>
+  </article>
+</div>
+<nav aria-label="其他固定包">
+  <a href="http://127.0.0.1:46520/">本地正式基线</a>
+  <a href="packages/lostship-rc3.5.2-d3-pair.zip">D3 配件研究包</a>
+  <a href="packages/SHA256SUMS.txt">包体 SHA-256</a>
+</nav>
+</section>
+
+<section id="test">
+<h2>独立机制对照</h2>
+<p>每包 70 局，七类策略。普通条件下，所有方案 15 分钟完成数均为 0/10。</p>
+<table>
+  <thead><tr><th scope="col">独立样本</th><th scope="col">5 分钟</th><th scope="col">10 分钟</th><th scope="col">完成</th><th scope="col">进化</th><th scope="col">融合</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">正式基线</th><td>42</td><td>26</td><td>16</td><td>27</td><td>7</td></tr>
+    <tr><th scope="row">D2 急修</th><td>42</td><td>25</td><td>17</td><td>26</td><td>6</td></tr>
+    <tr><th scope="row">D3 配件</th><td>43</td><td>24</td><td>16</td><td>27</td><td>6</td></tr>
+    <tr><th scope="row">D3 接续</th><td>42</td><td>26</td><td>16</td><td>27</td><td>9</td></tr>
+  </tbody>
+</table>
+<nav aria-label="模型证据">
+  <a href="evidence/d1.json">D1 交叉配对</a><a href="evidence/uptake.json">D2 实际采用</a>
+  <a href="evidence/holdout-funnel.json">D3 成长漏斗</a><a href="evidence/refresh.json">D4 刷新</a>
+  <a href="evidence/holdout.json">七策略独立对照</a>
+</nav>
+</section>
+
+<footer id="playtest">
+<h2>真人试玩</h2>
+<p><strong>待验。</strong> 原 C2、C3 与基线盲测入口单独保留。参与者在自然游玩的情况下记录长处、难处及实际重开行为。</p>
+<nav aria-label="真人入口"><a href="http://127.0.0.1:46430/">本机盲测大厅</a><a href="../quality-rc351-playability/PLAYTEST.md">原主持说明</a></nav>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* Portrait R3. Actual .4 -> R2 runtime, not a mock. No input/logic/asset edits. */
+@media (orientation: portrait) {
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app {
+    --p-bg:#0b1422; --p-surface:#15263a; --p-inset:#0a1526;
+    --p-line:#465f78; --p-muted:#b7c7d8; --p-ink:#eef5fc;
+    --p-cyan:#9aebf2; --p-gold:#ffd18b;
+    --p-ui:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans CJK","Fusion Display",sans-serif;
+    --p-title:"Fusion Display","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --p-number:"Fusion Console","Fusion Display",monospace;
+    --portrait-r3:1;
+  }
+  /* Shared flight-console frame; avoid double heavy outlines. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen):not([hidden]) {
+    padding:14px; gap:9px;
+    border-color:#57718a;
+    background:linear-gradient(148deg,#1a2d44 0%,#111e31 30%,#0b1422 80%);
+    box-shadow:0 0 0 100vmax #030812bb,0 12px 34px #02060cba,inset 0 3px #81afc8aa;
+    font:14px/1.43 var(--p-ui);
+    color:var(--p-ink);
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen) h2 {
+    font-family:var(--p-title); font-size:clamp(24px,7vw,31px);
+    color:var(--p-gold); line-height:1.17; margin:2px 0 7px;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen) :is(.subtitle,.small,.subline) {
+    font-family:var(--p-ui); color:var(--p-muted); line-height:1.45;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#pause,#dock,#r3Archive,#results,#r5Gate,#launchPicker) h3 {
+    font:700 14px/1.35 var(--p-ui); color:var(--p-cyan); margin:0 0 7px;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen) :is(.rc3-pane,.rc3-dock-ship,.ship-perks,.r2-result-loadout,.launch-prep,#rc31ArchiveDetail,.r5-filters) {
+    border:1px solid #3a516a; border-image:none; border-radius:2px;
+    background:linear-gradient(165deg,#182a3f,#101c2d);
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen) :is(.rc31-actions,.r3-action-row,.launch-actions) button {
+    min-height:46px; font:650 14px/1.25 var(--p-ui);
+    border:1px solid #506b84; border-image:none; border-radius:2px;
+    background:#182b40; color:var(--p-ink); box-shadow:inset 0 -2px #0d1929;
+    padding:7px 10px; clip-path:none;
+  }
+  /* Explicitly beat the more-specific R2 footer selector. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #resumeBtn,
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results #retryBtn,
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #bookLaunchBtn:not(:disabled),
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Gate #r5Continue {
+    background:linear-gradient(180deg,#ffe1ac,#ffcb79); color:#172130;
+    border:1px solid #ffe6b8; border-image:none;
+    box-shadow:inset 0 -3px #b98049,0 2px 10px #ffca7820;
+    font:800 15px/1.25 var(--p-ui); min-height:48px;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #leaveBtn { background:#192233; color:#ffbf9e; border-color:#78594e; }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#pause,#results,#r5Gate,#r3Archive) .rc31-actions {padding-top:9px;gap:6px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#dock,#launchPicker,#r3Archive,#r5BoardScreen) :is(#closeDockBtn,#closeLaunchBtn,#r3ArchiveClose,#r5BoardBack) {
+    border-color:#6e94ae; color:var(--p-ink); background:#22384e;
+    font:700 14px/1.25 var(--p-ui); min-height:46px;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#pause,#results,#r5Gate,#dock,#launchPicker,#r3Archive,#r5BoardScreen,#upgrade) button:not(:disabled):active {
+    filter:brightness(1.17);
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#pause,#results,#r5Gate,#dock,#launchPicker,#r3Archive,#r5BoardScreen,#upgrade) button:disabled {opacity:.68;}
+
+  /* Home: keep .4 hero image and title; let the lower console read as one system. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-console {gap:9px;padding-top:13px;padding-bottom:11px;border-top-color:#6b91a9;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home :is(.tap-home-brand,.tap-home-copy,.tap-home-footer,#rc360Launch label,#rc360Description,#rc360Difficulty,.language-toggle,.tap-home-nav button) {
+    font-family:var(--p-ui);
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-copy {font-size:14px;color:#d7e5f2;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home #rc360Difficulty {border:1px solid #57778e;background:#142c40;border-radius:2px;min-width:91px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-primary button {min-height:56px;box-shadow:inset 0 -4px #b98049,0 3px 12px #ffca7820;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-nav {gap:5px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-nav button {
+    border:1px solid #455e76; background:linear-gradient(180deg,#172b40,#101f30);
+    border-radius:2px; min-height:48px; color:#e3effb;font-size:13px;font-weight:650;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #start.tap-home .tap-home-footer {color:#b0c2d4;gap:5px;flex-wrap:wrap;overflow-wrap:anywhere;}
+  
+  /* HUD: readable telemetry and slot art without moving Canvas or hit targets. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud {gap:3px 4px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud :is(.ship-health,.run-clock,.kill-count,#xpWrap) {
+    border-color:#57768f;background:#102136e8;box-shadow:inset 0 1px #668ca530;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud :is(.mini-label,#xpHead,.slot-label,.flight-note) {font-family:var(--p-ui);color:#c4d4e4;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud :is(#timeLabel,#killsLabel,#hpLabel) {font-size:13px;color:#effaff;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #pauseBtn {border-color:#9bd8e2; background:#2c4b60; color:#f4fbff;min-width:44px;min-height:44px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot {border-color:#4a6079;background:#0c1929d9;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot:has(img) {border-color:#77afc3;background:#1b3248e8;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot img {width:100%;height:100%;object-fit:contain;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot-label {font-size:11px;line-height:1.1;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #rc31TouchFlightHint {font-family:var(--p-ui);color:#d0e2f2;}
+
+  /* Upgrade: naturally sized modal, use available height for real choices. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade:not([hidden]) {height:auto;max-height:calc(100% - 12px);grid-template-rows:auto minmax(0,1fr) auto;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade .rc31-upgrade-head {padding-bottom:8px;border-bottom:1px solid #6685a0;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade .rc31-upgrade-head .subline {font-size:13px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade #upgradeList {gap:9px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill:not(.loot-cache) {
+    grid-template:"icon type recommend" auto "icon heading heading" auto "icon detail detail" auto
+      "icon description description" auto "recipe recipe rank" auto "meters hint key" auto / 60px minmax(0,1fr) auto;
+    padding:10px 9px;gap:3px 8px; min-height:125px;
+    border-color:#58758d;
+    background:linear-gradient(108deg,#23374c,#142438 55%,#101b2d);
+    box-shadow:inset 3px 0 #7cc8d8,inset 0 1px #7594ae33;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill[data-kind="passive"] {box-shadow:inset 3px 0 #91d4ab,inset 0 1px #7594ae33;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill:is(.evolution,.fusion,[data-special]) {border-color:#dbb374;box-shadow:inset 3px 0 #ffcf88;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .ico {width:60px;height:64px;align-self:center;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .ico img {width:57px;height:57px;object-fit:contain;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill :is(h3,h4,strong) {font-size:18px;line-height:1.2;color:#f3f8ff;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill :is(p,.type-label,.tag) {font:600 13px/1.32 var(--p-ui);color:#d6e5f4;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .rank {font:700 11px/1.3 var(--p-number);color:#d7eef7;border-color:#7593ab;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .rc3-slot {width:25px;height:25px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .rc3-level i {height:6px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade #rerollBtn {min-height:46px;border-color:#6b879f;color:#ddedf8;background:#21374e;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade #upgradeBuild {font:600 12px/1.3 var(--p-ui);}
+  
+  /* Pause: 8 real metrics in compact cells; larger equipment and sound controls. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-pause-head {padding-bottom:8px;border-color:#587790;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #rc3PauseStats {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #rc3PauseStats div {border:0;border-left:2px solid #52768e;background:#0b1828;padding:6px 5px;min-width:0;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #rc3PauseStats dt {font:600 11px/1.25 var(--p-ui);color:#b9ccdc;overflow-wrap:anywhere;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #rc3PauseStats dd {font:700 14px/1.25 var(--p-number);color:#eef8fd;overflow-wrap:anywhere;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-pane {padding:8px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-kit {gap:4px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-kit > * {min-height:44px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-pause-kit h4 {font:600 12px/1.3 var(--p-ui);margin:5px 0 4px;color:#becfdf;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause :is(#rc3PauseName,#rc3PauseDetail p) {font:600 12px/1.35 var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-pause-actions {padding:8px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #audioMuteBtn {min-width:64px;min-height:44px;font:650 12px/1.2 var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause :is(#musicVolume,#sfxVolume) {height:44px;min-width:0;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-motion {min-height:44px;font-family:var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc3-motion input {width:20px;height:20px;flex:none;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc31-actions {grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #resumeBtn {grid-column:1/-1;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #leaveBtn {grid-column:1/-1;}
+  
+  /* Refit: existing art, price and state; disabled purchase is still legible. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .dock-balance {font:700 25px/1.2 var(--p-number);color:var(--p-cyan);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship {height:112px;min-height:112px;background:radial-gradient(ellipse at 50% 58%,#314e6a,#0d1c2f 70%);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship img {max-height:108px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .dock-base button {min-height:57px;font-family:var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .engineering-card {min-height:56px;padding:8px;border-color:#50657d;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .engineering-card :is(span,b,small) {font-family:var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .engineering-card b {color:var(--p-gold);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock #chooseLaunchBtn {border:1px solid #6b92aa; background:linear-gradient(100deg,#263a50,#19293b);font-family:var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .r3-action-row {position:sticky;bottom:0;background:#0e1b2cf5;padding-top:8px;z-index:2;}
+  
+  /* Starter selection: actual choice cards; a persistent return/booking bar. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker {scroll-padding-bottom:126px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #launchBalance {color:var(--p-cyan);font:700 16px/1.2 var(--p-number);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-portrait {background:radial-gradient(ellipse at 16% 50%,#304b66,#111f32 68%);border-color:#56728a;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-cards {gap:7px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #launchCards button {min-height:92px;border:1px solid #53647d;border-image:none;background:#17283d;font-family:var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #launchCards button[aria-pressed="true"],
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker #launchCards button.selected {border-color:var(--p-gold);box-shadow:inset 0 0 0 1px var(--p-gold);background:#29384b;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-actions {position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#0c1727f5;padding:8px 0 0;border-top:1px solid #6a879f;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-actions :is(#launchStatus,#cancelLaunchBtn) {grid-column:1/-1;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-actions #launchStatus {margin:0;font:600 12px/1.35 var(--p-ui);}
+  
+  /* Archive: distinct selected tabs and equipment cards; detail stays real. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive:not([hidden]) {height:min(690px,calc(100% - 12px));}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc3ArchiveTabs button {font:650 13px/1.2 var(--p-ui);background:#142439;border:1px solid #47627b;min-height:44px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc3ArchiveTabs button[aria-pressed="true"] {
+    background:#284a60; color:#bdf6f7; border-color:#9de6ed;box-shadow:inset 0 -3px #8bdde7;outline:none;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item {min-height:89px;padding:6px 4px;gap:3px;background:radial-gradient(ellipse at 50% 34%,#28415a,#142439 72%);border-color:#56728c;font:650 13px/1.25 var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item img {width:49px;height:49px;object-fit:contain;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item[aria-pressed="true"] {background:#284c60;border-color:#a2edf1;box-shadow:inset 0 -3px #80dbe3;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc31ArchiveDetail {padding:11px;border-left:3px solid #98e7ef;scroll-margin:8px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive #rc31ArchiveDetail summary {font-family:var(--p-ui);color:var(--p-cyan);min-height:44px;}
+
+  /* Result and endless: primary call to action visually different; stats larger. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .cg-result-banner {min-height:86px;border-bottom:1px solid #6c8398;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .result-grid {gap:7px;margin:8px 0;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .result-grid > div {min-height:66px;padding:9px;border-color:#4e6d85;background:linear-gradient(135deg,#21384f,#122238);font:650 13px/1.3 var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .result-grid b {font-size:24px;margin-top:3px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .rc31-actions {gap:6px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results #retryBtn {grid-column:1/-1;order:-1;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Gate .r5-actions button {min-height:48px;}
+  
+  /* Records: real filters and ranking, keep rule string visible. */
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen .r5-filters {gap:9px;padding:10px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen .r5-filters label {font:600 13px/1.4 var(--p-ui);color:#bfcfdd;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen select {font:650 13px/1.25 var(--p-ui);border-color:#60829d;background:#162b40;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen #r5BoardRule {font-size:12px;}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen .r5-score-wrap tr {border-color:#536e85;background:linear-gradient(140deg,#1c3046,#132338);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen .r5-score-wrap td {font:600 13px/1.35 var(--p-ui);}
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5BoardScreen #r5BoardBack {position:sticky;bottom:0;z-index:2;}
+  
+  @media (max-width:374px),(max-height:700px) {
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app :is(#upgrade,#pause,#dock,#launchPicker,#r3Archive,#results,#r5Gate,#r5BoardScreen):not([hidden]) {padding:10px;gap:6px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade #upgradeList {gap:6px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill:not(.loot-cache) {min-height:112px;padding:7px;gap:2px 5px;grid-template-columns:51px minmax(0,1fr) auto;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .ico {width:51px;height:55px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill .ico img {width:49px;height:49px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill :is(h3,h4,strong) {font-size:16px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgradeList .skill :is(p,.type-label,.tag) {font-size:12px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause #rc3PauseStats {grid-template-columns:repeat(2,minmax(0,1fr));}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item {min-height:76px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item img {width:42px;height:42px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship {height:90px;min-height:90px;}
+    body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #dock .rc3-dock-ship img {max-height:88px;}
+  }
+}
+
+/* R3.1: initial Chrome capture showed that R2's :is() footer selector
+   carries the ID specificity of the most specific branch, plus button.
+   Target the actual footer and button to restore the intended hierarchy. */
+@media (orientation: portrait) {
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc31-actions button#resumeBtn,
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #results .rc31-actions button#retryBtn,
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r5Gate .rc31-actions button#r5Continue,
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #launchPicker .launch-actions button#bookLaunchBtn:not(:disabled) {
+    background:linear-gradient(180deg,#ffe1ac,#ffcb79);
+    color:#172130; border:1px solid #ffe6b8; border-image:none;
+    box-shadow:inset 0 -3px #b98049,0 2px 10px #ffca7820;
+    font:800 15px/1.25 var(--p-ui); min-height:48px;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #pause .rc31-actions button#leaveBtn {
+    background:#192233; color:#ffbf9e; border-color:#78594e;
+  }
+  body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #upgrade .rc31-actions button#rerollBtn {
+    background:#21374e; color:#ddedf8; border-color:#6b879f; min-height:46px;
+  }
+}

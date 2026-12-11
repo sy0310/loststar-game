@@ -1,0 +1,308 @@
+{
+  "build": "0.7.0-rc3.5.3-a",
+  "name": "novice",
+  "seed": 1238968,
+  "initial": {
+    "time": 0,
+    "mode": "play",
+    "hp": 100,
+    "maxHP": 100,
+    "xp": 0,
+    "kills": 0,
+    "credits": 0,
+    "level": 1,
+    "bosses": 0,
+    "phase": "standard",
+    "damage": {},
+    "shots": {},
+    "blocks": 0,
+    "active": {
+      "cannon": 1
+    },
+    "evolved": {},
+    "passive": {},
+    "fused": {},
+    "events": []
+  },
+  "timeline": [
+    {
+      "checkpoint": 30,
+      "time": 30.166666666666234,
+      "mode": "play",
+      "hp": 90.90604750000607,
+      "maxHP": 100,
+      "xp": 148,
+      "kills": 43,
+      "credits": 47,
+      "level": 3,
+      "bosses": 0,
+      "phase": "standard",
+      "damage": {
+        "pulse": 1063
+      },
+      "shots": {
+        "pulse": 54,
+        "hostile-ranger": 3
+      },
+      "blocks": 0,
+      "active": {
+        "cannon": 1,
+        "repairpod": 1
+      },
+      "evolved": {},
+      "passive": {
+        "magnet": 1
+      },
+      "fused": {},
+      "events": [
+        {
+          "kind": "upgrade",
+          "time": 4.099999999999991,
+          "level": 2
+        },
+        {
+          "kind": "passive",
+          "id": "magnet",
+          "time": 4.099999999999991,
+          "rewardId": null
+        },
+        {
+          "kind": "upgrade",
+          "time": 13.96666666666694,
+          "level": 3
+        },
+        {
+          "kind": "active",
+          "id": "repairpod",
+          "time": 13.96666666666694,
+          "rewardId": null
+        }
+      ]
+    },
+    {
+      "checkpoint": 60,
+      "time": 60.33333333333119,
+      "mode": "play",
+      "hp": 63.94750400668395,
+      "maxHP": 105,
+      "xp": 153,
+      "kills": 66,
+      "credits": 65,
+      "level": 4,
+      "bosses": 0,
+      "phase": "standard",
+      "damage": {
+        "pulse": 2098
+      },
+      "shots": {
+        "pulse": 109,
+        "hostile-ranger": 20
+      },
+      "blocks": 0,
+      "active": {
+        "cannon": 1,
+        "repairpod": 1
+      },
+      "evolved": {},
+      "passive": {
+        "magnet": 1,
+        "armor": 1
+      },
+      "fused": {},
+      "events": [
+        {
+          "kind": "upgrade",
+          "time": 4.099999999999991,
+          "level": 2
+        },
+        {
+          "kind": "passive",
+          "id": "magnet",
+          "time": 4.099999999999991,
+          "rewardId": null
+        },
+        {
+          "kind": "upgrade",
+          "time": 13.96666666666694,
+          "level": 3
+        },
+        {
+          "kind": "active",
+          "id": "repairpod",
+          "time": 13.96666666666694,
+          "rewardId": null
+        },
+        {
+          "kind": "upgrade",
+          "time": 36.93333333333252,
+          "level": 4
+        },
+        {
+          "kind": "passive",
+          "id": "armor",
+          "time": 36.93333333333252,
+          "rewardId": null
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "time": 4.099999999999991,
+      "all": [
+        "magnet",
+        "armor",
+        "shield"
+      ],
+      "choice": "magnet",
+      "source": "level"
+    },
+    {
+      "time": 13.96666666666694,
+      "all": [
+        "repairpod",
+        "cannon",
+        "singularity"
+      ],
+      "choice": "repairpod",
+      "source": "level"
+    },
+    {
+      "time": 36.93333333333252,
+      "all": [
+        "armor",
+        "cannon",
+        "prism"
+      ],
+      "choice": "armor",
+      "source": "level"
+    },
+    {
+      "time": 69.34999999999735,
+      "all": [
+        "prism",
+        "cooler",
+        "drone"
+      ],
+      "choice": "prism",
+      "source": "level"
+    },
+    {
+      "time": 113.0833333333282,
+      "all": [
+        "repair",
+        "repairpod",
+        "prism"
+      ],
+      "choice": "repair",
+      "source": "level"
+    }
+  ],
+  "final": {
+    "time": 133.4833333333317,
+    "mode": "results",
+    "hp": 0,
+    "maxHP": 105,
+    "xp": 183,
+    "kills": 127,
+    "credits": 118,
+    "level": 6,
+    "bosses": 0,
+    "phase": "standard",
+    "damage": {
+      "pulse": 5069.720000000001,
+      "prism": 1170
+    },
+    "shots": {
+      "pulse": 242,
+      "hostile-ranger": 41,
+      "hostile-lancer": 23,
+      "prism": 35,
+      "hostile-wisp": 31
+    },
+    "blocks": 0,
+    "active": {
+      "cannon": 1,
+      "repairpod": 1,
+      "prism": 1
+    },
+    "evolved": {},
+    "passive": {
+      "magnet": 1,
+      "armor": 1
+    },
+    "fused": {},
+    "events": [
+      {
+        "kind": "upgrade",
+        "time": 4.099999999999991,
+        "level": 2
+      },
+      {
+        "kind": "passive",
+        "id": "magnet",
+        "time": 4.099999999999991,
+        "rewardId": null
+      },
+      {
+        "kind": "upgrade",
+        "time": 13.96666666666694,
+        "level": 3
+      },
+      {
+        "kind": "active",
+        "id": "repairpod",
+        "time": 13.96666666666694,
+        "rewardId": null
+      },
+      {
+        "kind": "upgrade",
+        "time": 36.93333333333252,
+        "level": 4
+      },
+      {
+        "kind": "passive",
+        "id": "armor",
+        "time": 36.93333333333252,
+        "rewardId": null
+      },
+      {
+        "kind": "upgrade",
+        "time": 69.34999999999735,
+        "level": 5
+      },
+      {
+        "kind": "active",
+        "id": "prism",
+        "time": 69.34999999999735,
+        "rewardId": null
+      },
+      {
+        "kind": "upgrade",
+        "time": 113.0833333333282,
+        "level": 6
+      },
+      {
+        "kind": "bonus",
+        "id": "repair",
+        "time": 113.0833333333282,
+        "rewardId": null
+      },
+      {
+        "kind": "elite",
+        "time": 130.01666666666227,
+        "tier": 1,
+        "identity": "hunter"
+      }
+    ]
+  },
+  "recorded": false,
+  "recording": {
+    "file": "full-run.mp4",
+    "frames": 904,
+    "framesPerSecond": 6.666666666666667,
+    "continuous": true,
+    "followHints": false,
+    "note": "Fixed-step Chrome gameplay at natural game-clock speed; card and endless gate shown briefly; capture is silent."
+  }
+}

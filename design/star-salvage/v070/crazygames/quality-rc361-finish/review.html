@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loststar RC3.6.1 | 实机审核</title>
+  <style>
+    :root { color-scheme: dark; --panel:#141f30; --ink:#eef5ff; --soft:#a8b8cf; --line:#30415a; --accent:#9adde1 }
+    * { box-sizing:border-box }
+    body { margin:0; background:#0b121d; color:var(--ink); font:16px/1.65 system-ui,sans-serif }
+    main { max-width:1180px; margin:auto; padding:36px 20px 64px }
+    header { border-bottom:1px solid var(--line); padding-bottom:22px }
+    h1 { font-size:clamp(1.75rem,5vw,3rem); margin:0; line-height:1.15 }
+    h2 { margin-top:42px; line-height:1.25 }
+    h3 { margin:0 0 8px }
+    p { max-width:80ch; color:var(--soft) }
+    a { color:var(--accent) }
+    a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+    nav { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:14px }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px }
+    article, figure { margin:0; padding:12px 15px; background:var(--panel); border:1px solid var(--line) }
+    figure { margin-bottom:14px }
+    figure img, video { display:block; width:100%; height:auto; background:#060a0f }
+    video { aspect-ratio:16/9 }
+    figcaption { margin-top:8px;color:var(--soft) }
+    table { width:100%; border-collapse:collapse }
+    td, th { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
+    form { display:grid;gap:12px;max-width:640px }
+    label { display:grid;gap:5px }
+    textarea, select, button { color:inherit; background:var(--panel); border:1px solid var(--line); padding:9px 11px; font:inherit }
+    textarea { resize:vertical }
+    button { justify-self:start; cursor:pointer }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Loststar RC3.6.1</h1>
+    <p>全局美术协调与三档经济候选，继承 RC3.6.0 <code>c6670cb</code>。本轮进入主创审核。</p>
+    <nav aria-label="交付入口">
+      <a href="http://127.0.0.1:46610/">本地试玩</a>
+      <a href="packages/lostship-v070-rc3.6.1.zip">固定 ZIP</a>
+      <a href="packages/SHA256SUMS.txt">SHA-256</a>
+      <a href="README.md">报告及技术回归</a>
+      <a href="#review">人工验收</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="art">
+    <h2 id="art">五个星域和混装同屏</h2>
+    <p>左为 RC3.6.0，右为 RC3.6.1。截图由同一条件启动的实际游戏生成；点击图片可查看完整分辨率。</p>
+    <figure>
+      <a href="evidence/media/zone-deep.webp"><img src="evidence/media/zone-deep.webp" alt="深空星域的普通及访客敌机并列对照"></a>
+      <figcaption>深空 · 普通敌机、访客及落点预警</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/zone-salvage.webp"><img loading="lazy" src="evidence/media/zone-salvage.webp" alt="残骸场精英舰及周边设施并列对照"></a>
+      <figcaption>残骸场 · 精英敌机和残骸亮度</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/zone-station.webp"><img loading="lazy" src="evidence/media/zone-station.webp" alt="空间站环形设施和同血量二阶段编织者对照"></a>
+      <figcaption>空间站 · 同血量、同阶段的编织者与中景设施</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/zone-gravity.webp"><img loading="lazy" src="evidence/media/zone-gravity.webp" alt="引力域的布雷方舟同状态并列对照"></a>
+      <figcaption>引力域 · 布雷方舟与背景纵深</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/zone-storm.webp"><img loading="lazy" src="evidence/media/zone-storm.webp" alt="风暴域裁决舰与中景空间残骸对照"></a>
+      <figcaption>风暴域 · 双相裁决舰、星云与舰船残骸</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/mounted.webp"><img loading="lazy" src="evidence/media/mounted.webp" alt="雷暴蜂群无人机编队和金色闪电同屏对照"></a>
+      <figcaption>雷暴蜂群 · 原签收战机和真实金色连锁</figcaption>
+    </figure>
+    <figure>
+      <a href="evidence/media/dense.webp"><img loading="lazy" src="evidence/media/dense.webp" alt="密集敌潮和外挂武装实际同条件对照"></a>
+      <figcaption>密战 · 外挂、无人机与敌机的同屏辨识</figcaption>
+    </figure>
+    <a href="evidence/runtime-inventory.json">运行时素材和条件触发索引</a>
+  </section>
+
+  <section aria-labelledby="boss">
+    <h2 id="boss">四艘 Boss 连续有声实录</h2>
+    <p>标准普通新档 157932，由测试驾驶从开局正常成长至 15:25。每个选录窗口按实战节奏连续录制，视频里的声音来自游戏混音。裁决舰攻击由隔离配置单独补录。</p>
+    <div class="grid">
+      <article><h3>守卫舰</h3><video controls playsinline preload="none" src="evidence/media/guardian.mp4" aria-label="守卫舰有声实战"></video><p>05:00 到场，05:10.83 解体。</p></article>
+      <article><h3>编织者</h3><video controls playsinline preload="none" src="evidence/media/weaver.mp4" aria-label="编织者有声实战"></video><p>07:20 到场，第二阶段再次出手，07:36.42 解体。</p></article>
+      <article><h3>布雷方舟</h3><video controls playsinline preload="none" src="evidence/media/ark.mp4" aria-label="布雷方舟有声实战"></video><p>10:50 到场，10:53.95 开火，10:58.05 解体。</p></article>
+      <article><h3>双相裁决舰</h3><video controls playsinline preload="none" src="evidence/media/judicator.mp4" aria-label="双相裁决舰普通新档有声实战"></video><p>普通局出场、过渡阶段和击毁。</p></article>
+      <article><h3>裁决舰攻击补录</h3><video controls playsinline preload="none" src="evidence/media/judicator-attack.mp4" aria-label="裁决舰低火力配置攻击补录"></video><p>隔离配置保留实际出场时间、预警和攻击，并记录玩家失守。</p></article>
+      <article><h3>进入无尽</h3><video controls playsinline preload="none" src="evidence/media/endless.mp4" aria-label="进入无尽阶段有声实战"></video><p>前四艘 Boss 击毁后，由同局选择继续挑战。</p></article>
+    </div>
+    <nav aria-label="补充战斗证据">
+      <a href="evidence/media/opening.mp4">普通开局原声</a>
+      <a href="evidence/boss-events.json">Boss 时间轴</a>
+      <a href="evidence/audio.json">音轨测量</a>
+    </nav>
+  </section>
+
+  <section aria-labelledby="economy">
+    <h2 id="economy">三档难度与经济</h2>
+    <table>
+      <thead><tr><th scope="col">难度</th><th scope="col">入账倍率</th><th scope="col">期末零件／分钟</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">简单</th><td>60%</td><td>88.95</td></tr>
+        <tr><th scope="row">标准，默认 C+</th><td>100%</td><td>149.43</td></tr>
+        <tr><th scope="row">困难，参考 B</th><td>120%</td><td>152.81</td></tr>
+      </tbody>
+    </table>
+    <p>各档 16 局包含失败样本，表中显示模型中位数。倍率待确认。三档共享整备钱包与图鉴，成绩按难度和规则版本各自记录，续玩沿用开局规则。 <a href="evidence/economy.json">按策略和分钟节点的明细</a></p>
+  </section>
+
+  <section aria-labelledby="review">
+    <h2 id="review">人工验收</h2>
+    <p>当前待回执。听感请结合开局、Boss 和切换无尽三类片段，记录听见的音效、背景音乐及遮盖或刺耳的时间点。</p>
+    <form id="form">
+      <label>美术 <select name="art"><option>待验</option><option>通过</option><option>需返修</option></select></label>
+      <label>人工听感 <select name="audio"><option>待验</option><option>通过</option><option>需返修</option></select></label>
+      <label>三档收益 <select name="economy"><option>待确认</option><option>采用 60%／100%／120%</option><option>需重估</option></select></label>
+      <label>设备、场景及时间点 <textarea name="observations" rows="5"></textarea></label>
+      <button type="submit">导出审核记录</button>
+    </form>
+    <p><a href="REVIEW.md">详细听感与美术审核表</a></p>
+  </section>
+</main>
+<script>
+  const form=document.querySelector("#form");
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const record={version:"0.7.0-rc3.6.1", ...Object.fromEntries(new FormData(form))};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
+    const download=Object.assign(document.createElement("a"),{href:url,download:"loststar-rc361-review.json"});
+    download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+</script>
+</body>
+</html>

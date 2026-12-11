@@ -57,11 +57,11 @@ const guardPriority = [
   "回收磁场",
   ...priority,
 ];
-function steer(g, previous, collectClose = false) {
+function steer(g, previous, collectClose = false, view = { width: 390, height: 844, hudTop: 170 }) {
   const visible = (point) => {
-    const x = point.x - g.camera.x + 195,
-      y = point.y - g.camera.y + 844 * 0.51;
-    return x > -20 && x < 410 && y > 170 && y < 864;
+    const x = point.x - g.camera.x + view.width / 2,
+      y = point.y - g.camera.y + view.height * 0.51;
+    return x > -20 && x < view.width + 20 && y > view.hudTop && y < view.height + 20;
   };
   const enemies = g.enemy.filter(visible),
     shots = g.enemyShots.filter(visible),

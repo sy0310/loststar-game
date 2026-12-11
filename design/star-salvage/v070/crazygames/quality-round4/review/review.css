@@ -1,0 +1,33 @@
+:root { color-scheme: dark; font: 16px/1.65 system-ui, sans-serif; --ink:#e7f1f2; --muted:#a5bcc0; --accent:#86e2d6; --edge:#315157; }
+* { box-sizing:border-box }
+body { margin:0; background:#101a1e; color:var(--ink) }
+main { width:min(1120px,100% - 36px); margin:0 auto 64px }
+header { padding:60px 0 30px }
+h1,h2,h3,p { margin:0 0 12px }
+h1 { font-size:clamp(2rem,6vw,4rem); line-height:1.12; letter-spacing:-.035em }
+h2 { font-size:clamp(1.35rem,3vw,2rem) }
+h3 { font-size:1.05rem }
+p,li { color:var(--muted) }
+.eyebrow { color:var(--accent); font-size:.87rem; letter-spacing:.1em }
+.hold { display:inline-block; border:1px solid #865f34; color:#ffd499; padding:4px 12px; border-radius:5px }
+a { color:var(--accent); text-underline-offset:4px }
+.actions,nav { display:flex; flex-wrap:wrap; gap:10px }
+.actions { margin-top:20px }
+.actions a { border:1px solid var(--edge); border-radius:6px; padding:7px 13px; text-decoration:none }
+.actions .primary { background:var(--accent); color:#14272b; font-weight:700 }
+nav { border-block:1px solid var(--edge); padding:12px 0; gap:10px 22px }
+section { padding:31px 0 20px; border-bottom:1px solid var(--edge); scroll-margin-top:14px }
+.tableWrap { overflow:auto; margin:12px 0 20px; border:1px solid var(--edge); border-radius:6px }
+table { width:100%; border-collapse:collapse; white-space:nowrap; font-variant-numeric:tabular-nums }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid #294146 }
+thead { background:#23373b; color:var(--ink) }
+tbody tr:nth-child(even) { background:#172529 }
+tbody tr:last-child td { border:0 }
+details { margin:12px 0; border:1px solid var(--edge); border-radius:6px; padding:9px 13px }
+summary { cursor:pointer; color:var(--accent) }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:14px }
+figure { margin:0; padding:10px; border:1px solid var(--edge); border-radius:7px; background:#172529 }
+video,img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#090e11; border-radius:3px }
+figcaption { padding-top:8px }
+ul { padding-left:22px }
+:focus-visible { outline:2px solid #ffd499; outline-offset:4px }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · 航行试玩</title>
+<style>
+:root{color-scheme:dark;background:#131b28;color:#e7edf3;font:16px system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:18px}
+section{margin:15px 0;border:1px solid #5d738d;padding:18px;background:#1c293d}
+h1{border-bottom:2px solid #c9a67a;padding-bottom:10px}
+label{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:8px 0}
+label.notes{display:block}
+a{color:#9ce5f6}
+select,textarea,input,button{font:inherit;color:inherit;background:#253753;border:1px solid #67819d;padding:6px}
+textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:2px solid #fbd09b}
+</style>
+<main>
+<h1>航行试玩</h1>
+<p>使用方向键、WASD 或触控移动。武器自动开火。按页面顺序打开每个航次，自然选卡，自行决定继续、重开或结束。</p>
+<div class="links" id="links"></div>
+<form id="form">
+<section><label>参与者编号 <input name="tester" maxlength="40" required autocomplete="off"></label>
+<label>航次 <select name="flight" required></select></label>
+<label>实际结束时点 <input name="time" maxlength="25" placeholder="例如 06:21"></label>
+<label>看懂成长选项 <select name="clarity" required></select></label>
+<label>感到战力增长 <select name="power" required></select></label>
+<label>愿意继续挑战 <select name="continue" required></select></label>
+<label>愿意试其他构筑 <select name="variety" required></select></label>
+<label>失败后愿意重开 <select name="restart" required></select></label>
+<label class="notes">死亡原因、卡住或愿意继续的时点 <textarea name="notes" rows="4"></textarea></label>
+<button type="submit">保存本航次</button> <button type="button" id="export">导出全部记录</button>
+<p id="status" aria-live="polite"></p>
+</section></form></main>
+<script>
+const positions=/*POSITIONS*/[];
+const form=document.getElementById("form");
+const sequence=positions.slice();
+for(let i=sequence.length-1;i>0;i--){
+  const k=Math.floor(Math.random()*(i+1));
+  [sequence[k],sequence[i]]=[sequence[i],sequence[k]];
+}
+for(const flight of sequence){
+  const a=document.createElement("a");
+  a.href=flight.url;a.target="_blank";a.rel="noopener";a.textContent=flight.id;
+  document.getElementById("links").append(a);
+  form.elements.flight.add(new Option(flight.id,flight.id));
+}
+for(const name of ["clarity","power","continue","variety","restart"]){
+  const item=form.elements.namedItem(name);
+  item.add(new Option("选择 1–5",""));
+  for(const v of [1,2,3,4,5])item.add(new Option(String(v),String(v)));
+}
+const storageKey="rc351-blind-sessions";
+let rows=[];
+try{rows=JSON.parse(localStorage.getItem(storageKey)||"[]");}catch{}
+const status=document.getElementById("status");
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const entry=Object.fromEntries(new FormData(form));
+  rows.push({...entry,order:sequence.map(s=>s.id)});
+  try{localStorage.setItem(storageKey,JSON.stringify(rows));}catch{}
+  status.textContent="当前会话已记录 "+rows.length+" 个航次。";
+});
+document.getElementById("export").onclick=()=>{
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}));
+  link.href=url;link.download="loststar-blind-feedback.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</html>
