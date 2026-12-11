@@ -1,0 +1,39 @@
+name: R5.2 signed VFX fidelity audit
+on:
+  push:
+    branches: [codex/crazygames-v070-relaunch]
+    paths:
+      - 'design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery/**'
+      - '.github/workflows/r52-vfx-fidelity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-zip-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery
+            design/star-salvage/v070/taptap-portrait-review/portrait-r5/handoff/packages
+            design/star-salvage/v070/crazygames/quality-rc346-fu04/packages
+            design/star-salvage/v070/crazygames/quality-rc348-global/packages
+            design/star-salvage/v070/crazygames/quality-rc349-finish/packages
+            design/star-salvage/v070/crazygames/quality-rc349-finish/asset-registry.json
+            design/star-salvage/v070/crazygames/quality-rc361-finish/packages
+            design/star-salvage/v070/crazygames/quality-rc362-launch/packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare exact signed and delivered package bytes
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          python "design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery/audit.py" --out "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r52-signed-vfx-static-audit
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30
