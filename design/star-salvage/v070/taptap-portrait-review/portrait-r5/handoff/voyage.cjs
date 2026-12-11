@@ -10,6 +10,7 @@ const { aware, defense, select } = require(path.join(source,"international/crazy
 
 const [url, out, seedText="157932", difficulty="standard"] = process.argv.slice(2);
 const seed = Number(seedText), viewport = {width:390,height:844};
+const frameInterval = Number(process.env.VOYAGE_FRAME_INTERVAL || 0);
 const weapons = ["cannon","drone","arc","missile","blade","prism","gravity"];
 const affinity = Object.fromEntries(routes.flatMap(({actives,passives}) => actives.map((id,i) => [passives[i],id])));
 const pilotSource = [choose,pressure,routeScore,steer,aware,defense,select].map(fn=>fn.toString()).join("\n");
@@ -70,7 +71,7 @@ async function main(){
   await fs.mkdir(out,{recursive:true});
   const browser=await chromium.launch({channel:"chrome",headless:true});
   const report={method:"Fixed shipped H5, standard new save, browser virtual time, normal game rules and automated input",
-    url,seed,difficulty,viewport,browser:browser.version(),milestones:[],errors:[]};
+    url,seed,difficulty,viewport,browser:browser.version(),frameInterval,milestones:[],errors:[]};
   try {
     const ctx=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:true,isMobile:true});
     await ctx.addInitScript(seed=>{
@@ -84,6 +85,13 @@ async function main(){
     page.on("pageerror",e=>report.errors.push(e.message));
     page.on("response",r=>{if(r.status()>=400) report.errors.push(r.status()+" "+r.url());});
     await page.clock.install();
+    if(frameInterval) {
+      assert(frameInterval > 0 && frameInterval < 50);
+      await page.addInitScript(ms=>{
+        window.requestAnimationFrame=callback=>setTimeout(()=>callback(performance.now()),ms);
+        window.cancelAnimationFrame=id=>clearTimeout(id);
+      },frameInterval);
+    }
     await page.goto(url);
     await page.waitForFunction(()=>window.SurvivorDemo?.ready());
     report.version=await page.evaluate(()=>SurvivorBuild.version);
@@ -103,8 +111,10 @@ async function main(){
       // Advance browser timers and RAF without changing the simulation step.
       await page.clock.runFor(8000);
       const row=await page.evaluate(()=>readVoyage());
-      if(i%5===0 || row.mode==="r5Gate" || row.mode==="results")
+      if(i%5===0 || row.mode==="r5Gate" || row.mode==="results") {
         report.milestones.push({time:row.time,mode:row.mode,hull:row.hull,level:row.level,kills:row.kills,fused:row.fused});
+        console.log(row.time.toFixed(2),row.mode,row.kills);
+      }
       if(!boss && await page.locator("#bossBar").isVisible()) {await image("16-boss-hud");boss=true;}
       if(row.mode==="r5Gate"){
         await image("17-blockade-gate");

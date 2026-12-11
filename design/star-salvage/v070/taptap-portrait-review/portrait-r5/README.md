@@ -1,5 +1,7 @@
 # R5 完整竖屏 UI · 两个 TapTap 固定语言候选（未发布）
 
+[R5.2 中文、英文固定包与逐屏审核](handoff/README.md)
+
 主创 2026-12-10 认可 R5 立体主舰首页与简约方向；此前 R4.1 实机 CI [通过](https://github.com/sy0310/loststar-game/actions/runs/48481429478)。保留 R4.1、CrazyGames RC3.6.2 和 TapTap 官方固定包原件。
 
 ## 实施

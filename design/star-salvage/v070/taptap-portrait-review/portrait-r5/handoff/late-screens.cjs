@@ -36,7 +36,8 @@ async function scenario(browser,mode,goal){
     await page.waitForFunction(ready);
     await tap("#startBtn");
     await page.waitForFunction(playing);
-    const id=await page.evaluate(()=>SurvivorDemo.store().active.id);
+    const initial=await page.evaluate(()=>SurvivorDemo.store().active);
+    const {id}=initial;
     await page.evaluate(goal=>{
       const qa=SurvivorQA;
       if(goal==="defeat") {
@@ -48,6 +49,18 @@ async function scenario(browser,mode,goal){
       qa.step(.20);
     },goal);
     await page.waitForFunction(()=>["results","r5Gate"].includes(SurvivorDemo.state()?.mode)&&!SurvivorDemo.saving());
+    // QA uses its own database. Move the genuine snapshot into an empty,
+    // isolated normal-save namespace through the same persistence API.
+    await page.evaluate(async ({goal,initial})=>{
+      const record=SurvivorDemo.store();
+      const snapshot=goal==="defeat"?initial.snapshot:record.active.snapshot;
+      SurvivorQA.validate(snapshot);
+      const store=await SurvivorPersistence.create();
+      try {
+        await store.begin(initial.id,snapshot);
+        if(goal==="defeat") await store.settle(initial.id,0,record.lastResult);
+      } finally {store.close();}
+    },{goal,initial});
     await page.unroute(gameJs);
     const response=page.waitForResponse("**/src/game.js");
     await page.reload();
