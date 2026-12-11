@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失物号 · 21 件武器原定稿一致性验收</title>
+<style>
+:root{color-scheme:dark;background:#0b0b14;color:#efe9f5;font:16px/1.6 system-ui,sans-serif}
+body{max-width:1050px;margin:auto;padding:clamp(14px,4vw,38px)}
+h1{font-size:clamp(24px,4vw,40px);line-height:1.2}h2{margin:.15em 0 .65em}
+p{max-width:76ch} a{color:#a8e7f2;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:2px solid #fae1a4}
+nav{display:flex;flex-wrap:wrap;gap:.55em 1.2em;margin:1em 0 2em}
+article{border-top:1px solid #3c3b53;padding:1.3em 0 1.7em;scroll-margin:1em}
+.icons{display:flex;flex-wrap:wrap;gap:.75em 1.5em;align-items:end;color:#d3c6dd;font-size:.85rem}
+.icons div{display:grid;justify-items:center;gap:.4em}.icons img{image-rendering:pixelated;background:#191829;border:1px solid #303045}
+.clips{display:grid;gap:1em;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1em}
+figure{margin:0;min-width:0}figcaption{padding:.35em 0;color:#ddd0e2}
+video{display:block;width:100%;aspect-ratio:780 / 876;background:#11101d}
+summary{cursor:pointer;color:#ffdba4}code{overflow-wrap:anywhere} .download{font-size:.85em}
+@media(max-width:700px){.clips{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>21 件武器原定稿一致性验收</h1>
+<p>以 13 个主创已签收固定游戏包及对应历史实战影片做唯一美术对照。中英文 TapTap 候选保留现行竖屏界面和 C+ 战斗规则。下方并排影片每段 11 秒，左侧为重新运行原签收 ZIP，右侧为返修固定包，两侧使用同一初始敌群和输入。原审批录像另附。</p><p>所有 21 件恢复原 16px 图标档位。EV05 和 FU01–FU04 恢复实际显示的 24／32px 原定稿小图标。FU02、FU03 恢复定稿的图鉴影片，上一轮已恢复的冲击弧、收束轨迹和晶体图集继续沿用。战斗浮字恢复原定稿的逐次命中显示、阴影、颜色及衰减。</p><p>并排影片保留各自真实数值和战斗画面。右侧保留目前竖屏的安全边距、舰体涂装与场景资源。另以逐件历史规则复跑候选，只用于核对触发节奏、弹道、图集、尺寸、冷却与音效在等输入下的一致性。</p><p>视频左声道为定稿、右声道为候选。两侧使用各自固定包内的原 Web Audio 音效引擎，按实战触发顺序离线输出。演示保留游戏音效，音乐设为零。21 份历史审核原片均无音轨。原定稿音效以固定游戏包实际触发为准。</p>
+<p><a href="candidate/lostship-taptap-r5.2-signed-21-review.1-cn.zip">中文固定 ZIP</a> · <a href="candidate/lostship-taptap-r5.2-signed-21-review.1-en.zip">英文固定 ZIP</a> · <a href="candidate/SHA256SUMS">SHA-256</a> · <a href="evidence/matrix.json">逐武器项目与证据</a></p>
+<p>现阶段为浏览器隔离实战、触控模拟和旧档复验结果。窄屏在密集命中时可能重现原定稿的数字重叠；观察时留意主舰与敌弹。人工听感、TapTap 宿主和实体设备复验以及最终美术签收待进行。</p></header>
+<nav aria-label="武器索引"><a href="#W01">W01 脉冲主炮</a> <a href="#W02">W02 护航无人机</a> <a href="#W03">W03 电弧线圈</a> <a href="#W04">W04 震荡导弹</a> <a href="#W05">W05 旋刃护卫</a> <a href="#W06">W06 离子护盾</a> <a href="#W07">W07 折跃棱镜</a> <a href="#W08">W08 引力锚</a> <a href="#W09">W09 自动维修舱</a> <a href="#EV01">EV01 贯星轨炮</a> <a href="#EV02">EV02 猎手蜂群</a> <a href="#EV03">EV03 星链雷网</a> <a href="#EV04">EV04 彗星弹幕</a> <a href="#EV05">EV05 磁旋收割阵</a> <a href="#EV06">EV06 反应壁垒</a> <a href="#EV07">EV07 万花星阵</a> <a href="#EV08">EV08 坍缩星核</a> <a href="#FU01">FU01 雷暴蜂群</a> <a href="#FU02">FU02 爆裂刃环</a> <a href="#FU03">FU03 星环奇点</a> <a href="#FU04">FU04 星舰壁垒</a></nav>
+<article id="W01">
+      <h2>W01 脉冲主炮</h2>
+      <div class="icons">
+        <div><img src="icons/cannon-display.png" width="96" height="96" alt="脉冲主炮原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/cannon-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 炮口和后坐、脉冲弹道、真实命中已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 等级突破增加弹丸数量与攻击频次。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc321-combat-weapons/review/motion/cannon.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 2 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W01 普通敌群实战对照" src="media/cannon-ordinary.mp4"></video>
+          <a class="download" href="media/cannon-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W01 密集敌群实战对照" src="media/cannon-dense.mp4"></video>
+          <a class="download" href="media/cannon-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W02">
+      <h2>W02 护航无人机</h2>
+      <div class="icons">
+        <div><img src="icons/drone-display.png" width="96" height="96" alt="护航无人机原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/drone-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 三机轨道、枪口与锁定方向、弹丸和接触火花已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 射击冷却改变发射间隔。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc321-combat-weapons/review/motion/drone.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 2 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W02 普通敌群实战对照" src="media/drone-ordinary.mp4"></video>
+          <a class="download" href="media/drone-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W02 密集敌群实战对照" src="media/drone-dense.mp4"></video>
+          <a class="download" href="media/drone-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W03">
+      <h2>W03 电弧线圈</h2>
+      <div class="icons">
+        <div><img src="icons/arc-display.png" width="96" height="96" alt="电弧线圈原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/arc-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 线圈聚能、电弧跳链及各段落点已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 射速及索敌半径改变实际跳链触发频次。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc322-combat-polish/review/motion/arc.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 2 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W03 普通敌群实战对照" src="media/arc-ordinary.mp4"></video>
+          <a class="download" href="media/arc-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W03 密集敌群实战对照" src="media/arc-dense.mp4"></video>
+          <a class="download" href="media/arc-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W04">
+      <h2>W04 震荡导弹</h2>
+      <div class="icons">
+        <div><img src="icons/missile-display.png" width="96" height="96" alt="震荡导弹原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/missile-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 导弹舱、投射轨迹、尾焰和实际爆破已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 等级突破改变齐射弹数和发射间隔。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc324-weapons/review/motion/missile.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-2.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 4 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W04 普通敌群实战对照" src="media/missile-ordinary.mp4"></video>
+          <a class="download" href="media/missile-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W04 密集敌群实战对照" src="media/missile-dense.mp4"></video>
+          <a class="download" href="media/missile-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W05">
+      <h2>W05 旋刃护卫</h2>
+      <div class="icons">
+        <div><img src="icons/blade-display.png" width="96" height="96" alt="旋刃护卫原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/blade-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 旋转刃阵、接触切光、粒子衰减已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 攻击半径与接触间隔使重叠敌群的实际切光增减。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc326-blade-motion/review/media/contact.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-2.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W05 普通敌群实战对照" src="media/blade-ordinary.mp4"></video>
+          <a class="download" href="media/blade-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W05 密集敌群实战对照" src="media/blade-dense.mp4"></video>
+          <a class="download" href="media/blade-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W06">
+      <h2>W06 离子护盾</h2>
+      <div class="icons">
+        <div><img src="icons/shield-display.png" width="96" height="96" alt="离子护盾原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/shield-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 护盾发生器、挡击、反应与再充能已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 护盾再充能与当前受击节奏影响下一次挡击。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc325-combat-polish/review/media/shield.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-2.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W06 普通敌群实战对照" src="media/shield-ordinary.mp4"></video>
+          <a class="download" href="media/shield-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W06 密集敌群实战对照" src="media/shield-dense.mp4"></video>
+          <a class="download" href="media/shield-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W07">
+      <h2>W07 折跃棱镜</h2>
+      <div class="icons">
+        <div><img src="icons/prism-display.png" width="96" height="96" alt="折跃棱镜原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/prism-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 晶体发射、独立折射碎片和实际命中已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 索敌半径及攻击间隔影响出射节奏。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc331-weapons/review/media/prism.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 5 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W07 普通敌群实战对照" src="media/prism-ordinary.mp4"></video>
+          <a class="download" href="media/prism-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W07 密集敌群实战对照" src="media/prism-dense.mp4"></video>
+          <a class="download" href="media/prism-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W08">
+      <h2>W08 引力锚</h2>
+      <div class="icons">
+        <div><img src="icons/gravity-display.png" width="96" height="96" alt="引力锚原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/gravity-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 双层向心压力波、真实锚心、作用半径和吸附已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 真实引力半径和持续时间改变覆盖区域。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/review/media/native-a.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 1 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W08 普通敌群实战对照" src="media/gravity-ordinary.mp4"></video>
+          <a class="download" href="media/gravity-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W08 密集敌群实战对照" src="media/gravity-dense.mp4"></video>
+          <a class="download" href="media/gravity-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="W09">
+      <h2>W09 自动维修舱</h2>
+      <div class="icons">
+        <div><img src="icons/repairpod-display.png" width="96" height="96" alt="自动维修舱原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/repairpod-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 维修舱体、机械臂与绿色修复脉冲、生命实际回补已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 修复速率影响绿光出现次数和修复文字。原定稿的维修脉冲本身静音。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/packages/lostship-v070-rc3.2.13-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-gravity/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc331-weapons/review/media/repairpod.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc333-mixed-review/review/media/group-1.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.2.13-a · SHA-256 <code>1792ada9e0c14bbdaa37c0c7090e4b9db929c935c3b75478121ddac956d779fc</code></p>
+        <p>6 档图标 · 6 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W09 普通敌群实战对照" src="media/repairpod-ordinary.mp4"></video>
+          <a class="download" href="media/repairpod-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="W09 密集敌群实战对照" src="media/repairpod-dense.mp4"></video>
+          <a class="download" href="media/repairpod-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV01">
+      <h2>EV01 贯星轨炮</h2>
+      <div class="icons">
+        <div><img src="icons/piercebeam-display.png" width="96" height="96" alt="贯星轨炮原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/piercebeam-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 双导轨后坐、蓝白贯穿束和多目标电火花已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 冷却改变真实贯穿频次。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc332-ev01/packages/lostship-v070-rc3.3.2.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc332-ev01/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc332-ev01/review/media/ev01.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc332-ev01/review/media/ev01.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.2 · SHA-256 <code>0162196d7046be568943d2bdcaa2b0687c076a4d2009fa88a052b7046ed332e8</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV01 普通敌群实战对照" src="media/piercebeam-ordinary.mp4"></video>
+          <a class="download" href="media/piercebeam-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV01 密集敌群实战对照" src="media/piercebeam-dense.mp4"></video>
+          <a class="download" href="media/piercebeam-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV02">
+      <h2>EV02 猎手蜂群</h2>
+      <div class="icons">
+        <div><img src="icons/hunterswarm-display.png" width="96" height="96" alt="猎手蜂群原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/hunterswarm-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 四机稳定编队、独立炮塔、齐射和命中已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 冷却改变齐射频次，四机结构和射击动作沿用定稿。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc336-ev02/packages/lostship-v070-rc3.3.6.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc336-ev02/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc336-ev02/review/media/ev02.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc336-ev02/review/media/ev02.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.6 · SHA-256 <code>cccfe9f67e2e137049930023fac454e301497c3a7607726129f42dfcdcb828be</code></p>
+        <p>6 档图标 · 5 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV02 普通敌群实战对照" src="media/hunterswarm-ordinary.mp4"></video>
+          <a class="download" href="media/hunterswarm-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV02 密集敌群实战对照" src="media/hunterswarm-dense.mp4"></video>
+          <a class="download" href="media/hunterswarm-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV03">
+      <h2>EV03 星链雷网</h2>
+      <div class="icons">
+        <div><img src="icons/chainstorm-display.png" width="96" height="96" alt="星链雷网原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/chainstorm-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 双舱机体、四段真实跳链、攻击方向保持已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 索敌半径、短暂停敌时长和射速保留现行数值。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc338-ev03/packages/lostship-v070-rc3.3.8.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc338-ev03/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc338-ev03/review/media/ev03.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc338-ev03/review/media/ev03.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.8 · SHA-256 <code>45f996e65772d00f9796ca073cae2a77922eddbc8940f7c28d8332a8c86059e6</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV03 普通敌群实战对照" src="media/chainstorm-ordinary.mp4"></video>
+          <a class="download" href="media/chainstorm-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV03 密集敌群实战对照" src="media/chainstorm-dense.mp4"></video>
+          <a class="download" href="media/chainstorm-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV04">
+      <h2>EV04 彗星弹幕</h2>
+      <div class="icons">
+        <div><img src="icons/meteorbarrage-display.png" width="96" height="96" alt="彗星弹幕原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/meteorbarrage-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 四发齐射、推进尾焰和命中爆破已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 冷却改变齐射频次。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3310-ev04/packages/lostship-v070-rc3.3.10.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3310-ev04/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3310-ev04/review/media/ev04.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3310-ev04/review/media/ev04.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.10 · SHA-256 <code>ddf4451cd35c99870b9c59cf8cf1ee5744a1ee4e71e4802da28811de37508039</code></p>
+        <p>6 档图标 · 4 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV04 普通敌群实战对照" src="media/meteorbarrage-ordinary.mp4"></video>
+          <a class="download" href="media/meteorbarrage-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV04 密集敌群实战对照" src="media/meteorbarrage-dense.mp4"></video>
+          <a class="download" href="media/meteorbarrage-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV05">
+      <h2>EV05 磁旋收割阵</h2>
+      <div class="icons">
+        <div><img src="icons/spiralsaw-display.png" width="96" height="96" alt="磁旋收割阵原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/spiralsaw-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+        <div><img src="icons/spiralsaw-previous.png" width="48" height="48" alt="">返修前小图标</div>
+      </div>
+      <p><strong>已恢复</strong> 双翼斩镰、接触斩光、命中短闪已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 轨道半径和同一目标的接触间隔保持现行值。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3314-ev05/packages/lostship-v070-rc3.3.14-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3314-ev05/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3314-ev05/review/media/ev05.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3314-ev05/review/media/ev05.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.14-a · SHA-256 <code>e9369eb34f77c98a06e6b199925c2e55dc84f11514586ee0aaf17f2f89892462</code></p>
+        <p>6 档图标 · 2 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV05 普通敌群实战对照" src="media/spiralsaw-ordinary.mp4"></video>
+          <a class="download" href="media/spiralsaw-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV05 密集敌群实战对照" src="media/spiralsaw-dense.mp4"></video>
+          <a class="download" href="media/spiralsaw-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV06">
+      <h2>EV06 反应壁垒</h2>
+      <div class="icons">
+        <div><img src="icons/reactiveaegis-display.png" width="96" height="96" alt="反应壁垒原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/reactiveaegis-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 四弧导能盾、实际格挡、反应与回充已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 回充与受击节奏影响实际挡击和反击次数。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3315-ev06/packages/lostship-v070-rc3.3.15-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3315-ev06/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3315-ev06/review/media/ev06.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3315-ev06/review/media/ev06.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.15-b · SHA-256 <code>17039e8d122125070a98da4970533d6ea85e0f4623e3a3b0401bbdb0a3072c46</code></p>
+        <p>6 档图标 · 4 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV06 普通敌群实战对照" src="media/reactiveaegis-ordinary.mp4"></video>
+          <a class="download" href="media/reactiveaegis-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV06 密集敌群实战对照" src="media/reactiveaegis-dense.mp4"></video>
+          <a class="download" href="media/reactiveaegis-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV07">
+      <h2>EV07 万花星阵</h2>
+      <div class="icons">
+        <div><img src="icons/kaleidoscope-display.png" width="96" height="96" alt="万花星阵原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/kaleidoscope-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 折光星冠、多棱折射和命中转向已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 实际反弹次数及射击间隔影响可见折射路径。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3316-ev07/packages/lostship-v070-rc3.3.16-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3316-ev07/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3316-ev07/review/media/ev07.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3316-ev07/review/media/ev07.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.16-b · SHA-256 <code>1afc835652575fc897bbd8500b6704d73a7583cfd23dfa1dce3a22cc1e92d37c</code></p>
+        <p>6 档图标 · 6 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV07 普通敌群实战对照" src="media/kaleidoscope-ordinary.mp4"></video>
+          <a class="download" href="media/kaleidoscope-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV07 密集敌群实战对照" src="media/kaleidoscope-dense.mp4"></video>
+          <a class="download" href="media/kaleidoscope-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="EV08">
+      <h2>EV08 坍缩星核</h2>
+      <div class="icons">
+        <div><img src="icons/collapse-display.png" width="96" height="96" alt="坍缩星核原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/collapse-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+
+      </div>
+      <p><strong>已恢复</strong> 引力中心、吸附、坍缩和视觉边界已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 作用范围和吸附持续时间按现行规则。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3318-ev08/packages/lostship-v070-rc3.3.18-a.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3318-ev08/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3318-ev08/review/media/ev08.mp4">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc3318-ev08/review/media/ev08.mp4">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.3.18-a · SHA-256 <code>12488295912c5256040701c69154735db146df1fa02c16d00050773c9f6e887d</code></p>
+        <p>6 档图标 · 4 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV08 普通敌群实战对照" src="media/collapse-ordinary.mp4"></video>
+          <a class="download" href="media/collapse-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="EV08 密集敌群实战对照" src="media/collapse-dense.mp4"></video>
+          <a class="download" href="media/collapse-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="FU01">
+      <h2>FU01 雷暴蜂群</h2>
+      <div class="icons">
+        <div><img src="icons/thunderhive-display.png" width="96" height="96" alt="雷暴蜂群原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/thunderhive-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+        <div><img src="icons/thunderhive-previous.png" width="48" height="48" alt="">返修前小图标</div>
+      </div>
+      <p><strong>已恢复</strong> 六机稳定编队、真实弹丸命中起链与金色跳链已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 发射频次影响实际金链出现次数。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc342-fu01/packages/lostship-v070-rc3.4.2-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc342-fu01/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc342-fu01/review/media/fu01-normal.gif">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc342-fu01/review/media/fu01-normal.gif">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.4.2-b · SHA-256 <code>f9a9cc9170914724fca1931bbdcdd59b778c5a3a00026aed34960fb45cc9b987</code></p>
+        <p>6 档图标 · 6 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <p><a href="media/thunderhive-dense.gif">直接查看密集战斗 GIF</a></p><div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU01 普通敌群实战对照" src="media/thunderhive-ordinary.mp4"></video>
+          <a class="download" href="media/thunderhive-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU01 密集敌群实战对照" src="media/thunderhive-dense.mp4"></video>
+          <a class="download" href="media/thunderhive-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="FU02">
+      <h2>FU02 爆裂刃环</h2>
+      <div class="icons">
+        <div><img src="icons/blastwheel-display.png" width="96" height="96" alt="爆裂刃环原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/blastwheel-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+        <div><img src="icons/blastwheel-previous.png" width="48" height="48" alt="">返修前小图标</div>
+      </div>
+      <p><strong>已恢复</strong> 重爆刃切光、接触点点火、成对冲击弧已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 轨道、爆破作用半径和接触间隔保留现行值。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc344-fu02/packages/lostship-v070-rc3.4.4-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc344-fu02/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc344-fu02/review/media/fu02-normal.gif">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc344-fu02/review/media/fu02-normal.gif">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.4.4-b · SHA-256 <code>f8038d8f4651249304b16f9e0bd0a5edc6f25f8da04af053a42b53402b4f9567</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <p><a href="media/blastwheel-dense.gif">直接查看密集战斗 GIF</a></p><div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU02 普通敌群实战对照" src="media/blastwheel-ordinary.mp4"></video>
+          <a class="download" href="media/blastwheel-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU02 密集敌群实战对照" src="media/blastwheel-dense.mp4"></video>
+          <a class="download" href="media/blastwheel-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="FU03">
+      <h2>FU03 星环奇点</h2>
+      <div class="icons">
+        <div><img src="icons/eventhorizon-display.png" width="96" height="96" alt="星环奇点原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/eventhorizon-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+        <div><img src="icons/eventhorizon-previous.png" width="48" height="48" alt="">返修前小图标</div>
+      </div>
+      <p><strong>已恢复</strong> 暮影浑仪、晶体节点、出射与折射、向心收束已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 实际作用面积、吸附时间和出射节奏仍用现行规则。主创旧版特效参考见原审核记录。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc345-fu03/packages/lostship-v070-rc3.4.5-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc345-fu03/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc345-fu03/review/media/fu03-normal.gif">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc345-fu03/review/media/fu03-normal.gif">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.4.5-b · SHA-256 <code>2efb98eca6446dfbc95e15545965cbb8967764b3a4654aab2fe65db078f94c4d</code></p>
+        <p>6 档图标 · 7 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <p><a href="media/eventhorizon-dense.gif">直接查看密集战斗 GIF</a></p><div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU03 普通敌群实战对照" src="media/eventhorizon-ordinary.mp4"></video>
+          <a class="download" href="media/eventhorizon-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU03 密集敌群实战对照" src="media/eventhorizon-dense.mp4"></video>
+          <a class="download" href="media/eventhorizon-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+<article id="FU04">
+      <h2>FU04 星舰壁垒</h2>
+      <div class="icons">
+        <div><img src="icons/ionbastion-display.png" width="96" height="96" alt="星舰壁垒原定稿透明图标">原定稿与返修显示版</div>
+        <div><img src="icons/ionbastion-small.png" width="48" height="48" alt="">恢复后小图标 2×</div>
+        <div><img src="icons/ionbastion-previous.png" width="48" height="48" alt="">返修前小图标</div>
+      </div>
+      <p><strong>已恢复</strong> 圣盾堡垒炮、金白贯穿、冷青反击和回充已完成原定稿查验。音效设计与同条件触发一致。</p>
+      <p><strong>仍有差异</strong> C+ 炮击与回充间隔保留，真实反击次数随实际格挡变化。</p>
+      <p class="origin"><a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc346-fu04/packages/lostship-v070-rc3.4.6-b.zip">原定稿固定包</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc346-fu04/README.md">签收记录</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc346-fu04/review/media/fu04-normal.gif">原审核实战</a> ·
+        <a href="https://github.com/sy0310/loststar-game/blob/40ea916be8df697e1a995798d97b95fd6624b927/design/star-salvage/v070/crazygames/quality-rc346-fu04/review/media/fu04-normal.gif">签收包历史录像</a></p>
+      <details><summary>原定稿身份与本轮核对</summary><p>0.7.0-rc3.4.6-b · SHA-256 <code>7e2832d0df44b537e6741ac89714118044d53f4b17373a8e6970128785db14b7</code></p>
+        <p>6 档图标 · 3 项运行时图集配置 · 2 组同历史规则的攻击、反馈和音效触发。</p></details>
+      <div class="clips"><figure><figcaption>普通敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU04 普通敌群实战对照" src="media/ionbastion-ordinary.mp4"></video>
+          <a class="download" href="media/ionbastion-ordinary.mp4">打开 普通敌群 MP4</a></figure><figure><figcaption>密集敌群 · 原定稿（左）／返修版（右）</figcaption>
+          <video controls playsinline preload="none" aria-label="FU04 密集敌群实战对照" src="media/ionbastion-dense.mp4"></video>
+          <a class="download" href="media/ionbastion-dense.mp4">打开 密集敌群 MP4</a></figure></div>
+    </article>
+</body></html>

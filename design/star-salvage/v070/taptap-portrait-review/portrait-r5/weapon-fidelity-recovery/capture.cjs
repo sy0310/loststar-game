@@ -14,6 +14,12 @@ const quiet = process.env.VFX_MOTION || "normal";
 const paint = process.env.VFX_PAINT || "violet";
 const engine = process.env.VFX_ENGINE || "chromium";
 const fps = 24, frames = 11 * fps;
+const signed = process.env.VFX_SIGNED ? require(path.resolve(process.env.VFX_SIGNED)) : null;
+const withSound = process.env.VFX_SOUND === "1";
+const skipMedia = process.env.VFX_NO_MEDIA === "1";
+const recordIcons = process.env.VFX_ICONS === "1";
+const inheritedFixture = process.env.VFX_MATCH_RULES === "1";
+const signedRows = new Map((signed || []).map(row => [row.id,row]));
 const nativeWeapons = ["cannon","drone","arc","missile","blade","shield","prism","gravity","repairpod"];
 const evolutions = ["piercebeam","hunterswarm","chainstorm","meteorbarrage","spiralsaw","reactiveaegis","kaleidoscope","collapse"];
 const fusions = ["thunderhive","blastwheel","eventhorizon","ionbastion"];
@@ -32,8 +38,9 @@ function instrumentation(source) {
     'if (g && g.mode === "play" && !window.fidelityHold) update(dt);');
   inject("      start: reset,", `
       start: reset,
-      fidelityReset(seed){
+      fidelityReset(seed, rules){
         resetWorld(seed);
+        if(rules) g.rules = rules;
         g.persisted=false;
         g.active={};
         g.time=94;
@@ -122,6 +129,8 @@ function instrumentation(source) {
         };
       },
       fidelityPaint(){updateHud(true);render();},
+      fidelityRules(){return runRules();},
+      fidelityFrame(index){window.fixtureFrame=index;},
   `);
   inject("    g.metrics.damage[source] = (g.metrics.damage[source] || 0) + actual;", `
     if(window.fixtureEvents) fixtureEvents.push({
@@ -166,18 +175,30 @@ function instrumentation(source) {
               from:[enemy.x,enemy.y],distance,pull,fused:well.fused});
           }
 `+pull);
+  const blast = '  function blast(x, y, radius, damage, color = "#f4c57a", source = "missile", presentation) {';
+  if (signed && source.includes(blast)) inject(blast, blast + `
+    if(window.fixtureEvents&&["eventhorizon","blastwheel"].includes(source))
+      fixtureEvents.push({kind:"blast",time:g.time,source,x,y,radius,presentation});
+`);
   const collapse = '    if (source === "eventhorizon")\n      window.SurvivorFU03.blast(g,g.rings.at(-1),g.bursts.at(-1),presentation);';
-  if (source.includes(collapse)) inject(collapse, `
+  if (!signed && source.includes(collapse)) inject(collapse, `
     if(window.fixtureEvents&&["eventhorizon","blastwheel"].includes(source))
       fixtureEvents.push({kind:"blast",time:g.time,source,x,y,radius,presentation});
 ` + collapse);
+  if (withSound) {
+    const delegate = "const playSound = (id, options) => window.SurvivorAudio?.play(id, options);";
+    inject(delegate, `const playSound = (id, options) => {
+      if(Number.isInteger(window.fixtureFrame)) window.fixtureSounds.push([window.fixtureFrame,id,options||{}]);
+      return window.SurvivorAudio?.play(id, options);
+    };`);
+  }
   return source;
 }
 
 function watchCanvas() {
   const ctx=document.querySelector("#game").getContext("2d");
   const art=window.SurvivorArt;
-  const draw=art.draw, image=ctx.drawImage, arc=ctx.arc, stroke=ctx.stroke;
+  const draw=art.draw, image=ctx.drawImage, arc=ctx.arc, stroke=ctx.stroke, fillText=ctx.fillText;
   let current=null, frame=null;
   art.draw=function(context,id,x,y,options={}){
     current=context===ctx&&frame?[id,x,y,options.frame??0,options.angle??0,options.scale??null,options.alpha??1]:null;
@@ -200,7 +221,14 @@ function watchCanvas() {
     if(frame) frame.strokes++;
     return stroke.apply(this,args);
   };
-  window.fidelityObserve=()=>{frame={sprites:[],arcs:[],strokes:0};};
+  ctx.fillText=function(...args){
+    if(frame && window.fidelitySigned) frame.labels.push([args,ctx.globalAlpha,ctx.font,ctx.fillStyle]);
+    return fillText.apply(this,args);
+  };
+  window.fidelityObserve=()=>{
+    frame={sprites:[],arcs:[],strokes:0};
+    if(window.fidelitySigned) frame.labels=[];
+  };
   window.fidelityEnd=()=>{const seen=frame;frame=null;return seen;};
 }
 
@@ -245,12 +273,15 @@ async function loadout(page, ids) {
 
 async function trial(page, id, dense, video) {
   const ids=spec[id]||[id];
-  await page.evaluate(()=>SurvivorQA.fidelityReset(1173));
+  const fixtureRules = inheritedFixture ? require(path.resolve(process.env.VFX_RULE_FIXTURE))[id] : null;
+  await page.evaluate(rules=>SurvivorQA.fidelityReset(1173,rules),fixtureRules);
   const prepared=await loadout(page,ids);
   await page.evaluate(([dense,ids])=>SurvivorQA.fidelityStage(dense,ids),[dense,ids]);
   const trace=await page.evaluate(({frames,fps,video})=>{
     const records=[], pictures=[], render=[], canvas=document.querySelector("#game");
+    window.fixtureSounds=[];
     for(let i=0;i<frames;i++){
+      if(window.fidelitySound) SurvivorQA.fidelityFrame(i);
       if([12,39,89,136,183,230].includes(i))SurvivorQA.fidelityNeedle(0);
       SurvivorQA.step(1/fps);
       const state=SurvivorQA.fidelitySample();
@@ -265,7 +296,8 @@ async function trial(page, id, dense, video) {
       if(sampled) render.push(visual);
       if(video && i%2===0)pictures.push(canvas.toDataURL("image/jpeg",.83).split(",")[1]);
     }
-    return {records,render,pictures,events:window.fixtureEvents,logicalSize:[canvas.width,canvas.height]};
+    window.fixtureFrame=null;
+    return {records,render,pictures,sounds:window.fixtureSounds,events:window.fixtureEvents,logicalSize:[canvas.width,canvas.height]};
   },{frames,fps,video});
   const state = JSON.parse(trace.records.at(-1));
   const weaponArts=new Map();
@@ -280,7 +312,11 @@ async function trial(page, id, dense, video) {
   return {prepared,pictures,logicalSize:trace.logicalSize,
     stateHash:hash(trace.records),eventHash:hash(trace.events),renderHash:hash(trace.render),
     geometrySamples:trace.render.map(r=>[r.arcs.length,r.strokes]),
-    inputs:{frames,hz:fps},state,events:trace.events,atlasDraws:Object.fromEntries(weaponArts)};
+    inputs:{frames,hz:fps},state,events:trace.events,atlasDraws:Object.fromEntries(weaponArts),
+    ...(signed ? {rules:await page.evaluate(()=>SurvivorQA.fidelityRules()), sounds:trace.sounds,
+      soundHash:hash(trace.sounds), foundLabels:trace.render.filter(r=>r.labels.length).length,
+      labelSamples:trace.render.filter(r=>r.labels.length).slice(0,4).map(r=>r.labels.slice(0,8))
+    } : {})};
 }
 
 async function encode(file, frames) {
@@ -308,6 +344,33 @@ async function run(browser,target,size) {
   const report={target,size,engine,quiet,paint,scope:"Isolated deterministic QA; game rules and draw calls from the named archive.",trials:{},errors};
   const name=[target,...size,engine,quiet,paint].join("-");
   const reportPath=path.join(output,name+".json");
+  if (withSound) await page.route("**/src/audio-engine.js",async route=>{
+    const response=await route.fetch(), source=await response.text();
+    report.originalAudioSha256=createHash("sha256").update(source).digest("hex");
+    const marker="  root.SurvivorAudio = Object.freeze({";
+    assert(source.includes(marker));
+    const capture = `  root.fidelitySoundtrack = async function(sequence,hz,seconds) {
+      const rate=44100;
+      const offline=new OfflineContextType(2,seconds*rate,rate);
+      const bank=createMixer(offline,{master:0.8,music:0,sfx:0.55},true);
+      for(const [frame,id,options] of sequence) bank.play(id,options,frame/hz);
+      const buffer=await offline.startRendering();
+      const left=buffer.getChannelData(0), right=buffer.getChannelData(1);
+      const samples=new Int16Array(left.length);
+      let peak=0;
+      for(let i=0;i<samples.length;i++){
+        const level=Math.max(-1,Math.min(1,(left[i]+right[i])/2));
+        peak=Math.max(peak,Math.abs(level));
+        samples[i]=Math.round(level*32767);
+      }
+      const raw=new Uint8Array(samples.buffer);
+      let bytes="";
+      for(let i=0;i<raw.length;i+=8192) bytes+=String.fromCharCode(...raw.subarray(i,i+8192));
+      return {bytes:btoa(bytes),peak,stats:bank.inspect()};
+    };
+`;
+    await route.fulfill({response,body:source.replace(marker,capture+marker)});
+  });
   try {
     page.on("pageerror",error=>errors.push(error.message));
     page.on("response",r=>{if(r.status()>=400)errors.push(r.status()+" "+r.url());});
@@ -318,10 +381,12 @@ async function run(browser,target,size) {
       await route.fulfill({response,headers:{...response.headers(),"cache-control":"no-store"},
         body:instrumentation(bytes.toString())});
     });
-    await context.addInitScript(motion=>{
+    await context.addInitScript(({motion,signed,sound})=>{
       window.fidelityHold=true;
+      window.fidelitySigned=signed;
+      window.fidelitySound=sound;
       if(motion==="local")localStorage.setItem("lostship.rc3.motion","reduce");
-    },quiet);
+    },{motion:quiet,signed:!!signed,sound:withSound});
     await page.goto(url.href);
     await page.waitForFunction(()=>window.SurvivorDemo?.ready(),null,{timeout:45000});
     report.runtime=await page.evaluate(()=>({build:SurvivorBuild.version,locale:document.documentElement.lang,
@@ -335,13 +400,47 @@ async function run(browser,target,size) {
       await page.locator("#r5PaintBack").click();
     }
     await page.evaluate(watchCanvas);
-    for(const id of all.filter(id=>!selection||selection.includes(id))){
+    const ids = all.filter(id=>(!selection||selection.includes(id)) &&
+      (!signed || !target.startsWith("rc") || signedRows.get(id)?.site === target));
+    report.catalog = signed ? await page.evaluate(()=>SurvivorArt.catalog) : undefined;
+    if(recordIcons) {
+      report.icons=await page.evaluate(async ids=>{
+        const icons={};
+        for(const id of ids) {
+          icons[id]={};
+          for(const size of [18,24,32,44,72]){
+            const template=document.createElement("template");
+            template.innerHTML=SurvivorRC3.icon(id,size);
+            const img=template.content.firstElementChild;
+            if(!img) throw Error("Missing runtime icon: "+id);
+            document.body.append(img);
+            await img.decode();
+            const filename=new URL(img.currentSrc).pathname.split("/assets/")[1];
+            icons[id][size]={filename,width:img.naturalWidth,height:img.naturalHeight};
+            img.remove();
+          }
+        }
+        return icons;
+      },ids.filter(id=>!spec[id]));
+    }
+    for(const id of ids){
       for(const dense of [false,true]){
         const key=id+(dense?"-dense":"-ordinary");
         try {
-          const video=(process.env.VFX_VIDEO||"").split(",").includes(target);
+          const video=!skipMedia && (signed || (process.env.VFX_VIDEO||"").split(",").includes(target));
           const {pictures,...result}=await trial(page,id,dense,video);
-          if(video) await encode(path.join(output,"films",name,key+".mp4"),pictures);
+          if(video) {
+            const film=path.join(output,"films",name,key+".mp4");
+            await encode(film,pictures);
+            if(withSound) {
+              const {bytes,...sound}=await page.evaluate(({sounds,fps})=>
+                window.fidelitySoundtrack(sounds,fps,11),{sounds:result.sounds,fps});
+              const raw=Buffer.from(bytes,"base64");
+              sound.pcmSha256=createHash("sha256").update(raw).digest("hex");
+              await fs.writeFile(film.replace(/\.mp4$/,".pcm"),raw);
+              result.sound=sound;
+            }
+          }
           report.trials[key]=result;
         } catch(error) { report.trials[key]={failure:String(error)}; }
       }

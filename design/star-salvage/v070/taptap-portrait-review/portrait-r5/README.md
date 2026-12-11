@@ -22,3 +22,8 @@ R5 build [400a7d2](https://github.com/sy0310/loststar-game/commit/400a7d2254c0e6
 
 ## R5.2 refit artwork correction
 R5.1 [English Chromium artifact](https://github.com/sy0310/loststar-game/actions/runs/48590909314/artifacts/16425338027) passed geometry and navigation at all selected viewports. The real 390×844 screenshot nevertheless showed that the new refit figure clipped the ship's bottom. R5.2 explicitly sizes the image to its fixed parent using absolute inset and object-fit:contain, with a loaded / fully contained image check. No other layout or gameplay changes. Preserve R5 and R5.1 evidence; do not promote until new screenshots are reviewed.
+
+## 21 件武器原定稿一致性验收
+
+已按各自签收固定包及原实战录像复核并独立打包。
+[逐件结果、42 段并排实战与固定包](weapon-fidelity-recovery/signed-weapon-audit/README.md)

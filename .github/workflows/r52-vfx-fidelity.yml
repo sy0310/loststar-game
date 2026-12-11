@@ -18,6 +18,16 @@ jobs:
           sparse-checkout: |
             design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery
             design/star-salvage/v070/taptap-portrait-review/portrait-r5/handoff/packages
+            design/star-salvage/v070/crazygames/quality-rc333-gravity/packages
+            design/star-salvage/v070/crazygames/quality-rc332-ev01/packages
+            design/star-salvage/v070/crazygames/quality-rc336-ev02/packages
+            design/star-salvage/v070/crazygames/quality-rc338-ev03/packages
+            design/star-salvage/v070/crazygames/quality-rc3310-ev04/packages
+            design/star-salvage/v070/crazygames/quality-rc3314-ev05/packages
+            design/star-salvage/v070/crazygames/quality-rc3315-ev06/packages
+            design/star-salvage/v070/crazygames/quality-rc3316-ev07/packages
+            design/star-salvage/v070/crazygames/quality-rc3318-ev08/packages
+            design/star-salvage/v070/crazygames/quality-rc342-fu01/packages
             design/star-salvage/v070/crazygames/quality-rc344-fu02/packages
             design/star-salvage/v070/crazygames/quality-rc345-fu03/packages
             design/star-salvage/v070/crazygames/quality-rc346-fu04/packages
@@ -49,6 +59,27 @@ jobs:
               assert load(rebuilt, sha(rebuilt.read_bytes())) == load(protected, package["sha256"]), channel
           PY
           node --check capture.cjs
+      - name: Verify all 21 weapon sources and portrait candidate archives
+        working-directory: design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery/signed-weapon-audit
+        run: |
+          python build_signed.py "$RUNNER_TEMP/signed-sources" --out "$RUNNER_TEMP/signed-fixed"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from sources import load, sha
+          rebuilt = Path(os.environ["RUNNER_TEMP"]) / "signed-fixed"
+          for channel, package in json.loads(Path("candidate/identity.json").read_text()).items():
+              fixed_zip = Path("candidate") / package["file"]
+              candidate_zip = rebuilt / package["file"]
+              assert load(fixed_zip, package["sha256"]) == load(candidate_zip, sha(candidate_zip.read_bytes())), channel
+          report = json.loads(Path("evidence/matrix.json").read_text())
+          assert report["signedWeaponCount"] == len(report["rows"]) == 21
+          assert report["signedPackages"] == 13
+          for row in report["rows"]:
+              for keep in row["runtime"].values():
+                  assert Path(keep["file"]).stat().st_size > 0
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
