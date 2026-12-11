@@ -18,6 +18,8 @@ jobs:
           sparse-checkout: |
             design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery
             design/star-salvage/v070/taptap-portrait-review/portrait-r5/handoff/packages
+            design/star-salvage/v070/crazygames/quality-rc344-fu02/packages
+            design/star-salvage/v070/crazygames/quality-rc345-fu03/packages
             design/star-salvage/v070/crazygames/quality-rc346-fu04/packages
             design/star-salvage/v070/crazygames/quality-rc348-global/packages
             design/star-salvage/v070/crazygames/quality-rc349-finish/packages
@@ -31,6 +33,22 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           python "design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery/audit.py" --out "$RUNNER_TEMP/evidence"
+      - name: Rebuild the isolated candidate and compare its ZIP members
+        working-directory: design/star-salvage/v070/taptap-portrait-review/portrait-r5/weapon-fidelity-recovery
+        run: |
+          python build.py --out "$RUNNER_TEMP/fixed"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from audit import load, sha
+          fixed = Path(os.environ["RUNNER_TEMP"]) / "fixed"
+          for channel, package in json.loads(Path("candidate/identity.json").read_text()).items():
+              rebuilt = fixed / package["file"]
+              protected = Path("candidate") / package["file"]
+              assert load(rebuilt, sha(rebuilt.read_bytes())) == load(protected, package["sha256"]), channel
+          PY
+          node --check capture.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

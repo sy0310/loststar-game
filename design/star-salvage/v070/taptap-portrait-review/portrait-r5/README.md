@@ -2,6 +2,8 @@
 
 [R5.2 中文、英文固定包与逐屏审核](handoff/README.md)
 
+[武器特效返修候选与复审](weapon-fidelity-recovery/README.md)。R5.2 原试玩包保留为复现证据，发行等待主创实战签收。
+
 主创 2026-12-10 认可 R5 立体主舰首页与简约方向；此前 R4.1 实机 CI [通过](https://github.com/sy0310/loststar-game/actions/runs/48481429478)。保留 R4.1、CrazyGames RC3.6.2 和 TapTap 官方固定包原件。
 
 ## 实施
