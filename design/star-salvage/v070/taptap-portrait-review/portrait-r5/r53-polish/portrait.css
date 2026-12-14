@@ -1,0 +1,17 @@
+/* R5.3 portrait: weapon slots were 23px tall while their icon and rank rows need 28px,
+   so "1", "5" and "FUSE" hung below the slot and covered the hint line ("Crossfire · Watch the beams").
+   Give weapon slots the room their two rows need, and line both kit columns up at the top. */
+body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot-row {
+  align-items: start;
+}
+body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #hud #loadout .slot:has(img[data-rc32-id]) {
+  height: 29px;
+  grid-template-rows: 20px 8px;
+}
+
+/* English weapon names broke mid-word ("Supercapac" / "itor"); break at syllables instead. */
+html[lang="en"] body.taptap-mobile.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #app #r3Archive .rc31-archive-item {
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}

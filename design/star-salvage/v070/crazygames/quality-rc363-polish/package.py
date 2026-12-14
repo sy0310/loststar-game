@@ -6,6 +6,8 @@ Changes, and nothing else:
   * the start button waits only for the art the opening needs; later zones and bosses load in the background
   * WASD movement follows key position, so AZERTY players can use ZQSD; card keys 1-3 work without Shift
   * far star fields lifted at load; HUD text one step larger
+  * UI and weapon icons (ui_fixes.py, ui.css): HUD icons stop blanking out, records show plain rule
+    names, the archive count says what it counts, locked slots show "?", English names hyphenate
 
 Usage:
   python3 package.py packages/lostship-v070-rc3.6.3.zip
@@ -18,6 +20,8 @@ import json
 from pathlib import Path
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from ui_fixes import patch_ui
 
 HERE = Path(__file__).resolve().parent
 PARENTS = {
@@ -75,7 +79,7 @@ def patch_game(game):
     game = swap(game, "    actionBusy = true;\n    try {\n      await pendingWrite;\n      const current = await storage.read();",
                 "    actionBusy = true;\n    try {\n      await window.SurvivorArt.loadAll();\n"
                 "      await pendingWrite;\n      const current = await storage.read();")
-    return game
+    return patch_ui(game)
 
 
 def build(parent, sdk):
@@ -83,11 +87,13 @@ def build(parent, sdk):
     payload = dict(parent)
     payload["src/art.js"] = (HERE / "art.js").read_bytes()
     payload["src/rc363-hud.css"] = (HERE / "hud.css").read_bytes()
+    payload["src/rc363-ui.css"] = (HERE / "ui.css").read_bytes()
     payload["src/game.js"] = patch_game(parent["src/game.js"].decode()).encode()
 
     html = payload["index.html"].decode()
     html = swap(html, '<link rel="stylesheet" href="./src/rc360.css">',
-                '<link rel="stylesheet" href="./src/rc360.css"><link rel="stylesheet" href="./src/rc363-hud.css">')
+                '<link rel="stylesheet" href="./src/rc360.css"><link rel="stylesheet" href="./src/rc363-hud.css">'
+                '<link rel="stylesheet" href="./src/rc363-ui.css">')
     html = swap(html, '<span class="build-stamp" id="buildStamp">v0.6.11</span>',
                 '<span class="build-stamp" id="buildStamp">v0.7.0</span>')
 

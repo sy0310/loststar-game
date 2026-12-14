@@ -1,0 +1,29 @@
+/* RC3.6.3 UI fixes shared with the TapTap portrait builds. Loaded last.
+   Locked recipe slots and archive sockets showed as plain black squares, which read as missing icons. */
+.rc3-ui .rc3-recipe .rc3-slot.rc3-unknown,
+.rc3-ui .rc3-vault.rc3-unknown .rc3-socket {
+  display: grid;
+  place-items: center;
+}
+.rc3-ui .rc3-recipe .rc3-slot.rc3-unknown::after,
+.rc3-ui .rc3-vault.rc3-unknown .rc3-socket::after {
+  content: "?";
+  color: #6f7fa6;
+  font: 700 16px/1 var(--console, monospace);
+}
+.rc3-ui .rc3-recipe .rc3-slot.rc3-unknown::after { font-size: 13px; }
+.rc31 #r3Archive .rc3-vault.rc3-unknown { gap: 2px; align-content: center; }
+.rc31 #r3Archive .rc3-vault.rc3-unknown::after {
+  content: "未发现";
+  color: #6f7fa6;
+  font-size: 10px;
+  line-height: 1.1;
+}
+html[lang="en"] .rc31 #r3Archive .rc3-vault.rc3-unknown::after { content: "Undiscovered"; }
+
+/* English names broke mid-word ("Supercapac-itor" with no hyphen); break at syllables instead. */
+html[lang="en"] .rc31 #r3Archive .rc31-archive-item {
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
