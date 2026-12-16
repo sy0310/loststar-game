@@ -1,0 +1,21 @@
+/* RC3.6.3: HUD text one step larger for CrazyGames' 907 x 510 frame.
+   Loaded last; only font sizes change, layout and colors stay as signed off. */
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .mini-label { font-size: 12px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #cgShieldStatus { font-size: 12px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #xpHead { font-size: 12px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud .flight-note { font-size: 12px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot small,
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) small {
+  font-size: 10px;
+  line-height: 10px;
+}
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #r2BossPhase { font-size: 12px; }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #r5Threat { font-size: clamp(11px, 1.3vw, 13px); }
+body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #footHint { font-size: 12px; }
+/* Below 940px wide the weapon rank sits on its own row under the icon; give that row room for the larger text. */
+@media (max-width: 940px) {
+  body.crazygames.rc31.rc3-ui.cg-full-art.cg-round2-ui #hud #loadout .slot:has(img[data-rc32-id]) {
+    grid-template-rows: 20px 10px;
+    height: 32px;
+  }
+}

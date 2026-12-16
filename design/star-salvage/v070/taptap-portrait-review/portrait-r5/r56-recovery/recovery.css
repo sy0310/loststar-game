@@ -1,0 +1,45 @@
+#app #start.tap-home #rc360Launch.tap-home-difficulty {
+  display:grid!important; grid-template-columns:auto 1fr; gap:5px!important;
+  background:none; margin:0; max-width:none; width:100%;
+}
+#app #start #rc360Launch #rc360Difficulty {display:none!important}
+#app #start #rc360Launch #rc360Description {max-width:none!important;align-self:center;font-size:12px!important}
+#app #start #flightModes {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#app #start #flightModes button {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  padding:0 3px;border:1px solid #40536d;border-radius:4px;background:#122137;
+  color:#c3d1e5;font:650 14px/1.1 var(--p-ui);box-shadow:inset 0 -3px #081321;
+}
+#app #start #flightModes button::before {
+  content:"";width:4px;height:4px;background:currentColor;margin-right:7px;
+  box-shadow:5px -4px var(--second,transparent),10px -8px var(--third,transparent)
+}
+#flightModes button:not(:first-child){--second:currentColor}
+#flightModes button:last-child{--third:currentColor}
+#app #start #flightModes button[aria-pressed=true] {
+  border-color:#ffc977;background:#392d23;color:#ffda97;box-shadow:inset 0 -3px #edaa51;
+}
+#app #start #flightModes button:active{transform:translateY(1px)}
+#app #start #flightModes button:focus-visible{outline:2px solid #9ff}
+#app #saveBar.error {bottom:auto!important;top:calc(var(--safe-top,0px) + 6px);pointer-events:none; background:#171e30;z-index:90}
+#app #saveBar.error button {min-width:44px;min-height:44px;pointer-events:auto;flex:none}
+#app #saveBar:not(.error) #dismissSave,
+#app #saveBar.error.dismissed,
+#app:has(#start[hidden]):has(.overlay:not([hidden]):not(#pause):not(#results):not(#upgrade)) #saveBar.error {display:none!important}
+@media(max-height:740px) {
+  #app #start.tap-home .tap-home-console .tap-home-copy{display:none}
+}
+#app #saveBar.error #saveStatus {font:500 12px/1.4 var(--p-ui);color:#ffe0aa}
+#app #saveBar.error button {font:600 12px/1.2 var(--p-ui);border:1px solid #b0824e;border-radius:4px;background:#3b3025;color:#ffda97}
+#app #saveBar.error #dismissSave {order:2;font-size:20px;color:#d5deee;background:#1d2b40;border-color:#44566e}
+#app:has(#start[hidden]) #saveBar.error {top:calc(var(--safe-top,0px) + 58px)}
+#app #start #flightModes button::before {height:12px;width:14px;margin:0;box-shadow:none;
+ background:linear-gradient(currentColor,currentColor) left bottom/4px 4px no-repeat,
+ linear-gradient(var(--second,transparent),var(--second,transparent)) center bottom/4px 8px no-repeat,
+ linear-gradient(var(--third,transparent),var(--third,transparent)) right bottom/4px 12px no-repeat}
+@media (orientation:portrait) {
+  #app #start:has(#continueBtn:not([hidden])) .r4-home-art {transform:translateY(-3.5vh)}
+}
+@media (max-height:815px) {
+  #app #start:has(#continueBtn:not([hidden])) .tap-home-console .tap-home-copy {display:none}
+}

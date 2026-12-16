@@ -1,0 +1,936 @@
+{
+  "cg": {
+    "screens": {
+      "shots": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ],
+      "small": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ]
+    },
+    "comparedToRC365": [
+      "gravity-ordinary",
+      "gravity-dense",
+      "collapse-ordinary",
+      "collapse-dense",
+      "eventhorizon-ordinary",
+      "eventhorizon-dense",
+      "mix-rings-ordinary",
+      "mix-rings-dense"
+    ],
+    "trials": {
+      "cannon-ordinary": [
+        "7db151cc35fe05581bdb4164b91d3281b6c2379dcc7c30f4d00a8f4aa69b0880",
+        "304aebd8481cc9b4d82a5c3431184916499c3f9252ec913d031c01f19ad46ee7"
+      ],
+      "cannon-dense": [
+        "2dcfb1798db4da3304a6271c1bef1e31b0588bd54d9c6edd093ea831000fda44",
+        "dafbce64f081ca527c4a8520da69dfeeaef7517021ba0d783ac78561ab1e62aa"
+      ],
+      "drone-ordinary": [
+        "73b9bb98609979b005006a1ae9dda874a18552935fcbea685579ef07723cd5c7",
+        "5077b4d5606cd83a666b4078fc7cee3e80c5727962fff678d1f790f4c0eac903"
+      ],
+      "drone-dense": [
+        "9f107e5b41ca80eab9d114b5223eac58612029d0cb3792c2fa40b0e84fe1b51c",
+        "12fbc19ea1b3fa7ca59dfadf78454f6a12eaa9104af2b9cb6f2e2cebc7529ba0"
+      ],
+      "arc-ordinary": [
+        "0927019cd2428bb01f9d84cda6ff56aef98c3e63dd9f853b6e8bae6980a62081",
+        "06a2a5f027574d85a66eb8480f5d6932c2295b8e2a3e6051ddc938cde25532c4"
+      ],
+      "arc-dense": [
+        "66842d548186cd51ae55771ae31c569981f0c4a32d5ee11a11a78391f0d0969a",
+        "56624a0e298e1307fc5fdc48e7aff7d915971d32c70ec3fc9fd508deca2398ed"
+      ],
+      "missile-ordinary": [
+        "9fe88941c273dcb052287e7af3c7852cadd1e5d99b4d7fa82d554fbbdac5f143",
+        "b670a2625d51065dd2a4a9811f388a74b29254fb8fa531b29502cbfad8d667f0"
+      ],
+      "missile-dense": [
+        "08d5e674eaa61c40466b3782751cac10619cd2e854863664b41156195bded493",
+        "7695fc7d32d120b117a44e9182517dedafcf64b1e8496680a575a00c29639f09"
+      ],
+      "blade-ordinary": [
+        "97a609db7226a88ffba26b6e11a85b019f66907994805d0fe004c783bb1d568e",
+        "bfd2aaf351e5bc6921e002ad2e13c9f9c82916d102d753074b62b83dd41b4caa"
+      ],
+      "blade-dense": [
+        "d5f6e529ad8dc2a548643daaeb5a1b1c61cad01f481541847461df6c58a4c9f3",
+        "5e94061797ab2be16d7d533eee997abcf080aab599d05e39b31ac4f85b949ab2"
+      ],
+      "shield-ordinary": [
+        "6cd2d3981662e52f4a432befd499428cbe3c30a973cac575ec1c44ca8c6f9660",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "shield-dense": [
+        "ff68427d9dd7520aa3208db327900f542cc8623540c938ffb3557ad46b80df17",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "prism-ordinary": [
+        "e66bda58d5639f2843a2504a1fef61c946077dc719bf163482022b593108761a",
+        "991a3cc2e1fd8b27051c2d4bca1fe780dcb7dfbc710d07891417bc957687d92c"
+      ],
+      "prism-dense": [
+        "70ad0a05d895bbce32cef8fbef52e821f55caf962add7a0f1a97e96a9f2cc7ef",
+        "94bcda05dc1e851c547ec8308720ae37e523c22adfaf79bbd29ae5c576918527"
+      ],
+      "gravity-ordinary": [
+        "0f352177b91c4ac237b25cc8329c5dcb5a4abf2434c83abe5070e9f7aa23ddaa",
+        "956906702772831d925b71e6b595c07b66682c53e3035d4571e4681bdea014b1"
+      ],
+      "gravity-dense": [
+        "db5ce02a6ba482f7cf6a519e4fb7997b8421ef42073badbce3c83007b43ba7bc",
+        "a21b7b493de29695bf6902601f871cb5595eb8c5497add9463cdcde5afa887bc"
+      ],
+      "repairpod-ordinary": [
+        "b3e95e7e8271a34ff26fbd65ac0a5193f7e2132b526bf55f69af24f9398b44d4",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "repairpod-dense": [
+        "7f135374574d77e0eecc4ee8a6cb2204d01cd2594a2283d75a40e28a561b8f5a",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "piercebeam-ordinary": [
+        "59f123a1c41d2cc65108ec6854a0c9833ad102d1da342ab6c52c10ad45b5a6b1",
+        "4850fbceef64520770f0e2271b575c754445561ee94e080a39f1ad1e08270ac7"
+      ],
+      "piercebeam-dense": [
+        "1c6768fdb9fd730be4a389a6b79aab94751c976926cf150412211e0f09ba72ab",
+        "d69e497150142bd97b886b84be61fde87278ac115b4e4558d365ae532034932e"
+      ],
+      "hunterswarm-ordinary": [
+        "84855c6da525dfb2abbe4ca4c4432f460003d249fc5bfd2f8b30a233ff411a22",
+        "411567a43ea242b866e806b9b2493413e4103938bd423dc8ab13b03a00d8e731"
+      ],
+      "hunterswarm-dense": [
+        "8e620cf9594e7febcd33130c4bb536cd4dc2c34fd9af5eca4706e9288467fc05",
+        "dcb1f989c89cb43ebf214531c8608cbefc3d0e2c010edede41aec1ecf8bb87f6"
+      ],
+      "chainstorm-ordinary": [
+        "26a9c6aba5a05a36dd28f6097049da63718702ccd316354bfb10ce23e0d9ef9e",
+        "e33053273a44f8f6469b43fd9e4aa926a7f3f26689c9149de2754e43b849b67c"
+      ],
+      "chainstorm-dense": [
+        "dd7b5314fd1a293b132c280effe59b62df7b858b3e6edf643a1dcd25e8abc952",
+        "d5330030f83910e2904e9dcee368c4966164e10f7d9065e000def2261cf39d23"
+      ],
+      "meteorbarrage-ordinary": [
+        "563c43ef99ffc7d252e2181378f28bf3ff9debcadc327814c4f7b5bda6bfccfb",
+        "6e59a0efba9fcbc3e4711e8bcc54b957c1344ecd75a102e653ff503ed703d6c1"
+      ],
+      "meteorbarrage-dense": [
+        "9635da675dc6c62ae40c2b2c9942c3522f7a22ef248869fa8c3f33f582549345",
+        "fe92ca4177545512510cffec8eaed297587c5d468b2ca2cfc7bce36af5d4db41"
+      ],
+      "spiralsaw-ordinary": [
+        "dd2e737e6e4c780dec52672536cf5d79fa5eedd658aa38bba0985690b41e5938",
+        "6871a041617a196d34b5f12b807a3d4109a7ba9075bb8d7beeafcb54d8a8aa12"
+      ],
+      "spiralsaw-dense": [
+        "6e84dce6660ab809d841757a3779874c25d7a10646dca202e86b1ecb389deaa0",
+        "a3a75102a37f0781419caea317266dc3831cdf264204b393f2a90e0882c93e40"
+      ],
+      "reactiveaegis-ordinary": [
+        "f14aa5cca4ddfc742e5381799a65ed727947532e3cd1577c0c5a380e93acd3f3",
+        "a3b5f63dea4b7d383aed0e3a47d88c6481659d3b60b74f2d3ae15fcc75e0ed91"
+      ],
+      "reactiveaegis-dense": [
+        "729f0515324a4530c264068073345c853ff962fd8c026e5114faeb3d459f9d24",
+        "1464967e49de1b149daab5276d061f91d3472e9a71f4a890754a15e0249504d5"
+      ],
+      "kaleidoscope-ordinary": [
+        "8202e797956eda5a915a4e08846fec825074e98a81f2781f7844ef2f4b971ed5",
+        "44b19454f4e6d8358d93ae79407288a6067eb9f3b8572a81057993ae454eb489"
+      ],
+      "kaleidoscope-dense": [
+        "f530acc01e459ab8fef16b68d05f4c993590589c1ed4b8ad850e5d730aad7df3",
+        "913f696131494639e1dc2cc8477acbda61a681459a5aeed936eb7e1848517bee"
+      ],
+      "collapse-ordinary": [
+        "3fc56f8676374c7f67ca64e5ad83213aff19433af7b6c82c59da0c153f15e295",
+        "2907db54fc7e45806f4162eced73169013d35529c96b6619753d420cfab9374a"
+      ],
+      "collapse-dense": [
+        "3001885b915c73401fdf09b63495b819277ca40630535069eaf5d96580edb58b",
+        "00c999967aa4a32d7008514a7e00689ffebf9f0ac28f7dfee132fc0913812392"
+      ],
+      "thunderhive-ordinary": [
+        "8a0be8c9a3e2165dfb5a8d92b466e441493946b8c5539d46ac60d6dc2a73c623",
+        "5393269e76990aff2393bb15f8c585197f730dd42c72ef9922895c3ce8de31d2"
+      ],
+      "thunderhive-dense": [
+        "4556aace947ea08a567fabd5ece2a5fea571a3ac0f5216735feb109db66a4d7e",
+        "6a6ef563cfae5b430ffa1c95490b0f0e10b62a088340faff58a383856e889d4c"
+      ],
+      "blastwheel-ordinary": [
+        "e27f976d283b10e9e8e313023b85e2aa556b22329e58890fae27f464f0c2d08a",
+        "87ada341ce5c97fcd265f46670a090ef29d052e2afb5d34a00cc40f9aa5b87cc"
+      ],
+      "blastwheel-dense": [
+        "0b97a6023e7ea93709e3c934cab1995ef57f7f756adb337871b0898ffd0df196",
+        "40f0b4dee48e29229f61fa5eff94e90a04c1e9ee916ac1c9fd9d3150ebf27196"
+      ],
+      "eventhorizon-ordinary": [
+        "226ff7194b9b7c2673186543d4aba679693d679ebd1396157f3ec468b0883e97",
+        "5b7a79e71cfa937d8c912ce7d0ccbd0d5f7e35f980d26a1a4247fa6271c49792"
+      ],
+      "eventhorizon-dense": [
+        "83e97e4b6a40ba55e8732266cb7da1b85e71a38053a65303c194ba69a6e1df90",
+        "2ce2dcb2f5eb1bac9589127a49ea402edf5d7880b457a40f5841fe9b28b6c341"
+      ],
+      "ionbastion-ordinary": [
+        "f7463da3393fbdf99f59f953179eba49475899a9ec236473b02bf82fea737d62",
+        "ab12149de0af17dcaf93297a527e505b122e8fc674a945a902f399eb3b0300b5"
+      ],
+      "ionbastion-dense": [
+        "83c37583845b77353a6e5a15435b71ccc9b0cdbdec28176b209d539a261cf753",
+        "2a3df6b459fb10011f144e178e7ee49161f804fe5b90e179690f08ea4d311363"
+      ],
+      "mix-rings-ordinary": [
+        "025112f56a0f7739b266018fe009f0e1f32d5500466c9a647cfb78369073e805",
+        "07488eadb9be9c2dcd3d34e42b6c37eb64af8c43691057166e403b3fe4462036"
+      ],
+      "mix-rings-dense": [
+        "600d9884906c52680eaccd42fe113d126b81195f8bbd9219bb4e5e8f3d5a831f",
+        "5b9135f393a0392101f3176f9231d44b9f91562727500c323d64a621cef973b7"
+      ],
+      "mix-escort-ordinary": [
+        "21e582c7ec94afb0987fe4626787b4e2ec0c6d08ec980ed89bec22829791de18",
+        "1f4512237827e24a4a37986f74f36c514ce9dbe83ecc14fa21f84b872134a579"
+      ],
+      "mix-escort-dense": [
+        "5d2737c5676506a1e63b6f8cc5f86d070e91675ceb9d1fb7601093b8d3bf56a2",
+        "9a1c05a27ddecc5762cd1cc00fe99f6e565a7b84e3a3c20ed7c6ffa2b9e40582"
+      ]
+    }
+  },
+  "sdk": {
+    "screens": {
+      "shots": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ],
+      "small": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ]
+    },
+    "comparedToRC365": [
+      "gravity-ordinary",
+      "gravity-dense",
+      "collapse-ordinary",
+      "collapse-dense",
+      "eventhorizon-ordinary",
+      "eventhorizon-dense",
+      "mix-rings-ordinary",
+      "mix-rings-dense"
+    ],
+    "trials": {
+      "cannon-ordinary": [
+        "7db151cc35fe05581bdb4164b91d3281b6c2379dcc7c30f4d00a8f4aa69b0880",
+        "304aebd8481cc9b4d82a5c3431184916499c3f9252ec913d031c01f19ad46ee7"
+      ],
+      "cannon-dense": [
+        "2dcfb1798db4da3304a6271c1bef1e31b0588bd54d9c6edd093ea831000fda44",
+        "dafbce64f081ca527c4a8520da69dfeeaef7517021ba0d783ac78561ab1e62aa"
+      ],
+      "drone-ordinary": [
+        "73b9bb98609979b005006a1ae9dda874a18552935fcbea685579ef07723cd5c7",
+        "5077b4d5606cd83a666b4078fc7cee3e80c5727962fff678d1f790f4c0eac903"
+      ],
+      "drone-dense": [
+        "9f107e5b41ca80eab9d114b5223eac58612029d0cb3792c2fa40b0e84fe1b51c",
+        "12fbc19ea1b3fa7ca59dfadf78454f6a12eaa9104af2b9cb6f2e2cebc7529ba0"
+      ],
+      "arc-ordinary": [
+        "0927019cd2428bb01f9d84cda6ff56aef98c3e63dd9f853b6e8bae6980a62081",
+        "06a2a5f027574d85a66eb8480f5d6932c2295b8e2a3e6051ddc938cde25532c4"
+      ],
+      "arc-dense": [
+        "66842d548186cd51ae55771ae31c569981f0c4a32d5ee11a11a78391f0d0969a",
+        "56624a0e298e1307fc5fdc48e7aff7d915971d32c70ec3fc9fd508deca2398ed"
+      ],
+      "missile-ordinary": [
+        "9fe88941c273dcb052287e7af3c7852cadd1e5d99b4d7fa82d554fbbdac5f143",
+        "b670a2625d51065dd2a4a9811f388a74b29254fb8fa531b29502cbfad8d667f0"
+      ],
+      "missile-dense": [
+        "08d5e674eaa61c40466b3782751cac10619cd2e854863664b41156195bded493",
+        "7695fc7d32d120b117a44e9182517dedafcf64b1e8496680a575a00c29639f09"
+      ],
+      "blade-ordinary": [
+        "97a609db7226a88ffba26b6e11a85b019f66907994805d0fe004c783bb1d568e",
+        "bfd2aaf351e5bc6921e002ad2e13c9f9c82916d102d753074b62b83dd41b4caa"
+      ],
+      "blade-dense": [
+        "d5f6e529ad8dc2a548643daaeb5a1b1c61cad01f481541847461df6c58a4c9f3",
+        "5e94061797ab2be16d7d533eee997abcf080aab599d05e39b31ac4f85b949ab2"
+      ],
+      "shield-ordinary": [
+        "6cd2d3981662e52f4a432befd499428cbe3c30a973cac575ec1c44ca8c6f9660",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "shield-dense": [
+        "ff68427d9dd7520aa3208db327900f542cc8623540c938ffb3557ad46b80df17",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "prism-ordinary": [
+        "e66bda58d5639f2843a2504a1fef61c946077dc719bf163482022b593108761a",
+        "991a3cc2e1fd8b27051c2d4bca1fe780dcb7dfbc710d07891417bc957687d92c"
+      ],
+      "prism-dense": [
+        "70ad0a05d895bbce32cef8fbef52e821f55caf962add7a0f1a97e96a9f2cc7ef",
+        "94bcda05dc1e851c547ec8308720ae37e523c22adfaf79bbd29ae5c576918527"
+      ],
+      "gravity-ordinary": [
+        "0f352177b91c4ac237b25cc8329c5dcb5a4abf2434c83abe5070e9f7aa23ddaa",
+        "956906702772831d925b71e6b595c07b66682c53e3035d4571e4681bdea014b1"
+      ],
+      "gravity-dense": [
+        "db5ce02a6ba482f7cf6a519e4fb7997b8421ef42073badbce3c83007b43ba7bc",
+        "a21b7b493de29695bf6902601f871cb5595eb8c5497add9463cdcde5afa887bc"
+      ],
+      "repairpod-ordinary": [
+        "b3e95e7e8271a34ff26fbd65ac0a5193f7e2132b526bf55f69af24f9398b44d4",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "repairpod-dense": [
+        "7f135374574d77e0eecc4ee8a6cb2204d01cd2594a2283d75a40e28a561b8f5a",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "piercebeam-ordinary": [
+        "59f123a1c41d2cc65108ec6854a0c9833ad102d1da342ab6c52c10ad45b5a6b1",
+        "4850fbceef64520770f0e2271b575c754445561ee94e080a39f1ad1e08270ac7"
+      ],
+      "piercebeam-dense": [
+        "1c6768fdb9fd730be4a389a6b79aab94751c976926cf150412211e0f09ba72ab",
+        "d69e497150142bd97b886b84be61fde87278ac115b4e4558d365ae532034932e"
+      ],
+      "hunterswarm-ordinary": [
+        "84855c6da525dfb2abbe4ca4c4432f460003d249fc5bfd2f8b30a233ff411a22",
+        "411567a43ea242b866e806b9b2493413e4103938bd423dc8ab13b03a00d8e731"
+      ],
+      "hunterswarm-dense": [
+        "8e620cf9594e7febcd33130c4bb536cd4dc2c34fd9af5eca4706e9288467fc05",
+        "dcb1f989c89cb43ebf214531c8608cbefc3d0e2c010edede41aec1ecf8bb87f6"
+      ],
+      "chainstorm-ordinary": [
+        "26a9c6aba5a05a36dd28f6097049da63718702ccd316354bfb10ce23e0d9ef9e",
+        "e33053273a44f8f6469b43fd9e4aa926a7f3f26689c9149de2754e43b849b67c"
+      ],
+      "chainstorm-dense": [
+        "dd7b5314fd1a293b132c280effe59b62df7b858b3e6edf643a1dcd25e8abc952",
+        "d5330030f83910e2904e9dcee368c4966164e10f7d9065e000def2261cf39d23"
+      ],
+      "meteorbarrage-ordinary": [
+        "563c43ef99ffc7d252e2181378f28bf3ff9debcadc327814c4f7b5bda6bfccfb",
+        "6e59a0efba9fcbc3e4711e8bcc54b957c1344ecd75a102e653ff503ed703d6c1"
+      ],
+      "meteorbarrage-dense": [
+        "9635da675dc6c62ae40c2b2c9942c3522f7a22ef248869fa8c3f33f582549345",
+        "fe92ca4177545512510cffec8eaed297587c5d468b2ca2cfc7bce36af5d4db41"
+      ],
+      "spiralsaw-ordinary": [
+        "dd2e737e6e4c780dec52672536cf5d79fa5eedd658aa38bba0985690b41e5938",
+        "6871a041617a196d34b5f12b807a3d4109a7ba9075bb8d7beeafcb54d8a8aa12"
+      ],
+      "spiralsaw-dense": [
+        "6e84dce6660ab809d841757a3779874c25d7a10646dca202e86b1ecb389deaa0",
+        "a3a75102a37f0781419caea317266dc3831cdf264204b393f2a90e0882c93e40"
+      ],
+      "reactiveaegis-ordinary": [
+        "f14aa5cca4ddfc742e5381799a65ed727947532e3cd1577c0c5a380e93acd3f3",
+        "a3b5f63dea4b7d383aed0e3a47d88c6481659d3b60b74f2d3ae15fcc75e0ed91"
+      ],
+      "reactiveaegis-dense": [
+        "729f0515324a4530c264068073345c853ff962fd8c026e5114faeb3d459f9d24",
+        "1464967e49de1b149daab5276d061f91d3472e9a71f4a890754a15e0249504d5"
+      ],
+      "kaleidoscope-ordinary": [
+        "8202e797956eda5a915a4e08846fec825074e98a81f2781f7844ef2f4b971ed5",
+        "44b19454f4e6d8358d93ae79407288a6067eb9f3b8572a81057993ae454eb489"
+      ],
+      "kaleidoscope-dense": [
+        "f530acc01e459ab8fef16b68d05f4c993590589c1ed4b8ad850e5d730aad7df3",
+        "913f696131494639e1dc2cc8477acbda61a681459a5aeed936eb7e1848517bee"
+      ],
+      "collapse-ordinary": [
+        "3fc56f8676374c7f67ca64e5ad83213aff19433af7b6c82c59da0c153f15e295",
+        "2907db54fc7e45806f4162eced73169013d35529c96b6619753d420cfab9374a"
+      ],
+      "collapse-dense": [
+        "3001885b915c73401fdf09b63495b819277ca40630535069eaf5d96580edb58b",
+        "00c999967aa4a32d7008514a7e00689ffebf9f0ac28f7dfee132fc0913812392"
+      ],
+      "thunderhive-ordinary": [
+        "8a0be8c9a3e2165dfb5a8d92b466e441493946b8c5539d46ac60d6dc2a73c623",
+        "5393269e76990aff2393bb15f8c585197f730dd42c72ef9922895c3ce8de31d2"
+      ],
+      "thunderhive-dense": [
+        "4556aace947ea08a567fabd5ece2a5fea571a3ac0f5216735feb109db66a4d7e",
+        "6a6ef563cfae5b430ffa1c95490b0f0e10b62a088340faff58a383856e889d4c"
+      ],
+      "blastwheel-ordinary": [
+        "e27f976d283b10e9e8e313023b85e2aa556b22329e58890fae27f464f0c2d08a",
+        "87ada341ce5c97fcd265f46670a090ef29d052e2afb5d34a00cc40f9aa5b87cc"
+      ],
+      "blastwheel-dense": [
+        "0b97a6023e7ea93709e3c934cab1995ef57f7f756adb337871b0898ffd0df196",
+        "40f0b4dee48e29229f61fa5eff94e90a04c1e9ee916ac1c9fd9d3150ebf27196"
+      ],
+      "eventhorizon-ordinary": [
+        "226ff7194b9b7c2673186543d4aba679693d679ebd1396157f3ec468b0883e97",
+        "5b7a79e71cfa937d8c912ce7d0ccbd0d5f7e35f980d26a1a4247fa6271c49792"
+      ],
+      "eventhorizon-dense": [
+        "83e97e4b6a40ba55e8732266cb7da1b85e71a38053a65303c194ba69a6e1df90",
+        "2ce2dcb2f5eb1bac9589127a49ea402edf5d7880b457a40f5841fe9b28b6c341"
+      ],
+      "ionbastion-ordinary": [
+        "f7463da3393fbdf99f59f953179eba49475899a9ec236473b02bf82fea737d62",
+        "ab12149de0af17dcaf93297a527e505b122e8fc674a945a902f399eb3b0300b5"
+      ],
+      "ionbastion-dense": [
+        "83c37583845b77353a6e5a15435b71ccc9b0cdbdec28176b209d539a261cf753",
+        "2a3df6b459fb10011f144e178e7ee49161f804fe5b90e179690f08ea4d311363"
+      ],
+      "mix-rings-ordinary": [
+        "025112f56a0f7739b266018fe009f0e1f32d5500466c9a647cfb78369073e805",
+        "07488eadb9be9c2dcd3d34e42b6c37eb64af8c43691057166e403b3fe4462036"
+      ],
+      "mix-rings-dense": [
+        "600d9884906c52680eaccd42fe113d126b81195f8bbd9219bb4e5e8f3d5a831f",
+        "5b9135f393a0392101f3176f9231d44b9f91562727500c323d64a621cef973b7"
+      ],
+      "mix-escort-ordinary": [
+        "21e582c7ec94afb0987fe4626787b4e2ec0c6d08ec980ed89bec22829791de18",
+        "1f4512237827e24a4a37986f74f36c514ce9dbe83ecc14fa21f84b872134a579"
+      ],
+      "mix-escort-dense": [
+        "5d2737c5676506a1e63b6f8cc5f86d070e91675ceb9d1fb7601093b8d3bf56a2",
+        "9a1c05a27ddecc5762cd1cc00fe99f6e565a7b84e3a3c20ed7c6ffa2b9e40582"
+      ]
+    }
+  },
+  "cn": {
+    "screens": {
+      "shots": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "07-paint",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "11b-results-more",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ],
+      "small": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "07-paint",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "11b-results-more",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ]
+    },
+    "comparedToRC365": null,
+    "trials": {
+      "cannon-ordinary": [
+        "7db151cc35fe05581bdb4164b91d3281b6c2379dcc7c30f4d00a8f4aa69b0880",
+        "304aebd8481cc9b4d82a5c3431184916499c3f9252ec913d031c01f19ad46ee7"
+      ],
+      "cannon-dense": [
+        "2dcfb1798db4da3304a6271c1bef1e31b0588bd54d9c6edd093ea831000fda44",
+        "dafbce64f081ca527c4a8520da69dfeeaef7517021ba0d783ac78561ab1e62aa"
+      ],
+      "drone-ordinary": [
+        "73b9bb98609979b005006a1ae9dda874a18552935fcbea685579ef07723cd5c7",
+        "5077b4d5606cd83a666b4078fc7cee3e80c5727962fff678d1f790f4c0eac903"
+      ],
+      "drone-dense": [
+        "9f107e5b41ca80eab9d114b5223eac58612029d0cb3792c2fa40b0e84fe1b51c",
+        "12fbc19ea1b3fa7ca59dfadf78454f6a12eaa9104af2b9cb6f2e2cebc7529ba0"
+      ],
+      "arc-ordinary": [
+        "0927019cd2428bb01f9d84cda6ff56aef98c3e63dd9f853b6e8bae6980a62081",
+        "06a2a5f027574d85a66eb8480f5d6932c2295b8e2a3e6051ddc938cde25532c4"
+      ],
+      "arc-dense": [
+        "66842d548186cd51ae55771ae31c569981f0c4a32d5ee11a11a78391f0d0969a",
+        "56624a0e298e1307fc5fdc48e7aff7d915971d32c70ec3fc9fd508deca2398ed"
+      ],
+      "missile-ordinary": [
+        "9fe88941c273dcb052287e7af3c7852cadd1e5d99b4d7fa82d554fbbdac5f143",
+        "b670a2625d51065dd2a4a9811f388a74b29254fb8fa531b29502cbfad8d667f0"
+      ],
+      "missile-dense": [
+        "08d5e674eaa61c40466b3782751cac10619cd2e854863664b41156195bded493",
+        "7695fc7d32d120b117a44e9182517dedafcf64b1e8496680a575a00c29639f09"
+      ],
+      "blade-ordinary": [
+        "97a609db7226a88ffba26b6e11a85b019f66907994805d0fe004c783bb1d568e",
+        "bfd2aaf351e5bc6921e002ad2e13c9f9c82916d102d753074b62b83dd41b4caa"
+      ],
+      "blade-dense": [
+        "d5f6e529ad8dc2a548643daaeb5a1b1c61cad01f481541847461df6c58a4c9f3",
+        "5e94061797ab2be16d7d533eee997abcf080aab599d05e39b31ac4f85b949ab2"
+      ],
+      "shield-ordinary": [
+        "6cd2d3981662e52f4a432befd499428cbe3c30a973cac575ec1c44ca8c6f9660",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "shield-dense": [
+        "ff68427d9dd7520aa3208db327900f542cc8623540c938ffb3557ad46b80df17",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "prism-ordinary": [
+        "e66bda58d5639f2843a2504a1fef61c946077dc719bf163482022b593108761a",
+        "991a3cc2e1fd8b27051c2d4bca1fe780dcb7dfbc710d07891417bc957687d92c"
+      ],
+      "prism-dense": [
+        "70ad0a05d895bbce32cef8fbef52e821f55caf962add7a0f1a97e96a9f2cc7ef",
+        "94bcda05dc1e851c547ec8308720ae37e523c22adfaf79bbd29ae5c576918527"
+      ],
+      "gravity-ordinary": [
+        "0f352177b91c4ac237b25cc8329c5dcb5a4abf2434c83abe5070e9f7aa23ddaa",
+        "956906702772831d925b71e6b595c07b66682c53e3035d4571e4681bdea014b1"
+      ],
+      "gravity-dense": [
+        "db5ce02a6ba482f7cf6a519e4fb7997b8421ef42073badbce3c83007b43ba7bc",
+        "a21b7b493de29695bf6902601f871cb5595eb8c5497add9463cdcde5afa887bc"
+      ],
+      "repairpod-ordinary": [
+        "b3e95e7e8271a34ff26fbd65ac0a5193f7e2132b526bf55f69af24f9398b44d4",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "repairpod-dense": [
+        "7f135374574d77e0eecc4ee8a6cb2204d01cd2594a2283d75a40e28a561b8f5a",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "piercebeam-ordinary": [
+        "59f123a1c41d2cc65108ec6854a0c9833ad102d1da342ab6c52c10ad45b5a6b1",
+        "4850fbceef64520770f0e2271b575c754445561ee94e080a39f1ad1e08270ac7"
+      ],
+      "piercebeam-dense": [
+        "1c6768fdb9fd730be4a389a6b79aab94751c976926cf150412211e0f09ba72ab",
+        "d69e497150142bd97b886b84be61fde87278ac115b4e4558d365ae532034932e"
+      ],
+      "hunterswarm-ordinary": [
+        "84855c6da525dfb2abbe4ca4c4432f460003d249fc5bfd2f8b30a233ff411a22",
+        "411567a43ea242b866e806b9b2493413e4103938bd423dc8ab13b03a00d8e731"
+      ],
+      "hunterswarm-dense": [
+        "8e620cf9594e7febcd33130c4bb536cd4dc2c34fd9af5eca4706e9288467fc05",
+        "dcb1f989c89cb43ebf214531c8608cbefc3d0e2c010edede41aec1ecf8bb87f6"
+      ],
+      "chainstorm-ordinary": [
+        "26a9c6aba5a05a36dd28f6097049da63718702ccd316354bfb10ce23e0d9ef9e",
+        "e33053273a44f8f6469b43fd9e4aa926a7f3f26689c9149de2754e43b849b67c"
+      ],
+      "chainstorm-dense": [
+        "dd7b5314fd1a293b132c280effe59b62df7b858b3e6edf643a1dcd25e8abc952",
+        "d5330030f83910e2904e9dcee368c4966164e10f7d9065e000def2261cf39d23"
+      ],
+      "meteorbarrage-ordinary": [
+        "563c43ef99ffc7d252e2181378f28bf3ff9debcadc327814c4f7b5bda6bfccfb",
+        "6e59a0efba9fcbc3e4711e8bcc54b957c1344ecd75a102e653ff503ed703d6c1"
+      ],
+      "meteorbarrage-dense": [
+        "9635da675dc6c62ae40c2b2c9942c3522f7a22ef248869fa8c3f33f582549345",
+        "fe92ca4177545512510cffec8eaed297587c5d468b2ca2cfc7bce36af5d4db41"
+      ],
+      "spiralsaw-ordinary": [
+        "dd2e737e6e4c780dec52672536cf5d79fa5eedd658aa38bba0985690b41e5938",
+        "6871a041617a196d34b5f12b807a3d4109a7ba9075bb8d7beeafcb54d8a8aa12"
+      ],
+      "spiralsaw-dense": [
+        "6e84dce6660ab809d841757a3779874c25d7a10646dca202e86b1ecb389deaa0",
+        "a3a75102a37f0781419caea317266dc3831cdf264204b393f2a90e0882c93e40"
+      ],
+      "reactiveaegis-ordinary": [
+        "f14aa5cca4ddfc742e5381799a65ed727947532e3cd1577c0c5a380e93acd3f3",
+        "a3b5f63dea4b7d383aed0e3a47d88c6481659d3b60b74f2d3ae15fcc75e0ed91"
+      ],
+      "reactiveaegis-dense": [
+        "729f0515324a4530c264068073345c853ff962fd8c026e5114faeb3d459f9d24",
+        "1464967e49de1b149daab5276d061f91d3472e9a71f4a890754a15e0249504d5"
+      ],
+      "kaleidoscope-ordinary": [
+        "8202e797956eda5a915a4e08846fec825074e98a81f2781f7844ef2f4b971ed5",
+        "44b19454f4e6d8358d93ae79407288a6067eb9f3b8572a81057993ae454eb489"
+      ],
+      "kaleidoscope-dense": [
+        "f530acc01e459ab8fef16b68d05f4c993590589c1ed4b8ad850e5d730aad7df3",
+        "913f696131494639e1dc2cc8477acbda61a681459a5aeed936eb7e1848517bee"
+      ],
+      "collapse-ordinary": [
+        "3fc56f8676374c7f67ca64e5ad83213aff19433af7b6c82c59da0c153f15e295",
+        "2907db54fc7e45806f4162eced73169013d35529c96b6619753d420cfab9374a"
+      ],
+      "collapse-dense": [
+        "3001885b915c73401fdf09b63495b819277ca40630535069eaf5d96580edb58b",
+        "00c999967aa4a32d7008514a7e00689ffebf9f0ac28f7dfee132fc0913812392"
+      ],
+      "thunderhive-ordinary": [
+        "8a0be8c9a3e2165dfb5a8d92b466e441493946b8c5539d46ac60d6dc2a73c623",
+        "5393269e76990aff2393bb15f8c585197f730dd42c72ef9922895c3ce8de31d2"
+      ],
+      "thunderhive-dense": [
+        "4556aace947ea08a567fabd5ece2a5fea571a3ac0f5216735feb109db66a4d7e",
+        "6a6ef563cfae5b430ffa1c95490b0f0e10b62a088340faff58a383856e889d4c"
+      ],
+      "blastwheel-ordinary": [
+        "e27f976d283b10e9e8e313023b85e2aa556b22329e58890fae27f464f0c2d08a",
+        "87ada341ce5c97fcd265f46670a090ef29d052e2afb5d34a00cc40f9aa5b87cc"
+      ],
+      "blastwheel-dense": [
+        "0b97a6023e7ea93709e3c934cab1995ef57f7f756adb337871b0898ffd0df196",
+        "40f0b4dee48e29229f61fa5eff94e90a04c1e9ee916ac1c9fd9d3150ebf27196"
+      ],
+      "eventhorizon-ordinary": [
+        "226ff7194b9b7c2673186543d4aba679693d679ebd1396157f3ec468b0883e97",
+        "5b7a79e71cfa937d8c912ce7d0ccbd0d5f7e35f980d26a1a4247fa6271c49792"
+      ],
+      "eventhorizon-dense": [
+        "83e97e4b6a40ba55e8732266cb7da1b85e71a38053a65303c194ba69a6e1df90",
+        "2ce2dcb2f5eb1bac9589127a49ea402edf5d7880b457a40f5841fe9b28b6c341"
+      ],
+      "ionbastion-ordinary": [
+        "f7463da3393fbdf99f59f953179eba49475899a9ec236473b02bf82fea737d62",
+        "ab12149de0af17dcaf93297a527e505b122e8fc674a945a902f399eb3b0300b5"
+      ],
+      "ionbastion-dense": [
+        "83c37583845b77353a6e5a15435b71ccc9b0cdbdec28176b209d539a261cf753",
+        "2a3df6b459fb10011f144e178e7ee49161f804fe5b90e179690f08ea4d311363"
+      ],
+      "mix-rings-ordinary": [
+        "025112f56a0f7739b266018fe009f0e1f32d5500466c9a647cfb78369073e805",
+        "07488eadb9be9c2dcd3d34e42b6c37eb64af8c43691057166e403b3fe4462036"
+      ],
+      "mix-rings-dense": [
+        "600d9884906c52680eaccd42fe113d126b81195f8bbd9219bb4e5e8f3d5a831f",
+        "5b9135f393a0392101f3176f9231d44b9f91562727500c323d64a621cef973b7"
+      ],
+      "mix-escort-ordinary": [
+        "21e582c7ec94afb0987fe4626787b4e2ec0c6d08ec980ed89bec22829791de18",
+        "1f4512237827e24a4a37986f74f36c514ce9dbe83ecc14fa21f84b872134a579"
+      ],
+      "mix-escort-dense": [
+        "5d2737c5676506a1e63b6f8cc5f86d070e91675ceb9d1fb7601093b8d3bf56a2",
+        "9a1c05a27ddecc5762cd1cc00fe99f6e565a7b84e3a3c20ed7c6ffa2b9e40582"
+      ]
+    }
+  },
+  "en": {
+    "screens": {
+      "shots": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "07-paint",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "11b-results-more",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ],
+      "small": [
+        "01-loading",
+        "02-home",
+        "03-dock",
+        "04-launch-weapon",
+        "05-archive",
+        "05b-archive-detail",
+        "06-records-empty",
+        "07-paint",
+        "08-hud-opening",
+        "09-levelup",
+        "10-pause",
+        "11-results",
+        "11b-results-more",
+        "12-records",
+        "02b-home-continue",
+        "13-hud-boss",
+        "14-gate",
+        "15-results-return"
+      ]
+    },
+    "comparedToRC365": null,
+    "trials": {
+      "cannon-ordinary": [
+        "44f31861d397e2f96cab0da94e22d5ff81341d25d345b6dcea2ca7fcb3245465",
+        "304aebd8481cc9b4d82a5c3431184916499c3f9252ec913d031c01f19ad46ee7"
+      ],
+      "cannon-dense": [
+        "819ff81324d83c74b52c2908b1e2ba093a77c43e640a124a99d7fe9219b99604",
+        "f61afa66b95f87a0475312d017f6c2b2e9907897e0df83e5561701a2b95dbb9c"
+      ],
+      "drone-ordinary": [
+        "95518a754c06c2599a2587abb53b5f146de4d43b8ed29d99c3747385c3d622c9",
+        "5077b4d5606cd83a666b4078fc7cee3e80c5727962fff678d1f790f4c0eac903"
+      ],
+      "drone-dense": [
+        "9879ad166cebc289a3f9071b4c7ba925ba0b945c0b6a4edac2a9ac00592ee222",
+        "c75505155017363a9c79a43f8417add66b66120e5656906b945d754c3defee85"
+      ],
+      "arc-ordinary": [
+        "0927019cd2428bb01f9d84cda6ff56aef98c3e63dd9f853b6e8bae6980a62081",
+        "06a2a5f027574d85a66eb8480f5d6932c2295b8e2a3e6051ddc938cde25532c4"
+      ],
+      "arc-dense": [
+        "18da312ec8b4cc380f243c9e6d19d8f275865c1e440019a072feb7b942ff79d3",
+        "0dc53dd0a86b2a2439b3d72c731df5a03b7177f66e1f9526d58cd4d134e08042"
+      ],
+      "missile-ordinary": [
+        "7b3708a5c1135ab30b7649a84fb889f475184d17a2ab6f120dff16f2daf67e8e",
+        "b670a2625d51065dd2a4a9811f388a74b29254fb8fa531b29502cbfad8d667f0"
+      ],
+      "missile-dense": [
+        "5a8385c1109f4168b774af22ce27b6dde76a4d93921db7a2b6ec556184b4215f",
+        "db27acf19345b0c346d85f5c976a95bdc4d92341d36ef7360f535d895fbb74b7"
+      ],
+      "blade-ordinary": [
+        "97a609db7226a88ffba26b6e11a85b019f66907994805d0fe004c783bb1d568e",
+        "bfd2aaf351e5bc6921e002ad2e13c9f9c82916d102d753074b62b83dd41b4caa"
+      ],
+      "blade-dense": [
+        "d5f6e529ad8dc2a548643daaeb5a1b1c61cad01f481541847461df6c58a4c9f3",
+        "5e94061797ab2be16d7d533eee997abcf080aab599d05e39b31ac4f85b949ab2"
+      ],
+      "shield-ordinary": [
+        "6cd2d3981662e52f4a432befd499428cbe3c30a973cac575ec1c44ca8c6f9660",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "shield-dense": [
+        "a4087f7430f6db96f25a6dbd2f8aa02caa58ae7478a06956693c83832432a3e2",
+        "631b7a1d1c6d1a4d9f8a67153c567ce99e7069f5df844f07bd9a723bbaf714e2"
+      ],
+      "prism-ordinary": [
+        "0d5360eb9d0cae5d1e3f906a20493a2edc0065d99205edafc3edd1c01ac8058f",
+        "991a3cc2e1fd8b27051c2d4bca1fe780dcb7dfbc710d07891417bc957687d92c"
+      ],
+      "prism-dense": [
+        "9683c9dabe822be603c4627f0e03e85c3ce50dee5d5e7796b51d7898871c4c56",
+        "6402d442e13d50f89539f68c87871aa5a07ff0e54a27ff10357504d4b5bb9d92"
+      ],
+      "gravity-ordinary": [
+        "47182c246d48f5e14a5c75f35d359f73c01b706345328872f56f6af4420a5d4a",
+        "fc9b50fc2f92fb51bc3e28e3d426f08099213cb12d7c6c697ac320e2c2009820"
+      ],
+      "gravity-dense": [
+        "e46519904832fb6d9e755a0020b51998bdf83adce4ef4873ee614848ce0c43df",
+        "1bebc60b2050e9e53ee282e1f31539361be7a78a503f3dbb2eef64cd3bfb0c52"
+      ],
+      "repairpod-ordinary": [
+        "b3e95e7e8271a34ff26fbd65ac0a5193f7e2132b526bf55f69af24f9398b44d4",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "repairpod-dense": [
+        "a62b99119638eb48bbe9654dfb37d6f0a6650573762d57ba1bc526e05cdd5549",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "piercebeam-ordinary": [
+        "59f123a1c41d2cc65108ec6854a0c9833ad102d1da342ab6c52c10ad45b5a6b1",
+        "4850fbceef64520770f0e2271b575c754445561ee94e080a39f1ad1e08270ac7"
+      ],
+      "piercebeam-dense": [
+        "cfc194904b15e22f857b0513064dc7bfb4ff0bbdaf573f5f904fae1d8f1c66f6",
+        "2a0d9788a3b95265ee1d932892d9c7fece082044a075934bde150b471bd17bf3"
+      ],
+      "hunterswarm-ordinary": [
+        "a4b23e06ba9f0570db69b8c5e9d242264c2a29e786c5684f8decc9ec0cf80891",
+        "411567a43ea242b866e806b9b2493413e4103938bd423dc8ab13b03a00d8e731"
+      ],
+      "hunterswarm-dense": [
+        "e8dbd724cca6d88c2e4abf1ce51ffb0611eb9877603cec2461b03eccf6de7150",
+        "d278a0ea24b0434cb9ce81e9eb90633f73f8c814e95d5e3bf6308b2218fdc2d1"
+      ],
+      "chainstorm-ordinary": [
+        "26a9c6aba5a05a36dd28f6097049da63718702ccd316354bfb10ce23e0d9ef9e",
+        "e33053273a44f8f6469b43fd9e4aa926a7f3f26689c9149de2754e43b849b67c"
+      ],
+      "chainstorm-dense": [
+        "5cc7489cd2bc4afbb4f6d563c09b74401dbe989184b52afd973d9c3d1535bbb3",
+        "e9ba0ed66f43f787467fda0b1dbf3c5d9728500b5ccc9fe1acf8c082e8328222"
+      ],
+      "meteorbarrage-ordinary": [
+        "c07d7a1af4ffc26433985041347e497c35605c418474e56aef0cfd6fabff92d6",
+        "6e59a0efba9fcbc3e4711e8bcc54b957c1344ecd75a102e653ff503ed703d6c1"
+      ],
+      "meteorbarrage-dense": [
+        "cc3dde810a495e11de662622b65be0b72ac0f6c4e9de02e40afb570db56b475a",
+        "cf32ccfdf95d5e0e887ede5903e5a4d40bac3b3235b9f42f80470cff355d67f3"
+      ],
+      "spiralsaw-ordinary": [
+        "dd2e737e6e4c780dec52672536cf5d79fa5eedd658aa38bba0985690b41e5938",
+        "6871a041617a196d34b5f12b807a3d4109a7ba9075bb8d7beeafcb54d8a8aa12"
+      ],
+      "spiralsaw-dense": [
+        "77429020c9a84e2a8eb2b9a8a330068f3ac71b2e39f92f470b0614f72f6c59ee",
+        "3bdfbc548f7fd01a6c2ed08e4660bdcd0722bdc19c70a0a07b48d05ca92c500d"
+      ],
+      "reactiveaegis-ordinary": [
+        "f14aa5cca4ddfc742e5381799a65ed727947532e3cd1577c0c5a380e93acd3f3",
+        "a3b5f63dea4b7d383aed0e3a47d88c6481659d3b60b74f2d3ae15fcc75e0ed91"
+      ],
+      "reactiveaegis-dense": [
+        "aceb37cdfaf7dbc6e65947e80d20b9eb18af7d2aebdf0f6eb9f9fcc619591af7",
+        "be3e8ea366bb655dba3ae27bc8d0985d630976e01d6610ae3ad7e03a98853cc5"
+      ],
+      "kaleidoscope-ordinary": [
+        "0bdf02f186e1091181b8f3dfcbb400014a50b33ef2cc998775a613627c418c2e",
+        "1336c36287d4c4af2028ea394d20496a606f5dfde679369897062852038c45cc"
+      ],
+      "kaleidoscope-dense": [
+        "cbe80955a4bf0ceb68bfa952c80149b8261d79424096b104fdeebe13eff0e742",
+        "3fa97f71a97162a5cf05fc5c8413603b90c830765da178b453fa61172aa0ce4e"
+      ],
+      "collapse-ordinary": [
+        "e38bcc49d1ac357fb335943957681ce2472ccf92da6171f7b97f0d782e1342b3",
+        "4af8f6a0f534b19696e75fece8a758ca2c01f18071bfb1b8fb2bee9eda701df4"
+      ],
+      "collapse-dense": [
+        "57ede937111f874916d37d1f859aded3f3b07732e9af97540ef135462f4b663a",
+        "84448d4bd51984e5704500296654f3815534c0a5e0e41e7e2ecc27ddbb85827c"
+      ],
+      "thunderhive-ordinary": [
+        "a1f30995f45d43ed3f8ddae52d8ba2d61b8ee43e466f504fa31497ad2f7bf042",
+        "5393269e76990aff2393bb15f8c585197f730dd42c72ef9922895c3ce8de31d2"
+      ],
+      "thunderhive-dense": [
+        "45325a2b81257278e6262e0913e108f194d99bedd3e7131864b883ef54f0b9ba",
+        "5d7e258afda8a5ea758f4c081c87380d8fe507944f5c37615b255c2ed3735207"
+      ],
+      "blastwheel-ordinary": [
+        "38519c42927cee0560ea042f3bf47edc17a3328dd2cae409a0df63f124342bb4",
+        "eab7bcb2bd734637948eaa37c642384e2a3bbdaf0f23bd05c19d8f38864d2295"
+      ],
+      "blastwheel-dense": [
+        "000e81fb4bb304786f2574ece86076e9e9942e0a336108ed5cb102c6f3f8512c",
+        "4c2bca2f18931bd1156a4c85ba44906a266f4e61e89fdd858d7908022cf1ca6c"
+      ],
+      "eventhorizon-ordinary": [
+        "8321640daa4e7ac85f105c65cacf18b0695d38c352467cb2370798af113f89c9",
+        "b131a32a833fb8dbf1ebd7dab29845754a94b6d9d121ab8aa9847593a98967c5"
+      ],
+      "eventhorizon-dense": [
+        "51dc1319886dc754b723dcdcfe80667da6ee359a4a2bb7f78fd1996b8092334a",
+        "414534074bfbb02c7758ba1879ec4b3bc922a26ca24e7b2d31eb260e423d79f6"
+      ],
+      "ionbastion-ordinary": [
+        "f7463da3393fbdf99f59f953179eba49475899a9ec236473b02bf82fea737d62",
+        "ab12149de0af17dcaf93297a527e505b122e8fc674a945a902f399eb3b0300b5"
+      ],
+      "ionbastion-dense": [
+        "298fdea46a726db54ac65420ae544286846308f6f5f119eea46ec35a02f52a6d",
+        "2c427ed8e9d9bdb043d926dafb10e6598d4b9abda4281437966bdd532ebe63b5"
+      ],
+      "mix-rings-ordinary": [
+        "5fc4324661fd46768c7a4b7641172722ce4f24c0ad718ea92d1c158f05a4f071",
+        "2be74d3376a8c12120bdb97a4acf77c681103e2cee59f2a1f41eee1e6e2e1353"
+      ],
+      "mix-rings-dense": [
+        "2c2b415b0b6a641f6df27aa6b2800752666fd87d83836cdac5a0ba021189d557",
+        "b228dd9a42e862806ef59c8aefa9baaa6c104d1f5e540fd5eeb9098992423ca7"
+      ],
+      "mix-escort-ordinary": [
+        "08385a4eed4c2cdfcf0e7482fb144b3a5c2c124155772dec4f22cad5291e1917",
+        "1f4512237827e24a4a37986f74f36c514ce9dbe83ecc14fa21f84b872134a579"
+      ],
+      "mix-escort-dense": [
+        "6d606aa153973218dd71d316da1edb03e3e393579793336833d29aa325469ab3",
+        "56326d8173821856b5f2cc9df48ede24e786981e7c5a2a93a1095dabf3c45f58"
+      ]
+    }
+  }
+}

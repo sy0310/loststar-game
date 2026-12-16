@@ -1,0 +1,863 @@
+/* Lostship UI pass: RC3.6.5 (CrazyGames, landscape) and TapTap R5.5 (portrait, cn/en).
+   Loaded after every other stylesheet. Direction: a salvage-cockpit console built from the
+   game's own pixel plates.
+   - Pixel faces (Fusion Display / Fusion Console) only at 12, 24, 36 or 48px. The face is drawn
+     on a 12px grid, so these sizes put every glyph pixel on whole device pixels at 1x, 2x and 3x;
+     the old 9-13px, 18px, 23.4px and 28.47px sizes blurred. Reading text and buttons use the
+     system face.
+   - Colour carries meaning: amber is the one main action and rewards, signal cyan is systems
+     and experience, green is support modules, violet is fusion, coral is hull and danger.
+   - Panels hug their content instead of a fixed height; the body scrolls when it must.
+   - Motion is short and stops under reduced motion or the in-game 减少动态效果 switch.
+   Scope: every rule names #app three times (#app#app#app). Most rules in the round-by-round
+   sheets underneath carry three IDs (#app, a panel, a control); three #app plus the target's
+   own ID outranks them without !important, and still yields to the inline styles the game
+   sets from script (bars, positions). The only !important is the reduced-motion switch. */
+
+/* ---------- 1. Tokens ---------- */
+body.rc3-ui {
+  --ui-line: #2a405c;
+  --ui-line-hi: #56799b;
+  --ui-text: #eef4fb;
+  --ui-soft: #c5d3e1;
+  --ui-muted: #93a8bd;
+  --ui-faint: #6f849b;
+  --ui-amber: #ffc56e;
+  --ui-amber-hi: #ffe2ab;
+  --ui-amber-lo: #cf8a44;
+  --ui-signal: #84eee4;
+  --ui-support: #9ff0b9;
+  --ui-plasma: #d9adff;
+  --ui-evo: #ffd27a;
+  --ui-danger: #ffa08a;
+  --ui-scrim: 0 0 0 100vmax rgb(2 6 17 / .72);
+  --ui-px: "Fusion Display", system-ui, sans-serif;
+  --ui-num: "Fusion Console", "Fusion Display", ui-monospace, monospace;
+  --ui-read: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ui-amber-fill: linear-gradient(180deg, var(--ui-amber-hi), var(--ui-amber) 58%, #eea552);
+  --ui-amber-depth: inset 0 1px 0 #ffffffa6, inset 0 -3px 0 #a2622a80, 0 6px 20px #ffb24a26;
+  --ui-icon-dock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M12 2 4 17l5-2 3 6 3-6 5 2L12 2Z'/%3E%3Cpath d='M12 5v7'/%3E%3C/svg%3E");
+  --ui-icon-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3V4Z'/%3E%3Cpath d='M12 6v15M6 9h3m-3 4h3m6-4h3m-3 4h3'/%3E%3C/svg%3E");
+  --ui-icon-records: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M3 20h18M6 17V9h3v8m3 0V4h3v13m3 0v-5h3v5'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Both layouts ---------- */
+.rc3-ui #app#app#app :is(button, select, summary, input):focus-visible {
+  outline: 2px solid var(--ui-signal);
+  outline-offset: 3px;
+}
+.rc3-ui #app#app#app :is(button.primary, button.secondary, button.darkbtn):not(:disabled):active {
+  translate: 0 1px;
+}
+
+/* The save line is quiet, crisp and reads as a status light. */
+.rc3-ui #app#app#app #saveBar:not(.error) {
+  font: 12px/1 var(--ui-px);
+  letter-spacing: .04em;
+  color: var(--ui-faint);
+}
+.rc3-ui #app#app#app #saveBar:not(.error) #saveStatus:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 6px 2px 0;
+  background: var(--ui-signal);
+  opacity: .7;
+}
+
+/* Titles that carry a moment break between words or after the · mark, never inside a word.
+   pretty (not balance) keeps the · at the end of the first line instead of opening the second. */
+.rc3-ui #app#app#app :is(#resultTitle, #r5GateTitle, #upgradeTitle, #r5BoardTitle) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Records with nothing yet: an empty state that says what will appear, not a bare line. */
+.rc3-ui #app#app#app #r5BoardScreen #r5NoRecord:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+  padding: 28px 20px 24px;
+  border: 1px dashed #56799b8c;
+  background: linear-gradient(180deg, #13213a66, #0b142499);
+  font: 14px/1.5 var(--ui-read);
+  color: var(--ui-soft);
+  text-align: center;
+}
+.rc3-ui #app#app#app #r5BoardScreen #r5NoRecord:not([hidden])::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  background: var(--ui-signal);
+  opacity: .8;
+  -webkit-mask: var(--ui-icon-records) center / contain no-repeat;
+  mask: var(--ui-icon-records) center / contain no-repeat;
+}
+.rc3-ui #app#app#app #r5BoardScreen .r5-figures {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 12px/1 var(--ui-px);
+  letter-spacing: .08em;
+  color: var(--ui-muted);
+}
+.rc3-ui #app#app#app #r5BoardScreen #r5Best {
+  font: 24px/1 var(--ui-num);
+  color: var(--ui-amber-hi);
+}
+
+/* Panels arrive instead of popping in. */
+.rc3-ui #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen, #r5PaintScreen):not([hidden]) {
+  animation: ui-panel-in 200ms cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.rc3-ui #app#app#app #upgradeList .skill {
+  animation: ui-card-in 240ms cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.rc3-ui #app#app#app #upgradeList .skill:nth-child(2) { animation-delay: 50ms; }
+.rc3-ui #app#app#app #upgradeList .skill:nth-child(3) { animation-delay: 100ms; }
+.rc3-ui #app#app#app #upgradeList .skill:nth-child(4) { animation-delay: 150ms; }
+
+/* Level-up cards: the type label names the slot in its colour. */
+.rc3-ui #app#app#app #upgradeList .skill .type-label {
+  font: 12px/1.2 var(--ui-px);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ui-signal);
+}
+.rc3-ui #app#app#app #upgradeList .skill[data-kind="passive"] .type-label { color: var(--ui-support); }
+.rc3-ui #app#app#app #upgradeList .skill:is(.evolution, [data-special="evolution"]) .type-label { color: var(--ui-evo); }
+.rc3-ui #app#app#app #upgradeList .skill:is(.fusion, [data-special="fusion"]) .type-label { color: var(--ui-plasma); }
+.rc3-ui #app#app#app #upgradeList .skill .r2-option-stat {
+  font: 12px/1.4 var(--ui-px);
+  letter-spacing: .02em;
+  color: var(--ui-amber-hi);
+}
+
+/* ---------- 3. Landscape (CrazyGames) ---------- */
+@media (min-width: 800px) and (min-aspect-ratio: 5/4) {
+
+  /* 3.1 Buttons: one amber action per screen, plates for the rest, readable labels. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(button.primary, button.secondary, button.darkbtn) {
+    font-family: var(--ui-read);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    line-height: 1.2;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app button.primary:not(:disabled):not(#closeDockBtn, #r3ArchiveClose, #r5BoardBack) {
+    background: var(--ui-amber-fill);
+    color: #1b1407;
+    text-shadow: 0 1px 0 #ffffff59;
+    box-shadow: var(--ui-amber-depth);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app button.primary:not(:disabled):not(#closeDockBtn, #r3ArchiveClose, #r5BoardBack):hover {
+    filter: brightness(1.06) saturate(1.06);
+  }
+  /* "Back" leaves a screen; it is not the screen's main action. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#closeDockBtn, #r3ArchiveClose, #r5BoardBack) {
+    border-image-source: var(--button);
+    background: linear-gradient(0deg, var(--array), var(--panel-glow));
+    color: var(--ui-text);
+    text-shadow: none;
+    box-shadow: inset 0 -3px var(--ink);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(button.secondary, button.darkbtn):not(:disabled):hover {
+    filter: brightness(1.18);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app button.darkbtn:not(:disabled) {
+    color: var(--ui-soft);
+  }
+
+  /* 3.2 Panels hug their content and dim the run behind them. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade):not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    max-height: calc(100% - 28px);
+    padding: 22px 26px 18px;
+    box-shadow: var(--ui-scrim), 0 24px 64px rgb(0 0 0 / .6);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade):not([hidden]) > :is(header, footer) {
+    flex: none;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade):not([hidden]) > .rc31-scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#dock, #launchPicker, #r5BoardScreen):not([hidden]) {
+    height: auto;
+    max-height: calc(100% - 20px);
+    box-shadow: var(--ui-scrim), 0 24px 64px rgb(0 0 0 / .6);
+  }
+  /* The refit and launch screens were pinned top and bottom; centre them so they can shrink. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#dock, #launchPicker):not([hidden]) {
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen) .rc31-actions {
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen) .rc31-actions button {
+    min-height: 44px;
+    padding: 8px 18px;
+  }
+
+  /* Section labels read like console stencils; titles sit on the 12px grid. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#upgrade, #pause, #dock, #launchPicker, #r3Archive, #results, #r5Gate, #r5BoardScreen) :is(.subtitle, #resultState, .rc3-pane h3, .r2-result-loadout h3, .perks-heading > span:first-child, .launch-prep h3) {
+    font: 12px/1.25 var(--ui-px);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ui-signal);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#upgradeTitle, #resultTitle, #pause .rc3-pause-head h2, #r3ArchiveTitle, #dock > h2, #launchPicker h2, #r5BoardTitle) {
+    font: 36px/1.05 var(--ui-px);
+    letter-spacing: 0;
+    margin: 2px 0 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#upgradeHint, #resultDesc, #dockPerkHint, #launchStatus, #resultPerkHint) {
+    font: 14px/1.5 var(--ui-read);
+    color: var(--ui-soft);
+  }
+
+  /* 3.3 Home */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-content: center;
+    align-items: center;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-masthead {
+    font: 12px/1 var(--ui-px);
+    letter-spacing: .3em;
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-launch h1 {
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-shadow: 0 4px 0 #0a1323, 0 0 48px #6f5cff33;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-launch h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin-top: 18px;
+    background: linear-gradient(90deg, var(--ui-amber) 0 50%, transparent 50% 62%, var(--ui-amber-lo) 62% 100%);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-copy {
+    margin: 18px 0 22px;
+    max-width: 34ch;
+    font: 16px/1.6 var(--ui-read);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc360Launch {
+    max-width: 440px;
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    gap: 6px;
+    border: 1px solid var(--ui-line);
+    border-left: 3px solid var(--ui-amber);
+    background: linear-gradient(90deg, #13203acc, #0b1424a6);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc360Launch label {
+    font: 12px/1 var(--ui-px);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ui-amber-hi);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc360Launch select {
+    min-height: 32px;
+    padding: 2px 10px;
+    font: 600 14px/1 var(--ui-read);
+    letter-spacing: 0;
+    text-transform: none;
+    background-color: #172840;
+    border-color: var(--ui-line-hi);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc360Description {
+    font: 13px/1.45 var(--ui-read);
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 440px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#continueBtn, #startBtn) {
+    grid-column: 1 / -1;
+    min-height: 58px;
+    font: 700 18px/1 var(--ui-read);
+    letter-spacing: .04em;
+    position: relative;
+    overflow: hidden;
+  }
+  /* With a run to resume, Continue leads and a new run steps back to a plate. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #continueBtn:not([hidden]) ~ #startBtn {
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--ui-text);
+    text-shadow: none;
+    border: 1px solid var(--ui-line-hi);
+    background: linear-gradient(180deg, #1a2c4a, #0e1a2e);
+    box-shadow: inset 0 1px 0 #ffffff0f;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#dockBtn, #rc3HomeArchive, #r5Records) {
+    min-height: 66px;
+    padding: 10px 6px 8px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 7px;
+    font: 600 13px/1.2 var(--ui-read);
+    color: var(--ui-soft);
+    text-align: center;
+    border: 1px solid var(--ui-line);
+    border-image: none;
+    background: linear-gradient(180deg, #13213acc, #0b1424e6);
+    box-shadow: inset 0 1px 0 #ffffff0f;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#dockBtn, #rc3HomeArchive, #r5Records)::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: var(--ui-signal);
+    -webkit-mask: var(--ui-icon) center / contain no-repeat;
+    mask: var(--ui-icon) center / contain no-repeat;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#dockBtn, #rc3HomeArchive, #r5Records):hover {
+    border-color: var(--ui-line-hi);
+    color: var(--ui-text);
+    filter: none;
+    background: linear-gradient(180deg, #1a2c4a, #0e1a2e);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #dockBtn { --ui-icon: var(--ui-icon-dock); }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc3HomeArchive { --ui-icon: var(--ui-icon-archive); }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #r5Records { --ui-icon: var(--ui-icon-records); }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-showpiece::before {
+    content: "";
+    position: absolute;
+    inset: 8% 6%;
+    z-index: -1;
+    background: radial-gradient(closest-side, #5b4bd03d, #2b6fd01f 55%, transparent);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .a01-ship-visual img {
+    animation: ui-hover 5.6s ease-in-out infinite;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-footer {
+    padding-top: 10px;
+    border-top: 1px solid #2a405c80;
+    font: 12px/1 var(--ui-px);
+    letter-spacing: .06em;
+    color: var(--ui-faint);
+  }
+
+  /* 3.4 Level up: the cards carry the screen; text sized to be read mid-run. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgrade:not([hidden]) {
+    width: min(1080px, calc(100% - 40px));
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList {
+    gap: 14px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill {
+    padding: 14px 14px 12px;
+    row-gap: 6px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill:not(:disabled):hover {
+    filter: brightness(1.12);
+    translate: 0 -2px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill h3 {
+    font: 24px/1.1 var(--ui-px);
+    margin: 2px 0 4px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill p {
+    font: 14px/1.45 var(--ui-read);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill .rank {
+    font: 12px/1 var(--ui-num);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill .r2-option-key {
+    font: 12px/1 var(--ui-num);
+    min-width: 24px;
+    min-height: 24px;
+    display: inline-grid;
+    place-items: center;
+    color: var(--ui-text);
+    border: 1px solid var(--ui-line-hi);
+    border-bottom-width: 3px;
+    background: #0d182a;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgrade #rerollBtn {
+    font: 600 14px/1 var(--ui-read);
+    min-height: 40px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgrade #upgradeBuild {
+    font: 12px/1.4 var(--ui-px);
+    letter-spacing: .04em;
+    color: var(--ui-muted);
+  }
+
+  /* 3.5 Pause: status left, settings right, resume is the main action. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause:not([hidden]) {
+    width: min(980px, calc(100% - 40px));
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .rc3-pause-head {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ui-line);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause #rc3PausePhase {
+    font: 12px/1 var(--ui-px);
+    letter-spacing: .1em;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .rc3-pane {
+    padding: 14px 16px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .rc3-pause-kit h4 {
+    font: 12px/1.25 var(--ui-px);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #rc3PauseStats {
+    gap: 10px 16px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #rc3PauseStats div {
+    padding: 6px 0 8px;
+    border-bottom-color: var(--ui-line);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #rc3PauseStats dt {
+    font: 12px/1.3 var(--ui-px);
+    letter-spacing: .06em;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #rc3PauseStats dd {
+    margin-top: 6px;
+    font: 24px/1 var(--ui-num);
+    color: var(--ui-text);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .audio-settings :is(.audio-heading span, label) {
+    font: 600 14px/1.3 var(--ui-read);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .audio-settings output {
+    font: 12px/1 var(--ui-num);
+    color: var(--ui-text);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause :is(.rc3-motion, .small) {
+    font: 13px/1.45 var(--ui-read);
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause .rc31-actions button {
+    flex: 1 1 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause #resumeBtn {
+    flex-grow: 1.6;
+    border-image-source: var(--elite);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #pause #leaveBtn {
+    color: var(--ui-danger);
+  }
+
+  /* 3.6 Results: the outcome, four numbers, what the parts can buy, then one way forward.
+     At 1280x720 it all fits without scrolling, ship refits and the one-line victory title included. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results:not([hidden]) {
+    width: min(900px, calc(100% - 40px));
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-scroll {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-scroll > :is(p, div) {
+    margin: 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid {
+    gap: 10px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid > div {
+    padding: 9px 14px 10px;
+    font: 12px/1.2 var(--ui-px);
+    letter-spacing: .06em;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid b {
+    display: block;
+    margin-top: 6px;
+    font: 36px/1 var(--ui-num);
+    letter-spacing: 0;
+    color: var(--ui-amber-hi);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid > div:first-child b {
+    color: var(--ui-text);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results :is(.result-weapon, #rc360Result, #resultEncounters, #r2ResultRoute) {
+    font: 13px/1.4 var(--ui-read);
+  }
+  /* Run loadout: its label and the banked parts share one line inside the frame, weapons below. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results #r2ResultLoadout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 8px 10px 10px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results #r2ResultLoadout > h3 {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results #rc360Result {
+    grid-area: 1 / 2;
+    margin: 0;
+    text-align: right;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results #resultBuild {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  /* Try Again leads the first row with the refit bay beside it; the three ways out share the second. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions > :is(.actions, .r3-action-row) {
+    display: contents;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions button {
+    width: 100%;
+    min-height: 40px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions #retryBtn {
+    grid-area: 1 / 1 / 2 / 3;
+    min-height: 50px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions #resultDockBtn {
+    grid-area: 1 / 3;
+  }
+
+  /* 3.7 Gate, archive, records: the same type scale, no empty decks. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5Gate #r5GateTitle {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5Gate #r5GateNumbers {
+    font: 12px/1.2 var(--ui-px);
+    letter-spacing: .06em;
+    color: var(--ui-muted);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5Gate #r5GateNumbers strong {
+    font: 48px/1 var(--ui-num);
+    color: #e2fbff;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5Gate .rc31-scroll > p:last-child {
+    font: 14px/1.5 var(--ui-read);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive:not([hidden]) {
+    width: min(980px, calc(100% - 40px));
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive #r3ArchiveCount {
+    font: 12px/1 var(--ui-num);
+    color: var(--ui-amber-hi);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive #rc3ArchiveTabs button {
+    min-height: 36px;
+    padding: 6px 14px;
+    font: 600 13px/1 var(--ui-read);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive #rc3ArchiveTabs button[aria-pressed="true"] {
+    color: #071018;
+    background: var(--ui-signal);
+    outline: 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive .rc31-scroll ul:not([hidden]) {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive .rc31-archive-item {
+    min-height: 92px;
+    font: 600 12px/1.25 var(--ui-read);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r3Archive .rc31-archive-item img {
+    width: 48px;
+    height: 48px;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5BoardScreen :is(table, .r5-filters label) {
+    font: 13px/1.4 var(--ui-read);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5BoardScreen th {
+    font: 12px/1.2 var(--ui-px);
+    letter-spacing: .06em;
+    color: var(--ui-muted);
+  }
+
+  /* 3.8 HUD: the numbers a pilot glances at are crisp 24px readouts. */
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud :is(.mini-label, #xpHead, .slot-label) {
+    font: 12px/1 var(--ui-px);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #bfe9f2;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud :is(#hpLabel, #timeLabel, #killsLabel) {
+    font: 24px/1 var(--ui-num);
+    letter-spacing: 0;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #xpHead b {
+    font: 12px/1 var(--ui-num);
+    color: var(--ui-text);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #waveTip {
+    font: 600 13px/1.3 var(--ui-read);
+    color: var(--ui-soft);
+    text-shadow: 0 1px 0 #050912, 0 0 6px #050912;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #bossBar {
+    width: min(100%, 560px);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #bossBar .boss-heading {
+    font: 12px/1.2 var(--ui-px);
+    letter-spacing: .08em;
+    color: #ffd0dc;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #bossBar #bossHealth {
+    font: 12px/1.2 var(--ui-num);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #encounterNotice strong {
+    font: 24px/1.15 var(--ui-px);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #hud #encounterNotice span {
+    font: 14px/1.4 var(--ui-read);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#footHint, #toast) {
+    font: 600 13px/1.3 var(--ui-read);
+    color: var(--ui-soft);
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #saveBar.error {
+    font: 600 13px/1.4 var(--ui-read);
+    color: #ffe1c2;
+    border: 1px solid #c4835f;
+    background: #24131bf0;
+    padding: 6px 8px 6px 12px;
+    box-shadow: 0 8px 24px #0009;
+  }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #saveBar.error #retrySaveBtn {
+    font: 700 13px/1 var(--ui-read);
+    min-height: 32px;
+    padding: 6px 12px;
+    color: #1a1306;
+    border: 0;
+    background: linear-gradient(180deg, var(--ui-amber-hi), var(--ui-amber));
+  }
+}
+
+/* Mid-size landscape (CrazyGames' smaller frames): step down on the same grid. */
+@media (min-width: 800px) and (max-width: 1179px) and (min-aspect-ratio: 5/4) {
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-launch h1 { font-size: 72px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#upgradeTitle, #resultTitle, #pause .rc3-pause-head h2, #r3ArchiveTitle, #dock > h2, #launchPicker h2, #r5BoardTitle) { font-size: 24px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #upgradeList .skill p { font-size: 13px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid b { font-size: 24px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #r5Gate :is(#r5GateTitle, #r5GateNumbers strong) { font-size: 36px; }
+}
+@media (min-width: 800px) and (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-launch h1 { font-size: 60px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-launch h1::after { margin-top: 10px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-copy { margin: 10px 0 12px; font-size: 14px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start #rc360Launch { margin-bottom: 10px; padding-block: 6px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#continueBtn, #startBtn) { min-height: 46px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #start .r2-home-actions :is(#dockBtn, #rc3HomeArchive, #r5Records) { min-height: 52px; gap: 4px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade):not([hidden]) { padding: 14px 18px 12px; gap: 8px; max-height: calc(100% - 16px); }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen) .rc31-actions { padding-top: 10px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen) .rc31-actions button { min-height: 38px; padding-block: 6px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .rc31-actions #retryBtn { min-height: 44px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid > div { padding: 8px 12px; }
+  .rc3-ui:not(.taptap-mobile) #app#app#app #results .result-grid b { font-size: 24px; margin-top: 4px; }
+}
+
+/* ---------- 4. Portrait (TapTap) ---------- */
+
+/* 4.1 Home */
+.rc3-ui.taptap-mobile #app#app#app #start h1 {
+  font-size: 48px;
+  line-height: 1.04;
+}
+.rc3-ui.taptap-mobile #app#app#app #start .tap-home-brand {
+  font: 12px/1 var(--ui-px);
+  letter-spacing: .24em;
+}
+.rc3-ui.taptap-mobile #app#app#app #start .tap-home-copy {
+  font: 15px/1.55 var(--ui-read);
+  color: var(--ui-soft);
+}
+.rc3-ui.taptap-mobile #app#app#app #start .tap-home-footer {
+  font: 12px/1 var(--ui-px);
+  letter-spacing: .04em;
+  color: var(--ui-faint);
+}
+.rc3-ui.taptap-mobile #app#app#app #start .tap-home-primary :is(#continueBtn, #startBtn) {
+  position: relative;
+  overflow: hidden;
+}
+/* The landscape title's amber mark, centred: a short pixel rule between the name and the ship. */
+.rc3-ui.taptap-mobile #app#app#app #start h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, var(--ui-amber-lo) 0 20%, transparent 20% 30%, var(--ui-amber) 30% 70%,
+    transparent 70% 80%, var(--ui-amber-lo) 80% 100%);
+}
+
+/* The one amber action on each screen is lit metal: a top highlight, a pressed lower edge and a
+   soft glow, instead of a flat fill. Start only while there is no run to continue. */
+.rc3-ui.taptap-mobile #app#app#app :is(#continueBtn:not([hidden]), #continueBtn[hidden] ~ #startBtn, #resumeBtn, #retryBtn, #r5Continue, #r5PaintBack):not(:disabled) {
+  background-image: var(--ui-amber-fill);
+  box-shadow: var(--ui-amber-depth);
+  text-shadow: 0 1px 0 rgb(255 255 255 / .35);
+}
+
+/* 4.2 HUD: labels and readouts on the 12px grid. */
+.rc3-ui.taptap-mobile #app#app#app #hud :is(#hpLabel, #timeLabel, #killsLabel) {
+  font: 12px/1 var(--ui-num);
+  letter-spacing: 0;
+}
+.rc3-ui.taptap-mobile #app#app#app #hud :is(.mini-label, #xpHead, .slot-label) {
+  font: 12px/1 var(--ui-px);
+  letter-spacing: .04em;
+}
+
+/* 4.3 Panels: moments get 36px titles, utility screens 24px; stencil labels at 12px. */
+.rc3-ui.taptap-mobile #app#app#app :is(#upgradeTitle, #resultTitle, #r5GateTitle) {
+  font-size: 36px;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+/* Latin outcome titles run long ("Blockade broken · Safely returned") beside the ship art. */
+html:not(:lang(zh)) .rc3-ui.taptap-mobile #app#app#app :is(#resultTitle, #r5GateTitle) {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.rc3-ui.taptap-mobile #app#app#app :is(#pause .rc3-pause-head h2, #r3ArchiveTitle, #dock > h2, #launchPicker h2, #r5BoardTitle, #r5PaintScreen h2) {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.rc3-ui.taptap-mobile #app#app#app :is(#upgrade, #pause, #dock, #launchPicker, #r3Archive, #results, #r5Gate, #r5BoardScreen, #r5PaintScreen) :is(.subtitle, #resultState) {
+  font: 12px/1.25 var(--ui-px);
+  letter-spacing: .12em;
+  color: var(--ui-signal);
+}
+
+/* 4.4 Level up */
+.rc3-ui.taptap-mobile #app#app#app #upgradeList .skill h3 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.rc3-ui.taptap-mobile #app#app#app #upgradeList .skill p {
+  font: 14px/1.45 var(--ui-read);
+  color: var(--ui-soft);
+}
+
+/* 4.5 Pause and results readouts */
+.rc3-ui.taptap-mobile #app#app#app #rc3PauseStats dt {
+  font: 12px/1.3 var(--ui-px);
+  color: var(--ui-muted);
+}
+.rc3-ui.taptap-mobile #app#app#app #rc3PauseStats dd {
+  font: 12px/1.2 var(--ui-num);
+}
+.rc3-ui.taptap-mobile #app#app#app #results .result-grid > div {
+  font: 12px/1.2 var(--ui-px);
+  color: var(--ui-muted);
+}
+.rc3-ui.taptap-mobile #app#app#app #results .result-grid b {
+  font: 24px/1 var(--ui-num);
+}
+.rc3-ui.taptap-mobile #app#app#app #r3Archive .rc31-archive-item {
+  font: 600 12px/1.25 var(--ui-read);
+}
+/* "More" under the results: the refit bay takes its own row, so 工程与起始武装 and
+   "Refits & Starting Weapon" read on one line instead of breaking into two or three. */
+.rc3-ui.taptap-mobile #app#app#app #results .r4-result-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rc3-ui.taptap-mobile #app#app#app #results .r4-result-links #resultDockBtn {
+  grid-column: 1 / -1;
+}
+
+/* 4.6 Short phones (360x640 and similar): keep three level-up cards in view without scrolling,
+   and step the home and outcome titles down one grid size, as R4 did for this height. */
+@media (max-height: 700px) {
+  .rc3-ui.taptap-mobile #app#app#app #start h1 {
+    font-size: 36px;
+  }
+  .rc3-ui.taptap-mobile #app#app#app #start h1::after {
+    margin-top: 8px;
+  }
+  .rc3-ui.taptap-mobile #app#app#app :is(#upgradeTitle, #resultTitle, #r5GateTitle) {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .rc3-ui.taptap-mobile #app#app#app #upgradeList .skill p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}
+
+/* ---------- 5. Motion ---------- */
+.rc3-ui #app#app#app #start #startBtn:not(:disabled)::after,
+.rc3-ui #app#app#app #start #continueBtn:not([hidden])::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, #ffffff73, transparent);
+  translate: -120% 0;
+  animation: ui-glint 5s 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.rc3-ui #app#app#app #start #continueBtn:not([hidden]) ~ #startBtn::after {
+  content: none;
+}
+@keyframes ui-panel-in {
+  from { opacity: 0; scale: .985; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ui-card-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ui-glint {
+  0% { translate: -120% 0; }
+  24%, 100% { translate: 440% 0; }
+}
+@keyframes ui-hover {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+/* Reduced motion wins over every animation above, including the more specific home ones. */
+@media (prefers-reduced-motion: reduce) {
+  .rc3-ui #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen, #r5PaintScreen, #upgradeList .skill, #start .a01-ship-visual img),
+  .rc3-ui #app#app#app #start :is(#startBtn, #continueBtn)::after {
+    animation: none !important;
+  }
+}
+.rc3-ui.rc3-still #app#app#app :is(#pause, #r3Archive, #results, #r5Gate, #upgrade, #dock, #launchPicker, #r5BoardScreen, #r5PaintScreen, #upgradeList .skill, #start .a01-ship-visual img),
+.rc3-ui.rc3-still #app#app#app #start :is(#startBtn, #continueBtn)::after {
+  animation: none !important;
+}
