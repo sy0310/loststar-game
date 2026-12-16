@@ -1,0 +1,6 @@
+#app #saveBar.error {pointer-events:none}
+#app #saveBar.error button {pointer-events:auto}
+#app #saveBar:not(.error) #dismissSave,
+#app #saveBar.error.dismissed,
+#app:has(#start[hidden]):has(:is(#dock,#r5BoardScreen,#r3Archive,#launchPicker):not([hidden])) #saveBar.error {display:none!important}
+#app #saveBar #dismissSave {order:2;min-width:36px;min-height:32px;font-size:20px;color:#e3eafa;background:#1b2b42;border:1px solid #466081}
