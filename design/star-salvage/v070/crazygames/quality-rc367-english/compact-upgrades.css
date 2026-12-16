@@ -1,0 +1,32 @@
+/* Keep the level bar, rank and shortcut in one row on short desktop frames. */
+@media (min-width:800px) and (max-height:570px) {
+  #app#app#app #upgrade #upgradeList .skill:not(.loot-cache) {
+    grid-template: "type type type" auto "icon icon icon" 44px
+      "heading heading heading" auto "detail detail detail" auto
+      "description description description" auto "recipe recipe recipe" auto
+      "hint hint hint" auto "meters rank key" auto / minmax(0,1fr) auto auto;
+    min-height:0; padding:8px 10px; gap:2px 6px;
+  }
+  #app#app#app #upgrade #upgradeList .skill .ico {height:44px; min-height:0; padding:0}
+  #app#app#app #upgrade #upgradeList .skill .ico img {width:44px;height:44px}
+  #app#app#app #upgrade #upgradeList .skill h3 {font:700 17px/1.1 var(--ui-read);margin:0}
+  #app#app#app #upgrade #upgradeList .skill p {font:13px/1.2 var(--ui-read);margin:0}
+  #app#app#app #upgrade #upgradeList .skill .r2-option-stat {font:600 12px/1.2 var(--ui-read);margin:0}
+}
+@media (min-width:800px) and (min-height:571px) and (max-height:650px) {
+  #app#app#app #upgrade #upgradeList .skill:not(.loot-cache) {
+    padding:10px 12px; row-gap:4px;
+  }
+  #app#app#app #upgrade #upgradeList .skill .ico img {width:72px;height:72px}
+  #app#app#app #upgrade #upgradeList .skill p {font-size:13px;line-height:1.25}
+}
+/* Low hull adds a defence hint above some cards. Use a single-row header
+   to keep the hint and controls in view without squeezing card text. */
+@media (min-width:800px) and (max-height:570px) {
+  #app #upgrade .rc31-upgrade-head {
+    display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:12px;padding-inline:8px;
+  }
+  #app #upgrade .rc31-upgrade-head .subtitle {text-align:left}
+  #app #upgrade .rc31-upgrade-head .subline {text-align:right}
+}
