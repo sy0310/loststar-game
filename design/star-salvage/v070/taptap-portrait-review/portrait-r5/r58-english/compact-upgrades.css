@@ -1,0 +1,16 @@
+/* Keep room for long English descriptions on the smallest portrait displays. */
+@media (orientation:portrait) and (max-height:700px) {
+  #app#app#app #upgrade #upgradeList .skill:not(.loot-cache) {
+    padding:6px 8px;row-gap:1px;min-height:104px;
+    grid-template: "icon type type" auto "icon heading heading" auto
+      "icon detail detail" auto "icon description description" auto
+      "recipe meters rank" auto "hint hint hint" auto / 50px minmax(0,1fr) auto;
+  }
+  #app#app#app #upgrade #upgradeList .skill:has(.rc3-recipe:not([data-state="unknown"])) {
+    grid-template-areas:"icon type type" "icon heading heading" "icon detail detail"
+      "icon description description" "recipe recipe rank" "meters hint hint";
+  }
+  #app#app#app #upgrade #upgradeList .skill p {line-height:1.2}
+  #app#app#app #upgrade #upgradeList .skill h3 {margin:0;font:700 18px/1.12 var(--ui-read)}
+  #app#app#app #upgrade #upgradeList .skill .rank {align-self:center}
+}
